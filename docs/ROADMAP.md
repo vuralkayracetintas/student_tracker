@@ -20,6 +20,10 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 
 **Kapsam dışı** PostgreSQL, Prisma, kimlik doğrulama, ödeme ve finans, bulut, ürün arayüzü ve Next.js kurulumu.
 
+## DD-02 · Öğretmenin günü
+
+[Teknik plan ve tasarım incelemesi](DD-02-TEKNIK-PLAN.md) D01'in bileşenlerini, veri sınırını, durumlarını ve test senaryolarını açıklar. İlk teslim D01 ile sınırlı. D59 Görünüm aşağıdaki öneriler arasında kalır. Kullanıcı D01 geliştirmesini başlattı. Bağımsız inceleme ve QA sonuçlarını [iş devri kaydından](STATUS.md) izle.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

@@ -28,6 +28,10 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 
 `apps/backend/` içinde önceki bir paket yöneticisi veya kilit dosyası yoktu. Bu nedenle önerilen npm ve `package-lock.json` kullanıldı. Seçim yalnızca backend için geçerlidir. [Kurulum ve test adımları](../BASLA.md).
 
+## DD-02 · Tasarım referansı · 20 Aralık 2026
+
+Figma MCP kotası nedeniyle ilk plan [yerel konseptin](design/konsept.png) sol ekranı ve [tasarım rehberi](design/DESIGN.md) ile hazırlandı. Ardından kullanıcı tarayıcıdan güncel tasarımı inceleyerek planı doğrulamayı seçti. [Teknik plan](DD-02-TEKNIK-PLAN.md) D01 dolu görünümü için açık ve koyu Figma çerçevelerini esas alır. Örnek veriler ve simgeler yeni ürün kararı oluşturmaz. D59 veya uygulama geliştirmesi için ayrıca talimat gerekir.
+
 ## Öneriler
 
 - Bağımsız öğretmene bir çalışma alanı, aynı öğrenciye öğretmen başına ayrı profil ve ileride kurum desteği. [Mimari taslak](ARCHITECTURE.md) içindeki ilişkiler, indeksler ve kısıtlar nihai şema değildir.

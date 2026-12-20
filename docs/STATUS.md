@@ -1,10 +1,166 @@
 # İş devri
 
-- **DD-01 · DONE (teknik kabul)** · 12 dosyalı backend için bağımsız inceleme ve regresyon raporları alındı. Zorunlu kontroller tamamlandı. Ek simülatör dokunma kontrolü ortam nedeniyle açık. **Sıradaki adım** kullanıcıyla commit kapsamını netleştirmek. DD-02 başlamadı.
-- **Geçerli düzen** → [Karar 15](DECISIONS.md) ve [AI iş akışı](AI_WORKFLOW.md). Codex ana geliştirici, Claude Code bağımsız kod inceleyicisi, Antigravity bağımsız QA sorumlusudur. [Devir](../DD-DEVIR.md) ile [DD-00 teknik incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kayıtlardır.
-- **Son teslim** → DD-01 · Uygulama iskeletleri · Codex · 20 Aralık 2026. [Kabul ölçütleri](ROADMAP.md) ve [yerel çalışma komutları](../BASLA.md).
+- **DD-02 · D01 açık** · 24 dosyalı sürümün Claude Code ve Antigravity raporları alındı. N1 kapandı. Bağımsız canlı Figma karşılaştırması, iOS dokunma ve sesli erişilebilirlik kontrolleri engellendi. DD-01 tamamlandı. D59 ve DD-03 başlamadı.
+- **Geçerli düzen** · [Karar 15](DECISIONS.md) ve [AI iş akışı](AI_WORKFLOW.md). Codex ana geliştirici, Claude Code bağımsız kod inceleyicisi, Antigravity bağımsız QA sorumlusudur. [Devir](../DD-DEVIR.md) ile [DD-00 teknik incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kayıtlardır.
+- **Sıradaki adım** · Antigravity uygun ortamda aşağıdaki üç açık kontrolü tamamlar. Codex yeni kanıtları [kabul ve test planıyla](DD-02-TEKNIK-PLAN.md) karşılaştırır. Kaynak değişmedikçe N1 incelemesini tekrarlamak gerekmiyor. Stage, commit ve push onayı yok.
 
-## DD-01 · Uygulama iskeletleri
+## DD-02 · Güncel teslim · 24 dosya · 20 Aralık 2026
+
+**Sürüm doğrulaması** · `main`, HEAD ve yerel `origin/main` aynı `bcddc84` commit'inde. Git indeksinde değişiklik yok. Codex, izlenmeyen dosyalar dahil iki kapsamı da yeniden hesapladı. İlk komut önceki 23 dosyayı, ikincisi `ios/Runner/Info.plist` dahil güncel teslimi doğrular. Çalışma dizini `apps/mobile/`.
+
+| Kapsam | SHA-256 |
+|---|---|
+| 23 dosya · İncelenen içerik değişmedi | `064dadccc7c514aeb55379cf3df6cb034bd2a3691c547db928ecf2a2488c8ef2` |
+| 24 dosya · N1 dahil | `07bd57cd9d02109c1918925d360afaa6f662e5164d29c18435ebf44e3089e2fa` |
+
+```sh
+{ find lib test assets/fonts -type f; printf '%s\n' pubspec.yaml pubspec.lock l10n.yaml; } | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+{ find lib test assets/fonts -type f; printf '%s\n' pubspec.yaml pubspec.lock l10n.yaml ios/Runner/Info.plist; } | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+### Claude Code · N1 fark incelemesi
+
+Kullanıcının ilettiği salt okunur rapor iki özeti de doğruladı. **N1 kapandı.** Kaynak plist geçerli. Yalnız `CFBundleLocalizations = ["tr"]` eklendi. Bildirim Flutter'daki desteklenen dil ve seçili yerel ayarla uyumlu. Paket kimlikleri korundu. Yeni kabul engeli veya regresyon bildirilmedi. Claude Code derleme, analiz, Flutter testleri, sesli VoiceOver veya canlı Figma kontrolü yapmadı.
+
+**N1-a · Low** · Xcode geliştirme bölgesi `en`, bilinen bölgeler `en` ve `Base`. Codex bu ayarları ve derlenmiş paketteki `CFBundleDevelopmentRegion = en` değerini doğruladı. VoiceOver'ın yanlış dil seçtiğine dair sesli kanıt yok. Görünür Türkçe metin ses dilini kanıtlamıyor. Bu nedenle proje ayarları ve semantik metinler korunuyor. Sorun tekrarlanırsa bölge ayarları ve semantik dil bilgisi incelenecek. N2 kapsamında ikinci dil eklenirse iOS dil listesi de güncellenecek.
+
+### Antigravity · N1 paket ve cihaz doğrulaması
+
+Kullanıcının 24 dosyalı sürüm için ilettiği bağımsız QA özeti alındı. Özette ayrıca hesaplanmış bir SHA-256 çıktısı yok.
+
+- `flutter build ios --simulator --debug --no-pub` geçti. Kaynak ve derlenmiş plist için `plutil -lint` sonucu `OK`. Derlenmiş pakette `CFBundleLocalizations = ["tr"]` ve `CFBundleIdentifier = com.example.studentTracker` doğrulandı.
+- iPhone 17, iOS 27.0, `AppleLanguages = (en)` simülatöründe dolu ekran Türkçe açıldı. “20 Aralık” ve “14.00” görüldü. Açık ve koyu temada çalışma zamanı hatası bildirilmedi. Bu raporda yeni bir Flutter analiz veya 47 test çalıştırması bildirilmedi.
+
+### Açık kontroller ve kapanış kararı
+
+| Kontrol | Antigravity ortam engeli | Beklenen kanıt |
+|---|---|---|
+| Bağımsız canlı Figma karşılaştırması | Chrome DevToolsActivePort eksik, Brave otomasyon bağlantısı yok | Dolu ekranı 390 × 844'te açık `3:9` ve koyu `3:319` ile karşılaştır. Kartları, yazıları, güvenli alanı ve beş simgeli menüyü iki tema için ayrı raporla. |
+| iOS yeniden deneme | Simulator.app ve idb eksik | `DD_SCENARIO=retry` ile gerçek hızlı çift dokunuşun tek yüklemeyle dolu ekrana döndüğünü doğrula. |
+| Sesli erişilebilirlik | Grafik arayüz ve ses çıkışı kullanılamadı | “Bugünkü program 3 ders” ifadesini iOS VoiceOver ile cihaz dili `en` ve `tr` iken ayrı ayrı, Android TalkBack ile de dinle. Okuma dilini ve tek seferde okunup okunmadığını kaydet. |
+
+Bu engeller uygulama hatası olarak sınıflandırılmadı. [Teknik plandaki](DD-02-TEKNIK-PLAN.md) bağımsız görsel karşılaştırma eksik olduğundan **DD-02 açık kalır**. Diğer iki kontrolün sonucu da beklemede. Codex'in önerisi kapanış commit'ini ertelemek. Kullanıcı açıkça onaylarsa mevcut çalışmayı ara commit olarak kaydetmek mümkün. Böyle bir commit eksik kontrolleri kapatmaz, DD-03 veya push yetkisi vermez.
+
+**Codex · Bu değerlendirme** · `git status -sb -uall`, `git rev-parse HEAD origin/main`, indeks ve platform farkları, iki dosya özeti ve her iki plist kontrol edildi. HEAD'e göre iOS, macOS ve Android altında tek fark `ios/Runner/Info.plist` içindeki dil listesi. Mevcut derleme çıktısındaki dil listesi ve kimlik QA ile eşleşti. Bu tur yalnız `docs/STATUS.md` güncellendi. Uygulama değişmedi, derleme ve Flutter testleri yeniden çalıştırılmadı.
+
+## DD-02 · Önceki 23 dosyalı sürüm ve N1 uygulama kaydı · 20 Aralık 2026
+
+### Claude Code · 23 dosyalı sürüm
+
+Ekli bağımsız tekrar incelemesi aynı 23 dosyalı özeti doğruladı. Salt okunur incelemede yeni kabul engeli, regresyon veya Critical, High, Medium bulgu yok. Claude Code analiz, test veya kod üretimi çalıştırmadı. Codex bulguları kod ve [D01 kabul ölçütleriyle](DD-02-TEKNIK-PLAN.md) karşılaştırdı.
+
+| Bulgu | Codex değerlendirmesi |
+|---|---|
+| M1, M2, L3, L4 | Flutter Türkçe yerel ayarı, hatadan dönüş ve 15 saniye sınırı, tek program etiketi ve test kapsamı doğrulandı. Kapalı. Zaman aşımı alttaki işi iptal etmez. Gerçek API öncesi ele alınacak. |
+| L1, L2, L6 | Pasif simgelerin görünümü ve bildirim noktasının anlamı ürün kararı bekliyor. Gün açılışta sabitleniyor. Debug dışında da sentetik dolu veri kullanılıyor. Gerçek veri entegrasyonundan önce son iki sınır yeniden değerlendirilecek. |
+| L5, L7 | Optik boyut canlı Figma ile karşılaştırılamadı. Uzun tarihin sınırları, dar ekran ve büyük yazı geçti. Sabit güvenli alan paylarının çentiksiz cihazdaki görünümü ayrıca doğrulanmadı. |
+| N1 · Low | Kaynak ve önceki iOS derlemesi Türkçe dil listesini içermiyordu. Aşağıdaki paket düzeltmesi yapıldı. Önceki paket için yanlış VoiceOver dili kanıtlanmadı. |
+| N2 · Low | Türkçe tek dilde mevcut ders sayısı ve ortak öğrenci etiketi doğru. İkinci dil öncesi ICU çoğul biçimi, bağlama özel anahtarlar ve CI üretim kontrolü değerlendirilecek. Bu turda ARB ve CI değiştirilmedi. |
+
+### Antigravity · 23 dosyalı sürüm
+
+Kullanıcının bu sürüm için aktardığı bağımsız regresyon özeti değerlendirildi. Özette ayrıca hesaplanmış bir SHA-256 çıktısı yok. 19 dosyalı ilk sürümün sonuçları bu değerlendirmeye eklenmedi.
+
+- `flutter analyze --no-pub` temiz. `flutter test --no-pub --reporter expanded` 47/47 geçti. Türkçe, StateError, zaman aşımı, geç yanıt, kapanış, birleşik etiket, pasif öğeler, debug dışı senaryo, font manifesti ve 5 × 2 × 3 matris dahil.
+- İngilizce sistemde (iOS `en`, Android `en-US`) Türkçe arayüz, “20 Aralık” ve “14.00” doğrulandı. Android UI Automator çıktısında “Bugünkü program” ve “3 ders” aynı düğümde. Pasif Türkçe öğelerde `clickable=false` ve `enabled=false` görüldü.
+- iPhone 17, iOS 27.0 · `slow` yüklemesinde açık → koyu geçişi isteği korudu. `empty` iki temada özetleri, `finished` iki temada 3 ders sayısını korudu.
+- Android Medium Phone API 37 · Dolu görünüm iki temada, `retry` gerçek hızlı çift dokunuşla tek yüklemede toparlanma, `finished`, koyu temada %200 yazı ve 320 × 568 geçti. Açılış sonrası PID 2467 için 0 kare atlama ve 0 Flutter hatası bildirildi. QA, debug soğuk açılışındaki kare atlamalarını ve System UI uyarısını emülatörün yazılımsal çizimine bağladı. Fiziksel cihaz performansı ölçülmedi.
+
+**Ortam engelleri** · Canlı Figma `3:9` ve `3:319` karşılaştırması Chrome DevToolsActivePort eksikliği nedeniyle yapılamadı. Ses kapalı, grafik arayüzsüz ortamda TalkBack ve VoiceOver dinlenemedi. iOS simülatöründe Simulator.app ve idb eksikliği nedeniyle gerçek dokunma denenemedi. Bunlar açık kontrollerdir. Semantik ağaç sesli okumayı, Android dokunuşu iOS etkileşimini doğrulamaz.
+
+### Codex · N1 düzeltmesi ve kontroller
+
+- `apps/mobile/ios/Runner/Info.plist` içine `CFBundleLocalizations` dizisi ve tek değer olarak `tr` eklendi. Kaynak plist, HEAD ile anahtar bazında karşılaştırıldı. Diğer değerler aynı. Bu turdaki belgeler `docs/STATUS.md` ve `docs/PROMPTS.md`.
+- `flutter gen-l10n` sonrası kaynak özeti değişmedi. `flutter analyze --no-pub` temiz. `flutter test --no-pub --reporter expanded` 47/47 geçti.
+- `flutter build ios --simulator --debug --no-pub` başarılı. Kaynak ve derlenmiş plist için `plutil -lint` geçti. `build/ios/iphonesimulator/Runner.app/Info.plist` içinde `CFBundleLocalizations` değeri `["tr"]`, `CFBundleIdentifier` değeri `com.example.studentTracker`.
+- `flutter run --no-pub --no-resident` ve `flutter screenshot` ile sistem dili `en` olan iPhone 17 simülatöründe dolu ekran, Türkçe arayüz, “20 Aralık” ve “14.00” doğrulandı. Test için başlatılan simülatör kapatıldı. Sesli doğrulama yapılmadı.
+- Bu bölümdeki bağımsız raporlar 23 dosyayla sınırlı. N1 sonrası gelen fark incelemesi ve iOS QA sonucu yukarıdaki 24 dosyalı teslimde ayrı kaydedildi.
+
+## DD-02 · 19 dosyalı ilk sürümden 23 dosyaya geçiş · 20 Aralık 2026
+
+### İlk sürümde alınan raporlar
+
+Codex düzeltmeden önce `main`, HEAD ve yerel `origin/main` için `bcddc84`, boş Git indeksi ve 19 dosyalı SHA-256 `bddcf14c86a801570287782d03168a078d7c1798271904f223e08ede9d3ccf76` değerini doğruladı. Claude Code raporunda aynı özet açıkça var. Kullanıcının bu sürüm için aktardığı Antigravity özetinde bağımsız bir hash çıktısı bulunmuyor. Aşağıdaki iki rapor düzeltmelerden önceki çalışmaya aittir.
+
+**Claude Code** · Kullanıcının eklediği salt okunur inceleme alındı. Critical ve High yok, 2 Medium ve 7 Low bulgu var. Claude Code bu incelemede analiz ve test çalıştırmadı. Aşağıdaki kararlar Codex değerlendirmesidir.
+
+| Bulgu | Karar ve kanıt |
+|---|---|
+| M1 · Türkçe yerel ayar | Doğrulandı. Cihaz dili İngilizceyken uygulama `en` döndürdü. Uygulama dili, Material metinleri ve D01 içerikleri Türkçe kaynaklara bağlandı. SDK `flutter_localizations` ve `intl` 0.20.3 kilitte zaten geçişli bağımlılıktı. İkisi doğrudan tanımlandı, yeni paket sürümü indirilmedi. `İptal`, `8 Şubat`, `14.00` ve `09.05` sınandı. Ekran okuyucu sesi cihazda doğrulanmadı. |
+| M2 · Hata ve bekleme | Doğrulandı. `StateError` ve yanıtsız istek yüklemede kalıyordu. Repository sınırında hatalar yakalanıyor, `DashboardFailure` ve BLoC hata bildirimi üretiliyor. Codex, 8 saniyelik yavaş senaryonun üzerinde 15 saniyelik geçici bir sınır seçti. Zaman aşımı alttaki işi iptal etmez. Eski yanıt tekrar denemenin sonucunu değiştirmiyor. Gerçek API için süre ve iptal politikası açık. |
+| L1 · Etkin görünüm | Zil, pembe nokta, ok ve menü Figma'da var. Yeni işlev veya ürün kararı eklenmedi. Pasif semantik ve dokununca rota açılmadığı sınandı. Görsel olarak pasifliği belirtme ve bildirim noktasının anlamı ürün kararı bekliyor. |
+| L2 ve L6 · Gün ve sahte veri | Açılış günü sabit. Debug dışı seçim de sentetik dolu veri. Gerçek veriye geçmeden gün değişimi ve üretim bağlantısı ele alınmalı. Bu teslimde API yok. |
+| L3 · Günlük program | Tek erişilebilirlik etiketi testi önce başarısız oldu. `MergeSemantics` sonrasında “Bugünkü program” ve “3 ders” aynı düğümde doğrulandı. |
+| L4 · Test boşlukları | `finished` iki tema ve üç profile eklendi. Hata, geç yanıt, kapanış, kullanıcı çift dokunuşunda toplam iki çağrı, font manifesti ve debug dışı senaryo seçimi sınandı. Kesin Figma ölçüleri yalnız referans boyutundaki regresyon testlerinde korundu. |
+| L5 ve L7 · Optik boyut ve güvenli alan | Kanıtlanmış bir taşma yok. Stil ve boşluklar korundu. 320 × 568 ve %200 metinde uzun “30 Ağustos” etiketinin dönüş sonrası sınırları test edildi. Diğer cihazlarda görsel doğrulama ve optik eşleşme açık. |
+
+**Antigravity** · Kullanıcının aktardığı bağımsız QA özeti alındı. `flutter analyze --no-pub` temiz, `flutter test --no-pub` 33/33 geçti.
+
+- iPhone 17, iOS 27.0 · Dolu ve `finished` iki temada, `slow` yükleme sırasında açık → koyu değişimiyle geçti. Çalışma zamanı hatası raporlanmadı. Simulator.app ve idb olmadığı için simülatörde gerçek dokunma engellendi.
+- Android Medium Phone API 37 · Dolu ve `empty` iki temada geçti. Özetler korundu. `retry` hızlı çift dokunmayla tek yüklemede düzeldi. `finished`, %200 metin ve kaydırma ile 320 × 568 dar ekran kontrolleri geçti.
+- Antigravity 31–115 kare atlamasını yazılımsal çizim kullanan emülatörde debug soğuk açılışına, SurfaceView öncesine bağladı. Açılış sonrası kaydırma ve tema değişiminde uygulama sürecinde 0 kare atlama ve 0 Flutter hatası bildirdi. System UI uyarısını sistem sürecine ayırdı. Gerçek cihaz performansı ölçülmedi.
+- Chrome DevToolsActivePort eksikliği nedeniyle `3:9` ve `3:319` canlı karşılaştırması engellendi. Teknik plan, DESIGN.md ve konsept üzerinden düzen, renkler ve beş simge kontrol edildi. Bağımsız canlı Figma kontrolü açık.
+
+### Codex düzeltmeleri ve yeniden doğrulama
+
+- Önceki çalışmayı koruyarak `apps/mobile/` içinde `lib/main.dart`, `lib/app/app.dart`, `pubspec.yaml`, `pubspec.lock`, `lib/features/dashboard/presentation/dashboard_{bloc,cards,header,page}.dart` ve `test/{dashboard_bloc_test,widget_test}.dart` değiştirildi. `l10n.yaml`, `lib/l10n/app_tr.arb` ve üretilen `lib/l10n/app_localizations{,_tr}.dart` eklendi. Belgeler `docs/DD-02-TEKNIK-PLAN.md`, `docs/PROMPTS.md` ve `docs/STATUS.md`.
+- Düzeltme öncesi 5 hedefli testte 4 hata yeniden üretildi, BLoC kapanışı geçti. Düzeltme sonrası aynı 5 test geçti. Ek manifest testindeki karşılaştırma düzeltildi. Genişletilen hedefli grup 7/7 geçti.
+- `flutter pub get --offline`, `flutter gen-l10n`, `dart format --output=none --set-exit-if-changed lib test` (15 dosya) ve `flutter analyze --no-pub` geçti. `flutter test --no-pub --reporter expanded` **47/47 geçti**. 7 BLoC testi, 38 widget testi ve 2 senaryo seçimi/manifest kontrolü.
+- Dört geçici yerel görüntü karşılaştırmasında 390 × 844 ve 320 × 568 iki temada metin satırlarında piksel farkı görüldü. Referans kart konumları değişmedi. Figma MCP tekrar denemesi Starter kotasına takıldı. Yerel görüntüler bağımsız Figma kontrolü yerine geçmez.
+- `flutter devices`, `flutter run --no-pub` ve `flutter screenshot` ile iPhone 17 iOS 27.0 açık tema dolu ekranı doğrulandı. Android API 37'de `--dart-define=DD_SCENARIO=retry` çalıştırıldı. İlk kurulumda paket servisi henüz hazır değildi. Servis açılınca yükleme geçti, System UI uyarısı görüldü. Emülatör yeniden başlatıldıktan sonra Türkçe hata metni ve yeniden deneme düğmesi engelsiz görüntülendi. Debug açılışlarında 37 ve 108 kare atlama uyarısı kaydedildi. Güncel sürümde çift dokunma widget testinde doğrulandı.
+- Bu aşamada istenen 23 dosyalı sürümün bağımsız sonuçları yukarıda ayrı kaydedildi.
+
+## DD-02 · İlk D01 geliştirme kaydı · 20 Aralık 2026
+
+**Sürüm ve kapsam** · Standart risk. İlk ürün ekranı, tema ve yeniden deneme davranışı değişti. Dal `main`, başlangıç `bcddc84`. Çalışma ağacında planlamadan kalan `docs/DECISIONS.md`, `docs/ROADMAP.md`, `docs/PROMPTS.md`, `docs/STATUS.md`, `docs/design/FIGMA.md` ve izlenmeyen `docs/DD-02-TEKNIK-PLAN.md` korundu. Geliştirme sırasında teknik plan, yol haritası, istemler ve bu kayıt güncellendi.
+
+**İlk sürümün mobil değişiklikleri** · `apps/mobile/` içinde 19 dosya. SHA-256 `bddcf14c86a801570287782d03168a078d7c1798271904f223e08ede9d3ccf76`. Belgeler ve derleme çıktıları bu özete dahil değil. Bu komut ilk sürüm içindir. Güncel doğrulama için yukarıdaki 23 dosyalı komutu kullan.
+
+```sh
+{ find lib test assets/fonts -type f; printf '%s\n' pubspec.yaml pubspec.lock; } | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+- `pubspec.yaml`, `pubspec.lock`, `lib/main.dart`, `lib/app/{app,theme_cubit}.dart`, `lib/design_system/theme.dart` ve `assets/fonts/{DMSans,Fraunces}.ttf` ile iki OFL lisansı. Mevcut `material_ui` korundu. Doğrudan yeni paket `flutter_bloc` (kilitli 9.1.4). Sistem teması varsayılan, tema tercihi kalıcı değil.
+- `lib/features/dashboard/` içinde `domain/dashboard.dart`, `data/fake_dashboard_repository.dart` ve `presentation/dashboard_{bloc,page,header,cards,art}.dart`. Gün açılışta cihazdan alınır. Saat, ders ve sayılar sentetik örnektir. Gece yarısı yenileme veya durumlara göre ders hesabı yapılmaz. Bildirim, ders kartı ve menü yeni rota açmaz. Backend, yönetim paneli, API ve kimlik doğrulama değişmedi.
+- `test/dashboard_bloc_test.dart` ve `test/widget_test.dart`. Testler sahte istekleri ve yerel fontları kullanır.
+
+### Codex doğrulaması
+
+| Kontrol | Sonuç |
+|---|---|
+| Flutter 3.50.3 / Dart 3.14.3 | `flutter pub get` geçti. `dart format --output=none --set-exit-if-changed lib test` 13 dosyada temiz. `flutter analyze` sorun bildirmedi. |
+| `flutter test` | **33/33 geçti**. 5 BLoC, 28 widget testi. İlk istek, aynı gün için tekrar, eşzamanlı istek engeli, tekrar hata ve boş sonuca dönüş dahil. 4 durum × 2 tema × 3 profil (390 × 844, 320 × 568, 390 × 844 %200). Ek olarak iki yerleşim testi, temada durum koruma ve 320 × 568 %200 uzun metin testi. |
+| Tasarım | Tarayıcıda incelenen [iki D01 çerçevesi](design/FIGMA.md) ile dolu görünüm karşılaştırıldı. İlk çizimde tarih alta inince programın Y konumu 332 oldu. Yazı tipinin optik boyutu ve başlık boşlukları düzeltildi. İki temada da 390 × 844 için program, özetler ve ders kartı sırasıyla Y 245, 444 ve 646 konumlarında. Seçili ev ve simge sırası kontrol edildi. Çizim ve simgeler yaklaşık. İki fontta Türkçe karakterlerin varlığı doğrulandı. |
+| iPhone 17 · iOS 27.0 | `flutter devices`, `flutter run --no-pub`, sıcak yeniden başlatma ve `flutter screenshot` ile dolu ekran incelendi. Simülatörde açık ve koyu görünüm doğrulandı. Görünüm açık temaya geri alındı. |
+| Android 17 · API 37 | `flutter run --no-pub` ile debug derlemesi, kurulum ve açılış başarılı. İlk denemede emülatör “System UI isn't responding” uyarısı gösterdi. Kayıtlı durum yüklenmeden yeniden başlatıldığında açık temada dolu ekran engelsiz görüntülendi. İlk ve ikinci açılışta sırasıyla 80 ve 68 kare atlama uyarısı görüldü. Uygulama kaynaklı performans sorunu olup olmadığı kesinleşmedi. |
+
+**İlk teslim anındaki durum** · Codex Android koyu temayı cihazda ayrıca denemedi. Yeniden deneme ve büyük metin kontrolleri widget testlerinde yapıldı. Cihazda dokunma, ekran okuyucu, soğuk açılış performansı ve bağımsız görsel doğrulama bekliyor. Boş, yükleniyor ve hata için ayrı Figma referansları doğrulanmadı. Sonradan alınan ilk iki rapor ve güncel açık kontroller yukarıda kayıtlıdır.
+
+### Debug senaryoları
+
+`apps/mobile/` içinde `flutter devices` ile hedefi seç. Birden fazla cihaz varsa komuta `-d` ile cihaz kimliğini ekle. Her senaryoyu ayrı başlat. Tema için cihaz görünümünü değiştir.
+
+```sh
+flutter run --no-pub
+flutter run --no-pub --dart-define=DD_SCENARIO=slow
+flutter run --no-pub --dart-define=DD_SCENARIO=empty
+flutter run --no-pub --dart-define=DD_SCENARIO=retry
+flutter run --no-pub --dart-define=DD_SCENARIO=finished
+```
+
+Varsayılan dolu ekran. `slow` sekiz saniye sonra yüklenir. `empty` günlük dersi gizler, öğrenci ve hafta özetlerini korur. `retry` ilk istekte hata verir, “Yeniden dene” ile dolu ekrana döner. `finished` günlük sayıyı korur ve başka ders olmadığını belirtir.
+
+## DD-02 · Teknik plan ve tasarım incelemesi · 20 Aralık 2026
+
+- Başlangıç `main` / `bcddc84`. `git status -sb -uall` temizdi. `git rev-parse HEAD origin/main` iki yerel referansın eşleştiğini gösterdi.
+- Codex mevcut Flutter sayaç örneğini, testini ve bağımlılıklarını inceledi. D01'in iki bağlantısı `design/FIGMA.md` ve `design/screens.json` arasında eşleşti. Figma MCP kotası hem `3:9` hem `3:319` için tasarım bağlamını ve görüntü almayı engelledi. İlk plan için `design/konsept.png` sol ekranı ve `design/DESIGN.md` renkleri kullanıldı.
+- `docs/DD-02-TEKNIK-PLAN.md` eklendi. `docs/ROADMAP.md`, `docs/PROMPTS.md`, `docs/DECISIONS.md` ve `docs/STATUS.md` güncellendi. Kullanıcı ilk aşamada yerel referanslarla ilerlemeyi seçti. D59, sayaçların ürün kuralları ve tercihlerin kalıcılığı açık. Kod, paket ve Figma dosyası değişmedi.
+- İlk planın belge kontrolleri geçti. `git diff --check` temiz. Python ile 18 Markdown dosyasındaki 129 yerel bağlantı, güncellenen tablolar ve iki D01 bağlantısının tutarlılığı doğrulandı. `git diff --exit-code -- apps .gitignore` ve `git diff --cached --exit-code` fark göstermedi.
+- Kullanıcının sonraki yönlendirmesiyle Codex, Brave üzerinden Figma'da `3:9` ve `3:319` çerçevelerini açtı. İkisi de 390 × 844 ve dolu durumda. Teknik plana kişisel karşılama, ders ve konu satırı, beş simgeli menü ve ölçüler aktarıldı. `docs/design/FIGMA.md`, karar kaydı, istemler ve iş devri güncellendi. MCP kotası sürüyor. Ayrı çizimler ve yazı tipi dosyaları edinilmedi.
+- Tarayıcı incelemesinden sonra Python ile 18 Markdown dosyasında 128 yerel bağlantı, değişen belgelerin tabloları, D01 adresleri ve kart genişlikleri doğrulandı. `git diff --check` temiz. Uygulamalarda, `.gitignore` dosyasında ve Git indeksinde fark yok.
+- Bu tur yalnız planlama ve belge çalışması. Flutter testleri, Claude Code ve Antigravity çalıştırılmadı. Geliştirme teslimi standart risk düzeyinde ve iki bağımsız kontrol gerektiriyor. Geliştirme sonrasında yalnız dolu durumu bu iki Figma çerçevesiyle karşılaştır. Diğer durumların görsel referansı bu incelemede doğrulanmadı.
+
+## DD-01 · Uygulama iskeletleri · DONE
 
 Standart görev. Mevcut Flutter uygulamasının açılışı ve yeni HTTP sözleşmesi bağımsız kontrol gerektiriyor. DD-02, ürün arayüzü, PostgreSQL, Prisma, kimlik doğrulama, ödeme, bulut ve Next.js kapsam dışında kaldı.
 
@@ -14,7 +170,7 @@ Standart görev. Mevcut Flutter uygulamasının açılışı ve yeni HTTP sözle
 | 4 | Claude Code | Güncel sürüm incelendi. Critical, High ve Medium bulgu kalmadı. Üç yeni Low öneri var. |
 | 5 | Antigravity | Güncel backend regresyonu geçti. Mobilde gerçek dokunma ortam engeli nedeniyle doğrulanamadı. |
 | 6–8 | Codex | İki güncel rapor ayrı değerlendirildi. Koşullu HTTP davranışı sınandı. Kapsam içinde kod düzeltmesi gerekmedi. |
-| 9 | Codex | Commit onayı yok. Stage, commit veya push yapılmadı. |
+| 9 | Codex | Kullanıcı onayıyla `03b75a1`, `fc1206d` ve `bcddc84` oluşturuldu. Ayrı push talimatından sonra uzak `main` ile yerel `HEAD` eşleşti. |
 
 ### Güncel teslim · 20 Aralık 2026
 
@@ -22,7 +178,7 @@ Dal `main`, başlangıç `d687527`. Codex, çalışma ağacındaki 12 backend do
 
 - `apps/backend/` içinde değişen dosyalar `package.json`, `tsconfig.json`, `src/main.ts`, `src/create-app.ts`, `src/health/health.controller.ts` ve `test/health.e2e-spec.ts`. Yeni dosyalar `tsconfig.build.json`, `src/port.ts` ve `test/port.spec.ts`. Bağımlılıklar, kilit dosyası, mobil ve admin aynı kaldı.
 - Belge değişiklikleri `BASLA.md`, `docs/ROADMAP.md`, `docs/PROMPTS.md` ve `docs/STATUS.md`. Önceki çalışma ağacı korundu.
-- **Güncel backend SHA-256** · `9539b52d7b3078383929226762782e60e1a27585ba7933e62808f87985d69e95`. Git tarafından henüz izlenmeyen 12 dosyayı `apps/backend/` içinde şu sırayla doğrula.
+- **Güncel backend SHA-256** · `9539b52d7b3078383929226762782e60e1a27585ba7933e62808f87985d69e95`. `bcddc84` ile kaydedilen 12 dosyayı `apps/backend/` içinde şu sırayla doğrula.
 
 ```sh
 shasum -a 256 package.json package-lock.json tsconfig.json tsconfig.build.json src/app.module.ts src/create-app.ts src/main.ts src/port.ts src/health/health.controller.ts test/health.spec.ts test/health.e2e-spec.ts test/port.spec.ts | shasum -a 256

@@ -2,7 +2,7 @@
 
 [Figma dosyası](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p) · [İlk konsept](konsept.png)
 
-Bağlantılar önceki tasarım oturumunun kayıtlarından alındı. Güncel dosya yeniden okunamadı. Ekran kodları geliştirme referansıdır, tamamlanma durumu değildir.
+Bağlantılar önceki tasarım oturumunun kayıtlarından alındı. 20 Aralık 2026'da tarayıcıdan yalnız D01'in iki tema bağlantısı doğrulandı. [Ölçüler ve gözlemler](../DD-02-TEKNIK-PLAN.md) bu iki çerçeveye aittir. Diğer bağlantıların canlı hedefleri kontrol edilmedi. Ekran kodları geliştirme referansıdır, tamamlanma durumu değildir.
 
 ## Günlük görünüm
 

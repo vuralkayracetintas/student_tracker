@@ -70,29 +70,29 @@ Değişen risklere göre yeniden inceleme ve QA kapsamını belirle. Yeni geliş
 ## 6 · Codex · DD-02 geliştirme
 
 ```text
-AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md, docs/ROADMAP.md, docs/PRODUCT.md ve docs/ARCHITECTURE.md dosyalarını oku. Yalnız kullanıcı DD-02'yi başlattıysa ve DD-01 doğrulandıysa DD-02'nin onaylı kapsamını planla ve uygula.
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md, docs/ROADMAP.md, docs/PRODUCT.md, docs/ARCHITECTURE.md ve docs/DD-02-TEKNIK-PLAN.md dosyalarını oku. Yalnız kullanıcı DD-02 geliştirmesini başlattıysa ve DD-01 doğrulandıysa D01'i uygula. Plandaki önerileri ürün kararı sayma. D59'u ayrıca onaylanmadan ekleme.
 
-docs/design/DESIGN.md ve docs/design/FIGMA.md içindeki D01 açık/koyu referanslarını incele. Figma erişimi yoksa docs/design/konsept.png görselinin sol ekranı ve renk tablosu üzerinden yaklaşık çalıştığını belirt. Görseli arka plan yapma. apps/mobile içinde feature-first Clean Architecture, DashboardBloc, ThemeCubit, sahte repository ve ortak tema ile öğretmenin gününü geliştir. Onaysız ek ekran, gerçek API veya auth ekleme.
+docs/design/DESIGN.md ve docs/design/FIGMA.md içindeki D01 açık/koyu referanslarını incele. MCP kotası doluysa çerçeveleri tarayıcıda aç. Erişim yoksa teknik plandaki D01 ölçülerini ve tasarım rehberindeki renkleri kullanıp yaklaşık kalan ayrıntıları belirt. Konseptteki eski hitap ve menü yerine kişisel karşılama ve beş simgeli menüyü esas al. Görseli arka plan yapma. apps/mobile içinde feature-first Clean Architecture, DashboardBloc, ThemeCubit, sahte repository ve ortak tema ile öğretmenin gününü geliştir. Onaysız ek ekran, gerçek API veya auth ekleme.
 
 Yükleniyor, dolu, boş, hata ve yeniden denemeyi BLoC ve widget testleriyle doğrula. İki temayı 390 × 844, dar ekran ve büyütülmüş yazıyla kontrol et. Analiz ve testleri çalıştır. Gerçek sonuçları kaydet. Bölüm 7 ve 8'i gerçek değişikliklere göre uyarlayıp iki bağımsız istem ver. Çalışmayan kontrolleri beklemede bırak. Stage, commit veya push yapma.
 ```
 
-## 7 · Claude Code · DD-02 bağımsız kod incelemesi
+## 7 · Claude Code · DD-02 N1 fark incelemesi
 
 ```text
-AGENTS.md, CLAUDE.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md ve docs/design/DESIGN.md üzerinden DD-02 değişikliklerini incele. Başlangıç commit'i, çalışma ağacı ve izlenmeyen dosyaları kapsa. Kaynak, test veya belge değiştirme. Paket kurma, otomatik düzeltme veya Git yazımı yapma.
+DD-02 D01 için yalnız N1 farkını bağımsız ve salt okunur incele. AGENTS.md, CLAUDE.md, docs/AI_WORKFLOW.md, docs/STATUS.md ve docs/DD-02-TEKNIK-PLAN.md ile başla. main / bcddc84 üzerindeki çalışma ağacında izlenmeyenleri de dahil et. STATUS'taki komutlarla incelenmiş 23 dosyanın değişmediğini ve ios/Runner/Info.plist dahil 24 dosyalı özetin 07bd57cd9d02109c1918925d360afaa6f662e5164d29c18435ebf44e3089e2fa olduğunu doğrula.
 
-apps/mobile altında DashboardBloc ve ThemeCubit sorumluluklarını, sahte repository sınırını, domain bağımsızlığını, tema değerlerini ve widget içindeki iş kurallarını denetle. Yükleniyor, dolu, boş, hata, art arda yeniden deneme ve tema değişimi sırasında durum kaybı risklerini incele. Gereksiz yeniden çizim, bağımlılık, gerçek veri kullanımı, test boşlukları ve kapsam dışı özellikleri değerlendir. Her bulguyu önem, dosya/satır, kanıt, etki ve test önerisiyle bildir. Görsel doğrulamayı yapılmış sayma.
+apps/mobile/ios/Runner/Info.plist içinde yalnız CFBundleLocalizations = [tr] eklendiğini, lib/l10n ve MaterialApp dilleriyle uyumu, paket kimliği ve diğer anahtarların korunduğunu denetle. N1 sonucunu ve varsa yeni bulguyu dosya, satır, önem ve kanıtıyla yaz. Sesli VoiceOver testini yapılmış sayma. N2 gelecekteki ikinci dil için izleniyor. D59 ve DD-03 kapsam dışında. Dosya düzenleme, paket kurma, Git yazımı veya otomatik düzeltme yapma.
 ```
 
-## 8 · Antigravity · DD-02 bağımsız QA
+## 8 · Antigravity · DD-02 iOS ve açık QA kontrolleri
 
 ```text
-Claude Code incelemesi sonrasında aynı DD-02 değişikliklerini AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/ROADMAP.md ve docs/design/DESIGN.md ile karşılaştır. Kaynak, test, belge, bağımlılık veya ayar değiştirme. Yalnız dışlanan geçici test ve derleme çıktıları üret. Paket kurma ve Git yazımı yapma.
+Claude Code N1 incelemesinden sonra DD-02 D01 için odaklı bağımsız QA yap. AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md ve docs/DD-02-TEKNIK-PLAN.md dosyalarını oku. main / bcddc84 üzerinde STATUS'taki 23 dosyalı özet ile apps/mobile/ios/Runner/Info.plist dahil 24 dosyalı özeti (07bd57cd9d02109c1918925d360afaa6f662e5164d29c18435ebf44e3089e2fa) karşılaştır. Sürüm farklıysa belirt. Kaynak, test, belge veya proje ayarı değiştirme. Paket kurma ve Git yazımı yapma. Yalnız dışlanan test ve derleme çıktıları üret.
 
-apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub çalıştır. D01'in yükleniyor, dolu, boş ve hata durumlarını, hata sonrası yeniden denemeyi ve tema geçişini erişilebilir senaryolarla doğrula. İki temada 390 × 844, dar ekran ve büyütülmüş metinle taşma, okunabilirlik, kaydırma, menü ve çalışma zamanı hatalarını kontrol et. docs/design/FIGMA.md içindeki D01 açık/koyu ekranlarıyla görsel karşılaştırma yap. Erişim yoksa canlı karşılaştırmayı engellendi olarak bildir. Konsept görseliyle yapılan kontrolü ayrı yaz.
+apps/mobile içinde flutter build ios --simulator --debug --no-pub çalıştır. Derlenmiş build/ios/iphonesimulator/Runner.app/Info.plist içindeki CFBundleLocalizations listesini ve CFBundleIdentifier değerini plutil ile kontrol et. Beklenen [tr] ve com.example.studentTracker. İngilizce iOS simülatöründe flutter run --no-pub ile Türkçe gün, saat, dolu ekran ve açık/koyu temayı doğrula. Mümkünse --dart-define=DD_SCENARIO=retry ile gerçek çift dokunma ve tek yüklemeyle toparlanmayı sına.
 
-Platform, ekran ölçüsü, tema, senaryo, komut, beklenen ve gözlenen sonuç ile tekrar adımlarını raporla. Erişilemeyen durumları geçti sayma. Düzeltmeleri Codex'e bırak.
+D01 dolu ekranı docs/design/FIGMA.md içindeki canlı 3:9 ve 3:319 ile karşılaştır. Yetkili Brave erişimi varsa kullan. Fontlar, güvenli alan, kartlar, seçili ev ve beş simgeyi denetle. Erişilebiliyorsa iOS VoiceOver ve Android TalkBack ile günlük programın Türkçe ve tek birim olarak okunduğunu dinle. Semantik ağacı sesli doğrulama sayma. Önceki sonuçları tekrarlamadan yeni kanıtları ve ortam engellerini platform bazında raporla. D59 ve DD-03 kapsam dışında.
 ```
 
 ## 9 · Yeni oturumda devam
