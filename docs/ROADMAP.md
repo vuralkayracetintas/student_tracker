@@ -2,19 +2,61 @@
 
 Bu sıralama öneridir. Görev numarası DD, tasarım numarası D ile başlar. Her adımın kabul ölçütü ayrı. Önce çalışır tek akış, ardından kapsam genişletme.
 
-| Görev | İş | Kabul ölçütü |
+## DD-00 · Envanter
+
+Proje kökü, mevcut uygulamalar, Flutter/Dart, Node, paket yöneticisi, Git durumu, test komutları ve eksikler raporlanır. Salt okunur envanter ve ayrıca istenen monorepo düzenlemesi tamamlandı. [Teknik inceleme](DD-00-TEKNIK-INCELEME.md) o tarihteki durumu gösterir.
+
+## DD-01 · Uygulama iskeletleri
+
+1. Git kökü, dal, başlangıç commit'i, çalışma ağacı ve izlenmeyen dosyaları kontrol et. `apps/mobile/` içindeki Flutter uygulamasını koru. İçe aktarımları, SDK değerlerini ve kimlikleri gerekçesiz değiştirme.
+2. `apps/mobile/` içinde gerekirse mevcut bağımlılıkları `flutter pub get` ile çöz. `flutter analyze`, `flutter test` ve `flutter devices` çalıştır. `flutter run -d <cihaz>` ile erişilebilir iOS simülatörü veya Android cihazında açılışı gözle. Platformu ve sonucu kaydet. Cihaz yoksa açılış beklemede kalır.
+3. `apps/backend/` içeriğini incele. Yalnız yer tutucu varsa TypeScript NestJS iskeleti kur. Mevcut kodu koru, iç içe Git oluşturma. Mevcut paket yöneticisini ve kilidi kullan. Seçim yapılmadıysa npm ve `package-lock.json` önerilir. Seçimi belgele.
+4. Uygulama ve e2e testi aynı önek yapılandırmasını kullanır. `GET /api/v1/health` HTTP 200 ve ek alan olmadan tam `{"status":"ok"}` döndürür. Backend build, unit ve e2e testlerini gerçek proje komutlarıyla geçir.
+5. Yerel sunucuyu gerçekten başlat. Durum kodunu ve JSON gövdesini HTTP ile ayrıca kontrol et. Örneğin port 3000 ise `curl -i http://127.0.0.1:3000/api/v1/health` kullan. Yalnız kendi başlattığın süreci kapat. Fiziksel cihazdaki localhost bilgisayarı göstermez.
+
+**Kapsam dışı** PostgreSQL, Prisma, kimlik doğrulama, ödeme ve finans, bulut, ürün arayüzü ve Next.js kurulumu.
+
+## Ekran sahipliği ve ölçülebilir kabul
+
+[Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.
+
+- **Kesin düzeltme** D08 için DD-03 yalnız yönlendirme yapar. Davetin gerçek sahibi DD-05'tir.
+- **Mevcut kapsam** DD-08 daha önce D03, D04 ve D41–D58'i kapsıyordu. D46 ile D48–D52'yi DD-08A'ya ayırmak ve D56'nın finans teslimini DD-09'a taşımak öneridir. Onaylanana kadar bu ekranların mevcut sahibi DD-08'dir. Veli erişim sınırı taşınsa da korunur.
+- **Yeni atama önerileri** Önceden açıkta olan D10 ve D59–D82 aşağıdaki satırlara eklendi. DD-08A ve DD-10 alt görevleri öneridir. Mevcut görevlerdeki ek ekranlar da onaylanmadan kapsamı genişletmez.
+
+| Görev | Ekranlar | Asgari kabul |
 |---|---|---|
-| DD-00 | Salt okunur envanter | Proje kökü, mevcut uygulamalar, Flutter/Dart, Node, paket yöneticisi, Git durumu, test komutları ve eksikler raporlanır. |
-| DD-01 | Uygulama iskeletleri | `apps/mobile` korunur ve açılır. `apps/backend` içinde NestJS `GET /api/v1/health` isteğine 200 ve `{"status":"ok"}` döner. İki tarafta başlangıç testleri geçer. |
-| DD-02 | Öğretmenin günü D01 | Fake repository, DashboardBloc ve tema seçimi. İki tema, yükleniyor, boş, hata/yeniden dene ve dolu görünüm. Küçük ekran taşması kontrol edilir. |
-| DD-03 | Kimlik ve alan modeli D05–D09 | Kimlik sağlayıcısı kararı alınır. Göç dosyaları, çoklu rol ve alan erişim testleri yazılır. Yetkisiz rol değişimi reddedilir. |
-| DD-04 | İlk uçtan uca akış D11, D12, D02 | Öğretmen hesapsız öğrenci oluşturur. Kayıt yeniden açıldığında görünür. İkinci öğretmen erişemez. |
-| DD-05 | Veli ve öğrenci davetleri D08, D13 | Süreli davet bir kez kullanılır. Bağlantısı olmayan kişi çocuğun verisini okuyamaz. |
-| DD-06 | Bireysel ders D17–D28 | Öğretmen planlar, başlatır ve bitirir. Çifte istek tek sonuç üretir. Öğrenci programında ilgili ders görünür. Özel not sızmaz. |
-| DD-07 | Grup ve ödev D14–D16, D29–D34 | Tek grup dersinde devamsızlık ve ödev teslimi kişi bazında ayrılır. |
-| DD-08 | Öğrenci ve veli D03, D04, D41–D58 | Talep ve saat önerisi onayı, katılım ve gelişim. Velide yalnız bağlı çocuk verisi gösterilir. |
-| DD-09 | Finans D35–D40 | Saklama kararı netleşir. Aynı ders iki kez paket düşmez. Kısmi tahsilat doğru bakiye üretir. |
-| DD-10 | Yayın hazırlığı ve ek özellikler | Bildirimler, odak modu, abonelik, raporlar, erişim ve cihaz testlerini ayrı görevlere böl. `apps/admin` altındaki Next.js panelini ayrı teslim olarak planla. |
+| DD-02 | D01 Öğretmenin günü, D59 Görünüm | İki temada yükleniyor, dolu, boş ve hata görünümleri taşmaz. Yeniden deneme başarıya döner. D59 önerisinde tema seçimi D01’e yansır. |
+| DD-03 | D05 Hoş geldin, D06 Giriş yap, D07 Rol seçimi, D09 Hesabım | Sağlayıcı ve alan kararları kaydedilir. Migration çalışır. Çoklu rolde yalnız bağlı roller seçilir, yetkisiz geçiş reddedilir. Davet girişine yönlendirme kayıt oluşturmaz. |
+| DD-04 | D02 Öğrenci profili, D11 Öğrencilerim, D12 Yeni öğrenci, D65 Öğrenci arşivi | Hesapsız öğrenci oluşturulur, listelenir ve yeniden açılır. İkinci öğretmen erişemez. Arşiv önerisinde kayıt arşivde bulunur. |
+| DD-05 | D08 Davetle katıl, D13 Davetler | Öğrenci ve veli davetleri ayrı çalışır. Geçerli davet bir kez kullanılır, süresi geçen veya kullanılmış davet reddedilir. Bağlantısız kullanıcı çocuğu göremez. |
+| DD-06 | D17 Takvim, D18 Yeni ders, D19 Ders tekrarı, D20 Müsait saatler, D21 Ders talepleri, D22 Saat önerisi gönder, D23 Ders detayı, D24 Aktif ders, D25 Yeni not, D26 Ders sonu, D27 Konu takibi, D28 Ders özeti, D66 Ders durumu, D67 Not görünürlüğü, D82 Gün sonu | Planlanan ders öğrenci programında görünür, başlatılır ve tamamlanır. Eş zamanlı tekrarlar tek sonuç verir. Özel not ve eki yalnız öğretmene açılır. Sonuçsuz geçmiş ders işlem bekler. |
+| DD-07 | D14 Gruplarım, D15 Yeni grup, D16 Yoklama, D29 Ödev takibi, D30 Ödev ata, D31 Ödev kontrolü, D32 Kütüphane, D33 Şablonlar, D34 Öğrenci dosyası | Aynı gruptaki iki öğrencinin yoklaması ve ödev teslimi ayrı kaydedilir. Biri devamsızken diğerinin dersi ve teslimi korunur. Düzeltme yalnız ilgili öğrenciye yansır. |
+| DD-08 | D03 Öğrencinin günü, D04 Veli özeti, D41 Derslerim, D42 Ders talebi, D43 Saat önerisini onayla, D44 Ödevlerim, D45 Ödev teslimi, D47 Gelişimim, D53 Çocuklarım, D54 Ders geçmişi, D55 Ödev durumu, D57 Haftalık rapor, D58 Gelişim raporu, D71 Konularım, D72 Ders ayrıntısı, D73 Talep gönderildi, D74 Çalışma planı, D79 İkinci çocuk | Öğretmenin saat önerisi öğrenci onayından sonra kesinleşir. Katılım ve gelişim bağlı çocukla sınırlıdır. Çocuk değişiminde önceki çocuğun verisi görünmez. |
+| DD-08A | D46 Odaklan, D48 Yanlış defteri, D49 Soru ekle, D50 Denemelerim, D51 Yeni deneme, D52 Rozetler, D75 Odak süresi, D76 Odak oturumu | Ödeve bağlı bir odak oturumu yeniden gönderilse de bir kez kaydedilir. Yanlış soru, net ve rozet yalnız sahibine görünür. Süre başarıdan ayrı ölçülür. |
+| DD-09 | D35 Gelir ve gider, D36 Ödeme takibi, D37 Tahsilat kaydı, D38 Gider ekle, D39 Ders paketi, D40 Raporlar, D56 Ödemeler, D68 Paket hareketleri, D69 Ücretlendirme | DD-06 öncesi saklama kararı uygulanır. Aynı ders iki paket düşümü yaratmaz. 100 birim borca 40 birim tahsilat sonrası bakiye 60 olur. Veli yalnız bağlı çocuğun ödeme durumunu görür, gideri göremez. |
+| DD-10A | D60 Bildirimler, D64 Hatırlatmalar | Hatırlatma açıkken doğru alıcıya gider. Tercihi kapalı kullanıcıya veya ilgisiz hesaba gönderilmez. |
+| DD-10B | D10 Üyelik | Abonelik durumunun değişmesi öğrencinin ders borcunu değiştirmez. Ders tahsilatı üyelik başlatmaz. |
+| DD-10C | D70 Öğretmen gelişim raporu, D78 Rapor hazır, D80 Veli PDF özeti | Aynı veriyle öğretmen raporu ve veli PDF’i üretilir. Veli çıktısında başka çocuk, öğretmen gideri ve özel not bulunmaz. |
+| DD-10H | D61 Mesajlar, D62 Sohbet | İki katılımcı konuşmayı açabilir. Üçüncü hesap konuşmayı okuyamaz veya mesaj gönderemez. |
+| DD-10I | D63 Bağlantılar, D81 Ana ekran araçları | Takvim paylaşımı veya widget görünürlüğü kapatılınca ilgili yüzeyde gizlenen ders ayrıntıları görünmez. |
+| DD-10J | D77 Akıllı özet | Öğretmen onayı öncesinde taslak öğrenciye veya veliye görünmez. Onay sonrası yalnız seçilen alıcı görebilir. |
+
+### Önerilen sıra ve teknik sınırlar
+
+- DD-02 önce D01 ile başlar. DashboardBloc, ThemeCubit, sahte repository ve ortak tema kullanılır. [Tasarım ölçütleri](design/DESIGN.md) uyarınca 390 × 844, dar ekran ve büyük yazıda iki tema denenir. BLoC ve widget testleri hatadan yeniden denemeyi kapsar. Gerçek API ve auth eklenmez.
+- DD-03 öncesinde kimlik ve alan kararlarını ver. DD-04 ilk uçtan uca akıştır. DD-05 ayrı öğrenci ve veli davetlerini bu kayıtlarla eşler. [Mimari](ARCHITECTURE.md) veri modeli ve olumsuz erişim testlerini açıklar.
+- DD-06 öncesinde iptal, telafi, devamsızlık, ders düzeltme ve finans verisinin cihaz/sunucu sınırını karara bağla. Aynı ve farklı işlem anahtarlarıyla tekrar, saat dilimi ve para hassasiyetini test et. DD-07 grup ve ödevi, DD-08 öğrenci ve veli erişimini, DD-09 finans işlemlerini genişletir.
+- DD-10 yayın hazırlığı ve ek özellikleri kapsar. Önceki genel plandaki odak modu DD-08A'ya önerildi. Bildirim, abonelik, rapor, erişim ve cihaz kontrolleri bağımsız değerlendirilebilir.
+
+### Mobil ekran kodu olmayan DD-10 önerileri
+
+| Görev | İş | Asgari kabul |
+|---|---|---|
+| DD-10D | Next.js yönetim paneli | Yetkili hesap platform aboneliğini görür. Yetkisiz istek reddedilir ve öğretmenin özel finansı varsayılan yanıtta bulunmaz. |
+| DD-10E | Yayın ve imzalama | Onaylı kimliklerle iOS ve Android yayın derlemeleri alınır. Android release debug anahtarıyla imzalanmaz. |
+| DD-10F | Operasyon | Sentetik veri yedeği izole ortama geri yüklenir. Kayıt sayıları ve örnek öğrenci–ders ilişkisi karşılaştırılır. |
+| DD-10G | Regresyon | iOS ve Android’de giriş, öğrenci oluşturma, ders tamamlama ve yetkisiz erişim senaryolarının her biri için sonuç kaydedilir. Açık kritik hata kalmaz. |
 
 ## Test düzeni
 

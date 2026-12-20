@@ -34,6 +34,8 @@ flutter test
 | [STATUS.md](docs/STATUS.md) | Bir sonraki oturuma devredilecek işler |
 | [DECISIONS.md](docs/DECISIONS.md) | Karar değişikliklerinin geçmişi |
 
+[DD-DEVIR.md](DD-DEVIR.md) ile [DD-00 teknik incelemesi](docs/DD-00-TEKNIK-INCELEME.md) tarihsel kayıtlardır. Eski görevleri yeniden çalıştırma. Güncel karar ve iş devri için depo yeterlidir.
+
 ## Talimatları doğrulama
 
 Her araçta ayrı ayrı “Kod değiştirmeden yüklediğin proje talimatını, state yönetimini, kapsam dışı özelliği ve sıradaki görevi söyle” diye sor. Beklenen yanıt BLoC/Cubit, öğretmen müfredat editörü kapsam dışı ve `docs/STATUS.md` içinde belirtilen aktif görev. Gerekirse AGENTS.md ve docs/STATUS.md dosyalarını açıkça bağlama ekle. Mevcut kullanıcı ayarları veya alt dizin kuralları önceliği değiştirebilir.
