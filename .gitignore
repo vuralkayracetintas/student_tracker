@@ -1,0 +1,20 @@
+# Local files across all apps
+.DS_Store
+.idea/
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Flutter-specific rules live in apps/mobile/.gitignore
+coverage/
+
+# Node.js, NestJS and Next.js
+node_modules/
+*.tsbuildinfo
+/apps/backend/dist/
+/apps/admin/.next/
+/apps/admin/out/
+/apps/admin/.vercel/

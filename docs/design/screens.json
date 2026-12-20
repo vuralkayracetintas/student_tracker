@@ -1,0 +1,576 @@
+[
+  {
+    "code": "D01",
+    "group": "Günlük görünüm",
+    "name": "Öğretmenin günü",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-9",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-319"
+  },
+  {
+    "code": "D02",
+    "group": "Günlük görünüm",
+    "name": "Öğrenci profili",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-94",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-402"
+  },
+  {
+    "code": "D03",
+    "group": "Günlük görünüm",
+    "name": "Öğrencinin günü",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-157",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-465"
+  },
+  {
+    "code": "D04",
+    "group": "Günlük görünüm",
+    "name": "Veli özeti",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-239",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-547"
+  },
+  {
+    "code": "D05",
+    "group": "Giriş ve hesap",
+    "name": "Hoş geldin",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1073",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1485"
+  },
+  {
+    "code": "D06",
+    "group": "Giriş ve hesap",
+    "name": "Giriş yap",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1154",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1566"
+  },
+  {
+    "code": "D07",
+    "group": "Giriş ve hesap",
+    "name": "Rol seçimi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1204",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1616"
+  },
+  {
+    "code": "D08",
+    "group": "Giriş ve hesap",
+    "name": "Davetle katıl",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1284",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1696"
+  },
+  {
+    "code": "D09",
+    "group": "Giriş ve hesap",
+    "name": "Hesabım",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1329",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1741"
+  },
+  {
+    "code": "D10",
+    "group": "Giriş ve hesap",
+    "name": "Üyelik",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1403",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1815"
+  },
+  {
+    "code": "D11",
+    "group": "Öğrenci ve grup yönetimi",
+    "name": "Öğrencilerim",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1902",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2295"
+  },
+  {
+    "code": "D12",
+    "group": "Öğrenci ve grup yönetimi",
+    "name": "Yeni öğrenci",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1981",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2374"
+  },
+  {
+    "code": "D13",
+    "group": "Öğrenci ve grup yönetimi",
+    "name": "Davetler",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2043",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2436"
+  },
+  {
+    "code": "D14",
+    "group": "Öğrenci ve grup yönetimi",
+    "name": "Gruplarım",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2096",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2489"
+  },
+  {
+    "code": "D15",
+    "group": "Öğrenci ve grup yönetimi",
+    "name": "Yeni grup",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2180",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2573"
+  },
+  {
+    "code": "D16",
+    "group": "Öğrenci ve grup yönetimi",
+    "name": "Yoklama",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2242",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2635"
+  },
+  {
+    "code": "D17",
+    "group": "Takvim ve talepler",
+    "name": "Takvim",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2693",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3113"
+  },
+  {
+    "code": "D18",
+    "group": "Takvim ve talepler",
+    "name": "Yeni ders",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2790",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3210"
+  },
+  {
+    "code": "D19",
+    "group": "Takvim ve talepler",
+    "name": "Ders tekrarı",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2852",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3272"
+  },
+  {
+    "code": "D20",
+    "group": "Takvim ve talepler",
+    "name": "Müsait saatler",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2908",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3328"
+  },
+  {
+    "code": "D21",
+    "group": "Takvim ve talepler",
+    "name": "Ders talepleri",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2986",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3406"
+  },
+  {
+    "code": "D22",
+    "group": "Takvim ve talepler",
+    "name": "Saat önerisi gönder",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3041",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-3461"
+  },
+  {
+    "code": "D23",
+    "group": "Ders akışı",
+    "name": "Ders detayı",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-723",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1102"
+  },
+  {
+    "code": "D24",
+    "group": "Ders akışı",
+    "name": "Aktif ders",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-782",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1161"
+  },
+  {
+    "code": "D25",
+    "group": "Ders akışı",
+    "name": "Yeni not",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-834",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1213"
+  },
+  {
+    "code": "D26",
+    "group": "Ders akışı",
+    "name": "Ders sonu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-890",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1269"
+  },
+  {
+    "code": "D27",
+    "group": "Ders akışı",
+    "name": "Konu takibi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-952",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1331"
+  },
+  {
+    "code": "D28",
+    "group": "Ders akışı",
+    "name": "Ders özeti",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1012",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1391"
+  },
+  {
+    "code": "D29",
+    "group": "Ödev ve kaynaklar",
+    "name": "Ödev takibi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1486",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1915"
+  },
+  {
+    "code": "D30",
+    "group": "Ödev ve kaynaklar",
+    "name": "Ödev ata",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1574",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2003"
+  },
+  {
+    "code": "D31",
+    "group": "Ödev ve kaynaklar",
+    "name": "Ödev kontrolü",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1636",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2065"
+  },
+  {
+    "code": "D32",
+    "group": "Ödev ve kaynaklar",
+    "name": "Kütüphane",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1693",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2122"
+  },
+  {
+    "code": "D33",
+    "group": "Ödev ve kaynaklar",
+    "name": "Şablonlar",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1775",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2204"
+  },
+  {
+    "code": "D34",
+    "group": "Ödev ve kaynaklar",
+    "name": "Öğrenci dosyası",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-1841",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2270"
+  },
+  {
+    "code": "D35",
+    "group": "Finans",
+    "name": "Gelir ve gider",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2349",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2720"
+  },
+  {
+    "code": "D36",
+    "group": "Finans",
+    "name": "Ödeme takibi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2429",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2800"
+  },
+  {
+    "code": "D37",
+    "group": "Finans",
+    "name": "Tahsilat kaydı",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2487",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2858"
+  },
+  {
+    "code": "D38",
+    "group": "Finans",
+    "name": "Gider ekle",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2549",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2920"
+  },
+  {
+    "code": "D39",
+    "group": "Finans",
+    "name": "Ders paketi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2603",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2974"
+  },
+  {
+    "code": "D40",
+    "group": "Finans",
+    "name": "Raporlar",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-2662",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=5-3033"
+  },
+  {
+    "code": "D41",
+    "group": "Öğrenci programı",
+    "name": "Derslerim",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1155",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1614"
+  },
+  {
+    "code": "D42",
+    "group": "Öğrenci programı",
+    "name": "Ders talebi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1252",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1711"
+  },
+  {
+    "code": "D43",
+    "group": "Öğrenci programı",
+    "name": "Saat önerisini onayla",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1308",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1767"
+  },
+  {
+    "code": "D44",
+    "group": "Öğrenci programı",
+    "name": "Ödevlerim",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1394",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1853"
+  },
+  {
+    "code": "D45",
+    "group": "Öğrenci programı",
+    "name": "Ödev teslimi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1491",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1950"
+  },
+  {
+    "code": "D46",
+    "group": "Öğrenci programı",
+    "name": "Odaklan",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-1553",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2012"
+  },
+  {
+    "code": "D47",
+    "group": "Akademik gelişim",
+    "name": "Gelişimim",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2078",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2453"
+  },
+  {
+    "code": "D48",
+    "group": "Akademik gelişim",
+    "name": "Yanlış defteri",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2158",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2533"
+  },
+  {
+    "code": "D49",
+    "group": "Akademik gelişim",
+    "name": "Soru ekle",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2212",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2587"
+  },
+  {
+    "code": "D50",
+    "group": "Akademik gelişim",
+    "name": "Denemelerim",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2268",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2643"
+  },
+  {
+    "code": "D51",
+    "group": "Akademik gelişim",
+    "name": "Yeni deneme",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2335",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2710"
+  },
+  {
+    "code": "D52",
+    "group": "Akademik gelişim",
+    "name": "Rozetler",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2397",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2772"
+  },
+  {
+    "code": "D53",
+    "group": "Veli",
+    "name": "Çocuklarım",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2833",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3242"
+  },
+  {
+    "code": "D54",
+    "group": "Veli",
+    "name": "Ders geçmişi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2884",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3293"
+  },
+  {
+    "code": "D55",
+    "group": "Veli",
+    "name": "Ödev durumu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-2971",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3380"
+  },
+  {
+    "code": "D56",
+    "group": "Veli",
+    "name": "Ödemeler",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3049",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3458"
+  },
+  {
+    "code": "D57",
+    "group": "Veli",
+    "name": "Haftalık rapor",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3109",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3518"
+  },
+  {
+    "code": "D58",
+    "group": "Veli",
+    "name": "Gelişim raporu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3166",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=6-3575"
+  },
+  {
+    "code": "D59",
+    "group": "Hesap ve iletişim",
+    "name": "Görünüm",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1579",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1939"
+  },
+  {
+    "code": "D60",
+    "group": "Hesap ve iletişim",
+    "name": "Bildirimler",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1635",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1995"
+  },
+  {
+    "code": "D61",
+    "group": "Hesap ve iletişim",
+    "name": "Mesajlar",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1701",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2061"
+  },
+  {
+    "code": "D62",
+    "group": "Hesap ve iletişim",
+    "name": "Sohbet",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1753",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2113"
+  },
+  {
+    "code": "D63",
+    "group": "Hesap ve iletişim",
+    "name": "Bağlantılar",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1827",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2187"
+  },
+  {
+    "code": "D64",
+    "group": "Hesap ve iletişim",
+    "name": "Hatırlatmalar",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-1885",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2245"
+  },
+  {
+    "code": "D65",
+    "group": "Kayıtlar",
+    "name": "Öğrenci arşivi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2304",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2701"
+  },
+  {
+    "code": "D66",
+    "group": "Kayıtlar",
+    "name": "Ders durumu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2378",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2775"
+  },
+  {
+    "code": "D67",
+    "group": "Kayıtlar",
+    "name": "Not görünürlüğü",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2452",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2849"
+  },
+  {
+    "code": "D68",
+    "group": "Kayıtlar",
+    "name": "Paket hareketleri",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2502",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2899"
+  },
+  {
+    "code": "D69",
+    "group": "Kayıtlar",
+    "name": "Ücretlendirme",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2576",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2973"
+  },
+  {
+    "code": "D70",
+    "group": "Kayıtlar",
+    "name": "Öğretmen gelişim raporu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-2632",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3029"
+  },
+  {
+    "code": "D71",
+    "group": "Öğrenci ayrıntıları",
+    "name": "Konularım",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3103",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3495"
+  },
+  {
+    "code": "D72",
+    "group": "Öğrenci ayrıntıları",
+    "name": "Ders ayrıntısı",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3157",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3549"
+  },
+  {
+    "code": "D73",
+    "group": "Öğrenci ayrıntıları",
+    "name": "Talep gönderildi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3243",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3635"
+  },
+  {
+    "code": "D74",
+    "group": "Öğrenci ayrıntıları",
+    "name": "Çalışma planı",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3319",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3711"
+  },
+  {
+    "code": "D75",
+    "group": "Öğrenci ayrıntıları",
+    "name": "Odak süresi",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3397",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3789"
+  },
+  {
+    "code": "D76",
+    "group": "Öğrenci ayrıntıları",
+    "name": "Odak oturumu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3447",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3839"
+  },
+  {
+    "code": "D77",
+    "group": "Raporlar ve araçlar",
+    "name": "Akıllı özet",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3892",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4318"
+  },
+  {
+    "code": "D78",
+    "group": "Raporlar ve araçlar",
+    "name": "Rapor hazır",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-3982",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4408"
+  },
+  {
+    "code": "D79",
+    "group": "Raporlar ve araçlar",
+    "name": "İkinci çocuk",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4028",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4454"
+  },
+  {
+    "code": "D80",
+    "group": "Raporlar ve araçlar",
+    "name": "Veli PDF özeti",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4108",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4534"
+  },
+  {
+    "code": "D81",
+    "group": "Raporlar ve araçlar",
+    "name": "Ana ekran araçları",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4184",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4610"
+  },
+  {
+    "code": "D82",
+    "group": "Raporlar ve araçlar",
+    "name": "Gün sonu",
+    "light": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4258",
+    "dark": "https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=7-4684"
+  }
+]

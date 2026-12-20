@@ -1,0 +1,12 @@
+# Ders Defteri
+
+Özel ders planlama ve takibi için monorepo. Çalışma adı Ders Defteri, Flutter paket adı `student_tracker`.
+
+| Dizin | İçerik |
+|---|---|
+| [apps/mobile](apps/mobile/) | Flutter başlangıç uygulaması ve widget testi |
+| [apps/backend](apps/backend/) | NestJS ve PostgreSQL için ayrıldı |
+| [apps/admin](apps/admin/) | Next.js için ayrıldı |
+| [docs](docs/) | Ürün, mimari, tasarım ve görev kayıtları |
+
+[Yerel çalışma](BASLA.md) · [Güncel durum](docs/STATUS.md) · [Yol haritası](docs/ROADMAP.md)

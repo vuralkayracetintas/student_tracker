@@ -1,0 +1,32 @@
+# Mobil tasarım rehberi
+
+[Figma ekranları](FIGMA.md) · [Ekran verisi](screens.json) · [İlk konsept](konsept.png)
+
+Her görev için ilgili ekran kodunu ve iki temayı bul. Tasarım erişimi varsa güncel frame'i incele. Bu klasörde bağlantılar ve ilk görsel fikir var. Tüm ekranların dışa aktarımı yok. Erişim yoksa referansla yaklaşık çalıştığını açıkla. Arayüzü ekran görüntüsünden oluşturma. Çizimler için orijinal tasarım dosyasından ayrı dışa aktarılan varlıkları tercih et.
+
+## Görsel dil
+
+390 × 844 tasarım referansı. Kenarlarda yaklaşık 20, kart aralarında 12 mantıksal piksel. İçeriğe göre kaydırma ve esnek yükseklik. Fraunces Black güçlü başlıklar, DM Sans Medium/Bold gövde. Türkçe harfleri kontrol et. Yuvarlak kapsül menü, hafif eğimli tarih etiketi, elde çizilmiş vurgu çizgileri, pastel organik kartlar. Renkli kart üzerindeki metin iki temada da koyu. Durumları renk yanında yazıyla da belirt.
+
+| Anlam | Açık | Koyu |
+|---|---|---|
+| Zemin | #FFF9F1 | #1C1922 |
+| Ana yazı | #251F22 | #FFF5E9 |
+| İkincil yazı | #655E64 | #CFC4CF |
+| Kenar | #E1D9D3 | #4B4350 |
+| Yumuşak zemin | #F2ECE7 | #332F3C |
+| Yüzey | #FFFDF9 | #27232E |
+| Lavanta | #DFC2FA | #C7A4EA |
+| Nane | #BCE6CF | #92D5B5 |
+| Pembe | #F9C4DD | #E6A2C2 |
+| Sarı | #FFE082 | #F8CD66 |
+| Vurgu | #B589DF | #D2A7FA |
+| Kart yazısı | #221D24 | #211D21 |
+| Menü | #262326 | #FBF3EA |
+| Menü yazısı | #FFFBF3 | #211D24 |
+
+Flutter'da ortak ThemeData ve gerekiyorsa ThemeExtension kullan. Sistem, açık ve koyu tercihleri için ThemeCubit önerilir. Sayfaya özel sabit renklerden kaçın. Hareketi azalt ayarına uy.
+
+## İlk uygulama
+
+D01 öğretmenin gününde günlük program, öğrenci sayısı, haftalık ders, sıradaki ders ve alt menü. D02 öğrenci profili ve ders günlüğü. D03 öğrenci görevleri. D04 veli özeti. Görseldeki ders sayıları örnektir. Önce D01'i iki temada ve boş/yükleniyor/hata/dolu durumlarıyla doğrula. Küçük ekran ve büyük metinle taşma testi yap. D01'den D23'e, oradan D24 ve D26'ya geçişler ders akışının hedefidir.
