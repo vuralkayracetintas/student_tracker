@@ -1,0 +1,35 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Ders Defteri",
+  "hello": "Merhaba",
+  "helloTeacher": "Merhaba, {teacher}",
+  "@helloTeacher": {"placeholders": {"teacher": {"type": "String"}}},
+  "notifications": "Bildirimler",
+  "dayTitle": "Bugün\nneler var?",
+  "dayLabel": "{day}",
+  "@dayLabel": {"placeholders": {"day": {"type": "DateTime", "format": "MMMMd"}}},
+  "loading": "Program yükleniyor…",
+  "loadFailed": "Program yüklenemedi.",
+  "retry": "Yeniden dene",
+  "noLessons": "Bugün planlanmış ders yok.",
+  "noMoreLessons": "Bugün başka ders yok.",
+  "todaysSchedule": "Bugünkü program",
+  "lessonCount": "{count} ders",
+  "@lessonCount": {"placeholders": {"count": {"type": "int"}}},
+  "students": "Öğrenciler",
+  "weeklyLessons": "Haftalık ders",
+  "nextLesson": "Sıradaki ders",
+  "lessonTitle": "{time} · {participant}",
+  "@lessonTitle": {
+    "placeholders": {
+      "time": {"type": "DateTime", "format": "HH.mm", "isCustomDateFormat": true},
+      "participant": {"type": "String"}
+    }
+  },
+  "lessonDetails": "{subject}  ·  {topic}",
+  "@lessonDetails": {"placeholders": {"subject": {"type": "String"}, "topic": {"type": "String"}}},
+  "home": "Ana sayfa",
+  "add": "Ekle",
+  "calendar": "Takvim",
+  "wallet": "Cüzdan"
+}
