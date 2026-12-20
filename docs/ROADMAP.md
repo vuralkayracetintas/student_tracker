@@ -1,6 +1,6 @@
 # Küçük teslimlerle geliştirme
 
-Bu sıralama öneridir. Görev numarası DD, tasarım numarası D ile başlar. Her adımın kabul ölçütü ayrı. Önce çalışır tek akış, ardından kapsam genişletme.
+DD görev, D ekran kodudur. [Durum](STATUS.md) aktif işi, [kararlar](DECISIONS.md) bağlayıcı sınırları gösterir. Aşağıdaki sıra planlama içindir. Kullanıcı başlatmadan yeni göreve geçilmez. Codex planlar, uygular ve otomatik testleri çalıştırır. Claude Code bağımsız inceler, ardından Antigravity doğrular. Codex bulguları değerlendirir, düzeltmeleri ve tekrar testlerini tamamlayıp durumu kaydeder. [İş akışı](AI_WORKFLOW.md) kontrol kapsamını ve kullanıcı onayını, [istemler](PROMPTS.md) araçlara devri açıklar.
 
 ## DD-00 · Envanter
 
@@ -8,11 +8,15 @@ Proje kökü, mevcut uygulamalar, Flutter/Dart, Node, paket yöneticisi, Git dur
 
 ## DD-01 · Uygulama iskeletleri
 
+Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabul ölçütlerinin sonuçlarını ve bekleyen bağımsız kontrolleri [durum kaydından](STATUS.md) izle.
+
 1. Git kökü, dal, başlangıç commit'i, çalışma ağacı ve izlenmeyen dosyaları kontrol et. `apps/mobile/` içindeki Flutter uygulamasını koru. İçe aktarımları, SDK değerlerini ve kimlikleri gerekçesiz değiştirme.
 2. `apps/mobile/` içinde gerekirse mevcut bağımlılıkları `flutter pub get` ile çöz. `flutter analyze`, `flutter test` ve `flutter devices` çalıştır. `flutter run -d <cihaz>` ile erişilebilir iOS simülatörü veya Android cihazında açılışı gözle. Platformu ve sonucu kaydet. Cihaz yoksa açılış beklemede kalır.
 3. `apps/backend/` içeriğini incele. Yalnız yer tutucu varsa TypeScript NestJS iskeleti kur. Mevcut kodu koru, iç içe Git oluşturma. Mevcut paket yöneticisini ve kilidi kullan. Seçim yapılmadıysa npm ve `package-lock.json` önerilir. Seçimi belgele.
 4. Uygulama ve e2e testi aynı önek yapılandırmasını kullanır. `GET /api/v1/health` HTTP 200 ve ek alan olmadan tam `{"status":"ok"}` döndürür. Backend build, unit ve e2e testlerini gerçek proje komutlarıyla geçir.
 5. Yerel sunucuyu gerçekten başlat. Durum kodunu ve JSON gövdesini HTTP ile ayrıca kontrol et. Örneğin port 3000 ise `curl -i http://127.0.0.1:3000/api/v1/health` kullan. Yalnız kendi başlattığın süreci kapat. Fiziksel cihazdaki localhost bilgisayarı göstermez.
+6. Codex her iki uygulamanın çalışma ve test komutlarını belgeler. Claude Code ortak öneki, sağlık sözleşmesini, mobil kimlikleri ve test kapsamını inceler. Ardından Antigravity cihaz açılışını, e2e ve yerel HTTP sonucunu bağımsız doğrular.
+7. Codex bulguları değerlendirir, gerekli düzeltme ve tekrar kontrollerinden sonra değişen dosyaları, sonuçları ve engelleri `docs/STATUS.md` içine kaydeder. Eksik kontrol varken DONE verme. DD-02'ye otomatik geçme.
 
 **Kapsam dışı** PostgreSQL, Prisma, kimlik doğrulama, ödeme ve finans, bulut, ürün arayüzü ve Next.js kurulumu.
 
@@ -58,6 +62,6 @@ Proje kökü, mevcut uygulamalar, Flutter/Dart, Node, paket yöneticisi, Git dur
 | DD-10F | Operasyon | Sentetik veri yedeği izole ortama geri yüklenir. Kayıt sayıları ve örnek öğrenci–ders ilişkisi karşılaştırılır. |
 | DD-10G | Regresyon | iOS ve Android’de giriş, öğrenci oluşturma, ders tamamlama ve yetkisiz erişim senaryolarının her biri için sonuç kaydedilir. Açık kritik hata kalmaz. |
 
-## Test düzeni
+## Doğrulama düzeni
 
-`apps/mobile/` içinde sırasıyla `flutter pub get`, `flutter analyze` ve `flutter test` çalıştır. Flutter SDK bulunmuyorsa kaydet. DD-01 ile backend kurulduğunda `apps/backend/package.json` ve ilgili kilit dosyasını oku. Gerçek paket yöneticisinin test, build ve e2e komutlarını kullan. Testi üretim veritabanında çalıştırma. Sağlık kontrolü örneği, yerel sunucu 3000 portundaysa `curl -i http://localhost:3000/api/v1/health`. Mobil ağ bağlantısını test ederken fiziksel cihazda localhost bilgisayarı göstermez.
+Normal yerel testte dışlanan derleme, önbellek ve geçici çıktılara izin ver. Tam salt okunur incelemede yazma. SDK yoksa veya test gövdesi başlayamadıysa engeli kaydet. Çalışmayan kontrolü başarılı ya da uygulama assertion hatası sayma. Backend için önce `apps/backend/package.json` ve kilidi oku. Üretim veritabanında test çalıştırma. Sentetik veri kullan.

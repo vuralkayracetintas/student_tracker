@@ -9,4 +9,4 @@
 | [apps/admin](apps/admin/) | Next.js için ayrıldı |
 | [docs](docs/) | Ürün, mimari, tasarım ve görev kayıtları |
 
-[Yerel çalışma](BASLA.md) · [Güncel durum](docs/STATUS.md) · [Yol haritası](docs/ROADMAP.md)
+[Yerel çalışma](BASLA.md) · [Güncel durum](docs/STATUS.md) · [Yol haritası](docs/ROADMAP.md) · [AI iş akışı](docs/AI_WORKFLOW.md)

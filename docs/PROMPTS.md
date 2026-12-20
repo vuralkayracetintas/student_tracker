@@ -1,6 +1,8 @@
-# Kopyalanabilir görevler
+# Kopyalanabilir görev istemleri
 
-Aşağıdaki iş paylaşımı öneridir. Üç aracı da aynı işin yazarı olarak çalıştırma. Her yeni oturumda gerçek görev kodunu kullan. Araç görüşmeleri kendiliğinden diğer araçlara aktarılmaz.
+[AI iş akışını](AI_WORKFLOW.md) ve [aktif görevi](STATUS.md) esas al. Her blok ayrı bir araç ve aşama içindir. Yalnız kullanıcının başlattığı görevi yürüt. Aşağıdaki istemler çalıştırma kanıtı değildir.
+
+Codex her geliştirme tesliminde inceleme ve QA istemlerini gerçek dal, başlangıç commit'i, değişen ve yeni dosyalar, kabul ölçütleri, riskler, çalıştırılan komutlar ve kalan eksiklerle somutlaştırır. İki metni de doğrudan kopyalanabilir biçimde sunar. Önce Claude Code, ardından Antigravity kullanılır. Basit görevlerde gereksiz adımlar isteğe bağlı işaretlenir. Kritik görevlerde ikisinin de gerçek sonuçları gerekir.
 
 ## 1 · Codex · DD-00 (envanteri tekrarlamak için)
 
@@ -8,34 +10,72 @@ Aşağıdaki iş paylaşımı öneridir. Üç aracı da aynı işin yazarı olar
 AGENTS.md, docs/STATUS.md, docs/DECISIONS.md, docs/PRODUCT.md, docs/ARCHITECTURE.md ve docs/ROADMAP.md dosyalarını oku. Yalnızca DD-00 görevini yap. Hiçbir dosyaya yazma ve paket kurma. Repo kökünü, mevcut uygulamaları, Git durumunu, Flutter/Dart ve Node sürümlerini, paket yöneticisini ve mevcut testleri kontrol et. Bu projede kesinleşen kararları, eksik bağımlılıkları ve DD-01 için mevcut dosyaları ezmeyecek bir planı çıkar. Mevcut Flutter uygulaması varsa yeniden oluşturma.
 ```
 
-## 2 · Claude Code · DD-01
+## 2 · Codex · DD-01 geliştirme
 
 ```text
-AGENTS.md, docs/STATUS.md içindeki DD-00 raporu, docs/ARCHITECTURE.md, docs/DECISIONS.md ve docs/ROADMAP.md dosyalarını oku. Yalnız DD-01'i uygula. Git durumunu ve izlenmeyen dosyaları kontrol et. apps/mobile içindeki Flutter projesini ve kimliklerini koru. Uygulamayı çalıştır, başlangıç testini gerekirse güncelle. apps/backend içinde var olan dosyaları ezmeden TypeScript NestJS iskeletini kur. Git başlatma. GET /api/v1/health için 200 ve {"status":"ok"} dönen uç ve test yaz. Henüz auth, finans, bulut, veri tabanı veya apps/admin kurulumu yapma. İki uygulamanın analiz, test ve çalıştırma komutlarını belgele. Gerçek sonuçları docs/STATUS.md içine yaz. Commit ve push yapma.
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md, docs/PRODUCT.md, docs/ARCHITECTURE.md ve docs/ROADMAP.md içindeki DD-01 kapsamını oku. Yalnız DD-01'i planla ve uygula. Dalı, başlangıç commit'ini, mevcut farkları ve izlenmeyen dosyaları kontrol et. Başkasının çalışmasını koru.
+
+apps/mobile projesini yeniden oluşturma. Importları, SDK değerlerini ve kimlikleri koru. Gerekirse başlangıç testini güncelle. Dışlanan geçici çıktılara izin veren yerel ortamda flutter analyze, flutter test ve flutter devices çalıştır. Erişilebilir iOS simülatörü veya Android cihazında açılışı doğrula. Cihaz yoksa beklemede bırak.
+
+apps/backend içeriğini incele. Yalnız yer tutucu varsa iç içe Git oluşturmadan TypeScript NestJS kur. Kod varsa koruyarak devam et. Başka karar veya kilit yoksa npm ve package-lock.json önerilir. Uygulamada ve e2e testinde aynı önek yapılandırmasını kullan. GET /api/v1/health HTTP 200 ve tam {"status":"ok"} döndürsün. Birim ve e2e testlerini yaz. Build, unit, e2e ve gerçekten başlattığın yerel sunucuya HTTP isteğiyle doğrula. Yalnız kendi sürecini kapat.
+
+PostgreSQL, Prisma, auth, ödeme, bulut, ürün arayüzü veya Next.js ekleme. İki uygulamanın komutlarını, değişen dosyaları, paket yöneticisini, platformu, gerçek sonuçları ve engelleri belgele. Claude Code ve Antigravity için bölüm 3 ve 4'ü bu teslimin gerçek değişikliklerine göre düzenleyip ayrı ayrı sun. docs/STATUS.md içinde bağımsız kontrolleri sonuç gelene kadar beklemede tut. DD-02'ye geçme. Stage, commit veya push yapma.
 ```
 
-## 3 · Antigravity · Bağımsız kontrol
+## 3 · Claude Code · DD-01 düzeltmelerinin bağımsız incelemesi
 
 ```text
-AGENTS.md, docs/STATUS.md ve docs/ROADMAP.md dosyalarını oku. DD-01 değişikliklerini aynı dalda incele. Git diff yanında yeni ve izlenmeyen dosyaları kontrol et. Kaynak kodu veya belgeleri değiştirme. Mobil analiz/test ve backend derleme/test komutlarını gerçek paket yöneticisiyle çalıştır. Yerel sağlık uç noktasını kontrol et. Komut, sonuç, dosya ve satır, tekrar adımları ve önem sırasıyla raporla. Çalıştıramadığın kontrolleri ayrıca belirt. Düzeltme yapma.
+DD-01 için yalnızca düzeltmeleri ve etkilerini salt okunur incele. AGENTS.md, CLAUDE.md ve docs/{AI_WORKFLOW,STATUS,DECISIONS,ROADMAP,ARCHITECTURE}.md dosyalarını oku. Dosya yazma, kurulum, test, derleme, otomatik düzeltme veya Git yazımı yapma.
+
+Sürümü, kapanan ve açık kalan bulguları, yeni riskleri ve test boşluklarını Türkçe raporla. Her bulguda önem, dosya ve satır, tetikleyici koşul, kanıt, beklenen ve gerçek davranış, etki ve önerilen testi ver. Varsayımları ayır. Düzeltmeyi Codex'e bırak.
 ```
 
-## 4 · Claude Code · DD-02
+## 4 · Antigravity · DD-01 düzeltmelerinin bağımsız QA kontrolü
 
 ```text
-DD-01 kontrolleri geçtiyse sadece DD-02'yi uygula. AGENTS.md ile docs/design/DESIGN.md ve docs/design/FIGMA.md içindeki D01 açık/koyu bağlantılarını incele. Figma erişimin yoksa docs/design/konsept.png görselinin sol ekranını ve renk tablosunu kullan, birebir doğrulayamadığın farkları belirt. apps/mobile içinde DashboardBloc, ayrı bir sahte repository ve ortak tema ile öğretmenin gününü geliştir. Gerçek API veya kimlik doğrulama ekleme. Dolu, boş, yükleniyor ve hata/yeniden dene durumlarını test et. 390×844 ve dar ekranda iki temayı karşılaştır. Analiz ve testleri çalıştır, durumu kaydet.
+Claude Code incelemesinden sonra aynı DD-01 düzeltmelerini bağımsız doğrula. AGENTS.md ve docs/{AI_WORKFLOW,STATUS,DECISIONS,ROADMAP,ARCHITECTURE}.md dosyalarını oku. Kaynak, ayar, belge, test, bağımlılık ve kilit dosyalarını değiştirme. Kurulum, otomatik düzeltme veya Git yazımı yapma. Yalnız dışlanan derleme, önbellek ve geçici test çıktıları üret.
+
+Sürümü, platformu, komutları, beklenen ve gözlenen sonuçları, varsa engeli ve tekrar adımlarını Türkçe raporla. Çalışma ağacını tekrar kontrol et, düzeltmeyi Codex'e bırak.
 ```
 
-## 5 · Codex · Kod inceleme
+## 5 · Codex · Bulgular, düzeltmeler ve kapanış
 
 ```text
-AGENTS.md ve docs/STATUS.md dosyalarını oku. Son görevin değişikliklerini kabul ölçütleriyle karşılaştır. Kod değiştirme. BLoC geçişleri, gereksiz bağımlılıklar, verinin UI katmanına sızması, eksik hata durumları ve test boşluklarını incele. İlgiliyse rol ve sahiplik denetimiyle çift kayıt riskini kontrol et. Bulguları önem sırasına göre dosya ve satır göstererek yaz. Kanıt bulamadıysan bunu belirt.
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md ve docs/ROADMAP.md üzerinden aktif görevi ve incelenen sürümü doğrula. Claude Code ve Antigravity'nin yalnızca gerçekten alınmış raporlarını ayrı değerlendir. Eksik zorunlu sonuçları beklemede bırak. Her bulguyu kod ve kabul ölçütleriyle karşılaştır. Doğrulanan hataları kapsam içinde düzelt, reddettiğin bulguları gerekçelendir. Uygun regresyon testini ekle, başarısız senaryoyu ve etkilenen testleri tekrar çalıştır.
+
+Değişen risklere göre yeniden inceleme ve QA kapsamını belirle. Yeni geliştirme teslimi varsa her iki araca özel güncel istemleri ver. Kritik düzeltmeleri bağımsız doğrulama olmadan kapatma. docs/STATUS.md içine gerçek sonuçları, kalan riskleri, engelleri ve sonraki adımı kaydet. Zorunlu kontroller eksikken DONE verme. Kullanıcı onayı olmadan stage veya commit yapma. Push yapma. Sonraki göreve kendiliğinden geçme.
 ```
 
-## 6 · Yeni oturumda devam
+## 6 · Codex · DD-02 geliştirme
 
 ```text
-AGENTS.md ve docs/STATUS.md ile başla. Git durumunu kontrol et. Aktif görev numarasını, önceki doğrulamayı ve eksikleri özetle. Sadece belirtilen tek görevi yürüt. Durum kaydı ile kod çelişiyorsa önce gerçek durumu bildir. Bittiğinde değişiklikleri ve test sonuçlarını kaydet.
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md, docs/ROADMAP.md, docs/PRODUCT.md ve docs/ARCHITECTURE.md dosyalarını oku. Yalnız kullanıcı DD-02'yi başlattıysa ve DD-01 doğrulandıysa DD-02'nin onaylı kapsamını planla ve uygula.
+
+docs/design/DESIGN.md ve docs/design/FIGMA.md içindeki D01 açık/koyu referanslarını incele. Figma erişimi yoksa docs/design/konsept.png görselinin sol ekranı ve renk tablosu üzerinden yaklaşık çalıştığını belirt. Görseli arka plan yapma. apps/mobile içinde feature-first Clean Architecture, DashboardBloc, ThemeCubit, sahte repository ve ortak tema ile öğretmenin gününü geliştir. Onaysız ek ekran, gerçek API veya auth ekleme.
+
+Yükleniyor, dolu, boş, hata ve yeniden denemeyi BLoC ve widget testleriyle doğrula. İki temayı 390 × 844, dar ekran ve büyütülmüş yazıyla kontrol et. Analiz ve testleri çalıştır. Gerçek sonuçları kaydet. Bölüm 7 ve 8'i gerçek değişikliklere göre uyarlayıp iki bağımsız istem ver. Çalışmayan kontrolleri beklemede bırak. Stage, commit veya push yapma.
 ```
 
-Bir hata bulunursa raporu görevin yazarına ilet. Yalnız ilgili düzeltmeyi yaptır, sonra başarısız testi yeniden çalıştır. Aynı dosyaları iki aracın eş zamanlı düzenlemesine izin verme.
+## 7 · Claude Code · DD-02 bağımsız kod incelemesi
+
+```text
+AGENTS.md, CLAUDE.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/ROADMAP.md, docs/ARCHITECTURE.md ve docs/design/DESIGN.md üzerinden DD-02 değişikliklerini incele. Başlangıç commit'i, çalışma ağacı ve izlenmeyen dosyaları kapsa. Kaynak, test veya belge değiştirme. Paket kurma, otomatik düzeltme veya Git yazımı yapma.
+
+apps/mobile altında DashboardBloc ve ThemeCubit sorumluluklarını, sahte repository sınırını, domain bağımsızlığını, tema değerlerini ve widget içindeki iş kurallarını denetle. Yükleniyor, dolu, boş, hata, art arda yeniden deneme ve tema değişimi sırasında durum kaybı risklerini incele. Gereksiz yeniden çizim, bağımlılık, gerçek veri kullanımı, test boşlukları ve kapsam dışı özellikleri değerlendir. Her bulguyu önem, dosya/satır, kanıt, etki ve test önerisiyle bildir. Görsel doğrulamayı yapılmış sayma.
+```
+
+## 8 · Antigravity · DD-02 bağımsız QA
+
+```text
+Claude Code incelemesi sonrasında aynı DD-02 değişikliklerini AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/ROADMAP.md ve docs/design/DESIGN.md ile karşılaştır. Kaynak, test, belge, bağımlılık veya ayar değiştirme. Yalnız dışlanan geçici test ve derleme çıktıları üret. Paket kurma ve Git yazımı yapma.
+
+apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub çalıştır. D01'in yükleniyor, dolu, boş ve hata durumlarını, hata sonrası yeniden denemeyi ve tema geçişini erişilebilir senaryolarla doğrula. İki temada 390 × 844, dar ekran ve büyütülmüş metinle taşma, okunabilirlik, kaydırma, menü ve çalışma zamanı hatalarını kontrol et. docs/design/FIGMA.md içindeki D01 açık/koyu ekranlarıyla görsel karşılaştırma yap. Erişim yoksa canlı karşılaştırmayı engellendi olarak bildir. Konsept görseliyle yapılan kontrolü ayrı yaz.
+
+Platform, ekran ölçüsü, tema, senaryo, komut, beklenen ve gözlenen sonuç ile tekrar adımlarını raporla. Erişilemeyen durumları geçti sayma. Düzeltmeleri Codex'e bırak.
+```
+
+## 9 · Yeni oturumda devam
+
+```text
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md ve docs/ROADMAP.md içindeki ilgili görevle başla. Git durumunu ve izlenmeyen dosyaları kontrol et. Aktif görev, rolün, yazma sınırın, önceki doğrulamalar ve eksikleri özetle. Geçmiş devir belgelerindeki eski görev dağılımını kullanma. Durum kaydı ile çalışma ağacı çelişirse önce gerçek durumu bildir. Yalnızca istenen adımı yürüt. İnceleme ve QA sırasında yalnız raporla. Codex görev kaydını günceller. Sonraki adımı, aracı ve istemi belirt.
+```

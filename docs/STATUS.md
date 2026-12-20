@@ -1,7 +1,14 @@
 # İş devri
 
 - **Sıradaki görev** → DD-01 · Uygulama iskeletleri (başlamadı)
-- **Son teslim** → DD-00 · Envanter tamamlandı, 20 Aralık 2026 · Codex
+- **Geçerli düzen** → [Karar 15](DECISIONS.md) ve [AI iş akışı](AI_WORKFLOW.md). Codex ana geliştirici, Claude Code bağımsız kod inceleyicisi, Antigravity bağımsız QA sorumlusudur. [Devir](../DD-DEVIR.md) ile [DD-00 teknik incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kayıtlardır.
+
+## Önceki teslim · AI iş akışı değişikliği · 20 Aralık 2026
+
+- Başlangıç `main` dalı, `d687527` (`initial`). Önceki aktarımın dokuz belgede izlenen değişiklikleri ve izlenmeyen `DD-DEVIR.md` dosyası korundu.
+- `docs/AI_WORKFLOW.md` eklendi. `AGENTS.md`, `CLAUDE.md`, `BASLA.md`, `README.md`, `docs/DECISIONS.md`, `docs/PROMPTS.md`, `docs/ROADMAP.md` ve `docs/STATUS.md` güncellendi. `@AGENTS.md` içe aktarımı korundu. Teknoloji kararları ve uygulama kapsamı değişmedi.
+- Belge kontrolleri → `git diff --check`, yerel Markdown bağlantıları, rol ve istem sırası, karar 15, ekran eşleştirmeleri ve kaynak dosyası sınırı kontrol edildi. Stage, commit veya push yapılmadı.
+- Yalnızca dokümantasyon değişti. Uygulama testleri, Claude Code incelemesi ve Antigravity doğrulaması bu görevde çalıştırılmadı.
 
 ## Önceki teslim · DD-00 sonrası belge aktarımı
 
@@ -10,7 +17,7 @@
 ### Aktarım sırasındaki doğrulama
 
 - Değişen belgeler `AGENTS.md`, `BASLA.md`, `docs/DECISIONS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/design/DESIGN.md`, `docs/ROADMAP.md`, `docs/PROMPTS.md` ve `docs/STATUS.md`. `CLAUDE.md` içindeki `@AGENTS.md` korundu. Kod, bağımlılıklar ve ignore kuralları değişmedi.
-- Mimari kararlar 09–11'de, erişim ve D08 kararları 12–13'te kaydedildi. D08 yönlendirmesi DD-03, gerçek davet DD-05. DD-08A ayrımı, D56'nın DD-09'a devri, yeni ekran atamaları ve DD-10 alt görevleri öneridir. Açık ürün kararları için 08'in ayrıntılarına bak.
+- Mimari kararlar 09–11'de, erişim ve D08 kararları 12–13'te kaydedildi. O dönemin görev dağılımı (14) artık yürürlükte değil. D08 yönlendirmesi DD-03, gerçek davet DD-05. DD-08A ayrımı, D56'nın DD-09'a devri, yeni ekran atamaları ve DD-10 alt görevleri öneridir. Açık ürün kararları için 08'in ayrıntılarına bak.
 - `git status --short --branch`, `git log -1 --oneline`, `git ls-files`, `git diff` ve `git diff --cached` ile başlangıç durumu kontrol edildi. `git diff --check` geçti. 16 Markdown dosyasındaki 79 yerel bağlantının tamamı geçerli. Node ile `screens.json`, `FIGMA.md`, devir ve yol haritası karşılaştırıldı. 82 benzersiz kod ve ad eşleşiyor. 164 benzersiz açık/koyu tema bağlantısı iki yerel kaynakta aynı. D01 canlı okuması Figma MCP kotasına takıldı. Canlı hedefler doğrulanmadı.
 - Bu görevde uygulama komutları çalıştırılmadı. Mobil örnek ve tek widget testi mevcut. `apps/backend/` ve `apps/admin/` yalnızca `.gitkeep` içeriyor. Backend, admin, ürün ekranları ve veri tabanı başlamadı.
 

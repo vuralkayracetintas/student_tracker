@@ -19,8 +19,10 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 11 | Kesin · 2026-12-20 | 02 ve 07 kapsamındaki sunucu seçimleri kesinleşti. Özel TypeScript NestJS modüler monoliti, PostgreSQL, Prisma, REST ve OpenAPI. DD-01 yalnız iskelet ve sağlık kontrolü, kimlik ve veri modeli DD-03 kapsamındadır. Firebase veya Supabase veri katmanı eklenmez. |
 | 12 | Kesin · 2026-12-20 | 03–06 için erişim sınırı. Rol seçimi yetki vermez. Öğrenci kaydı hesaptan bağımsızdır. Özel notlar ve dosyalar aynı erişim sınırını izler. Yönetim paneline öğretmenlerin özel finans kayıtları varsayılan olarak kapalıdır. DD-03–DD-10. |
 | 13 | Kesin · 2026-12-20 | D08 çakışması giderildi. DD-03 yalnız yönlendirme, davet oluşturma ve kullanma DD-05. Diğer yeni ekran atamaları ve alt görevler yol haritasında öneri olarak izlenir. |
+| 14 | Tarihsel · 2026-12-20 | Önceki görev dağılımı karar 15 ile yürürlükten kalktı. Tek yazar ve depo üzerinden iş devri korundu. |
+| 15 | Kesin · 2026-12-20 | Kullanıcı, ana geliştirme ile bağımsız incelemeyi ayırmak için DD-01 ve sonraki tüm görevlerde [AI iş akışını](AI_WORKFLOW.md) seçti. Codex mimari, geliştirme, otomatik testler, düzeltme, belgeler ve görev yönetiminden sorumludur. Claude Code bağımsız kod incelemesi yapar, ardından Antigravity bağımsız QA yürütür. Basit işlerde gereksiz adımlar atlanabilir. Kritik işlerde bağımsız inceleme ve doğrulama zorunludur. Commit kullanıcı onayı gerektirir. |
 
-10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
+10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
 ## Öneriler
 
