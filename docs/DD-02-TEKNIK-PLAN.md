@@ -83,6 +83,8 @@ Planlama başlangıcında [main.dart](../apps/mobile/lib/main.dart) ve [widget t
 
 ## Kabul ve test planı
 
+[Karar 16](DECISIONS.md) uyarınca DD-02'de erişilebilirlik etiketleri ve tek odak davranışı otomatik testlerle kontrol edilir. VoiceOver ve TalkBack ile dinleme, tüm geliştirmeler tamamlandıktan sonra [yayın öncesi son QA](ROADMAP.md) kapsamında yapılır.
+
 | Kontrol | Beklenen kanıt |
 |---|---|
 | BLoC | Kontrol edilebilir sahte yanıtla üç sonuç, hata sonrası başarı ve ikinci hata doğrulanır. İlk hatadan sonraki çift dokunmada ilk çağrı dahil toplam iki repository çağrısı yapılır. |

@@ -21,6 +21,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 13 | Kesin · 2026-12-20 | D08 çakışması giderildi. DD-03 yalnız yönlendirme, davet oluşturma ve kullanma DD-05. Diğer yeni ekran atamaları ve alt görevler yol haritasında öneri olarak izlenir. |
 | 14 | Tarihsel · 2026-12-20 | Önceki görev dağılımı karar 15 ile yürürlükten kalktı. Tek yazar ve depo üzerinden iş devri korundu. |
 | 15 | Kesin · 2026-12-20 | Kullanıcı, ana geliştirme ile bağımsız incelemeyi ayırmak için DD-01 ve sonraki tüm görevlerde [AI iş akışını](AI_WORKFLOW.md) seçti. Codex mimari, geliştirme, otomatik testler, düzeltme, belgeler ve görev yönetiminden sorumludur. Claude Code bağımsız kod incelemesi yapar, ardından Antigravity bağımsız QA yürütür. Basit işlerde gereksiz adımlar atlanabilir. Kritik işlerde bağımsız inceleme ve doğrulama zorunludur. Commit kullanıcı onayı gerektirir. |
+| 16 | Kesin · 2026-12-21 | Kullanıcı, ekranları ve akışları birlikte değerlendirmek için VoiceOver ve TalkBack ile sesli doğrulamayı tüm geliştirmeler bittikten sonraki [yayın öncesi son QA aşamasına](ROADMAP.md) erteledi. Dinleme DD-02 kapanış koşullarından çıkarıldı. Geliştirme sırasında semantik etiketler ve otomatik testler korunur. Karar 15 kapsamındaki bağımsız inceleme düzeni devam eder. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 

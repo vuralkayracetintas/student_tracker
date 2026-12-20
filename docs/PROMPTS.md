@@ -92,7 +92,7 @@ Claude Code N1 incelemesinden sonra DD-02 D01 için odaklı bağımsız QA yap. 
 
 apps/mobile içinde flutter build ios --simulator --debug --no-pub çalıştır. Derlenmiş build/ios/iphonesimulator/Runner.app/Info.plist içindeki CFBundleLocalizations listesini ve CFBundleIdentifier değerini plutil ile kontrol et. Beklenen [tr] ve com.example.studentTracker. İngilizce iOS simülatöründe flutter run --no-pub ile Türkçe gün, saat, dolu ekran ve açık/koyu temayı doğrula. Mümkünse --dart-define=DD_SCENARIO=retry ile gerçek çift dokunma ve tek yüklemeyle toparlanmayı sına.
 
-D01 dolu ekranı docs/design/FIGMA.md içindeki canlı 3:9 ve 3:319 ile karşılaştır. Yetkili Brave erişimi varsa kullan. Fontlar, güvenli alan, kartlar, seçili ev ve beş simgeyi denetle. Erişilebiliyorsa iOS VoiceOver ve Android TalkBack ile günlük programın Türkçe ve tek birim olarak okunduğunu dinle. Semantik ağacı sesli doğrulama sayma. Önceki sonuçları tekrarlamadan yeni kanıtları ve ortam engellerini platform bazında raporla. D59 ve DD-03 kapsam dışında.
+D01 dolu ekranı docs/design/FIGMA.md içindeki canlı 3:9 ve 3:319 ile karşılaştır. Yetkili Brave erişimi varsa kullan. Fontlar, güvenli alan, kartlar, seçili ev ve beş simgeyi denetle. Karar 16 gereği VoiceOver ve TalkBack ile dinlemeyi yayın öncesi son QA aşamasına bırak. Semantik ağacı sesli doğrulama sayma. Önceki sonuçları tekrarlamadan yeni kanıtları ve ortam engellerini platform bazında raporla. D59 ve DD-03 kapsam dışında.
 ```
 
 ## 9 · Yeni oturumda devam

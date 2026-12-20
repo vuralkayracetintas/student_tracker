@@ -66,6 +66,16 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 | DD-10F | Operasyon | Sentetik veri yedeği izole ortama geri yüklenir. Kayıt sayıları ve örnek öğrenci–ders ilişkisi karşılaştırılır. |
 | DD-10G | Regresyon | iOS ve Android’de giriş, öğrenci oluşturma, ders tamamlama ve yetkisiz erişim senaryolarının her biri için sonuç kaydedilir. Açık kritik hata kalmaz. |
 
+## Yayın öncesi son QA · Sesli erişilebilirlik
+
+[Karar 16](DECISIONS.md) uyarınca tüm geliştirmeler tamamlandığında yayın adayında ekran okuyucularla ana akışları doğrula. [DD-02 rehberinin](DD-02-MANUEL-QA.md) 3A ve 3B adımlarını o sürüme uyarlayarak aşağıdaki kontrolleri ayrı raporla.
+
+- [ ] Fiziksel iPhone, cihaz dili İngilizce · VoiceOver ile Türkçe telaffuzu kontrol et (N1-a).
+- [ ] Fiziksel iPhone, cihaz dili Türkçe · VoiceOver ile aynı akışı dinle.
+- [ ] Android · TalkBack ile aynı akışı dinle, cihaz dilini kaydet.
+
+D01'de “Bugünkü program” ve ders sayısı tek odakta Türkçe ve tekrarsız okunmalı. Sürümü, cihazı, duyulan ifadeyi ve varsa bulguları [STATUS](STATUS.md) içinde kaydet. Otomatik testler sesli dinleme kanıtı sağlamaz.
+
 ## Doğrulama düzeni
 
 Normal yerel testte dışlanan derleme, önbellek ve geçici çıktılara izin ver. Tam salt okunur incelemede yazma. SDK yoksa veya test gövdesi başlayamadıysa engeli kaydet. Çalışmayan kontrolü başarılı ya da uygulama assertion hatası sayma. Backend için önce `apps/backend/package.json` ve kilidi oku. Üretim veritabanında test çalıştırma. Sentetik veri kullan.
