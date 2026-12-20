@@ -1,10 +1,59 @@
 # İş devri
 
-- **DD-02 · D01 açık** · 24 dosyalı sürümün Claude Code ve Antigravity raporları alındı. N1 kapandı. Bağımsız canlı Figma karşılaştırması, iOS dokunma ve sesli erişilebilirlik kontrolleri engellendi. DD-01 tamamlandı. D59 ve DD-03 başlamadı.
+- **DD-02 · DONE · 21 Aralık 2026** · Kullanıcı mevcut doğrulama sonuçlarını kabul etti ve D01 “Öğretmenin günü” tesliminin kapatılmasını onayladı. D59 kapsam dışı kaldı. DD-03 başlamadı.
 - **Geçerli düzen** · [Karar 15](DECISIONS.md) ve [AI iş akışı](AI_WORKFLOW.md). Codex ana geliştirici, Claude Code bağımsız kod inceleyicisi, Antigravity bağımsız QA sorumlusudur. [Devir](../DD-DEVIR.md) ile [DD-00 teknik incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kayıtlardır.
-- **Sıradaki adım** · Antigravity uygun ortamda aşağıdaki üç açık kontrolü tamamlar. Codex yeni kanıtları [kabul ve test planıyla](DD-02-TEKNIK-PLAN.md) karşılaştırır. Kaynak değişmedikçe N1 incelemesini tekrarlamak gerekmiyor. Stage, commit ve push onayı yok.
+- **Sıradaki adım** · Dokümantasyon commit planı kullanıcı onayına sunuldu. Yeni görev için ayrıca talimat bekleniyor.
 
-## DD-02 · Güncel teslim · 24 dosya · 20 Aralık 2026
+## DD-02 · Kapanış kaydı · 21 Aralık 2026
+
+**Kabul edilen sürüm** · `main` üzerinde `bcddc84..9ddefef`. Kapanışta [teknik plan](DD-02-TEKNIK-PLAN.md) kapsamındaki 24 mobil dosyanın SHA-256 özeti yeniden hesaplandı ve incelenen sürümle eşleşti (`07bd57cd9d02109c1918925d360afaa6f662e5164d29c18435ebf44e3089e2fa`). Uygulama kodu değişmedi. Bu turda yalnız belge ve sürüm kontrolleri yapıldı.
+
+| Kaynak | Kapanışa esas alınan kanıt |
+|---|---|
+| Codex | Önceki Flutter analizi temiz, 47/47 test geçti. Eş zamanlı istekleri kapsayan üç BLoC testi ayrıca tekrarlandı ve geçti. Canlı Figma karşılaştırmasında iki temada küçük çizim ve boşluk farkları görüldü. |
+| Claude Code | N1 iOS dil bildirimi incelemesi kapandı. Yeni kabul engeli bildirilmedi. |
+| Antigravity | Önceki regresyon ve iOS paket kontrolleri aşağıda kayıtlı. Son ortam kontrolünde canlı Figma, iOS çift dokunma ve sesli dinleme engellendi. Bu üç kontrol bağımsız QA başarısı sayılmadı. |
+| Kullanıcı | Açık ve koyu görünümü, iOS yeniden deneme gözlemlerini ve mevcut kanıtları bu teslim için yeterli kabul etti. Çift tıklama videosu yok. İstek sayısı BLoC testinde doğrulandı. |
+
+Aşağıdaki tarihli ara kayıtlarda yer alan bekleme ve ortam engelleri ilgili değerlendirme anını gösterir.
+
+## DD-02 · Sesli erişilebilirlik kararı · 21 Aralık 2026
+
+Kullanıcı [karar 16](DECISIONS.md) ile fiziksel iPhone VoiceOver (`en`, `tr`) ve Android TalkBack dinlemelerini tüm geliştirmeler bittikten sonraki [yayın öncesi son QA listesine](ROADMAP.md) taşıdı. Bu kontroller çalıştırılmadı ve DD-02 kapanışını bekletmiyor. N1-a için yanlış dilde okuma olasılığı o aşamada değerlendirilecek. Bu karar önceki bağımsız QA sonuçlarını değiştirmez.
+
+## DD-02 · Manuel doğrulama sonuçları · 21 Aralık 2026
+
+**Kullanıcı · Açık tema** · Paylaşılan dolu ekran görüntüsünde kullanıcı ana sayfayı tasarıma benzer buldu. Zil, alt menü ve ders kartı için yönlendirme D01 kapsamında yok. Tepki alınmaması mevcut planla uyumlu.
+
+**Kullanıcı · Koyu tema** · Kullanıcı iPhone 17e'de gösterilen koyu ana sayfa görünümünü onayladı. Sesli erişilebilirlik kontrolleri henüz yapılmadı.
+
+**Codex · iOS test hazırlığı** · `main` / `9ddefef` üzerinde mevcut iPhone 17 oturumu korunarak iPhone 17e (iOS 27.0) simülatöründe `flutter run --debug --no-pub --no-resident -d "$SIM_ID" --dart-define=DD_SCENARIO=retry` çalıştırıldı. Ekran görüntüsünde “Program yüklenemedi.” ve “Yeniden dene” görüldü.
+
+**Kullanıcı · iOS yeniden deneme** · İlk denemede tek tıklamayla ana sayfa açıldı. Hızlı çift tıklama için hazırlanan ikinci denemede kullanıcı ekranın tek seferde sorunsuz açıldığını bildirdi. Video alınmadı. Codex sonraki görüntüde hata ekranını gördü. Geçiş ve istek sayısı bu görüntüden doğrulanamıyor.
+
+**Codex · Otomatik test** · `apps/mobile` içinde `flutter test --no-pub test/dashboard_bloc_test.dart --plain-name 'ignores concurrent requests' --reporter expanded` 3/3 geçti. Başarı, boş sonuç ve tekrar hata durumlarında ilk çağrı dahil iki çağrı beklentisi karşılandı. Bu sonuç BLoC düzeyindedir.
+
+**Codex · Görsel karşılaştırma** · Aynı 24 dosyalı mobil özet doğrulandı. iPhone 17e'de `DD_SCENARIO=full` ile 1170 × 2532 görüntüler 390 × 844 ölçüsünde incelendi. Açık [3:9](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-9) Figma eklentisinden, koyu [3:319](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=3-319) eklenti kotası sonrası Brave üzerinden açıldı. İki temada da kart sırası, özetler, beş simge, seçili ev ve menü kontrastı referansla uyumlu. Kesilme veya örtüşme görülmedi. Kitap, alt çizgiler ve bazı simgelerin şekilleri farklı. Kartlar yaklaşık 3 birim aşağıda, alt menü yaklaşık 4 birim yukarıda. Tarih güncel güne bağlı. Bu karşılaştırma Antigravity sonucu veya kullanıcı kabulü olarak sayılmadı.
+
+## DD-02 · Manuel kullanıcı doğrulaması · 20 Aralık 2026
+
+**Yöntem onayı** · Kullanıcı `main` / `9ddefef` için [manuel doğrulamayı](DD-02-MANUEL-QA.md) seçti. O aşamada iki tema, iOS yeniden deneme, VoiceOver ve TalkBack için ayrı gözlemler ile açık kapanış onayı bekleniyordu.
+
+**Codex · Rehber hazırlığı** · Mobil SHA-256 yeniden doğrulandı. Xcode 27.3, Device Hub, iPhone 17e simülatör profili (390 × 844) ve Android `Medium_Phone_API_37.0` hedefi bulundu. Bu Mac'te simülatör arayüzü Device Hub üzerinden açılabilir. Cihaz başlatılmadı, görsel, dokunma veya sesli kontrol yapılmadı. Rehberdeki zsh bloklarının sözdizimi kontrol edildi.
+
+## DD-02 · Push sonrası durum · 20 Aralık 2026
+
+**Codex** · Başlangıç `bcddc84`. Onaylanan dört commit (`9ae2c76`, `61afdda`, `afc793d`, `9ddefef`) GitHub'a gönderildi. Bu kontrolde `git rev-parse HEAD origin/main` ile `main` ve yerel `origin/main` aynı `9ddefef` sürümünde doğrulandı. Kayıt öncesinde çalışma ağacı ve indeks temizdi. `git diff --name-only bcddc84..HEAD -- apps/mobile` ile aşağıdaki 24 dosyalı kapsam birebir eşleşti. Yeniden hesaplanan SHA-256 `07bd57cd9d02109c1918925d360afaa6f662e5164d29c18435ebf44e3089e2fa`. Bu turda Flutter testleri veya cihaz kontrolleri tekrarlanmadı.
+
+**Antigravity · 9ddefef** · Kullanıcının ilettiği son ortam kontrolünde üç senaryo da **engellendi**. Yeni bir uygulama hatası veya başarı sonucu bildirilmedi.
+
+- Canlı Figma `3:9` ve `3:319` için Chrome DevToolsActivePort, Brave otomasyon bağlantısı ve Figma MCP yoktu.
+- iOS `DD_SCENARIO=retry` gerçek hızlı çift dokunması için Simulator.app, idb ve cliclick yoktu.
+- VoiceOver (`en` ve `tr`) ve TalkBack dinlemesi için grafik arayüz ve ses çıkışı yoktu. N1-a hâlâ doğrulanmamış bir olasılık.
+
+**İlk değerlendirme** · Antigravity'nin erişimi olan bir ortamda üç kontrolü tamamlaması veya kullanıcının manuel doğrulama yapması önerildi. Kullanıcı sonrasında manuel yolu seçti. Manuel kanıtlar bağımsız QA raporu olarak kaydedilmez. Bu kayıt için stage, commit veya push yapılmadı.
+
+## DD-02 · Commit öncesi inceleme · 24 dosya · 20 Aralık 2026
 
 **Sürüm doğrulaması** · `main`, HEAD ve yerel `origin/main` aynı `bcddc84` commit'inde. Git indeksinde değişiklik yok. Codex, izlenmeyen dosyalar dahil iki kapsamı da yeniden hesapladı. İlk komut önceki 23 dosyayı, ikincisi `ios/Runner/Info.plist` dahil güncel teslimi doğrular. Çalışma dizini `apps/mobile/`.
 
@@ -39,7 +88,7 @@ Kullanıcının 24 dosyalı sürüm için ilettiği bağımsız QA özeti alınd
 | iOS yeniden deneme | Simulator.app ve idb eksik | `DD_SCENARIO=retry` ile gerçek hızlı çift dokunuşun tek yüklemeyle dolu ekrana döndüğünü doğrula. |
 | Sesli erişilebilirlik | Grafik arayüz ve ses çıkışı kullanılamadı | “Bugünkü program 3 ders” ifadesini iOS VoiceOver ile cihaz dili `en` ve `tr` iken ayrı ayrı, Android TalkBack ile de dinle. Okuma dilini ve tek seferde okunup okunmadığını kaydet. |
 
-Bu engeller uygulama hatası olarak sınıflandırılmadı. [Teknik plandaki](DD-02-TEKNIK-PLAN.md) bağımsız görsel karşılaştırma eksik olduğundan **DD-02 açık kalır**. Diğer iki kontrolün sonucu da beklemede. Codex'in önerisi kapanış commit'ini ertelemek. Kullanıcı açıkça onaylarsa mevcut çalışmayı ara commit olarak kaydetmek mümkün. Böyle bir commit eksik kontrolleri kapatmaz, DD-03 veya push yetkisi vermez.
+Bu engeller uygulama hatası olarak sınıflandırılmadı. [Teknik plandaki](DD-02-TEKNIK-PLAN.md) bağımsız görsel karşılaştırma eksik olduğu için bu aşamada DD-02 açık tutuldu. Diğer iki kontrol de beklemedeydi. Codex kapanışı ertelemeyi ve kullanıcı onayıyla ara commit almayı önerdi. Ara commit onayı eksik kontrolleri kapatmıyor, DD-03 veya push yetkisi vermiyordu.
 
 **Codex · Bu değerlendirme** · `git status -sb -uall`, `git rev-parse HEAD origin/main`, indeks ve platform farkları, iki dosya özeti ve her iki plist kontrol edildi. HEAD'e göre iOS, macOS ve Android altında tek fark `ios/Runner/Info.plist` içindeki dil listesi. Mevcut derleme çıktısındaki dil listesi ve kimlik QA ile eşleşti. Bu tur yalnız `docs/STATUS.md` güncellendi. Uygulama değişmedi, derleme ve Flutter testleri yeniden çalıştırılmadı.
 
