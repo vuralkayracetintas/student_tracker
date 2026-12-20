@@ -204,12 +204,4 @@ Engel veya tekrarlama adımları =
 Varsa ayrıca çalıştırılan otomatik test =
 ```
 
-**Sonraki adım · Codex için istem**
-
-```text
-DD-02 main / 9ddefef için eklediğim manuel formu ve kanıtları teknik planla
-karşılaştır. Manuel kullanıcı sonuçlarını, varsa otomatik testi ve önceki
-bağımsız raporları ayrı kaydet. Eksikleri ve kapanış önerini bildir.
-Açık zorunlu kontrol veya eksik kapanış onayı varsa DONE verme.
-Kod değiştirme, stage, commit veya push yapma. DD-03'e geçme.
-```
+**Sonuçları paylaşma** · Gözlemini veya formu ve varsa kanıtlarını doğrudan ilet. Codex bunları ilgili sürümün kabul ölçütleriyle karşılaştırır. Manuel sonuçları, otomatik testleri ve bağımsız raporları ayrı kaydeder. Eksikleri ve kapanış önerisini özetler. Sonuç paylaşımı görev kapanışı veya Git işlemi için onay vermez.

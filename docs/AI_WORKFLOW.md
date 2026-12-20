@@ -1,12 +1,28 @@
 # Ders Defteri · AI geliştirme iş akışı
 
-[Karar 15](DECISIONS.md) tüm yeni görevlerde geçerlidir. [STATUS](STATUS.md) aktif işi ve kanıtları, [ROADMAP](ROADMAP.md) kabul ölçütlerini, [PROMPTS](PROMPTS.md) araçlara verilecek istemleri içerir. Ürün ve teknoloji kararları [PRODUCT](PRODUCT.md) ve [ARCHITECTURE](ARCHITECTURE.md) üzerinden izlenir. Önceki sohbetlere gerek yoktur.
+[Karar 15 ve 17](DECISIONS.md) görev paylaşımını ve oturum yönetimini belirler. [STATUS](STATUS.md) aktif işi ve kanıtları, [ROADMAP](ROADMAP.md) kabul ölçütlerini, [PROMPTS](PROMPTS.md) harici araçlara devir örneklerini içerir. Ürün ve teknoloji kararları [PRODUCT](PRODUCT.md) ve [ARCHITECTURE](ARCHITECTURE.md) üzerinden izlenir.
+
+## Otonom geliştirme ve oturum yönetimi
+
+Codex kullanıcının hedefini ilgili görev kaydıyla birleştirir. Onaylanan işin teknik adımlarını tek akışta yürütür. Kullanıcıdan talimatını yeniden yazmasını veya Codex'in ürettiği bir metni geri göndermesini istemez.
+
+| Durum | Codex nasıl ilerler? |
+|---|---|
+| Görev onaylandı | Planı ve mimariyi değerlendirir. Geliştirme kapsamdaysa uygular, test eder, doğrulanan hataları düzeltir, etkilenen testleri tekrarlar ve belgeler. Yalnız planlama onayı kod yazma yetkisi vermez. |
+| Ürün seçimi, önemli mimari değişiklik veya yeni görev gerekiyor | Gerekçeyi ve öneriyi kısa sunar. Karara bağlı kısmı bekletir. Yetki kapsamındaki bağımsız işleri sürdürür. |
+| Kullanıcı “evet” veya “devam” dedi | Açıkça önerilen tek adımı yürütür. Örneğin yalnız teknik planlama önerildiyse sadece planlar. Birden fazla seçenek varsa eksik kararı sorar. |
+| Git işlemi gerekiyor | Genel devam yanıtıyla stage, commit veya push yapmaz. Onaylanan commit planının dosyalarını stage edebilir. Push için ayrıca açık talimat gerekir. Kullanıcı iki işlemi tek mesajda yetkilendirebilir. |
+| Harici rapor geldi | Raporun kendisi yeterlidir. Hangi sürümün incelendiğini doğrular ve ilgili adımdan devam eder. |
+
+**Aynı oturumda** değişmeyen bağlamı kullan. Kapsam, dosya veya sürüm değiştiğinde ilgili kısımları yeniden kontrol et. Ayrıntıları görev kaydında tut. Kullanıcıya sonucu, varsa açık riski ve tek sonraki adımı bildir. Aynı onayı tekrar isteme.
+
+**Oturum devrinde** görev sınırında yeni oturuma geçilebilir. STATUS'un başında görev, aşama, onaylı kapsam, sürüm, doğrulanan sonuçlar, açık kararlar ve sıradaki adım bulunsun. Yeni oturumda bu özeti Git durumuyla karşılaştır. İlgili karar ve kabul ölçütlerini oku. Bitmiş işleri tekrarlama. Onaylı aktif iş yoksa sıradaki öneriyi otomatik başlatma.
 
 ## Roller ve yazma sınırı
 
 | Araç | Sorumluluk | Teslim |
 |---|---|---|
-| **Codex — Lead Software Architect & Primary Developer** | Teknik planlama ve görev yönetimi, yazılım ve veritabanı mimarisi, API tasarımı, Flutter, NestJS ve Next.js geliştirme, Figma tasarımını uygulama, refactoring, hata düzeltme ve dokümantasyon | Uygulama değişikliği, birim ve widget testleri dahil ilgili otomatik testler, sonuçlar, iki bağımsız kontrol istemi ve iş devri |
+| **Codex — Lead Software Architect & Primary Developer** | Teknik planlama ve görev yönetimi, yazılım ve veritabanı mimarisi, API tasarımı, Flutter, NestJS ve Next.js geliştirme, Figma tasarımını uygulama, refactoring, hata düzeltme ve dokümantasyon | Uygulama değişikliği, birim ve widget testleri dahil ilgili otomatik testler, sonuçlar, gereken bağımsız kontrol istemleri ve iş devri |
 | **Claude Code — Independent Senior Code Reviewer** | Bağımsız kod incelemesi, mimari tutarlılık, güvenlik, performans, iş kuralları, sınır durumları, teknik borç ve test kapsamı | Kanıtlı bulgular, etkileri, kapsam dışı kalan noktalar ve düzeltme önerileri |
 | **Antigravity — QA & Automation Engineer** | Entegrasyon, uçtan uca ve regresyon testleri, kullanıcı senaryoları, çalışma zamanı hataları, UI/UX, farklı ekran boyutları ve Figma ile görsel karşılaştırma | Ortam ve senaryo bazında gerçek sonuçlar, tekrar adımları, görsel farklar ve engeller |
 
@@ -22,13 +38,13 @@ Codex planlarken değişikliğin etkisine göre kontrol kapsamını ve gerekçes
 | Standart | DD-01 uygulama iskeletleri veya DD-02 ekranı | Codex testlerinden sonra Claude Code incelemesi ve ardından Antigravity doğrulaması değişen davranışlara odaklanır. |
 | Kritik | Kimlik, yetki, öğretmenler arası veri izolasyonu, çocuk verisi, migration, finans, eş zamanlı paket düşümü veya yayın imzası | Bağımsız kod incelemesi ve ilgili bağımsız QA zorunludur. Araç erişimi veya kanıt eksikse ilgili aşama açık kalır. Düzeltmenin etkilediği kritik davranış yeniden bağımsız doğrulanır. |
 
-Basit bir **geliştirme** görevinde de iki istem hazırlanır. Gereksiz aşamanın istemi isteğe bağlı olarak işaretlenir. Yalnızca belge düzenlenen işlerde geliştirme istemi üretmek gerekmez.
+Basit görevde bağımsız kontrol gerekmiyorsa harici istem hazırlama. Standart ve kritik görevlerde yukarıdaki inceleme sırasını koru.
 
 ## Dokuz adımlı yaşam döngüsü
 
 1. **Codex planlar.** Kullanıcının başlattığı görevi, kabul ölçütlerini, kapsam dışını, etkilenen dizinleri, riskleri ve testleri belirler. Dalı, başlangıç commit'ini, mevcut farkları ve izlenmeyen dosyaları kontrol eder. Başkasının değişikliklerini ayırır.
 2. **Codex uygular.** Yalnız onaylı kapsamı geliştirir. Mevcut mimari kararları ve uygulama kimliklerini korur. Tasarım işinde ekran kodunu ve iki tema referansını kullanır.
-3. **Codex test eder.** İlgili otomatik testleri yazar veya günceller, analiz ve testleri çalıştırır. Sonuçları ve engelleri ayırır. İncelenecek değişiklikleri tarif eder, Claude Code ve Antigravity için iki ayrı istem hazırlar.
+3. **Codex test eder.** İlgili otomatik testleri yazar veya günceller, analiz ve testleri çalıştırır. Sonuçları ve engelleri ayırır. Bağımsız kontrol gerektiğinde ilgili araç için istem hazırlar.
 4. **Claude Code bağımsız inceler.** Aynı değişikliği kabul ölçütleri ve mimariyle karşılaştırır, bulgularını raporlar. Kodu düzeltmez.
 5. **Antigravity bağımsız doğrular.** İncelenen sürümde ilgili otomasyonu ve kullanıcı senaryolarını çalıştırır. Görsel kapsam varsa iki temayı ve farklı boyutları kontrol eder. Uygulamayı değiştirmez.
 6. **Codex bulguları değerlendirir ve düzeltir.** Her bulguyu kanıtıyla ele alır. Doğrulanan hatayı düzeltir ve uygun olduğunda önce hatayı gösteren bir regresyon testi ekler. Katılmadığı bulguyu gerekçelendirir. Açık ürün kararını kullanıcıya iletir.
@@ -64,7 +80,7 @@ Yerel testlerde yalnız dışlanan derleme, önbellek ve geçici çıktılara iz
 
 ## İstemler, kanıt ve kapanış
 
-Her geliştirme tesliminde Codex [PROMPTS.md](PROMPTS.md) örneklerini gerçek göreve uyarlar ve iki ayrı, doğrudan kopyalanabilir metin sunar. Yer tutucu bırakmaz. Her ikisinde görev kodu, başlangıç referansı, değişen ve yeni dosyalar, kapsam dışı alanlar, kabul ölçütleri ve yazma sınırı yer alır. İlkine belirli riskleri ve inceleme sorularını, ikincisine gerçek komutları, platformları, test verisini ve beklenen sonuçları ekler. Önce Claude Code, ardından Antigravity kullanılır.
+Codex yalnız gerekli harici kontroller için [PROMPTS.md](PROMPTS.md) örneklerini güncel göreve uyarlar. Her araç için ayrı, doğrudan kopyalanabilir bir metin sunar. Görev kodu, sürüm, değişen ve yeni dosyalar, kapsam dışı alanlar, kabul ölçütleri ve yazma sınırını belirtir. Claude Code için riskleri ve inceleme sorularını, Antigravity için komutları, platformları, test verisini ve beklenen sonuçları ekler. İnceleme sonrası sürüm değiştiyse QA istemini günceller.
 
 **Bir istemin hazırlanması, aracın çalıştırıldığını göstermez.** Codex'in kendi testleri, başka bir aracın raporu yerine geçmez. Her aşamanın sonucunu ayrı tutun.
 
@@ -85,5 +101,5 @@ Codex · çalıştırılan komutlar, testler ve sonuçlar
 Claude Code · incelenen sürüm, durum, bulgular ve kanıt
 Antigravity · platform, senaryolar, durum ve kanıt
 Codex · bulgu kararları, düzeltmeler ve tekrar testleri
-Bekleyen kontroller · sıradaki adım, araç ve istem · commit onayı
+Bekleyen kontroller · sıradaki adım · varsa gereken karar veya harici araç · Git yetkisi
 ```

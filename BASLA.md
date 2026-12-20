@@ -16,8 +16,8 @@ flutter devices
 ```
 
 3. DD-01 için erişilebilir bir iOS simülatörü veya Android cihazında aynı dizinden `flutter run -d <cihaz> --no-pub` çalıştır. Cihazı `flutter devices` listesinden seç. Sayaç 0 ile açılır. Cihaz yoksa açılışı beklemede bırak. Mevcut platform dosyalarını ve kimliklerini koru.
-4. [Görev istemlerinden](docs/PROMPTS.md) yalnızca aktif görevi seç. Codex planlar, uygular ve testleri yazarak çalıştırır. Claude Code bağımsız inceler. Ardından Antigravity doğrular. Codex bulguları değerlendirir, düzeltir, tekrar test eder ve durumu kaydeder. DD-01 mevcut mobil uygulamayı doğrular ve backend iskeletini kurar. İlk ürün ekranı DD-02 kapsamındadır.
-5. Araçlar arasında aynı kökü, dalı ve güncel durum kaydını paylaş. Hesap anahtarı, `.env` veya gerçek öğrenci verisi ekleme. Açık talimat olmadan stage, commit veya push yapma. Her görev sonunda sıradaki adımı, aracı ve istemi ver. Her geliştirme tesliminde Claude Code ve Antigravity için iki ayrı istem sun. Gerçek sonuç gelene kadar ilgili kontrolleri beklemede tut.
+4. Hedefini kısa yaz. Codex onaylanan kapsamı [durum kaydından](docs/STATUS.md) ve ilgili belgelerden çıkarır. Tek bir adım önerildiyse “devam” yeterlidir. Yeni oturumda da önceki sohbeti veya Codex istemlerini yapıştırman gerekmez.
+5. Bağımsız kontrol gerektiğinde Codex ilgili araç için [istem](docs/PROMPTS.md) hazırlar. Claude Code ve Antigravity raporlarını doğrudan ilet. Codex bulguları değerlendirir, kapsam içindeki hataları düzeltir, tekrar test eder ve durumu kaydeder. Hesap anahtarı, `.env` veya gerçek öğrenci verisi ekleme. Açık talimat olmadan stage, commit veya push yapma.
 
 ### NestJS · yerel geliştirme
 
@@ -61,7 +61,7 @@ curl -i http://127.0.0.1:3000/health
 | [FIGMA.md](docs/design/FIGMA.md) | 82 ekranın iki temadaki bağlantıları |
 | [screens.json](docs/design/screens.json) | Aynı ekranların makinece okunabilir listesi |
 | [ROADMAP.md](docs/ROADMAP.md) | İlk teslimler ve kabul testleri |
-| [PROMPTS.md](docs/PROMPTS.md) | Doğrudan yapıştırılabilir görevler |
+| [PROMPTS.md](docs/PROMPTS.md) | Bağımsız inceleme ve QA için devir örnekleri |
 | [STATUS.md](docs/STATUS.md) | Bir sonraki oturuma devredilecek işler |
 | [DECISIONS.md](docs/DECISIONS.md) | Karar değişikliklerinin geçmişi |
 

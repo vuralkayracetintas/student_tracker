@@ -1,8 +1,14 @@
 # İş devri
 
 - **DD-02 · DONE · 21 Aralık 2026** · Kullanıcı mevcut doğrulama sonuçlarını kabul etti ve D01 “Öğretmenin günü” tesliminin kapatılmasını onayladı. D59 kapsam dışı kaldı. DD-03 başlamadı.
-- **Geçerli düzen** · [Karar 15](DECISIONS.md) ve [AI iş akışı](AI_WORKFLOW.md). Codex ana geliştirici, Claude Code bağımsız kod inceleyicisi, Antigravity bağımsız QA sorumlusudur. [Devir](../DD-DEVIR.md) ile [DD-00 teknik incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kayıtlardır.
-- **Sıradaki adım** · Dokümantasyon commit planı kullanıcı onayına sunuldu. Yeni görev için ayrıca talimat bekleniyor.
+- **Geçerli düzen** · [Karar 15 ve 17](DECISIONS.md) ile [AI iş akışı](AI_WORKFLOW.md) geçerli. Codex onaylı işi yürütür. Claude Code bağımsız inceleme, Antigravity bağımsız QA yapar. Önceki sohbeti veya bir Codex istemini yeniden göndermek gerekmez.
+- **Sıradaki adım** · Kullanıcı onayıyla DD-03 teknik planlamasına geçilebilir. Kodlama veya Git işlemi için onay verilmedi.
+
+## Karar 17 · Otonom geliştirme ve oturum yönetimi · 21 Aralık 2026
+
+DD-02 kapanış belgeleri `8942f65` ve `c60a9be` ile yayımlandı. Bu düzenlemenin başlangıcı `main` / `c60a9be`. Kullanıcı çalışma düzenini onayladı. Aynı oturumda kısa yanıtlar yeterli. Yeni oturumda bu özeti ve Git durumunu doğrula. Yalnız gereken harici inceleme veya QA için istem hazırla.
+
+**Kapsam ve kontrol** · `AGENTS.md`, `CLAUDE.md`, `BASLA.md` ve `docs/` altında `AI_WORKFLOW.md`, `DECISIONS.md`, `PROMPTS.md`, `DD-02-MANUEL-QA.md`, `STATUS.md`. Basit belge değişikliği kapsamında talimat tutarlılığı, yerel bağlantılar ve Git farkı kontrol edildi. Uygulama davranışı değişmediği için uygulama testleri, bağımsız kod incelemesi ve cihaz QA tekrarlanmadı.
 
 ## DD-02 · Kapanış kaydı · 21 Aralık 2026
 

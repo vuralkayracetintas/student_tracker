@@ -1,8 +1,8 @@
-# Kopyalanabilir görev istemleri
+# Harici araçlara devir ve görev örnekleri
 
-[AI iş akışını](AI_WORKFLOW.md) ve [aktif görevi](STATUS.md) esas al. Her blok ayrı bir araç ve aşama içindir. Yalnız kullanıcının başlattığı görevi yürüt. Aşağıdaki istemler çalıştırma kanıtı değildir.
+[Karar 17](DECISIONS.md) uyarınca Codex [aktif görevi](STATUS.md) ve [iş akışını](AI_WORKFLOW.md) esas alır. Aynı oturumda veya yeni bir oturumda Codex'e metin kopyalamak gerekmez. 1–4 ve 6–8 numaralı bölümler tamamlanan görevlerin örnekleridir. Eski sürüm bilgilerini veya görevleri otomatik kullanma. 5 ve 9 Codex'in kendi çalışma adımlarıdır.
 
-Codex her geliştirme tesliminde inceleme ve QA istemlerini gerçek dal, başlangıç commit'i, değişen ve yeni dosyalar, kabul ölçütleri, riskler, çalıştırılan komutlar ve kalan eksiklerle somutlaştırır. İki metni de doğrudan kopyalanabilir biçimde sunar. Önce Claude Code, ardından Antigravity kullanılır. Basit görevlerde gereksiz adımlar isteğe bağlı işaretlenir. Kritik görevlerde ikisinin de gerçek sonuçları gerekir.
+Yalnız bağımsız kontrol gerektiğinde ilgili araca özel, doğrudan kopyalanabilir istem hazırla. Gerçek dalı, başlangıç commit'ini, güncel farkı, yeni dosyaları, kabul ölçütlerini, riskleri, komutları ve yazma sınırını belirt. İki araç da gerekiyorsa önce Claude Code, ardından Antigravity için ayrı istemler ver. Kritik görevlerde her iki gerçek sonuç da zorunludur. İstem hazırlamak çalıştırma kanıtı sağlamaz.
 
 ## 1 · Codex · DD-00 (envanteri tekrarlamak için)
 
@@ -64,7 +64,7 @@ Sürümü, platformu, komutları, beklenen ve gözlenen sonuçları, varsa engel
 ```text
 AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md ve docs/ROADMAP.md üzerinden aktif görevi ve incelenen sürümü doğrula. Claude Code ve Antigravity'nin yalnızca gerçekten alınmış raporlarını ayrı değerlendir. Eksik zorunlu sonuçları beklemede bırak. Her bulguyu kod ve kabul ölçütleriyle karşılaştır. Doğrulanan hataları kapsam içinde düzelt, reddettiğin bulguları gerekçelendir. Uygun regresyon testini ekle, başarısız senaryoyu ve etkilenen testleri tekrar çalıştır.
 
-Değişen risklere göre yeniden inceleme ve QA kapsamını belirle. Yeni geliştirme teslimi varsa her iki araca özel güncel istemleri ver. Kritik düzeltmeleri bağımsız doğrulama olmadan kapatma. docs/STATUS.md içine gerçek sonuçları, kalan riskleri, engelleri ve sonraki adımı kaydet. Zorunlu kontroller eksikken DONE verme. Kullanıcı onayı olmadan stage veya commit yapma. Push yapma. Sonraki göreve kendiliğinden geçme.
+Değişen risklere göre yeniden inceleme ve QA kapsamını belirle. Yalnız tekrar kontrolü gereken araç için güncel istem ver. Kritik düzeltmeleri bağımsız doğrulama olmadan kapatma. docs/STATUS.md içine gerçek sonuçları, kalan riskleri, engelleri ve sonraki adımı kaydet. Zorunlu kontroller eksikken DONE verme. Kullanıcı onayı olmadan stage veya commit yapma. Push yapma. Sonraki göreve kendiliğinden geçme.
 ```
 
 ## 6 · Codex · DD-02 geliştirme
@@ -97,6 +97,4 @@ D01 dolu ekranı docs/design/FIGMA.md içindeki canlı 3:9 ve 3:319 ile karşıl
 
 ## 9 · Yeni oturumda devam
 
-```text
-AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md ve docs/ROADMAP.md içindeki ilgili görevle başla. Git durumunu ve izlenmeyen dosyaları kontrol et. Aktif görev, rolün, yazma sınırın, önceki doğrulamalar ve eksikleri özetle. Geçmiş devir belgelerindeki eski görev dağılımını kullanma. Durum kaydı ile çalışma ağacı çelişirse önce gerçek durumu bildir. Yalnızca istenen adımı yürüt. İnceleme ve QA sırasında yalnız raporla. Codex görev kaydını günceller. Sonraki adımı, aracı ve istemi belirt.
-```
+Önce STATUS başındaki görev, sürüm, yetki sınırı ve sıradaki adımı kontrol et. Git durumuyla eşleştir. Aynı kapsamda doğrulanmış işleri yineleme. Gerçek bir belirsizlik varsa yalnız eksik bilgiyi sor. Onaylı iş yoksa bir sonraki adımı kısaca öner.
