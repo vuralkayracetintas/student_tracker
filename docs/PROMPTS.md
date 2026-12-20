@@ -27,6 +27,12 @@ PostgreSQL, Prisma, auth, ödeme, bulut, ürün arayüzü veya Next.js ekleme. �
 ```text
 DD-01 için yalnızca düzeltmeleri ve etkilerini salt okunur incele. AGENTS.md, CLAUDE.md ve docs/{AI_WORKFLOW,STATUS,DECISIONS,ROADMAP,ARCHITECTURE}.md dosyalarını oku. Dosya yazma, kurulum, test, derleme, otomatik düzeltme veya Git yazımı yapma.
 
+main dalı, başlangıç d687527. git status --short --branch, git diff, git diff --cached ve git ls-files --others --exclude-standard ile kontrol et. apps/backend içindeki 12 dosya henüz izlenmiyor. docs/STATUS.md güncel teslim komutuyla SHA-256 9539b52d7b3078383929226762782e60e1a27585ba7933e62808f87985d69e95 değerini doğrula. Uyuşmazlığı belirt, başka sürümün sonuçlarını taşıma.
+
+İlk incelemeden sonra package.json, tsconfig.json, src/main.ts, src/create-app.ts, src/health/health.controller.ts ve test/health.e2e-spec.ts değişti. tsconfig.build.json, src/port.ts ve test/port.spec.ts eklendi. BASLA.md, docs/ROADMAP.md, docs/STATUS.md ve docs/PROMPTS.md güncellendi. DD-02, veritabanı, auth, ödeme, bulut ve admin kapsam dışı.
+
+M1 ve L1–L6 kararlarını mevcut kodla karşılaştır. Tip kontrolü üç test dosyasını kapsıyor mu? Derleme yalnız src içeriğini dist/main.js girişiyle üretiyor mu? Node 22/24 test keşfi, PORT doğrulaması, yalnız 127.0.0.1 üzerinde dinleme, açılış hataları ve Express başlık ayarlarını incele. Ortak createApp ile GET /api/v1/health HTTP 200 ve tam {"status":"ok"} dönmeli. Cache-Control no-store olmalı ve X-Powered-By bulunmamalı. GET /health, POST /api/v1/health ve GET /api/v2/health için 404 kapsamını kontrol et.
+
 Sürümü, kapanan ve açık kalan bulguları, yeni riskleri ve test boşluklarını Türkçe raporla. Her bulguda önem, dosya ve satır, tetikleyici koşul, kanıt, beklenen ve gerçek davranış, etki ve önerilen testi ver. Varsayımları ayır. Düzeltmeyi Codex'e bırak.
 ```
 
@@ -34,6 +40,21 @@ Sürümü, kapanan ve açık kalan bulguları, yeni riskleri ve test boşluklar�
 
 ```text
 Claude Code incelemesinden sonra aynı DD-01 düzeltmelerini bağımsız doğrula. AGENTS.md ve docs/{AI_WORKFLOW,STATUS,DECISIONS,ROADMAP,ARCHITECTURE}.md dosyalarını oku. Kaynak, ayar, belge, test, bağımlılık ve kilit dosyalarını değiştirme. Kurulum, otomatik düzeltme veya Git yazımı yapma. Yalnız dışlanan derleme, önbellek ve geçici test çıktıları üret.
+
+main dalı, başlangıç d687527. git status --short --branch, git diff, git diff --cached ve git ls-files --others --exclude-standard ile kontrol et. apps/backend içindeki 12 dosya henüz izlenmiyor. docs/STATUS.md güncel teslim komutuyla SHA-256 9539b52d7b3078383929226762782e60e1a27585ba7933e62808f87985d69e95 değerini doğrula. Uyuşmazlığı belirt, başka sürümün sonuçlarını taşıma.
+
+İlk incelemeden sonra package.json, tsconfig.json, src/main.ts, src/create-app.ts, src/health/health.controller.ts ve test/health.e2e-spec.ts değişti. tsconfig.build.json, src/port.ts ve test/port.spec.ts eklendi. BASLA.md, docs/ROADMAP.md, docs/STATUS.md ve docs/PROMPTS.md güncellendi. DD-02, veritabanı, auth, ödeme, bulut ve admin kapsam dışı.
+
+apps/backend içinde node -v, npm run typecheck, npm run build, npm test ve npm run test:e2e çalıştır. Mevcut Node sürümünü kullan. Birim 3/3 ve e2e 4/4 bekle. node_modules/.bin/tsc --listFilesOnly ile üç test dosyasını kontrol et. PORT='' node dist/main.js ve PORT=abc node dist/main.js için dinlemeden açıklayıcı hata ve çıkış kodu 1 bekle. Beklenmeyen açılışta yalnız kendi sürecini durdur.
+
+PORT=3000 npm start çalıştır. Port doluysa boş bir port seç ve adresleri güncelle. Başka terminalde şu istekleri çalıştır.
+curl -i http://127.0.0.1:3000/api/v1/health
+curl -i http://127.0.0.1:3000/health
+curl -i -X POST http://127.0.0.1:3000/api/v1/health
+curl -i http://127.0.0.1:3000/api/v2/health
+İlk yanıtta 200, application/json, yalnız {"status":"ok"}, Cache-Control no-store ve X-Powered-By başlığının bulunmamasını doğrula. Diğer üçü 404 olmalı. Hesap veya özel veri gerekmez. Yalnız başlattığın süreçleri kapat.
+
+Mobil değişmedi. Dokunma erişimi varsa apps/mobile içinde flutter devices ve flutter run --no-pub ile iPhone 17 (iOS 27.0) simülatöründe veya erişilebilir iOS/Android hedefinde + düğmesine gerçekten dokunarak 0 → 1 geçişini doğrula. Erişim yoksa ortam engelini ayrı tut. Widget testini gerçek dokunma olarak sayma.
 
 Sürümü, platformu, komutları, beklenen ve gözlenen sonuçları, varsa engeli ve tekrar adımlarını Türkçe raporla. Çalışma ağacını tekrar kontrol et, düzeltmeyi Codex'e bırak.
 ```

@@ -24,6 +24,10 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
+## DD-01 · Uygulama kaydı
+
+`apps/backend/` içinde önceki bir paket yöneticisi veya kilit dosyası yoktu. Bu nedenle önerilen npm ve `package-lock.json` kullanıldı. Seçim yalnızca backend için geçerlidir. [Kurulum ve test adımları](../BASLA.md).
+
 ## Öneriler
 
 - Bağımsız öğretmene bir çalışma alanı, aynı öğrenciye öğretmen başına ayrı profil ve ileride kurum desteği. [Mimari taslak](ARCHITECTURE.md) içindeki ilişkiler, indeksler ve kısıtlar nihai şema değildir.

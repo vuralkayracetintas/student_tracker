@@ -5,7 +5,7 @@
 | Dizin | İçerik |
 |---|---|
 | [apps/mobile](apps/mobile/) | Flutter başlangıç uygulaması ve widget testi |
-| [apps/backend](apps/backend/) | NestJS ve PostgreSQL için ayrıldı |
+| [apps/backend](apps/backend/) | NestJS ve TypeScript ile yerel API · `GET /api/v1/health` |
 | [apps/admin](apps/admin/) | Next.js için ayrıldı |
 | [docs](docs/) | Ürün, mimari, tasarım ve görev kayıtları |
 

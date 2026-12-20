@@ -6,7 +6,7 @@ Tek Git kökü `student_tracker/`. Mobilde Flutter, BLoC/Cubit ve feature-first 
 
 ```text
 apps/mobile/    Mevcut Flutter projesi ve altı platform hedefi
-apps/backend/   NestJS + TypeScript için ayrıldı
+apps/backend/   NestJS + TypeScript iskeleti ve sağlık testleri
 apps/admin/     Next.js için ayrıldı
 docs/           Ürün, kararlar, görevler ve tasarım
 ```
@@ -26,6 +26,10 @@ Giriş noktası `apps/mobile/lib/main.dart`, başlangıç testi `apps/mobile/tes
 ## Sunucu
 
 NestJS modüler monolit. Controller giriş doğrulaması ve HTTP cevabını, servis iş kurallarını, veri katmanı sorguları yönetir. ORM olarak Prisma kullan. PostgreSQL şema değişikliklerini sürümlü migration ile yap. REST yolları `/api/v1` altında. OpenAPI sözleşmesinde hata kodlarını, sayfalamayı ve yetkileri belirt. Auth sağlayıcısı ve dağıtım altyapısı henüz seçilmedi.
+
+### DD-01 · Kesin sağlık sözleşmesi
+
+[Uygulama girişi](../apps/backend/src/main.ts) ve [e2e testi](../apps/backend/test/health.e2e-spec.ts) aynı [createApp](../apps/backend/src/create-app.ts) fonksiyonunu kullanır. `api/v1` öneki burada tanımlanır. Gerçek yerel sunucuda ve e2e testinde `GET /api/v1/health` HTTP 200 ve tam olarak `{"status":"ok"}` JSON gövdesini döndürür. `GET /health` HTTP 404 döndürür. Bu aşamada PostgreSQL, Prisma, kimlik doğrulama, ödeme, ürün arayüzü, bulut veya admin kurulmaz.
 
 ### DD-03 · Erişim kuralları
 
