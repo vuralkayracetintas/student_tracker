@@ -13,18 +13,24 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 05 | Kesin | Ders ücreti uygulama içinden tahsil edilmeyecek. Ürün aboneliği ayrı. |
 | 06 | Tasarım | Tek giriş, bağlı roller, iki tema. Ders Defteri geçici ad. |
 | 07 | Tarihsel | İlk öneri tek repo, Next.js, Prisma, OpenAPI ve özellik bazlı modüler yapıydı. 09–11 ile kesinleşti. |
-| 08 | Açık | Finans verisinin yerel/sunucu sınırı, devamsızlık, kimlik sağlayıcısı, yayın kimlikleri, abonelik fiyatı. |
+| 08 | Kısmen açık | Kimlik hizmeti DD-03 için karar 19 ile netleşti. Finans verisinin yerel/sunucu sınırı, devamsızlık, yayın kimlikleri ve abonelik fiyatı açık. |
 | 09 | Kesin · 2026-12-20 | 07 güncellendi. Kullanıcı kararıyla mevcut Flutter projesini koruyarak mobil, API ve yönetimi tek depoda ayırıyoruz. `apps/mobile` Flutter, `apps/backend` NestJS, `apps/admin` Next.js. DD-00 yerleşimi, DD-01 ve DD-10 kapsamlarını etkiler. |
 | 10 | Kesin · 2026-12-20 | 01 ve 07 kapsamındaki mobil seçimler kesinleşti. Mobilde Flutter + BLoC/Cubit, feature-first Clean Architecture. DD-02 ile sunum, domain ve veri sorumluluklarını özellik içinde ayır. |
 | 11 | Kesin · 2026-12-20 | 02 ve 07 kapsamındaki sunucu seçimleri kesinleşti. Özel TypeScript NestJS modüler monoliti, PostgreSQL, Prisma, REST ve OpenAPI. DD-01 yalnız iskelet ve sağlık kontrolü, kimlik ve veri modeli DD-03 kapsamındadır. Firebase veya Supabase veri katmanı eklenmez. |
-| 12 | Kesin · 2026-12-20 | 03–06 için erişim sınırı. Rol seçimi yetki vermez. Öğrenci kaydı hesaptan bağımsızdır. Özel notlar ve dosyalar aynı erişim sınırını izler. Yönetim paneline öğretmenlerin özel finans kayıtları varsayılan olarak kapalıdır. DD-03–DD-10. |
+| 12 | Kesin · 2026-12-20 | 03–06 için erişim sınırı. Rol seçimi yetki vermez. Öğrenci kaydı hesaptan bağımsızdır. Özel notlar ve dosyalar aynı erişim sınırını izler. Yönetim paneline öğretmenlerin özel finans kayıtları varsayılan olarak kapalıdır. DD-03–DD-10. Karar 21 yönetici erişimini daha ayrıntılı sınırlar. |
 | 13 | Kesin · 2026-12-20 | D08 çakışması giderildi. DD-03 yalnız yönlendirme, davet oluşturma ve kullanma DD-05. Diğer yeni ekran atamaları ve alt görevler yol haritasında öneri olarak izlenir. |
 | 14 | Tarihsel · 2026-12-20 | Önceki görev dağılımı karar 15 ile yürürlükten kalktı. Tek yazar ve depo üzerinden iş devri korundu. |
 | 15 | Kesin · 2026-12-20 | Kullanıcı, ana geliştirme ile bağımsız incelemeyi ayırmak için DD-01 ve sonraki tüm görevlerde [AI iş akışını](AI_WORKFLOW.md) seçti. Codex mimari, geliştirme, otomatik testler, düzeltme, belgeler ve görev yönetiminden sorumludur. Claude Code bağımsız kod incelemesi yapar, ardından Antigravity bağımsız QA yürütür. Basit işlerde gereksiz adımlar atlanabilir. Kritik işlerde bağımsız inceleme ve doğrulama zorunludur. Commit kullanıcı onayı gerektirir. |
 | 16 | Kesin · 2026-12-21 | Kullanıcı, ekranları ve akışları birlikte değerlendirmek için VoiceOver ve TalkBack ile sesli doğrulamayı tüm geliştirmeler bittikten sonraki [yayın öncesi son QA aşamasına](ROADMAP.md) erteledi. Dinleme DD-02 kapanış koşullarından çıkarıldı. Geliştirme sırasında semantik etiketler ve otomatik testler korunur. Karar 15 kapsamındaki bağımsız inceleme düzeni devam eder. |
 | 17 | Kesin · 2026-12-21 | Otonom geliştirme ve oturum yönetimi. Kullanıcı, tekrarlanan istemleri ve gereksiz bağlam kullanımını azaltmak için Codex'in onaylı işi tek akışta yürütmesini seçti. Codex kendisine geri gönderilecek istem üretmez. Gerektiğinde Claude Code ve Antigravity için ayrı istemler verir. Yeni oturum [STATUS](STATUS.md) ve Git durumundan ilerler. Ürün kararları, önemli mimari değişiklikler, yeni görevler ve Git yazma işlemleri kullanıcı onayına bağlıdır. Karar 15'in rol ve bağımsız kontrol kuralları korunur. |
+| 18 | Kesin · 2026-12-21 | DD-03 için e-posta ve şifreyle giriş, doğrulama ve şifre yenileme, öğretmenin kendi özel alanını açması, tek rolde otomatik geçiş ve birden çok rolde seçim onaylandı. Aşağıda kapsamı ve gerekçesi yer alır. |
+| 19 | Kesin · 2026-12-21 | DD-03'te e-posta ve şifreyle kimlik doğrulamayı projenin NestJS backend'i yönetecek. Karar 08'in kimlik hizmeti maddesini kapatır ve karar 18'i tamamlar. |
+| 20 | Kesin · 2026-12-21 | DD-03'te öğretmen başına tek özel çalışma alanı olacak. Aynı rolle birden çok alana bağlı kullanıcı alanını seçebilir ve değiştirebilir. Karar 12 ve 18'i tamamlar. |
+| 21 | Kesin · 2026-12-21 | İlk sürümde üç ürün rolü, tek hesapta çoklu rol, ayrı öğrenci ve veli davetleri onaylandı. Farklı hesaplar otomatik birleşmez. Platform yöneticisinin özel verilere erişimi kapalıdır. Karar 03, 12, 13 ve 20'yi tamamlar. |
+| 22 | Kesin · 2026-12-21 | DD-03'te ilk erişim, role göre açılış, D01'den Hesabım'a geçiş ve Hesabım işlemleri onaylandı. Karar 13 ve 18–21 geçerli. |
+| 23 | Kesin · 2026-12-21 | DD-03'te cihaz başına kalıcı oturum, 30 gün kullanılmama sınırı, güvenli depolama ve sunucudan iptal onaylandı. Normal çıkış yalnız o cihazı, şifre yenileme tüm cihazları etkiler. Karar 19 ve 22'yi tamamlar. |
 
-10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
+10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15, Codex çalışma oturumlarını 17, uygulamadaki kullanıcı oturumlarını 23 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
 ## DD-01 · Uygulama kaydı
 
@@ -34,16 +40,82 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 
 Figma MCP kotası nedeniyle ilk plan [yerel konseptin](design/konsept.png) sol ekranı ve [tasarım rehberi](design/DESIGN.md) ile hazırlandı. Ardından kullanıcı tarayıcıdan güncel tasarımı inceleyerek planı doğrulamayı seçti. [Teknik plan](DD-02-TEKNIK-PLAN.md) D01 dolu görünümü için açık ve koyu Figma çerçevelerini esas alır. Örnek veriler ve simgeler yeni ürün kararı oluşturmaz. D59 veya uygulama geliştirmesi için ayrıca talimat gerekir.
 
+## DD-03 · Karar 18 · Giriş, özel alan ve rol seçimi · 21 Aralık 2026
+
+**Kesin** · Kullanıcı [teknik plandaki](DD-03-TEKNIK-PLAN.md) üç ürün kararını onayladı. Karar 08 kısmen netleşti. Karar 12'nin erişim sınırları geçerli.
+
+1. Ortak giriş e-posta ve şifreyle yapılır. Kayıtta e-posta doğrulama ve unutulan şifreyi yenileme kapsamda. Bu akış D06 tasarımıyla uyumlu. Kimlik hizmetinin işletimi karar 19 ile belirlendi.
+2. Her öğretmen kendi özel çalışma alanını oluşturabilir. Bir öğretmenin kayıtları diğerine açılmaz. Öğretmen başına alan sayısı karar 20 ile belirlendi.
+3. Başarılı girişten sonra tek bağlı rol otomatik seçilir. Birden çok rol varsa kullanıcı yalnız bağlı roller arasından seçer. Böylece gereksiz seçim adımı kalkar, rol seçimi yeni yetki vermez.
+
+## DD-03 · Karar 19 · Kimlik doğrulama · 21 Aralık 2026
+
+**Kesin** · Kullanıcı, D06 akışını mevcut API içinde yönetmek ve harici kimlik hizmetine bağımlılığı azaltmak için NestJS seçeneğini onayladı. Kayıt, e-posta doğrulama, giriş, şifre yenileme ve oturum yönetimi backend'in sorumluluğunda. Hesaplar PostgreSQL'de Prisma üzerinden yönetilecek. Kimlik doğrulamada bakımı sürdürülen kütüphaneler kullanılacak. Güvenlik güncellemeleri, kurtarma akışı ve oturum iptali proje ekibinin sorumluluğunda.
+
+**Karar anında açık kalanlar** · E-posta gönderim hizmeti, kütüphane seçimi, oturum biçimi, API ayrıntıları ve nihai şema bu kararla kesinleşmedi. Oturum davranışı karar 23 ile belirlendi. [Teknik plan](DD-03-TEKNIK-PLAN.md) DD-03'te uygulanan teknik seçimleri ve kalan sınırları kaydeder. Gerçek e-posta gönderim hizmeti henüz seçilmedi.
+
+## DD-03 · Karar 20 · Çalışma alanları · 21 Aralık 2026
+
+**Kesin** · Kullanıcı, öğretmenlerin özel kayıtlarını ayrı tutarken öğrenci ve velilerin aynı hesapla farklı öğretmenlere bağlanabilmesi için ilk sürümde şu modeli onayladı.
+
+1. Her öğretmen tek bir özel çalışma alanı açabilir. Alanın tek sahibi vardır. Öğretmenler birbirlerinin özel kayıtlarını göremez. Kurum ve ortak öğretmen yönetimi sonraya bırakıldı.
+2. Sahiplik sınırı diğer üyelikleri engellemez. Örneğin bir öğretmen başka bir öğretmenin alanında veli olarak yalnız kendi bağlantısının izin verdiği bilgilere erişebilir.
+3. Bir öğrenci birden fazla öğretmene bağlanabilir. Bir veli birden fazla çocuğunu takip edebilir. Her çocuk için bağlantı ayrı doğrulanır.
+4. Seçilen rol birden fazla alanda geçerliyse kullanıcı bu alanlar arasından seçim yapar ve aynı hesapla geçiş yapabilir. Tek rolün otomatik seçilmesi alanı kendiliğinden seçmez.
+
+**Kapsam** · DD-03 üyelik ve alan seçimini kapsar. Öğrenci kayıtları DD-04, davet ve hesap bağlantıları DD-05 kapsamındadır. Hesap bağlantısı kuralları karar 21 ile netleşti. Nihai şema henüz belirlenmedi.
+
+## DD-03 · Karar 21 · Hesaplar ve yetkilendirme · 21 Aralık 2026
+
+**Kesin** · Kullanıcı, bir kişinin aynı hesapla farklı roller üstlenebilmesi ve özel kayıtların yanlış kişilere açılmaması için şu sınırları onayladı.
+
+1. **DD-03** · İlk sürümün ürün rolleri öğretmen, öğrenci ve veliyle sınırlıdır. Tek hesap birden fazla role sahip olabilir. Kullanıcı yalnız etkin üyeliklerine bağlı rolleri seçebilir. Farklı hesaplar otomatik olarak birleştirilmez.
+2. **DD-05** · Öğrenci ve veli bağlantıları ayrı davetlerle kurulur. Öğrenci daveti veli yetkisi vermez, veli daveti de öğrenci yetkisi vermez. DD-03'te D08'e yönlendirme hiçbir bağlantı kurmaz.
+3. **Platform yönetimi** · Yönetici yetkisiyle öğretmenlerin özel notlarına, öğrenci bilgilerine veya öğretmenlerin kişisel finans kayıtlarına erişilemez. Bu kural API ve yönetim paneli için geçerlidir. Platform aboneliklerinin yönetimi ayrı kalır.
+
+Davetin teknik doğrulama yöntemi DD-05'te ele alınacak. Manuel hesap birleştirme akışı bu kararla onaylanmadı.
+
+## DD-03 · Karar 22 · İlk erişim ve ekran geçişleri · 21 Aralık 2026
+
+**Kesin** · Kullanıcı, yeni hesapların üyelik edinme yolunu görebilmesi ve her rolün kendi yetkilerine uygun bir ekranla başlaması için aşağıdaki akışı onayladı.
+
+1. Etkin rolü olmayan yeni kullanıcı öğretmen alanı açmayı veya davetle katılmayı seçebilir. DD-03'te davet seçeneği yalnız D08'e yönlendirir. Davetle bağlantı kurma DD-05'te gerçekleşir.
+2. Rol ve alan doğrulandıktan sonra öğretmen D01'e gider. Öğrenci ve veli, kendi ana sayfaları (D03 ve D04) hazır olana kadar D09 Hesabım ekranına gider.
+3. Öğretmen D01'in sağ üstüne eklenecek profil simgesinden D09'u açar. Bu simge DD-03 için onaylanan bir tasarım ekidir.
+4. Kullanıcı D09'dan bağlı roller ve çalışma alanları arasında geçiş yapabilir veya çıkış yapabilir. Yeni seçim doğrulandığında ilgili rolün ekranı açılır.
+
+Oturum süresi ve cihazda saklama kuralları karar 23 ile belirlendi.
+
+## DD-03 · Karar 23 · Kullanıcı oturumları · 21 Aralık 2026
+
+**Kesin** · Kullanıcı, uygulamayı her açtığında yeniden şifre girmeden birden fazla cihaz kullanabilmek ve gerektiğinde erişimi sonlandırabilmek için aşağıdaki modeli onayladı.
+
+1. Uygulama kapatılıp açıldığında geçerli oturum şifre sorulmadan devam eder. Oturum bilgileri cihazın güvenli depolama alanında tutulur.
+2. Aynı hesap birden fazla cihazda açık olabilir. Her oturumun kullanım süresi ayrı izlenir. Son kullanımdan itibaren 30 gün boyunca kullanılmayan oturum sona erer. Bir cihazdaki kullanım diğerinin süresini uzatmaz.
+3. Normal çıkış yalnız mevcut cihazdaki oturumu kapatır. Şifre başarıyla yenilendiğinde hesabın tüm cihazlardaki mevcut oturumları sona erer. Sunucu gerektiğinde oturumları iptal edebilir.
+
+**Teknik kapsam** · Oturum bilgisinin biçimi, taşınması, yenileme mekanizması, kullanılan paketler ve çevrimdışı çıkışın sunucuyla eşitlenmesi [teknik planda](DD-03-TEKNIK-PLAN.md) ele alınır. Bu karar belirli bir kütüphane veya protokol seçmez.
+
+**Uygulama notu** · DD-03'te rastgele Bearer anahtarı ve sunucuda özetle aranan oturum kaydı kullanıldı. Son kullanım süresi geçerli korumalı istekle güncellenir. Mobil istemci oturum bilgisini güvenli depolamada tutar. Çevrimdışı çıkış yerel kaydı siler, sunucuda iptal doğrulanamadığında kullanıcıyı bilgilendirir. Bu davranışın bağımsız doğrulaması bekleniyor.
+
+## DD-03 · Bağımsız inceleme sonrası teknik uygulama · 21 Aralık 2026
+
+Karar 19 ve 23 kapsamındaki düzeltmeler aşağıdadır. Bunlar yeni ürün kararları oluşturmaz.
+
+- **M1** · Aynı adres için birden çok bekleyen kayıt olabildiğinden doğrulama kodu ve o kayıtta seçilen şifre birlikte denetlenir. Mobil kullanıcı şifreyi yeniden girer. Şifre ekranlar arasında saklanmaz.
+- **M2** · Hesabın varlığına bağlı iş ve yerel posta teslimi 202 yanıtından ayrıldı. [OWASP kurtarma rehberindeki](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html) asenkron yaklaşım uygulandı. Olağan kapanışta bekleyen işlere üç saniye tanınır. Süre aşımında veya süreç çökerse teslim garantisi yoktur. Gerçek sağlayıcı öncesi kalıcı teslim, hata ve tekrar deneme davranışı ile zamanlama ölçümü açık.
+- **M3** · IP sınırına ek olarak her ilgili işlem için normalleştirilmiş adres veya kod üzerinden ayrı sınır uygulanır. Güvenilen proxy varsayılan olarak yoktur. [Express yönlendirme kılavuzu](https://expressjs.com/en/guide/behind-proxies.html) doğrultusunda yalnız bilinen vekil adresleri yapılandırılabilir. Gerçek dağıtım öncesinde proxy zinciri, yönlendirme başlıklarının temizlenmesi, kapasite ve birden çok süreçte ortak sınır doğrulanmalı.
+- **L6 açık** · Kullanılmayan kodların ve iptal edilmiş veya süresi dolmuş oturumların saklama süresi kararlaştırılmadı. Saklama ve silme politikası belirlenmeden zamanlanmış silme eklenmedi. Oturumun 30 günlük geçerlilik sınırı ayrı bir kuraldır.
+
 ## Öneriler
 
-- Bağımsız öğretmene bir çalışma alanı, aynı öğrenciye öğretmen başına ayrı profil ve ileride kurum desteği. [Mimari taslak](ARCHITECTURE.md) içindeki ilişkiler, indeksler ve kısıtlar nihai şema değildir.
+- Aynı öğrenci için her öğretmenin alanında ayrı profil tutulması bir öneridir. [Mimari taslak](ARCHITECTURE.md) içindeki ilişkiler, indeksler ve kısıtlar nihai şema değildir.
 - Docker Compose, otomatik OpenAPI istemci üretimi, ek mobil paketler, servis adayları ve [alt görev dağılımı](ROADMAP.md) ihtiyaç halinde değerlendirilecek.
 
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |
 |---|---|
-| DD-03 modeli öncesi | Kimlik sağlayıcısı, alan sahipliği ve paylaşımı, çoklu üyelik, ek roller, hesap eşleştirme ve yönetici istisnaları. |
 | Gerçek veri öncesi | Hesap silme, arşivleme ve geri yükleme, dosya ve çocuk verisi saklama, erişim ve veri minimizasyonu. Karar alınana kadar gerçek veri kullanma. |
 | DD-06 öncesi | İptal, telafi, devamsızlıkta hak düşümü, duraklatmada süre, ders düzeltme ve paket hareketi. Öğretmenin giderleri, ödemeler, veliye gösterilen durum, cihaz/sunucu paylaşımı ve eşitleme sınırı. DD-09 bu kararı uygular. |
 | İlgili entegrasyondan önce | Kalıcı ürün adı ve mağaza kimlikleri, yayın imzası, abonelik fiyatları, dağıtım ve bulut, bildirim, analitik, nesne depolama ve abonelik servisleri. Her biri ayrı karardır. |

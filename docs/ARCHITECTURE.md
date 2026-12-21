@@ -25,7 +25,7 @@ Giriş noktası `apps/mobile/lib/main.dart`, başlangıç testi `apps/mobile/tes
 
 ## Sunucu
 
-NestJS modüler monolit. Controller giriş doğrulaması ve HTTP cevabını, servis iş kurallarını, veri katmanı sorguları yönetir. ORM olarak Prisma kullan. PostgreSQL şema değişikliklerini sürümlü migration ile yap. REST yolları `/api/v1` altında. OpenAPI sözleşmesinde hata kodlarını, sayfalamayı ve yetkileri belirt. Auth sağlayıcısı ve dağıtım altyapısı henüz seçilmedi.
+NestJS modüler monolit. Controller giriş doğrulaması ve HTTP cevabını, servis iş kurallarını, veri katmanı sorguları yönetir. ORM olarak Prisma kullan. PostgreSQL şema değişikliklerini sürümlü migration ile yap. REST yolları `/api/v1` altında. OpenAPI sözleşmesinde hata kodlarını, sayfalamayı ve yetkileri belirt. Kimlik doğrulamayı NestJS üstlenir. Dağıtım altyapısı henüz seçilmedi.
 
 ### DD-01 · Kesin sağlık sözleşmesi
 
@@ -33,14 +33,38 @@ NestJS modüler monolit. Controller giriş doğrulaması ve HTTP cevabını, ser
 
 ### DD-03 · Erişim kuralları
 
+[Karar 18 ve 19](DECISIONS.md) uyarınca e-posta ve şifreyle giriş, kayıt, adres doğrulama, şifre yenileme ve oturum yönetimi NestJS içinde yürütülecek. Hesaplar PostgreSQL'de Prisma üzerinden yönetilecek. E-posta teslimi ayrı bir entegrasyondur. [DD-03 planı](DD-03-TEKNIK-PLAN.md) önerilen sözleşmeyi ve testleri içerir. Öğretmen kendi özel alanını açabilir. Alan ve rol ilişkilerini sunucu doğrular.
+
+[Karar 20](DECISIONS.md) uyarınca öğretmen yalnız kendi alanını yönetir. Başka alanlara öğrenci veya veli olarak bağlanabilir. Sahiplik sınırı bu üyelikleri kısıtlamaz. Kurum ve ortak öğretmen yönetimi ilk sürümün dışındadır.
+
+Girişten sonra tek etkin rol otomatik seçilir. Birden fazla rol varsa kullanıcı seçer. Seçilen rol birden fazla alanda geçerliyse kullanıcı alanı seçer ve alanlar arasında geçiş yapabilir. Sunucu her geçişte rol ile alanı aynı etkin üyelik üzerinde doğrular. Aynı alandaki birden fazla çocuk için veli bağlantılarını ayrı denetler.
+
+[Karar 22](DECISIONS.md) uyarınca mobil uygulama hedef ekranı doğrulanmış etkin role göre belirler. Üyeliği olmayan kullanıcıya alan oluşturma ve davet seçenekleri sunulur. D01 yalnız öğretmen rolünde açılır. Öğrenci ve veli için geçici hedef D09'dur. Öğrenci veya veli rolündeyken, aynı hesabın öğretmen üyeliği bulunsa bile geri gezinme veya doğrudan bağlantıyla D01'e erişilemez. D09'daki rol veya alan değişiminde yeni üyelik ve rol doğrulandıktan sonra hedef ekran yeniden belirlenir.
+
 Önce kimlik, üyelik ve alan erişimini doğrula. Hesabı öğretmenin tuttuğu öğrenci kaydından ayır. Rol veya istemciden gelen alan kimliği tek başına yetki sağlamaz. Her işlemde sunucuda üyelik, kayıt ilişkisi ve görünürlük denetlenir. Veli bağlantısı kaldırılınca erişim kesilir. Başka öğretmenin öğrencisine, başka velinin çocuğuna, özel nota veya ekine ve grup arkadaşının ücretine erişimin reddini ayrı ayrı test et. DD-04'te hesapsız öğrenci oluşturma, listeleme ve yeniden açmayı bu sınırlar üzerinden doğrula.
 
-### DD-03 öncesi veri modeli önerisi
+[Karar 21](DECISIONS.md) uyarınca ilk sürümde bir üyeliğe yalnız öğretmen, öğrenci ve veli rolleri atanabilir. Aynı hesap birden çok rol taşıyabilir. Hesapları otomatik birleştirme. DD-05'te öğrenci ve veli davetlerini ayrı doğrula. İstemcinin gönderdiği rol davetin hedef rolünü değiştiremez.
 
-Kimlik sağlayıcısı, alan paylaşımı ve yetkiler [açık kararlar](DECISIONS.md) arasındadır. Aşağıdaki ilişkiler, çokluklar ve kısıtlar bunlar netleştikten sonra Prisma şeması için değerlendirilecek. Öğretmen başına ayrı alan ve aynı öğrenciye her öğretmende ayrı profil bir seçenektir. Kurum desteği ileride değerlendirilebilir.
+Platform yönetimi bağımsız bir yetkidir ve D07'de seçilemez. Sunucu, yönetici yetkisiyle öğretmenin özel notlarına, öğrenci bilgilerine ve öğretmenin kişisel finans kayıtlarına erişimi reddeder. Yönetim paneli verileri, destek yanıtları ve denetim kayıtları üzerinden de bu bilgileri açma.
+
+### DD-03 · Kullanıcı oturumları
+
+[Karar 23](DECISIONS.md) uyarınca NestJS aynı hesap için birden fazla cihaz oturumunu destekler. Her oturumun son kullanımını ve iptal durumunu ayrı denetler. Son kullanımdan itibaren 30 gün dolduğunda oturum geçersizdir. Normal çıkış yalnız o cihazdaki oturumu kapatır. Şifre yenileme başarıyla tamamlandığında hesabın tüm mevcut oturumları iptal edilir.
+
+Flutter oturum bilgisini cihazın güvenli depolama alanında tutar. Uygulama yeniden açıldığında sunucunun doğruladığı geçerli oturumla şifre sormadan devam eder. Süresi dolmuş veya sunucudan iptal edilmiş bir oturumla korumalı ekranlar açılamaz. [Teknik plan](DD-03-TEKNIK-PLAN.md) önerilen veri modeli ve iptal testlerini ayrıntılandırır.
+
+### DD-03 · Uygulanan veri modeli
+
+[Prisma şeması](../apps/backend/prisma/schema.prisma) User, Challenge, Workspace, Membership, MembershipRole ve Session kayıtlarını içerir. E-posta doğrulaması tamamlanmadan User oluşmaz. Tekil sahip kısıtı Workspace üzerindedir. [NestJS modülü](../apps/backend/src/auth/auth.module.ts) korumalı istekleri oturum ve üyelik üzerinden denetler. [Mobil istemci](../apps/mobile/lib/features/auth/data/session_api.dart) oturum bilgisini güvenli depolamada saklar. Güncel teknik seçimler ve sınırlar [DD-03 planında](DD-03-TEKNIK-PLAN.md) yer alır.
+
+### Sonraki özellikler için veri modeli önerisi
+
+Öğretmen başına tek özel alan kesinleşti. Aşağıdaki ilişkiler ve kısıtlar Prisma şeması için öneridir. Aynı öğrenciye her öğretmende ayrı profil bir seçenektir.
 
 ```mermaid
 erDiagram
+  USER ||--o| WORKSPACE : owns
+  USER ||--o{ SESSION : has
   USER ||--o{ MEMBERSHIP : has
   WORKSPACE ||--o{ MEMBERSHIP : contains
   MEMBERSHIP ||--o{ MEMBERSHIP_ROLE : holds
@@ -58,13 +82,14 @@ erDiagram
   STUDENT ||--o{ HOMEWORK_RECIPIENT : receives
 ```
 
+- Önerilen modelde `workspaces.owner_user_id` zorunlu ve benzersizdir. Öğretmen rolü yalnız alan sahibinin etkin üyeliğinde geçerlidir. `memberships.user_id` tek başına benzersiz olamaz.
 - Aday benzersizlikler `membership(workspace_id, user_id)`, `membership_role(membership_id, role)` ve `lesson_participant(workspace_id, lesson_id, student_id)`.
 - Katılımcıyı aynı alandaki ders ve öğrenciye bağlayan bileşik yabancı anahtarlar değerlendirilebilir.
 - Aday indeksleri gerçek sorgularla sınayın. Takvim için `(workspace_id, starts_at)`, öğrenci geçmişi için `(workspace_id, student_id, lesson_id)`.
 
 | Sorumluluk | Önerilen yapılar |
 |---|---|
-| Kimlik ve alan | users, workspaces, memberships, membership_roles |
+| Kimlik ve alan | users, sessions, workspaces, memberships, membership_roles |
 | Öğrenci ve aile | students, student_accounts, guardian_links, invitations |
 | Gruplar | groups, group_members |
 | Takvim | lesson_series, lessons, lesson_participants, lesson_requests |
@@ -94,4 +119,4 @@ Sunucuya ait ders tamamlama sonuçlarında tekrar gönderime karşı işlem anah
 
 ### Servis adayları
 
-Firebase veya Supabase veri katmanı ekleme. Kimlik, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.
+Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.

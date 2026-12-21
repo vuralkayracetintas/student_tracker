@@ -22,7 +22,18 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 
 ## DD-02 · Öğretmenin günü
 
-[Teknik plan ve tasarım incelemesi](DD-02-TEKNIK-PLAN.md) D01'in bileşenlerini, veri sınırını, durumlarını ve test senaryolarını açıklar. İlk teslim D01 ile sınırlı. D59 Görünüm aşağıdaki öneriler arasında kalır. Kullanıcı D01 geliştirmesini başlattı. Bağımsız inceleme ve QA sonuçlarını [iş devri kaydından](STATUS.md) izle.
+[Teknik plan ve tasarım incelemesi](DD-02-TEKNIK-PLAN.md) D01'in bileşenlerini, veri sınırını, durumlarını ve test senaryolarını açıklar. İlk teslim D01 ile sınırlı olarak [kapatıldı](STATUS.md). D59 Görünüm aşağıdaki öneriler arasında kalır.
+
+## DD-03 · Giriş, üyelik ve rol seçimi
+
+21 Aralık 2026'da kullanıcı onayıyla [kapatıldı](STATUS.md). DD-04 başlatılmadı.
+
+[Teknik plan](DD-03-TEKNIK-PLAN.md) D05, D06, D07 ve D09'un hesap akışını, ilk migration'ı ve yetki kontrollerini ele alır. [Karar 18](DECISIONS.md) ile e-posta ve şifreyle giriş, adres doğrulama, şifre yenileme, özel öğretmen alanı ve rol seçimi netleşti. [Karar 19](DECISIONS.md) kimlik doğrulama sorumluluğunu NestJS'e verir. [Karar 20](DECISIONS.md) öğretmen başına tek özel alanı ve aynı rolle alanlar arası geçişi tanımlar. [Karar 21](DECISIONS.md) üç ürün rolünü, hesap bağlantılarını ve yönetici erişiminin sınırlarını belirler. [Karar 22](DECISIONS.md) ilk erişimi ve Hesabım geçişlerini tanımlar. [Karar 23](DECISIONS.md) cihaz başına oturumu, 30 günlük hareketsizlik sınırını ve sunucudan iptali belirler. Hesap ve oturumlar için [ilk Prisma şeması](../apps/backend/prisma/schema.prisma) uygulandı. D08'e yönlendirme kayıt oluşturmaz. Davet kullanımı DD-05 kapsamındadır. [Kritik görev kontrolleri](AI_WORKFLOW.md) uygulanır.
+
+**DD-03 incelemesinden sonraki kontroller**
+
+- DD-05'te davet veya üyelik yazan uçlar sahip olmayan üyeye öğretmen rolü verememeli. [Hesap servisindeki](../apps/backend/src/auth/account.service.ts) etkin üyelik ve sahiplik denetimleri okuma ve seçimde korunmalı. Yazma sınırı için olumsuz test eklenmeli.
+- Gerçek veri öncesinde oturum ve kod saklama süreleriyle düzenli temizliği belirle. Gerçek e-posta sağlayıcısından önce kalıcı teslimi ve tekrar denemeyi, çoklu sunucu öncesinde paylaşılan hız sınırını ve güvenilen proxy zincirini doğrula. [Açık sınırlar](DECISIONS.md) ve [son kanıtlar](STATUS.md) ayrı izlenir.
 
 ## Ekran sahipliği ve ölçülebilir kabul
 
@@ -35,9 +46,9 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 | Görev | Ekranlar | Asgari kabul |
 |---|---|---|
 | DD-02 | D01 Öğretmenin günü, D59 Görünüm | İki temada yükleniyor, dolu, boş ve hata görünümleri taşmaz. Yeniden deneme başarıya döner. D59 önerisinde tema seçimi D01’e yansır. |
-| DD-03 | D05 Hoş geldin, D06 Giriş yap, D07 Rol seçimi, D09 Hesabım | Sağlayıcı ve alan kararları kaydedilir. Migration çalışır. Çoklu rolde yalnız bağlı roller seçilir, yetkisiz geçiş reddedilir. Davet girişine yönlendirme kayıt oluşturmaz. |
+| DD-03 | D05 Hoş geldin, D06 Giriş yap, D07 Rol seçimi, D09 Hesabım, D01 profil simgesi | NestJS'te kayıt, giriş ve çıkış doğrulanır. Migration çalışır. E-posta doğrulanır, şifre yenilenir, öğretmen tek bir özel alan açabilir. Tek hesap öğretmen, öğrenci ve veli rollerini birlikte taşıyabilir. Hesaplar otomatik birleşmez. Tek rol otomatik seçilir, çoklu rolde yalnız bağlı roller seçilebilir. Aynı role bağlı birden fazla alan varsa kullanıcı seçim ve geçiş yapabilir. Yetkisiz geçiş reddedilir. Rolü olmayan kullanıcı alan açma veya davet seçeneklerini görür. Davet yönlendirmesi kayıt oluşturmaz. Öğretmen D01'den D09'a geçer. Öğrenci ve veli geçici olarak D09'da başlar. D09'dan rol ve alan değişimi ile çıkış çalışır. Geçerli oturum yeniden açılışta korunur. Normal çıkış tek cihazı, şifre yenileme tüm cihazları etkiler. |
 | DD-04 | D02 Öğrenci profili, D11 Öğrencilerim, D12 Yeni öğrenci, D65 Öğrenci arşivi | Hesapsız öğrenci oluşturulur, listelenir ve yeniden açılır. İkinci öğretmen erişemez. Arşiv önerisinde kayıt arşivde bulunur. |
-| DD-05 | D08 Davetle katıl, D13 Davetler | Öğrenci ve veli davetleri ayrı çalışır. Geçerli davet bir kez kullanılır, süresi geçen veya kullanılmış davet reddedilir. Bağlantısız kullanıcı çocuğu göremez. |
+| DD-05 | D08 Davetle katıl, D13 Davetler | Öğrenci ve veli davetleri ayrı çalışır. Davet yalnız hedef rolü bağlar. Geçerli davet bir kez kullanılır, süresi geçen veya kullanılmış davet reddedilir. Bağlantısız kullanıcı çocuğu göremez. |
 | DD-06 | D17 Takvim, D18 Yeni ders, D19 Ders tekrarı, D20 Müsait saatler, D21 Ders talepleri, D22 Saat önerisi gönder, D23 Ders detayı, D24 Aktif ders, D25 Yeni not, D26 Ders sonu, D27 Konu takibi, D28 Ders özeti, D66 Ders durumu, D67 Not görünürlüğü, D82 Gün sonu | Planlanan ders öğrenci programında görünür, başlatılır ve tamamlanır. Eş zamanlı tekrarlar tek sonuç verir. Özel not ve eki yalnız öğretmene açılır. Sonuçsuz geçmiş ders işlem bekler. |
 | DD-07 | D14 Gruplarım, D15 Yeni grup, D16 Yoklama, D29 Ödev takibi, D30 Ödev ata, D31 Ödev kontrolü, D32 Kütüphane, D33 Şablonlar, D34 Öğrenci dosyası | Aynı gruptaki iki öğrencinin yoklaması ve ödev teslimi ayrı kaydedilir. Biri devamsızken diğerinin dersi ve teslimi korunur. Düzeltme yalnız ilgili öğrenciye yansır. |
 | DD-08 | D03 Öğrencinin günü, D04 Veli özeti, D41 Derslerim, D42 Ders talebi, D43 Saat önerisini onayla, D44 Ödevlerim, D45 Ödev teslimi, D47 Gelişimim, D53 Çocuklarım, D54 Ders geçmişi, D55 Ödev durumu, D57 Haftalık rapor, D58 Gelişim raporu, D71 Konularım, D72 Ders ayrıntısı, D73 Talep gönderildi, D74 Çalışma planı, D79 İkinci çocuk | Öğretmenin saat önerisi öğrenci onayından sonra kesinleşir. Katılım ve gelişim bağlı çocukla sınırlıdır. Çocuk değişiminde önceki çocuğun verisi görünmez. |
@@ -53,7 +64,7 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 ### Önerilen sıra ve teknik sınırlar
 
 - DD-02 önce D01 ile başlar. DashboardBloc, ThemeCubit, sahte repository ve ortak tema kullanılır. [Tasarım ölçütleri](design/DESIGN.md) uyarınca 390 × 844, dar ekran ve büyük yazıda iki tema denenir. BLoC ve widget testleri hatadan yeniden denemeyi kapsar. Gerçek API ve auth eklenmez.
-- DD-03 öncesinde kimlik ve alan kararlarını ver. DD-04 ilk uçtan uca akıştır. DD-05 ayrı öğrenci ve veli davetlerini bu kayıtlarla eşler. [Mimari](ARCHITECTURE.md) veri modeli ve olumsuz erişim testlerini açıklar.
+- DD-03 API sözleşmesini, Prisma şemasını ve izole PostgreSQL test ortamını [yerel rehber](../BASLA.md) üzerinden doğrula. DD-04 ilk uçtan uca öğrenci akışıdır. DD-05 ayrı öğrenci ve veli davetlerini bu kayıtlarla eşler. [Mimari](ARCHITECTURE.md) veri modeli ve olumsuz erişim testlerini açıklar.
 - DD-06 öncesinde iptal, telafi, devamsızlık, ders düzeltme ve finans verisinin cihaz/sunucu sınırını karara bağla. Aynı ve farklı işlem anahtarlarıyla tekrar, saat dilimi ve para hassasiyetini test et. DD-07 grup ve ödevi, DD-08 öğrenci ve veli erişimini, DD-09 finans işlemlerini genişletir.
 - DD-10 yayın hazırlığı ve ek özellikleri kapsar. Önceki genel plandaki odak modu DD-08A'ya önerildi. Bildirim, abonelik, rapor, erişim ve cihaz kontrolleri bağımsız değerlendirilebilir.
 
@@ -61,7 +72,7 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 
 | Görev | İş | Asgari kabul |
 |---|---|---|
-| DD-10D | Next.js yönetim paneli | Yetkili hesap platform aboneliğini görür. Yetkisiz istek reddedilir ve öğretmenin özel finansı varsayılan yanıtta bulunmaz. |
+| DD-10D | Next.js yönetim paneli | Yetkili hesap platform aboneliğini görür. Yönetici yetkisiyle öğretmenin özel notlarına, öğrenci bilgilerine veya öğretmenin kişisel finans kayıtlarına erişim panelde ve API'de engellenir. |
 | DD-10E | Yayın ve imzalama | Onaylı kimliklerle iOS ve Android yayın derlemeleri alınır. Android release debug anahtarıyla imzalanmaz. |
 | DD-10F | Operasyon | Sentetik veri yedeği izole ortama geri yüklenir. Kayıt sayıları ve örnek öğrenci–ders ilişkisi karşılaştırılır. |
 | DD-10G | Regresyon | iOS ve Android’de giriş, öğrenci oluşturma, ders tamamlama ve yetkisiz erişim senaryolarının her biri için sonuç kaydedilir. Açık kritik hata kalmaz. |

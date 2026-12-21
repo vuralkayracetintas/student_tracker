@@ -1,8 +1,216 @@
 # İş devri
 
-- **DD-02 · DONE · 21 Aralık 2026** · Kullanıcı mevcut doğrulama sonuçlarını kabul etti ve D01 “Öğretmenin günü” tesliminin kapatılmasını onayladı. D59 kapsam dışı kaldı. DD-03 başlamadı.
+- **DD-03 · Giriş, üyelik ve rol seçimi · DONE · 21 Aralık 2026** · Kullanıcı sonuçları kabul etti ve görevin kapatılmasını onayladı. [Karar 18–23](DECISIONS.md), [teknik plan](DD-03-TEKNIK-PLAN.md) ve [yerel kurulum](../BASLA.md) geçerli.
 - **Geçerli düzen** · [Karar 15 ve 17](DECISIONS.md) ile [AI iş akışı](AI_WORKFLOW.md) geçerli. Codex onaylı işi yürütür. Claude Code bağımsız inceleme, Antigravity bağımsız QA yapar. Önceki sohbeti veya bir Codex istemini yeniden göndermek gerekmez.
-- **Sıradaki adım** · Kullanıcı onayıyla DD-03 teknik planlamasına geçilebilir. Kodlama veya Git işlemi için onay verilmedi.
+- **Sıradaki adım** · DD-03 değişikliklerini inceleyip commit planını kullanıcıya sun. Stage, commit, push veya DD-04 onayı yok.
+
+## DD-03 · Kapanış kaydı · 21 Aralık 2026
+
+Kayıt, e-posta doğrulama, giriş, şifre yenileme, öğretmen alanı oluşturma, rol ve alan seçimi, oturumun geri yüklenmesi ve çıkış kabul edildi. D08 yalnızca bilgilendirme ve geri dönüş sunuyor. Davetle bağlantı kurma DD-05 kapsamında.
+
+| Kanıt | Sonuç |
+|---|---|
+| Codex · Kabul edilen çalışma ağacı | `main` / `1da9521` üzerinde aşağıdaki 54 dosyanın SHA-256 özeti yeniden hesaplandı ve son test edilen sürümle eşleşti. Flutter analizi temiz, 82/82 test geçti. |
+| Claude Code · Önceki 53 dosyalı sürüm | N1 ve N2 kapandı, N3 geri çekildi. Kabulü engelleyen bulgu kalmadı. |
+| Antigravity · Aynı 53 dosyalı sürüm | İzole PostgreSQL ile backend birim testleri 11/11, e2e 17/17, mobil testler 70/70, iOS ve Android entegrasyon testleri ayrı ayrı 1/1 geçti. |
+| Kullanıcı ve Codex · Manuel kontrol | iPhone 17e'de uygulama süreci yeniden başlatıldığında açık oturum korundu, çıkıştan sonra geri gelmedi. |
+| Codex · Görsel kontrol | Canlı Figma'da D05–D09 iki temada karşılaştırıldı. D07 düğmesi ve D06/D09 seçim işareti düzeltildikten sonra Flutter önizlemeleri tekrar kontrol edildi. Son görsel düzeltmeler için bağımsız inceleme ve cihaz testleri tekrarlanmadı. |
+
+[Yol haritasındaki takip işleri](ROADMAP.md) ve karar 16 kapsamındaki yayın öncesi VoiceOver ve TalkBack kontrolü korunuyor. Kapanışta yalnız `docs/STATUS.md`, `docs/ROADMAP.md` ve `docs/DD-03-TEKNIK-PLAN.md` güncellendi. Yeni test koşusu yapılmadı. Değişiklikler çalışma ağacında, staging alanı boş.
+
+## DD-03 · D06, D07 ve D09 görsel düzeltmeleri · 21 Aralık 2026
+
+**Güncel sürüm** · `main` / `1da9521`, izlenmeyenler dahil 24 backend ve 30 mobil dosya. Aşağıdaki komutla 54 uygulama dosyasının SHA-256 değeri `68e82eb252cb36a93eb68e186f1718c3747b53e663e46bea207a5d88adfc59a8`.
+
+- **D07** · [Hesap ekranında](../apps/mobile/lib/features/account/presentation/account_page.dart) rol listesi varsa kartların dikey iç boşluğu 18'den 11'e indi. Yeni hesap düzeni korundu. 390 × 844 boyutunda üç rol ve çıkış satırıyla “Davet kodu kullan” artık ilk açılışta iki temada da tamamen görünüyor. Kaydırma mesafesi yaklaşık 35,5 pikselden sıfıra indi. Uzun listeler kaydırılabiliyor.
+- **D06 ve D09** · [AccountChip](../apps/mobile/lib/design_system/account_widgets.dart) seçili sekme veya tema için onay işareti gösteriyor. Seçim değiştiğinde düğmelerin genişlikleri sabit kalıyor. Mevcut seçili durum bilgisi korundu.
+- **Regresyon** · [Hesap testlerine](../apps/mobile/test/account_widget_test.dart) 12 senaryo eklendi. [Ana ekran testlerindeki](../apps/mobile/test/widget_test.dart) font yükleme adımı [ortak yardımcıya](../apps/mobile/test/test_fonts.dart) taşındı. Düzeltmeden önce 10 yeni kontrol başarısız oldu. Uzun listede ekran dışındaki düğmenin ölçümü yerine kullanıcı gibi kaydırılıp düğmeye dokunuldu. 320 × 568'de %200 yazıyla sekme ve tema değişimi, sekiz rol ve alan eşleşmesinin altındaki davet düğmesine erişim iki temada geçti.
+- **Codex** · `apps/mobile` içinde `flutter test --no-pub -r expanded test/account_widget_test.dart` 21/21, `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` 82/82 geçti. Depo dışında önizleme üretimi ayrıca 4/4 geçti. D06 giriş ve doğrulama sonrası, D07 üç rol ve D09 tema seçimi 390 × 844 boyutunda iki temada gözle kontrol edildi.
+- **Kapsam** · [İş akışı](AI_WORKFLOW.md) uyarınca bu yerel görsel düzeltmeler oturum, yetki, veri veya yönlendirme davranışını değiştirmediğinden ayrı bağımsız tur başlatılmadı. Bu sürümde Claude Code, Antigravity ve cihaz testleri tekrarlanmadı. Önceki raporlar kendi sürümlerine aittir.
+
+## DD-03 · Codex görsel karşılaştırması · 21 Aralık 2026
+
+**Kapsam** · Aşağıdaki D06 düzeltmesini içeren `56a0f18a…` sürümü. Figma eklentisi kota sınırındaydı. Codex, Brave'de [açık](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1204) ve [koyu](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-1616) D07 bağlantılarından Giriş ve hesap grubunu açtı. [D05–D09'un on çerçevesini](design/FIGMA.md) Flutter önizlemeleriyle gözle karşılaştırdı. Piksel eşitliği ölçülmedi. Bu kontrol Codex'e ait. Antigravity'nin ortam engeli ve önceki bağımsız raporlar aşağıda ayrı tutuldu.
+
+**Yöntem** · Depo dışında geçici bir widget testiyle `flutter test --no-pub -r expanded` çalıştırıldı. 390 × 844, üstte 47 ve altta 34 mantıksal piksel güvenli alan, varsayılan yazı ölçeği, yerel Fraunces ve DM Sans, sentetik hesaplar kullanıldı. İşletim sistemi çubukları karşılaştırmaya dahil edilmedi. İlk denemede örnek programın zamanlayıcısı beklemede kaldı. Geçici testte yükleme beklendikten sonra iki tema 2/2 geçti. Bu sayı uygulamanın 70 testinden ayrı ve yalnızca önizleme üretimini doğruluyor. Bu turda depoda yalnız `docs/STATUS.md` güncellendi.
+
+| Ekran | Açık ve koyu temada gözlem |
+|---|---|
+| D05 · Karşılama | Lila kitap görseli, üç kartın sırası ve alttaki giriş düğmesi uyumlu. Kartlar biraz daha kısa. İlk ekranda geri ve işlevsiz menü simgeleri yok. |
+| D06 · Giriş | Başlık, sekmeler ve alt düğme aynı düzende. Alanlar boş başlıyor. Şifre görünürlüğü için göz simgesi, yenileme ve davet için simgeli satırlar var. Figma'nın ana çerçevesinde bulunmayan doğrulama kutusu iki temada da sekmelerin üzerinde. E-posta etiketiyle çakışmıyor. |
+| D07 · Rol seçimi | Sarı kitap kartı ve rol renkleri uyumlu. “Profiller”, alan adları ve çıkış satırı gerçek hesap akışına ait. Yeni hesabın “Nasıl başlayalım?” ekranı iki temada da kaydırmadan sığıyor. Üç rol durumunda aşağıdaki fark var. |
+| D08 · Davet | Başlık ve mint vurgu korunmuş. [Karar 13](DECISIONS.md) gereği yalnız bilgilendirme ve geri dönüş var. Figma'daki kişi, kod ve bağlama işlemi DD-05 kapsamında. |
+| D09 · Hesabım | Öğretmen görünümünde tema doğrudan seçiliyor. Etkin rol ve alan, değiştirme ve çıkış gösteriliyor. [Teknik planda](DD-03-TEKNIK-PLAN.md) kapsam dışında bırakılan ayarlar ve kaydet düğmesi eklenmemiş. |
+
+**İlk karşılaştırmada saptanan iki bulgu** · İkisi de yukarıdaki sürümde giderildi.
+
+1. **D07 · İki tema** · Matematik öğretmeni, Fizik öğrencisi ve İngilizce velisi olan sentetik hesapta öğretmen açıklaması iki satır. Figma'da tam görünen “Davet kodu kullan” düğmesinin yazısı ilk görünümde kesiliyor. Yaklaşık 35,5 mantıksal piksel kaydırınca tamamı görünüyor. Flutter taşma hatası alınmadı. Bu ölçüde düğmeyi tam gösterecek şekilde boşlukları düzenle, uzun liste ve büyük metin için kaydırmayı koru.
+2. **D06 ve D09 · Koyu tema** · [AccountChip](../apps/mobile/lib/design_system/account_widgets.dart) seçimi 1,5 piksel çerçeveyle gösteriyor. [Tema renklerinde](../apps/mobile/lib/design_system/theme.dart) çerçeve ile dış zemin arasındaki kontrast koyuda yaklaşık 1,04∶1 (`#211D21` ve `#1C1922`), açıkta 15,81∶1. Özellikle D09'da Sistem'den Koyu'ya geçince seçimi ayırt etmek zor. Seçili seçeneğe belirgin bir işaret ekle ve iki temada tekrar kontrol et. Bu gözlem uygulamadaki seçim durumuna ait.
+
+## DD-03 · D06 başarı mesajı · 21 Aralık 2026
+
+**D06 başarı mesajının sürümü** · `main` / `1da9521`. Aşağıdaki komutla 24 backend ve 29 mobil dosyanın SHA-256 değeri `56a0f18a68ca4bc8154b027002797699cd27949558a5ae316a9949ffef51eb0e`. Önceki incelemelerin sürümü aşağıda ayrıca kayıtlıdır.
+
+- Kullanıcının iPhone 17e ekran görüntüsünde doğrulama mesajı e-posta etiketiyle bitişikti. [D06](../apps/mobile/lib/features/auth/presentation/auth_page.dart) doğrulama ve şifre yenileme mesajlarını başlıkla sekmeler arasında onay simgeli, mint renkli bir kutuda gösteriyor. Ekran okuyucu duyurusu korunuyor. Giriş, doğrulama ve oturum davranışı değişmedi.
+- [Widget testlerinde](../apps/mobile/test/account_widget_test.dart) mesajın sekmelerden önce ve hesap başlığının formdan önce geldiği, sekme değiştirildiğinde mesajın kalktığı sınandı. Eski yerleşimde dört kontrol başarısız oldu. Düzeltmeden sonra `flutter analyze --no-pub` temiz ve `flutter test --no-pub -r expanded` 70/70 geçti. Dar ekran, %200 yazı ve klavye alanı dahil. Codex gerçek fontlarla oluşturduğu 390 × 844 açık ve koyu tema önizlemelerini de kontrol etti.
+- [İş akışına](AI_WORKFLOW.md) göre yalnız yerleşimi etkileyen bu küçük düzenleme için ayrı kod incelemesi başlatılmadı. D06 başarı mesajı yukarıdaki ek görünümde kontrol edildi. Bu sürüm için yeni bağımsız rapor alınmadı.
+
+## DD-03 · N1–N3 bağımsız inceleme ve QA sonucu · 21 Aralık 2026
+
+**N1–N3 için incelenen sürüm** · `main` / `1da9521`. İzlenmeyenler dahil 24 backend, 29 mobil, toplam 53 uygulama dosyası. SHA-256 `eb70c81a8f7f369325d13be86cad02797119c7329f0b5ad159b7c20a98d3193f`. Belgeler hariç. Önceki çalışma ağacı ayrı bir commit olarak saklanmadı.
+
+```sh
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+### 53 dosyalı sürüm · Bağımsız sonuçlar
+
+Her iki araç da yukarıdaki SHA-256 değerini başlangıçta ve bitişte bildirdi. Codex aynı dalı, başlangıç commit'ini, 24 backend ve 29 mobil dosyayı, özeti ve boş staging alanını doğruladı.
+
+**Claude Code · [Bölüm 14](PROMPTS.md)** · Salt okunur fark incelemesi. Test veya derleme çalıştırmadı. N1 ve N2 kapandı. N3 için incelemeci doğrulama adımındaki özel mesajı önceki turda gözden kaçırdığını belirtti ve bulguyu geri çekti. Yeni hata veya kabul engeli yok.
+
+**Antigravity · [Bölüm 15](PROMPTS.md)**
+
+- Node 22.23.4 ve izole PostgreSQL ile `npm run db:deploy`, `npm run db:status`, `npm run typecheck`, `npm run build` ve `npm run --silent openapi` geçti. OpenAPI 3.1.0, 10 yol. `npm test` 11/11, `npm run test:e2e` 17/17, atlanan yok. Kapasite, sıra, zaman aşımı, varsayılan proxy ve askıda teslimle kapanış sınandı.
+- Derlenmiş yerel sunucuda beş eşzamanlı geçerli girişin tamamı HTTP 200 döndü. Ayrı SIGTERM ve SIGINT denemelerinde HTTP 202 sonrasındaki bekleyen sentetik ileti süreç sonlanmadan yazıldı. Claude Code'un istediği bağımsız sinyal kanıtı sağlandı.
+- `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` 70/70 geçti. Doğrulama hatası ve doğru şifreyle tekrar deneme widget testinde, okuma ve silme hatasından sonraki açılış sahte depolamayla sınandı.
+- `integration_test/session_test.dart` iPhone 17e (iOS 27.0) ve Android API 37 emülatöründe ayrı ayrı 1/1 geçti. Android işlem günlüğünde önce çıkış kodu 1 olan bir çalıştırma var. Nedeni belirtilmedi, sonraki koşu başarılı. Bu testler uygulama ağacını yeniden kurar. Android'de gerçek süreç sonlandırma önceki 51 dosyalı sürümde geçti ve bu turda tekrarlanmadı.
+
+**Codex değerlendirmesi** · Kuyruk sınırları, kapanış sırası, doğrulama mesajı ve ilgili testler raporlarla uyumlu. Antigravity 429 metnini de başarılı bildirdi. Depodaki 70 mobil testte bu metne özel bir doğrulama bulunmadığından Codex depo dışında geçici bir widget testi çalıştırdı. `flutter test --no-pub -r expanded` ile D06 giriş isteğine sahte HTTP 429 yanıtı verildi. Açık ve koyu temada “İstek sınırına ulaşıldı. Biraz bekleyip tekrar dene.” metni doğrulandı, 2/2 geçti. Bu sayı 70 teste dahil değil. Uygulama veya kalıcı test dosyası değişmedi.
+
+**Kalan not** · Üç saniyelik kapanış süresi aşılırsa iptal edilen teslimin Challenge kaydı kalabilir. Kod 15 dakikada geçersiz olur. Süresi dolan kayıtlar yeni iş sırasında temizlenir. E2E testinde iptali alan sahte teslim başarıyla sonlandığından iptalde hata fırlatıp temizliği atlayan dal ayrıca sınanmadı. Bu konu L6 saklama ve temizlik kararıyla izlenecek. M2, M3 ve L4 sınırları aşağıda korunuyor.
+
+**Kapanış öncesi QA** · Antigravity ortamında iki kontrol engellendi. iOS kontrolü aşağıdaki manuel oturumda tamamlandı. Codex sonraki sürümde canlı Figma karşılaştırmasını tamamladı. İki bulgu yukarıda kayıtlı.
+
+1. Antigravity'de Chrome otomasyon bağlantısı ve Figma MCP veya Brave erişimi yoktu. Bağımsız görsel karşılaştırma çalıştırılamadı.
+2. Antigravity ortamında iOS etkileşim araçları bulunamadı. Kullanıcı ve Codex, Device Hub ve `simctl` üzerinden çıkış öncesi ve sonrasını ayrı doğruladı.
+
+Sesli erişilebilirlik karar 16 kapsamında yayın öncesine ertelenmiştir.
+
+### Manuel doğrulama · Kullanıcı ve Codex · iPhone 17e, iOS 27.0
+
+- Kullanıcı yerel test hesabıyla kayıt, doğrulama ve giriş yaptı. “Nasıl başlayalım?” ekranından sonra paylaştığı görüntüde D01 öğretmen ana sayfası ve “Örnek program” etiketi görüldü.
+- Codex aynı 53 dosyalı sürümde yerel API'nin çalıştığını doğruladı. Oturum açıkken `xcrun simctl terminate` ile Ders Defteri sürecini (PID 37317) sonlandırdı. Sürecin durduğunu kontrol edip `xcrun simctl launch` ile yeniden başlattı (PID 46218). Device Hub'da şifre girmeden D01, “Bugünkü program” ve “Hesabım” geri geldi. Çıkış öncesi oturum geri yükleme geçti.
+- Kullanıcı çıkıştan sonra D05 karşılama ekranının görüntüsünü paylaştı. Codex çalışan yerel API'yi kontrol etti, PID 46218'i sonlandırıp sürecin kapandığını doğruladı ve uygulamayı yeniden başlattı (PID 46975). Device Hub'da “Hoş geldin!” ve “Giriş yap” göründü. Oturum geri gelmedi. İzole PostgreSQL veritabanındaki tek oturum iptal edilmişti. Çıkış sonrası yeniden açılış geçti.
+
+### Önceki 51 dosyalı sürüm · İkinci bağımsız tur
+
+**Bölüm 12 ve 13 raporlarının sürümü** · 22 backend ve 29 mobil dosya, SHA-256 `f3415418bdcd65e2911cccd090209d06dd41dfae6dea95d1e6a331afab6e42fd`. İki araç da başta ve sonda bu özeti bildirdi. Codex düzeltmelerden önce özeti, dalı, başlangıç commit'ini ve boş staging alanını doğruladı.
+
+- **Claude Code · Bölüm 12** · Salt okunur. Test veya derleme çalıştırmadı. Kritik, yüksek veya orta bulgu yok. M1, L1, L2, L3 ve L5 kapandı. M2 ve M3 DD-03 kapsamında kapandı. L4 kısmi, L6 karar bekliyor. N1–N3 düşük önemde. Kimlik ve oturum için kabul engeli bildirmedi.
+- **Antigravity · Bölüm 13** · İzole PostgreSQL'de deploy, durum, typecheck, build, OpenAPI 3.1 ve 10 yol, birim 7/7, e2e 15/15, atlama yok. Yerel HTTP ile aynı adrese iki kayıt, teslim, şifresiz veya yanlış çiftte 400, hesap açılmaması, doğru çiftte 204, kardeş kod iptali, giriş ve şifre yenilemeyle oturumların reddi doğrulandı. Flutter analiz temiz ve 67/67. İki temada dar ekran, klavye alanı, depolama hataları, rol ve iptal durumları otomatik test kanıtıdır.
+- **Antigravity · Cihazlar** · iPhone 17e iOS 27.0'da uygulama ağacı testi 1/1. Android API 37 emülatöründe ilk test başarısız oldu. Pixel Launcher sistem penceresi kapatılıp yeni sentetik hesapla tekrarlandığında 1/1 geçti. Android'de çevrimdışı dönüşte D01 korundu. İki gerçek süreç sonlandırmasında çıkış öncesi D01, çıkış sonrası D05 açıldı. Bu sonuçlar yalnız 51 dosyalı sürüm içindir.
+- **Açık QA** · Antigravity canlı Figma D05–D09 iki tema karşılaştırması için tarayıcı veya MCP bağlantısına, iOS'ta giriş sonrası gerçek süreç testinde gerekli etkileşim araçlarına erişemedi. Ortam engelleri sürüyor. iOS uygulama ağacı testi bu kontrolü karşılamaz. VoiceOver ve TalkBack karar 16 ile yayın öncesine ertelendi.
+
+### Codex · 53 dosyalı sürümü hazırlarken yapılan düzeltme ve testler
+
+- **N1 doğrulandı ve düzeltildi** · İlk beş geçerli HTTP isteği geçti. Eşzamanlılığı doğrudan sınayan birim testinde beşinci parola kontrolü eski kodda 401 yerine 429 aldı. [PasswordWork](../apps/backend/src/auth/password-work.ts) dört eşzamanlı işten sonra en çok 32 isteği geliş sırasıyla en fazla iki saniye bekletir. Sınır aşımında 429 devam eder. Mobil 429 metni yoğunluğu kullanıcıya yüklemez. Bunlar yerel teknik sınırlardır. Üretim yükü ölçülmedi.
+- **N2 doğrulandı ve düzeltildi** · `src/main.ts` SIGTERM ve SIGINT kancalarını açar. `src/auth/auth.service.ts` kapanışta yeni posta işi almaz, mevcutları en fazla üç saniye bekler. `mailbox.ts` iptal sinyali alır. Askıdaki teslimle `app.close()` testi ve derlenmiş sunucuda gecikmeli sentetik teslimle gerçek SIGTERM ve SIGINT denemeleri ayrı ayrı geçti. İki sinyalde de bekleyen ileti kapanmadan yazıldı. Süreç çökmesinde teslim garantisi yoktur.
+- **N3 yeniden üretilemedi** · İncelenen `auth_page.dart` doğrulama adımındaki `Failure.code` için zaten `invalidVerification` seçiyordu. Biçim doğrulamasındaki kısa kod mesajı farklı bir durum. Yeni API ve widget testlerinde 400 eşlemesi, kod ve şifrenin birlikte anıldığı mesaj ve başarılı tekrar deneme geçti. `src/auth/openapi.ts` açıklaması netleştirildi. Mevcut doğrulama ekranı değiştirilmedi.
+- **Ek testler** · `test/auth.spec.ts` ve `test/auth.e2e-spec.ts` içinde FIFO, kapasite, hata sonrası serbest bırakma, zaman aşımı, beş geçerli giriş, 64 posta işi, kapanış ve varsayılan proxy davranışı sınandı. Mobilde `test/session_test.dart` ile `test/account_widget_test.dart` genişletildi. Okuma ve silme birlikte başarısızsa sonraki açılışta hâlâ geçerli olan oturumun sunucu doğrulamasıyla geri gelebildiği kanıtlandı. İptal edilmiş oturum kapatıldı. 429 metni için Türkçe ARB ve iki üretilen dosya güncellendi.
+- **Sonuç** · İzole PostgreSQL ile `npm run db:deploy`, `npm run db:status`, `npm run typecheck`, `npm run build`, `npm run --silent openapi`, `npm test` 11/11 ve `npm run test:e2e` 17/17 geçti. Atlanan yok. `flutter gen-l10n`, `flutter analyze --no-pub` temiz ve `flutter test --no-pub -r expanded` 70/70 geçti. Geçici API ve Compose ortamı kapatıldı. Bu turda mobil çalışma zamanı değişikliği 429 metniyle sınırlı. Codex cihaz testlerini tekrarlamadı.
+- **Kalan riskler** · M2 kalıcı teslim, hata ve yeniden deneme, M3 paylaşılan sınır, kapasite ve gerçek proxy zinciri canlıya geçiş öncesinde doğrulanmalı. L4 için okuma ve seçim denetleniyor, veritabanı tek başına sahip olmayan üyeye öğretmen rolü yazılmasını engellemiyor. [DD-05 yazma denetimi](ROADMAP.md) kaydedildi. L6 için gerçek veriden önce saklama süresi ve düzenli temizlik kararı gerekli. Süre belirlenmedi.
+
+## DD-03 · İlk inceleme sonrası düzeltmeler · 21 Aralık 2026
+
+**İkinci bağımsız turun sürümü** · `main` / `1da9521`. İzlenmeyenler dahil 22 backend ve 29 mobil dosya, toplam 51 dosya. SHA-256 `f3415418bdcd65e2911cccd090209d06dd41dfae6dea95d1e6a331afab6e42fd`. Aşağıdaki ilk sürümle aynı hesaplama kullanıldı. Belgeler hariç. İlk sürüm commit edilmedi.
+
+**İlk sürüme ait bağımsız raporlar** · İki raporda da SHA-256 `4e59a91611ddcd7f1c0ec2f214d7f7e0f4f75bb3dd2913083733e168a9cde975`. Düzeltme öncesinde aynı özeti ve boş staging alanını doğruladım. Bu sonuçlar güncel sürüme taşınmadı.
+
+- **Claude Code** · Salt okunur inceleme. Kritik veya yüksek bulgu yok. Üç orta ve altı düşük bulgu bildirdi. M1 kapanış engeli, M2 zamanlama riski ölçülmemiş, M3 dağıtım riski. Test ve derleme çalıştırmadı.
+- **Antigravity** · İzole PostgreSQL'de migration iki kez, durum, typecheck, build, 10 yollu OpenAPI, unit 6/6, e2e 10/10 ve gerçek HTTP kontrolleri geçti. Kayıt, tek kullanımlı kodlar, iki cihaz, rol ve alan sınırları, çıkış, şifre yenileme ve iptal doğrulandı. Flutter analiz temiz, 58/58, iOS paketi ve iki storyboard, iPhone 17e ve Android API 37 entegrasyonu ayrı ayrı 1/1 geçti. Android'de süreç gerçekten sonlandırılıp açılınca oturum geri geldi, çıkış sonrasında geri gelmedi. D08 yönlendirme, D06 klavye, hızlı çift dokunmayla tek alan, D01, D09 iki tema, geri tuşu ve ağ hatası da kontrol edildi.
+- **İlk QA sınırları** · Canlı Figma D05–D09 iki tema için Chrome otomasyon bağlantısı ve alternatif araç erişimi yoktu. iOS'ta kullanıcı girişi sonrası süreç sonlandırma için Simulator.app ve etkileşim aracı bulunamadı. Bu iki kontrol ortam engeliyle açık kaldı. Sesli erişilebilirlik karar 16 ile yayın öncesine ertelendi.
+
+**Codex değerlendirmesi ve değişiklikleri**
+
+| Bulgu | Uygulama ve kanıt |
+|---|---|
+| M1 | Eski kodda regresyon testi şifresiz doğrulamada 400 beklerken 204 aldı. `contracts.ts`, `auth.controller.ts`, `auth.service.ts`, D06, oturum arayüzü, API, Cubit ve yerelleştirmede doğrulama artık kod ve o kaydın şifresini ister. Şifre yeniden girilir. Farklı bekleyen iki kaydın kod ve şifresi eşleşmezse hesap açılmaz. |
+| M2 | `auth.service.ts` ve `database.ts` ile hesaba bağlı işlem ve teslim yanıt dışına alındı. Bilinen ve bilinmeyen adresle her iki uç da teslim engellenmişken 202 verdi. Bu test süre dağılımı veya gerçek sağlayıcı garantisi vermez. Süreç içi işler kalıcı değildir. |
+| M3 | `auth.module.ts` ve `create-app.ts` IP yanında normalize adres ve kod sınırı uygular. Güvenilen proxy varsayılan olarak kapalı. Argon2 eşzamanlılığı sınırlı. Farklı istemci IP'lerinden aynı adrese ve aynı koda 11. istekte 429 alındı. Dağıtım zinciri ve çoklu süreç sınırı açık. |
+| L1 | Okuma hatasında da silme, silme hatasında okunabilir anahtarla sunucuda iptal denenir. D05'e dönülür. Silinemeyen kaydın yeniden açılış riski kullanıcıya bildirilir. |
+| L2–L3 | Dönüşte çevrimdışı hata D01'i kapatmaz, seçim korunur. Geçersiz oturumda içerik kapanır. Tanınmayan roller ve seçim atlanır. |
+| L4 | `account.service.ts` üyelik, aktif alan ve öğretmen sahipliği denetimlerini okuma ve seçim için paylaşır. Yabancı alanda öğretmen rolü /me içinde elenir, seçimde 403 alınır. Veritabanı tek başına bu rol kaydını engellemez. |
+| L5 | 5xx için olay adı, durum ve istek kimliği kaydı eklendi. İstek gövdesi ve ham istisna yazılmaz. |
+| L6 açık | Eski oturumlar için otomatik silme yok. Süresi dolmuş kodlar yeni iş sırasında temizlenir. Saklama politikası kararı ve düzenli temizlik gerçek veri öncesinde ele alınmalı. |
+| Notlar | `openapi.ts` örnekler ve hata kodu listeleri içerir. Kod giriş deneyimi gerçek sağlayıcı seçiminde, `effect` sabitlemesi Prisma güncellemesinde yeniden ele alınacak. |
+
+**Codex tekrar testleri** · `test/auth.spec.ts`, `test/auth.e2e-spec.ts`, `test/session_test.dart`, `test/account_widget_test.dart` ve `test/fake_sessions.dart` güncellendi.
+
+- İzole PostgreSQL 17'de `npm run db:deploy` ve `npm run db:status`, ardından `npm run typecheck`, `npm run build`, `npm run --silent openapi`, `npm test` 7/7 ve `npm run test:e2e` 15/15 geçti. Atlanan test yok. Eşzamanlı giriş ve şifre sıfırlama da sınandı. Derlenmiş yerel API'de iki kayıtla eksik ve yanlış şifre 400, eşleşme 204, kardeş kod 400, eski şifreyle giriş 401, doğru şifreyle 200 alındı. Güvenilmeyen yönlendirme başlığı IP sınırını değiştirmedi.
+- `flutter gen-l10n`, `flutter analyze --no-pub` ve `flutter test --no-pub -r expanded` geçti. 67/67. İki tema, 320 × 568, %200 metin ve klavye alanı simülasyonu, depolama hataları, çevrimdışı dönüş, bilinmeyen roller ve 403/409 sonrası yeniden deneme dahil.
+- `flutter test --no-pub integration_test/session_test.dart` yerel API ile iPhone 17e iOS 27.0 ve Android API 37'de ayrı ayrı 1/1 geçti. Bu test uygulama ağacını yeniden kurar. Yeni sürümde gerçek süreç sonlandırma ve görsel karşılaştırma bağımsız QA bekliyor. Cihaz testi sonrası test hesabı ayarları olmadan `flutter build ios --simulator --debug --no-pub` ve `flutter build apk --debug --no-pub` geçti. iOS kimliği ve iki storyboard doğrulandı. Bu turdaki geçici API, emülatör ve test veritabanı kapatıldı.
+
+## DD-03 · İlk sürümde uygulama ve Codex kontrolleri · 21 Aralık 2026
+
+**Sürüm** · Başlangıç `main` / `1da9521`. Önceki planlama değişiklikleri korundu. Uygulama farkı 22 backend ve 29 mobil dosyadan oluşuyor. İzlenmeyenler dahil 51 dosyanın SHA-256 değeri `4e59a91611ddcd7f1c0ec2f214d7f7e0f4f75bb3dd2913083733e168a9cde975`. Belgeler özete dahil değil.
+
+```sh
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+**Kapsam** · Backend'de package dosyaları, TypeScript ayarı, Compose, Prisma yapılandırması, şema, migration, `src/app.module.ts`, `src/create-app.ts`, `src/auth/`, `test/auth*.ts` ve `test/device-fixture.ts` değişti. Mobilde pubspec ve kilit, üretilen eklenti kayıtları, Android ağ ayarları, `lib/main.dart`, uygulama kökü, oturum Cubit'i, auth ve account özellikleri, ortak bileşenler, D01 başlığı, Türkçe yerelleştirme, testler ve cihaz senaryosu değişti. Uygulama kimlikleri korundu. Dokümanlar BASLA, ARCHITECTURE, DECISIONS, PRODUCT, ROADMAP, DD-03-TEKNIK-PLAN, STATUS, PROMPTS ve tasarım dizinindeki DESIGN ile FIGMA.
+
+**Sunucu** · Node 22.23.4, PostgreSQL 17, Prisma 7.10.1. Docker Desktop'ta yalnız yerel bağlantı kabul eden geçici PostgreSQL kuruldu. `npm run db:generate`, `db:deploy` iki kez, `db:status` ve Prisma migration fark kontrolü geçti. İkinci uygulamada bekleyen migration ve şema farkı yok. `pg_dump` ve `pg_restore` ile ayrı test veritabanına geri yüklemede altı uygulama tablosu ve bir tamamlanmış migration doğrulandı.
+
+- `npm run typecheck`, `npm run build` ve `npm run --silent openapi` geçti. 10 yol için OpenAPI 3.1 üretildi. `npm test` 6/6 ve izole veritabanıyla `npm run test:e2e` 10/10 geçti, atlama yok. Kod süresi ve tekrar kullanımı, rol ve alan sınırları, eşzamanlı alan oluşturma, işlem geri alma, 30 günlük kesin sınır, iki oturum, iptal ve hız sınırı sınandı.
+- Derlenmiş sunucuda ayrıca gerçek HTTP ile health 200, kayıt 202, doğrulama 204, giriş 200, alan açma 201, yenileme isteği 202, yeni şifre 204 ve önceki oturumla `/me` 401 alındı. Yalnız sentetik hesap ve özel yerel posta kutusu kullanıldı.
+- İlk npm denetiminde Prisma 6 bağımlılıklarında uyarılar vardı. Prisma 7.10.1 ve yalnız `@prisma/config` altında `effect` 3.22.6 sabitlemesiyle son `npm audit` sıfır bulgu verdi. Prisma güncellenince sabitleme tekrar değerlendirilmeli.
+- Veritabanı değişkenleri kaldırıldığında ayrı bir regresyon turunda dört sağlık testi geçti, PostgreSQL gerektiren altı test beklendiği gibi atlandı. Bu koşu yukarıdaki tam veritabanı turundan ayrıdır.
+
+**Mobil** · Flutter 3.50.3, Dart 3.14.3. `flutter gen-l10n`, `flutter analyze --no-pub` ve `flutter test --no-pub -r expanded` geçti. 58/58 test başarılı. İlk turda D01 başlığı kartları 34 piksel aşağı kaydırdı. Başlık düzeltildi, önceki konum beklentileri korundu. D05–D09 iki tema, 320 × 568'de %200 yazı, davet yönlendirmesi, rol geçişi, doğrulama, kurtarma ve çıkış test edildi. Figma eklentisi kota engeli verdi. Brave üzerinden D05–D09 açık ve koyu tasarımları incelendi. Bağımsız görsel karşılaştırma yapılmadı.
+
+**Cihazlar** · `flutter test integration_test/session_test.dart` yerel NestJS ve PostgreSQL ile çalıştırıldı. Her hedef için ayrı sentetik hesap kullanıldı. İlk iOS testinde paket içinden Main.storyboardc eksikti. Uygulama açılışta durdu ve test çalışmadı. Önceki iOS derleme çıktısı ayrıldı. Temiz `flutter build ios --simulator --debug --no-pub` sonucunda Main ve LaunchScreen paket içinde doğrulandı. İlk Android testinde gerçek API ile giriş, alan oluşturma, uygulama ağacını yeniden kurarak güvenli oturumu yükleme, çıkış ve yeniden açılış geçti. Temiz paketten sonraki iPhone 17e (iOS 27.0) çalıştırması aynı senaryoda 1/1 geçti. Android API 37'nin ikinci çalıştırmasında kurulum sonrası test başlamadı. Bu deneme başarı olarak sayılmadı. Emülatörü yeniden başlattıktan sonra güncel sürümle Android API 37'de aynı senaryo 1/1 geçti. Her iki cihaz testi de uygulama ağacını yeniden kurdu, işletim sistemi sürecini sonlandırmadı.
+
+**Son kontrol** · Test hesabı ayarları olmadan `flutter build apk --debug --no-pub` ve `flutter build ios --simulator --debug --no-pub` geçti. iOS paketinde iki storyboard ve `com.example.studentTracker` kimliği tekrar doğrulandı. Geçici API ve Android emülatörü durduruldu. Bu teste ait Compose konteyneri ve ağı kaldırıldı.
+
+**İlk raporlar öncesindeki durum** · Bu kayıt yazıldığında bağımsız araçlar henüz çalıştırılmamıştı. İşletim sistemi sürecini tamamen sonlandırıp oturumu doğrulama, canlı tasarımla görsel karşılaştırma, klavye ve ağ kesintisi dahil bağımsız QA bekliyor. Gerçek e-posta sağlayıcısı seçilmedi. Çevrimdışı çıkışta sunucu iptali garanti edilmez ve kullanıcıya bildirilir. D01 programı etiketli örnektir. D08 yalnız yönlendirir. Gerçek öğrenci ve davet işlevleri sonraki görevlere aittir. Sesli erişilebilirlik karar 16 uyarınca yayın öncesine ertelendi.
+
+## DD-03 · Kullanıcı oturumları · 21 Aralık 2026
+
+[Karar 23](DECISIONS.md) ile cihaz başına bağımsız oturum onaylandı. Geçerli oturum güvenli depolama sayesinde uygulama yeniden açıldığında devam eder. Son kullanımından itibaren 30 gün kullanılmayan oturum sona erer. Normal çıkış yalnız o cihazı, başarılı şifre yenileme tüm cihazları etkiler. Sunucu oturumları iptal edebilir.
+
+**Codex** · `main` / `1da9521`. `docs/DECISIONS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DD-03-TEKNIK-PLAN.md`, `docs/ROADMAP.md` ve bu kayıt güncellendi. Süre sınırı, yeniden açılış, iki cihazda kullanım ve iptal senaryoları plana eklendi. Yerel bağlantılar, belge tutarlılığı ve `git diff --check` kontrol edildi. Yalnız belgeler değişti. Uygulama testleri, Claude Code incelemesi ve Antigravity QA çalıştırılmadı.
+
+**Açık teknik seçimler** · Oturum bilgisinin biçimi, taşıma ve yenileme yöntemi, çevrimdışı çıkışın sunucuyla eşitlenmesi, paketler, e-posta gönderim hizmeti ve nihai şema henüz seçilmedi.
+
+## DD-03 · Ekran geçişleri · 21 Aralık 2026
+
+[Karar 22](DECISIONS.md) ile kullanıcı ilk erişimde öğretmen alanı açma ve davet seçeneklerini onayladı. Öğretmen D01'den sağ üstteki profil simgesiyle D09'a geçer. Öğrenci ve veli kendi ana sayfaları hazır olana kadar D09'da başlar. D09 rol ve alan değişimi ile çıkış sunar. D08 davet kabulü DD-05'te kalır.
+
+**Codex** · `main` / `1da9521`. `docs/DECISIONS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/design/DESIGN.md`, `docs/DD-03-TEKNIK-PLAN.md`, `docs/ROADMAP.md` ve bu kayıt güncellendi. Geçişler ve erişim kontrolleri kabul senaryolarına eklendi. Yerel bağlantılar, belge tutarlılığı ve `git diff --check` kontrol edildi. Uygulama kodu değişmedi. Uygulama testleri, Claude Code incelemesi ve Antigravity QA çalıştırılmadı.
+
+## DD-03 · Hesaplar ve yetkilendirme · 21 Aralık 2026
+
+[Karar 21](DECISIONS.md) ile ilk sürümün üç ürün rolü, aynı hesapta çoklu rol ve ayrı öğrenci ve veli davetleri onaylandı. Hesaplar otomatik birleşmez. Platform yöneticisi öğretmenlerin özel notlarına, öğrenci bilgilerine ve öğretmenlerin kişisel finans kayıtlarına erişemez. DD-03 yalnız D08'e yönlendirir. Davetler DD-05 kapsamındadır.
+
+**Codex** · `main` / `1da9521`. `docs/DECISIONS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DD-03-TEKNIK-PLAN.md`, `docs/ROADMAP.md` ve bu kayıt güncellendi. Karar tutarlılığı, yerel belge bağlantıları ve `git diff --check` kontrol edildi. Kayıt tekrarı ve geçersiz rol seçimi kabul senaryolarına eklendi. Yalnız belgeler değişti. Uygulama testleri, Claude Code incelemesi ve Antigravity QA çalıştırılmadı.
+
+## DD-03 · Çalışma alanları · 21 Aralık 2026
+
+Kullanıcı öğretmen başına tek özel alanı, aynı rolle alan seçimini ve geçişi onayladı. Bir öğrenci birden çok öğretmene bağlanabilir, bir veli birden çok çocuğunu takip edebilir. Kurum ve ortak öğretmen yönetimi ertelendi. Sahiplik ile diğer alanlardaki üyelikler ayrı ele alındı.
+
+**Codex** · `main` / `1da9521`. `docs/DECISIONS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/DD-03-TEKNIK-PLAN.md`, `docs/ROADMAP.md` ve bu kayıt güncellendi. Belge bağlantıları, karar tutarlılığı ve `git diff --check` kontrol edildi. Eşzamanlı alan açma ve alanlar arası geçiş senaryoları plana eklendi. Uygulama kodu değişmedi. Testler, Claude Code incelemesi ve Antigravity QA çalıştırılmadı.
+
+## DD-03 · Kimlik doğrulama kararı · 21 Aralık 2026
+
+Kullanıcı kimlik doğrulamanın kendi NestJS backend'imizde yönetilmesini onayladı. PostgreSQL ve Prisma kararları korunuyor. E-posta gönderim hizmeti, oturum biçimi ve paketler seçilmedi. `main` / `1da9521` üzerinde karar kaydı, mimari, teknik plan, yol haritası ve bu devir güncellendi. Yalnız belge tutarlılığı, bağlantılar ve Git farkı kontrol edildi. Paket kurulmadı, migration veya uygulama testi çalıştırılmadı.
+
+## DD-03 · Ürün kararları · 21 Aralık 2026
+
+Kullanıcı e-posta ve şifreyle giriş, adres doğrulama ve şifre yenilemeyi, öğretmenin kendi özel çalışma alanını oluşturmasını ve tek rolde otomatik, çoklu rolde kullanıcı seçimiyle ilerlemeyi onayladı. Bu aşamada kimlik hizmeti ve öğretmen başına alan sayısı açık kaldı. Daha sonra kimlik hizmeti karar 19, alan sayısı karar 20 ile netleşti.
+
+**Codex** · `main` / `1da9521`. `docs/DECISIONS.md`, `docs/PRODUCT.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DD-03-TEKNIK-PLAN.md` ve bu kayıt güncellendi. Beş rol ve alan durumu kabul örneklerine eklendi. Git farkı ve yerel belge bağlantıları kontrol edildi. Bu turda uygulama veya test kodu değişmedi. Örnekler henüz çalıştırılmış test sonucu sayılmaz.
+
+## DD-03 · Teknik plan · 21 Aralık 2026
+
+**Başlangıç** · `main` / `1da9521`, yerel `origin/main` ile aynı, çalışma ağacı ve indeks temizdi. Kullanıcının Karar 17 commit'i doğrulandı. Kapsam D05, D06, D07, D09 ve D08'e yalnız yönlendirme. Risk kritik. İlk taslakta şema, API ve sağlayıcı önerileri onay bekliyordu.
+
+**Codex** · `docs/DD-03-TEKNIK-PLAN.md` hazırlandı. `docs/ROADMAP.md`, `docs/design/FIGMA.md` ve bu kayıt güncellendi. Figma eklentisinin kota engeli sonrası Brave'de D07 açık çerçevesi üzerinden D05–D09 iki temada incelendi. Dizin ve `screens.json` içindeki on bağlantı karşılaştırıldı. Planın JSON örneği, yerel bağlantıları ve Git farkı kontrol edildi.
+
+**Ortam ve kanıt** · Docker CLI bulundu, `docker info` ile Engine'e erişilemedi. Yerel PostgreSQL araçları kabuk yolunda yok. Veritabanı bağlantısı ve migration doğrulaması geliştirme aşamasında yapılacak. Kod, paket veya altyapı değişmedi. Flutter ve backend testleri, Claude Code incelemesi ve Antigravity QA çalıştırılmadı. Uygulama tesliminde bağımsız inceleme ve QA zorunlu.
+
+**DD-02 · DONE · 21 Aralık 2026** · Kullanıcı mevcut doğrulama sonuçlarını kabul etti ve D01 “Öğretmenin günü” tesliminin kapatılmasını onayladı. D59 kapsam dışı kaldı.
 
 ## Karar 17 · Otonom geliştirme ve oturum yönetimi · 21 Aralık 2026
 

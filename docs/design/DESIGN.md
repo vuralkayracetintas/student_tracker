@@ -30,3 +30,9 @@ Flutter'da ortak ThemeData ve gerekiyorsa ThemeExtension kullan. DD-02 için The
 ## İlk uygulama
 
 D01 öğretmenin gününde günlük program, öğrenci sayısı, haftalık ders, sıradaki ders ve alt menü. D02 öğrenci profili ve ders günlüğü. D03 Öğrencinin günü, öğrencinin görevlerini içerir. D04 veli özeti. Görseldeki ders sayıları örnektir. Önce D01'i iki temada ve boş/yükleniyor/hata/dolu durumlarıyla doğrula. 390 × 844, dar ekran ve büyütülmüş yazıyla her iki temada taşma testi yap. Sahte repository ile hata sonrası yeniden denemenin dolu duruma döndüğünü hem DashboardBloc hem widget testinde doğrula. D01'den D23'e, oradan D24 ve D26'ya geçişler ders akışının hedefidir.
+
+## DD-03 · Hesabım'a erişim
+
+[Karar 22](../DECISIONS.md) ile D01'in sağ üstüne D09 Hesabım ekranını açan bir profil simgesi eklenecek. Bu, DD-02'de incelenen D01 tasarımına gelen bir ek. Bildirim simgesini koru. İki simgenin dokunma alanlarını ve erişilebilirlik etiketlerini ayır. Açık ve koyu temada, dar ekranda ve büyük yazıda selamlama metniyle çakışmadıklarını doğrula.
+
+Öğrenci ve veli, D03 ve D04 hazır olana kadar D09'u ilk ekran olarak kullanır. D09 etkin rolü ve alanı gösterir. Kullanıcı buradan rol veya alan değiştirebilir ve çıkış yapabilir.

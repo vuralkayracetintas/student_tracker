@@ -4,11 +4,26 @@ Ders Defteri, özel dersin planlanması, ders sırasındaki kayıt ve ardından 
 
 ## Roller ve erişim
 
-- Ortak giriş ve bağlı roller arasından seçim. Bir kişi hem veli hem öğretmen olabilir. Rol seçimi yeni yetki vermez.
-- Öğretmen uygulama hesabı olmayan bir öğrenci kaydı açıp bu öğrenciye ders planlayabilir. Ders, sınıf, hedef, ücret ve veli bilgileri gerektiği kadar alınır. Öğrenci veya veli sonradan ayrı davetle bağlanır. Bir öğrencinin birden çok öğretmeni, bir velinin birden çok çocuğu olabilir. Bir öğretmenin oluşturduğu özel kayıtlar diğer öğretmene açılmaz.
+- [Karar 18](DECISIONS.md) uyarınca ortak giriş e-posta ve şifreyle yapılır. Kayıtta e-posta doğrulama ve unutulan şifreyi yenileme desteklenir.
+- [Karar 20](DECISIONS.md) uyarınca her öğretmen tek bir özel çalışma alanı açabilir. Hesap açmak tek başına öğretmen yetkisi vermez. İlk sürümde kurum veya ortak öğretmen yönetimi yoktur.
+- [Karar 21](DECISIONS.md) ile ilk sürümde öğretmen, öğrenci ve veli rolleri bulunur. Örneğin aynı hesap hem veli hem öğretmen olabilir. Farklı hesaplar otomatik olarak birleştirilmez. Girişten sonra tek bağlı rol otomatik seçilir. Birden fazla rol varsa kullanıcı bağlı roller arasından seçim yapar. Rol seçimi yeni yetki vermez.
+- Seçilen rol birden fazla alanda geçerliyse kullanıcı alanı seçer ve aynı hesapla alanlar arasında geçiş yapabilir. Örneğin öğrenci matematik ve İngilizce öğretmenlerinin alanlarını ayrı ayrı açabilir. Bir öğretmen de başka bir alana veli olarak bağlanabilir.
+- Öğretmen uygulama hesabı olmayan bir öğrenci kaydı açıp bu öğrenciye ders planlayabilir. Ders, sınıf, hedef, ücret ve veli bilgileri gerektiği kadar alınır. Öğrenci ve veli sonradan kendilerine özel ayrı davetlerle bağlanır. Her davet yalnız ilgili rol için geçerlidir. Bir öğrencinin birden çok öğretmeni, bir velinin birden çok çocuğu olabilir. Bir öğretmenin oluşturduğu özel kayıtlar diğer öğretmene açılmaz.
 - Veli sadece bağlantısı doğrulanan çocuğun dersini, katılımını, paylaşılan notunu, ödev durumunu, gelişimini ve ilgili ödeme durumunu okuyabilir. Öğretmen gideri, başka öğrenci ve özel notlar kapalıdır.
 - Öğrenci kendi programını, paylaşılan ders notlarını ve ödevlerini takip eder. Grup arkadaşlarının ücret ve teslim bilgilerini görmez.
-- Yönetim panelinde öncelik platform aboneliği ve işletim verileridir. Kullanıcı yönetimi, destek, özellik bayrakları ve denetim kayıtları bu kapsamdadır. Öğretmenin özel finans kayıtları varsayılan olarak kapalıdır. Platform geliri ile öğretmenin ders gelirini ayır.
+- Yönetim panelinde öncelik platform aboneliği ve işletim verileridir. Kullanıcı yönetimi, destek, özellik bayrakları ve denetim kayıtları bu kapsamdadır. Platform yöneticisi öğretmenlerin özel notlarına, öğrenci bilgilerine ve öğretmenlerin kişisel finans kayıtlarına erişemez. Platform geliri ile öğretmenin ders gelirini ayır.
+
+## Girişten sonra
+
+[Karar 22](DECISIONS.md) uyarınca henüz rolü olmayan yeni kullanıcı kendi öğretmen alanını açabilir veya davetle katılmayı seçebilir. DD-03'te davet seçeneği yalnız bilgilendirmeye yönlendirir. Davet kabulü DD-05'te açılır.
+
+Etkin rol ve alan doğrulandığında öğretmen “Öğretmenin günü” ekranına gider. Sağ üstteki profil simgesi “Hesabım” ekranını açar. Öğrenci ve veli kendi ana sayfaları hazır olana kadar doğrudan “Hesabım” ekranına gider. Kullanıcı buradan rolünü veya çalışma alanını değiştirebilir ve çıkış yapabilir.
+
+## Oturum ve çıkış
+
+[Karar 23](DECISIONS.md) uyarınca aynı hesap birden fazla cihazda açık kalabilir. Uygulama yeniden açıldığında geçerli oturum için şifre sorulmaz. Oturum bilgileri cihazın güvenli depolama alanında saklanır.
+
+Her cihazdaki oturum, son kullanımından itibaren 30 gün kullanılmazsa sona erer. Örneğin telefonu her gün kullanmak tabletteki oturumun süresini uzatmaz. Hesabım'dan çıkış yalnız kullanılan cihazı etkiler. Şifre başarıyla yenilendiğinde tüm cihazlarda yeniden giriş gerekir. Sunucu gerektiğinde oturumu iptal edebilir.
 
 ## Ders yaşam döngüsü
 
@@ -28,6 +43,6 @@ Ders Defteri, özel dersin planlanması, ders sırasındaki kayıt ve ardından 
 
 ## Karar bekleyenler
 
-Ders düzeltme, iptal, telafi ve finans sınırı DD-06 öncesinde ele alınır. [Karar kaydı](DECISIONS.md) alan paylaşımı, yönetici istisnaları, silme ve saklama dahil tüm açık başlıkları izler.
+Ders düzeltme, iptal, telafi ve finans sınırı DD-06 öncesinde ele alınır. [Karar kaydı](DECISIONS.md) hesap silme ve veri saklama dahil tüm açık başlıkları izler.
 
 Öğretmenin “lokal” tutacağı finans bilgilerinin ne kadarı cihazda kalacak? Veliye ödeme durumu göstermek için en azından ilgili öğrenciye ait durum paylaşılmalı. Tam finans verisini sunucuya göndermeden önce kapsamı netleştir. Devamsızlıkta hak düşümü, telafi politikası, abonelik fiyatları, ek erişim rolleri, bulut sağlayıcısı ve yayın kimlikleri henüz kesinleşmedi.

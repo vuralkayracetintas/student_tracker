@@ -1,6 +1,6 @@
 # Harici araçlara devir ve görev örnekleri
 
-[Karar 17](DECISIONS.md) uyarınca Codex [aktif görevi](STATUS.md) ve [iş akışını](AI_WORKFLOW.md) esas alır. Aynı oturumda veya yeni bir oturumda Codex'e metin kopyalamak gerekmez. 1–4 ve 6–8 numaralı bölümler tamamlanan görevlerin örnekleridir. Eski sürüm bilgilerini veya görevleri otomatik kullanma. 5 ve 9 Codex'in kendi çalışma adımlarıdır.
+[Karar 17](DECISIONS.md) uyarınca Codex [aktif görevi](STATUS.md) ve [iş akışını](AI_WORKFLOW.md) esas alır. Aynı oturumda veya yeni bir oturumda Codex'e metin kopyalamak gerekmez. 1–4 ve 6–8 numaralı bölümler tamamlanan görevlerin örnekleridir. Eski sürüm bilgilerini veya görevleri otomatik kullanma. 5 ve 9 Codex'in kendi çalışma adımlarıdır. DD-03'te 10 ve 11 ilk sürüm içindir. 12 ve 13 ilk düzeltmeleri kapsar. 14 ve 15, D06 başarı mesajı düzenlemesinden önce tamamlanan N1–N3 kontrolüne aittir. Güncel sürüm [durum kaydındadır](STATUS.md).
 
 Yalnız bağımsız kontrol gerektiğinde ilgili araca özel, doğrudan kopyalanabilir istem hazırla. Gerçek dalı, başlangıç commit'ini, güncel farkı, yeni dosyaları, kabul ölçütlerini, riskleri, komutları ve yazma sınırını belirt. İki araç da gerekiyorsa önce Claude Code, ardından Antigravity için ayrı istemler ver. Kritik görevlerde her iki gerçek sonuç da zorunludur. İstem hazırlamak çalıştırma kanıtı sağlamaz.
 
@@ -98,3 +98,95 @@ D01 dolu ekranı docs/design/FIGMA.md içindeki canlı 3:9 ve 3:319 ile karşıl
 ## 9 · Yeni oturumda devam
 
 Önce STATUS başındaki görev, sürüm, yetki sınırı ve sıradaki adımı kontrol et. Git durumuyla eşleştir. Aynı kapsamda doğrulanmış işleri yineleme. Gerçek bir belirsizlik varsa yalnız eksik bilgiyi sor. Onaylı iş yoksa bir sonraki adımı kısaca öner.
+
+## 10 · Claude Code · DD-03 bağımsız inceleme
+
+```text
+DD-03 için AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md (18–23), docs/ROADMAP.md ve docs/DD-03-TEKNIK-PLAN.md dosyalarını incele. Dal main, başlangıç 1da9521. git status --short --branch -uall ile git diff ve git diff --cached çıktısını karşılaştır. Yeni ve izlenmeyen dosyaları dahil et. apps altında 22 backend, 29 mobil dosya için beklenen SHA-256 4e59a91611ddcd7f1c0ec2f214d7f7e0f4f75bb3dd2913083733e168a9cde975. Kök dizinde şu komutla doğrula.
+
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm farklıysa sonuçları bu sürüme atfetme. Uygulama, test, yapılandırma ve belge dosyalarını değiştirme. Paket kurma, otomatik düzeltme, stage, commit, push veya DD-04 çalışması yapma. Yalnız sentetik veri kullan. Parola, kod, oturum anahtarı veya kişisel yol raporlama.
+
+Bağımsız kıdemli incelemeci olarak salt okunur çalış. Derleme veya test çalıştırma. apps/backend/prisma, src/auth, create-app, test ve bağımlılık değişikliklerini incele. Tek kullanımlık kodlar, hesap varlığı sızıntısı, Argon2id, hız sınırı, oturum özetleri, 30 günlük hareketsizlik, şifre yenileme ile bütün oturumların iptali ve eşzamanlı girişleri değerlendir. Rol ve alan seçiminde üyelik, öğretmen sahipliği, başka kullanıcıya erişim, iptal edilen üyelik, alan oluşturma yarışı ve transaction geri alma ile OpenAPI uyumunu kontrol et.
+
+apps/mobile/lib/app, features/auth, features/account, dashboard, design_system, l10n, test ve integration_test değişikliklerini incele. Secure storage, eski istek ve rota temizliği, çevrimdışı çıkış, çoklu rol ve aynı rolde alan değişimi, D01 regresyonu, D08'in salt yönlendirme sınırı ve D09'dan çıkışa odaklan. DD-03 kapsamı dışında kalan gerçek e-posta sağlayıcısını, öğrenci kayıtlarını ve davet kullanımını ayrı belirt. Her bulguya önem, dosya ve satır, koşul, beklenen ve gözlenen davranış, etki ve regresyon testi ekle. Kanıt ile olasılığı ayır. Bulgusuzsa test boşluklarını belirt.
+```
+
+## 11 · Antigravity · DD-03 bağımsız doğrulama
+
+```text
+DD-03 için AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md (18–23), docs/ROADMAP.md ve docs/DD-03-TEKNIK-PLAN.md dosyalarını incele. Dal main, başlangıç 1da9521. git status --short --branch -uall ile git diff ve git diff --cached çıktısını karşılaştır. Yeni ve izlenmeyen dosyaları dahil et. apps altında 22 backend, 29 mobil dosya için beklenen SHA-256 4e59a91611ddcd7f1c0ec2f214d7f7e0f4f75bb3dd2913083733e168a9cde975. Kök dizinde şu komutla doğrula.
+
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm farklıysa sonuçları bu sürüme atfetme. Uygulama, test, yapılandırma ve belge dosyalarını değiştirme. Paket kurma, otomatik düzeltme, stage, commit, push veya DD-04 çalışması yapma. Yalnız sentetik veri kullan. Parola, kod, oturum anahtarı veya kişisel yol raporlama.
+
+Claude Code incelemesinden sonra aynı sürümde bağımsız QA yap. BASLA.md içindeki DD-03 adımlarını kullan. Sadece sana ait benzersiz Compose proje adı, boş port, geçici yerel dd_test veritabanı ve özel test posta dizini kullan. Mevcut veritabanına veya çalışan hizmetlere dokunma. Yalnız dışlanan derleme ve geçici test çıktıları üret. apps/backend içinde npm run db:deploy komutunu iki kez, npm run db:status, npm run typecheck, npm run build, npm test, npm run test:e2e ve npm run --silent openapi çalıştır. PostgreSQL testlerinin atlanmadığını doğrula. Gerçek HTTP ile health, kayıt, kod doğrulama, tekrar kullanım reddi, giriş, alan oluşturma, yetkisiz rol ve üyelik, cihaz çıkışı ve şifre yenileme sonrası oturum iptalini kontrol et.
+
+apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded çalıştır. BASLA.md içindeki sentetik cihaz hesabını her hedef için ayrı oluştur. integration_test/session_test.dart dosyasını iOS simülatöründe ve Android emülatöründe gerçek yerel API ile çalıştır. iOS paketinde Base.lproj/Main.storyboardc ve LaunchScreen.storyboardc varlığını ayrıca kontrol et. Uygulamayı tamamen kapatıp açarak oturumun geri gelmesini, çıkıştan sonra geri gelmemesini doğrula. Uygulama ağacını yeniden kurma ile süreç yeniden başlatmayı ayrı raporla.
+
+D05, D06, D07, D08 yönlendirmesi ve D09'u docs/design/FIGMA.md üzerinden açık ve koyu temada karşılaştır. 390×844, 320×568, %200 metin, açık klavye, geri hareketi, doğrulama hataları, bağlantı kaybı ve çift dokunma kontrolü yap. Öğretmen D01 profil simgesi ve örnek program etiketi, öğrenci ve veli geçici D09, rol/alan değişimi ve D08'de kayıt üretilmemesi kurallarını dikkate al. İş kuralı nedeniyle Figma'dan ayrılan noktaları belirt. Sesli erişilebilirlik karar 16 uyarınca yayın öncesinde. Komut, ortam, beklenen ve gözlenen sonucu yaz. Çalışmayan veya atlanan her kontrolü ortam engelinden ve uygulama hatasından ayır. Yalnız kendi test süreçlerini kapat.
+```
+
+## 12 · Claude Code · DD-03 düzeltmelerini yeniden incele
+
+```text
+Yalnız DD-03 düzeltmelerini incele. AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md başındaki iki sürüm kaydı, docs/DECISIONS.md (18–23 ve inceleme notu), docs/ROADMAP.md ve docs/DD-03-TEKNIK-PLAN.md esas alınır. Dal main, başlangıç 1da9521. git status --short --branch -uall, git diff ve git diff --cached ile kontrol et. İzlenmeyen dosyaları dahil et. 22 backend ve 29 mobil dosya için SHA-256 f3415418bdcd65e2911cccd090209d06dd41dfae6dea95d1e6a331afab6e42fd olmalı.
+
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Özeti başta ve sonda doğrula. Farklı sürüme sonuç atfetme. Önceki bağımsız sonuçlar yalnız önceki sürüme aittir. Kaynak, test, belge, ayar, bağımlılık veya kilit dosyası değiştirme. Paket kurulumu, otomatik düzeltme, stage, commit, push ve DD-04 yok. Kişisel yol, e-posta, kod, parola ya da anahtar raporlama.
+
+Bağımsız, salt okunur inceleme yap. Derleme ve test çalıştırma. İki sürüm aynı commit üzerine yazıldı. Önceki farkın Git'te saklandığını varsayma. STATUS içindeki ilk bulguları güncel kod ve kabul ölçütleriyle karşılaştır.
+
+M1 için doğrulama kodu ile aynı kayıt şifresinin eşleşmesini, kardeş kodların iptalini, yarış koşullarını, mobilde tekrar girişi ve OpenAPI sözleşmesini incele. M2 için 202 öncesi ve sonrasındaki işleri, gecikmeli teslimi, hataları, kayıt temizliğini ve süreç kapanmasını kontrol et. M3 için IP, normalize adres, kod ve Argon2 sınırlarını, varsayılan güvensiz proxy başlıklarını ve açık adres listesini değerlendir. Çoklu sunucu ve gerçek posta sağlayıcısı sınırlarını ayrıca belirt.
+
+L1–L5 için güvenli depolama okuma ve silme hataları, bağımsız sunucu iptali, çevrimdışı dönüş, 401/403/409, bilinmeyen roller, sahiplik denetimi ve log gizliliğini kontrol et. L6 için saklama politikasının açık kaldığını dikkate al. Eklenen testlerin her bulguyu gerçekten sınayıp sınamadığını belirt. Her bulguya kapandı, açık veya kısmen giderildi sonucunu, kanıtı, önem düzeyini ve önerilen testi ekle. Yeni bulgulara dosya ve satır ver. Çalıştırmadığın kontrolleri geçti sayma.
+```
+
+## 13 · Antigravity · DD-03 düzeltmeleri için regresyon QA
+
+```text
+Yalnız DD-03 düzeltmelerini incele. AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md başındaki iki sürüm kaydı, docs/DECISIONS.md (18–23 ve inceleme notu), docs/ROADMAP.md ve docs/DD-03-TEKNIK-PLAN.md esas alınır. Dal main, başlangıç 1da9521. git status --short --branch -uall, git diff ve git diff --cached ile kontrol et. İzlenmeyen dosyaları dahil et. 22 backend ve 29 mobil dosya için SHA-256 f3415418bdcd65e2911cccd090209d06dd41dfae6dea95d1e6a331afab6e42fd olmalı.
+
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Özeti başta ve sonda doğrula. Farklı sürüme sonuç atfetme. Önceki bağımsız sonuçlar yalnız önceki sürüme aittir. Kaynak, test, belge, ayar, bağımlılık veya kilit dosyası değiştirme. Paket kurulumu, otomatik düzeltme, stage, commit, push ve DD-04 yok. Kişisel yol, e-posta, kod, parola ya da anahtar raporlama.
+
+Claude Code tekrar incelemesinden sonra aynı sürümde bağımsız QA yap. BASLA.md üzerinden yalnız sana ait benzersiz Compose projesi, boş yerel portlar, geçici dd_test PostgreSQL, özel geçici posta dizini ve sentetik hesaplar kullan. Mevcut hizmetleri değiştirme. Yalnız dışlanan derleme ve geçici test çıktıları üret. Yalnız kendi kaynaklarını kapat.
+
+apps/backend içinde npm run db:deploy, npm run db:status, npm run typecheck, npm run build, npm test, npm run test:e2e ve npm run --silent openapi çalıştır. PostgreSQL testlerinin atlanmadığını kontrol et. Yerel API'de aynı sentetik adrese iki farklı kayıt isteği gönder. Her 202 sonrasında ilgili iletinin oluşmasını bekle. /auth/verify-email için şifresiz ve yanlış eşleşmede 400, hesap oluşmaması, doğru çiftte 204, diğer kodun tekrarında 400 ve yalnız doğru parolayla giriş bekle. Şifre yenileme sonrası oturum iptalini doğrula. Gecikmeli posta, süreç içi sınırlar, farklı adres ve güvenilen proxy testlerini incele. Gerçek sağlayıcı ve dağıtım doğrulanmış sayılmaz.
+
+apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded çalıştır. D06'da doğrudan kod girişi, boş ve maskelenmiş kayıt şifresi, yanlış çift, tekrar deneme ve şifre yenilemeyi iki temada, klavye açıkken ve 320×568 %200 metinde doğrula. D01 ve D07'den arka plana geçip çevrimdışı dönmeyi, iptal edilen oturumu, çıkışı ve yeniden açılışı sına. Depolama hatası ve bilinmeyen rol testlerini cihaz kanıtından ayır. Her hedefte farklı sentetik hesapla integration_test/session_test.dart çalıştır. Android ve iOS'ta süreç tamamen sonlandırıldığında oturumun çıkış öncesi ve sonrası durumunu ayrıca raporla. Önceki iOS süreç ve canlı Figma D05–D09 açık/koyu engellerini tekrar kontrol et. Karar 16 geçerli. Her sonuç için komut, ortam, beklenen ve gözlenen davranışı belirt. Engelleri ve yapılmayanları ayrı listele.
+```
+
+## 14 · Claude Code · DD-03 N1–N3 fark incelemesi
+
+```text
+DD-03, main / 1da9521. AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md başındaki son iki sürüm, docs/DD-03-TEKNIK-PLAN.md ve docs/DECISIONS.md (18–23 ve uygulama notları) geçerli. git status --short --branch -uall, git diff ve git diff --cached ile kontrol et. 24 backend ve 29 mobil dosya için beklenen SHA-256 eb70c81a8f7f369325d13be86cad02797119c7329f0b5ad159b7c20a98d3193f. Başta ve sonda kökten doğrula.
+
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm eşleşmezse sonuçları bu sürüme atfetme. Kaynak, yapılandırma, belge, bağımlılık ve test dosyalarını değiştirme. Paket kurma, otomatik düzeltme, stage, commit, push veya DD-04 yok. Yalnız sentetik veri kullan. Kişisel yol, adres, kod, parola ve anahtar raporlama.
+
+Salt okunur incele. Test veya derleme çalıştırma. Önceki f3415418 sürümü aynı Git tabanındaydı. STATUS'taki bulgu ve dosya listesiyle karşılaştır. Yalnız N1–N3 ve doğrudan etkilerini incele.
+
+N1 için apps/backend/src/auth/password-work.ts ve auth.service.ts içinde dört işlem, 32 bekleyen, iki saniyelik süre, FIFO, hata sonrası yuva bırakma, zaman aşımında geç çalışmama ve 429 mesajını kontrol et. N2 için main.ts sinyalleri, auth.service.ts kapanışta kabulü durdurma ve üç saniye sınırı, mailbox.ts iptal sinyali ve veritabanı kapanış sırasını incele. N3 için auth_page.dart içindeki adım özelindeki mesajı, Failure.code eşlemesini, OpenAPI açıklamasını ve yanlış şifreyle tekrar deneme testini karşılaştır. Yeni backend ve mobil testlerinin kapsamını değerlendir. Her bulguya sonuç, kanıt, önem ve varsa kabul engeli ekle. Kalıcı teslim, dağıtım, L4 ve L6 takibini yeni hata olarak tekrarlama.
+```
+
+## 15 · Antigravity · DD-03 N1–N3 regresyonu
+
+```text
+DD-03, main / 1da9521. AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md başındaki son iki sürüm, docs/DD-03-TEKNIK-PLAN.md ve docs/DECISIONS.md (18–23 ve uygulama notları) geçerli. git status --short --branch -uall, git diff ve git diff --cached ile kontrol et. 24 backend ve 29 mobil dosya için beklenen SHA-256 eb70c81a8f7f369325d13be86cad02797119c7329f0b5ad159b7c20a98d3193f. Başta ve sonda kökten doğrula.
+
+{ git diff --name-only 1da9521 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm eşleşmezse sonuçları bu sürüme atfetme. Kaynak, yapılandırma, belge, bağımlılık ve test dosyalarını değiştirme. Paket kurma, otomatik düzeltme, stage, commit, push veya DD-04 yok. Yalnız sentetik veri kullan. Kişisel yol, adres, kod, parola ve anahtar raporlama.
+
+Claude Code fark incelemesinden sonra yalnız etkilenen davranışları ve açık kontrolleri doğrula. BASLA.md ile sana ait geçici Compose projesi, boş portlar, izole dd_test PostgreSQL ve özel posta dizini kullan. Yalnız dışlanan derleme ve geçici test çıktıları üret. Yalnız kendi süreçlerini kapat.
+
+apps/backend içinde npm run db:deploy, npm run db:status, npm run typecheck, npm run build, npm run --silent openapi, npm test ve npm run test:e2e çalıştır. PostgreSQL testleri atlanmasın. Beş eşzamanlı yerel geçerli giriş, dört yuva ve 32 bekleyen sınırı, zaman aşımı, dolu posta kapasitesi, varsayılan proxy ve bekleyen teslimle app.close() sonuçlarını kaydet. Varsa kendi test sunucunda SIGINT ve SIGTERM sonuçlarını ayrıca bildir. Otomatik test ve gerçek sinyal kanıtlarını ayır.
+
+apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded çalıştır. D06'da yanlış kayıt şifresiyle kod ve şifreyi birlikte belirten mesajı, doğru çiftle tekrar denemeyi ve 429 metnini kontrol et. Depolama okuma ve silme birlikte başarısız olduğunda yeniden açılış testinin sınırını belirt. Yeni hesapla iOS ve Android integration_test/session_test.dart çalıştır. Önceki açık iOS süreç sonlandırma ve canlı Figma D05–D09 iki tema kontrollerini erişim varsa doğrula. Yoksa engeli açık yaz. Uygulama ağacını yenilemeyi işletim sistemi sürecini sonlandırmadan ayrı raporla. Karar 16 geçerli. Sonucu komut, kanıt, beklenen ve gözlenen davranışla yaz.
+```

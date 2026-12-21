@@ -1,6 +1,6 @@
 # Ders Defteri • Başlangıç
 
-Bu monorepoda [Flutter örneği](apps/mobile/) ve [NestJS sağlık servisi](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. DD-01 için veritabanı veya bulut hesabı gerekmez.
+Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap akışı için aşağıdaki geçici PostgreSQL ortamını kullan.
 
 ## Yerel çalışma
 
@@ -15,7 +15,7 @@ flutter test
 flutter devices
 ```
 
-3. DD-01 için erişilebilir bir iOS simülatörü veya Android cihazında aynı dizinden `flutter run -d <cihaz> --no-pub` çalıştır. Cihazı `flutter devices` listesinden seç. Sayaç 0 ile açılır. Cihaz yoksa açılışı beklemede bırak. Mevcut platform dosyalarını ve kimliklerini koru.
+3. API'yi başlattıktan sonra aynı dizinden `flutter run -d <cihaz> --no-pub` çalıştır. Cihazı `flutter devices` listesinden seç. Geçerli oturum yoksa D05 açılır. DD-01 sayacı ve DD-02'nin doğrudan D01 açılışı tarihsel davranışlardır.
 4. Hedefini kısa yaz. Codex onaylanan kapsamı [durum kaydından](docs/STATUS.md) ve ilgili belgelerden çıkarır. Tek bir adım önerildiyse “devam” yeterlidir. Yeni oturumda da önceki sohbeti veya Codex istemlerini yapıştırman gerekmez.
 5. Bağımsız kontrol gerektiğinde Codex ilgili araç için [istem](docs/PROMPTS.md) hazırlar. Claude Code ve Antigravity raporlarını doğrudan ilet. Codex bulguları değerlendirir, kapsam içindeki hataları düzeltir, tekrar test eder ve durumu kaydeder. Hesap anahtarı, `.env` veya gerçek öğrenci verisi ekleme. Açık talimat olmadan stage, commit veya push yapma.
 
@@ -25,7 +25,8 @@ Repo kökünden ayrı bir terminal aç. DD-01'de Node.js 22.23.4 ve npm 10.9.9 k
 
 ```sh
 cd apps/backend
-npm ci --ignore-scripts
+npm ci
+npm run db:generate
 npm run typecheck
 npm run build
 npm test
@@ -33,7 +34,7 @@ npm run test:e2e
 PORT=3000 npm start
 ```
 
-`npm run typecheck` kaynakları ve testleri kontrol eder. `npm run build` yalnızca `src/` içeriğini derler. `npm start` derlenmiş `dist/main.js` dosyasını çalıştırır. Kaynak değiştiğinde yeniden derle.
+`npm run typecheck` kaynakları ve testleri kontrol eder. `npm run build` yalnızca `src/` içeriğini derler. `npm start` derlenmiş `dist/main.js` dosyasını çalıştırır. Kaynak değiştiğinde yeniden derle. `DD_TEST_DATABASE_URL` yoksa PostgreSQL testleri atlanır. Bu koşuda yalnız sağlık testlerinin geçmesi DD-03 için yeterli değildir.
 
 `test/` altında birim testlerini `*.spec.ts`, uçtan uca testleri `*.e2e-spec.ts` olarak adlandır. `*.e2e.spec.ts` kullanırsan dosyayı yalnızca birim testi komutu çalıştırır.
 
@@ -47,6 +48,50 @@ curl -i http://127.0.0.1:3000/health
 ```
 
 İlk istek HTTP 200, `Cache-Control: no-store` ve tam `{"status":"ok"}` JSON gövdesi döndürür. `X-Powered-By` başlığı gönderilmez. İkinci istek HTTP 404 döndürür. İşin bitince yalnızca kendi başlattığın sunucuyu `Ctrl+C` ile durdur.
+
+### DD-03 · Yerel hesap ve cihaz testi
+
+Yukarıdaki sağlık sunucusunu durdur. `apps/backend` içinde, Node 22 ve çalışan Docker Engine ile aşağıdaki komutları aynı terminalde çalıştır. Yalnızca sentetik hesaplar kullan. [Compose](apps/backend/compose.yaml) veriyi bellekte tutar. Kapsayıcı durduğunda bu test verileri kaybolur. Paylaşılan veya gerçek bir veritabanını kullanma.
+
+```sh
+export COMPOSE_PROJECT_NAME="dd03_$(openssl rand -hex 4)"
+export DD_DB_PASSWORD="$(openssl rand -hex 24)"
+export DD_DB_PORT=55432
+export DATABASE_URL="postgresql://dd:$DD_DB_PASSWORD@127.0.0.1:$DD_DB_PORT/dd_test"
+export DD_TEST_DATABASE_URL="$DATABASE_URL"
+export NODE_ENV=development
+export DD_MAIL_DIR="$(mktemp -d)"
+docker compose up -d --wait
+npm run db:deploy
+npm run db:status
+npm run test:e2e
+npm run --silent openapi > "$DD_MAIL_DIR/openapi.json"
+PORT=3000 npm start
+```
+
+Kayıt ve şifre yenileme için gerçek e-posta gönderilmez. `DD_MAIL_DIR` yalnız sahibinin okuyabildiği mutlak bir dizin olmalıdır. Geliştirme ve test modunda her ileti ayrı bir JSON dosyasına yazılır. Sunucuyu başlatmadan önce `open "$DD_MAIL_DIR"` ile klasörü açabilirsin. HTTP 202 isteğin kabul edildiğini bildirir. İleti arka planda hazırlanır. Yeni iletinin `code` alanını uygulamadaki doğrulama kutusuna gir. Kayıt doğrulamasında aynı kayıt isteğinde belirlediğin şifreyi yeniden yaz. Şifre yenilemede yeni şifreni gir. Kod 15 dakika geçerlidir. Kodu veya dosyayı raporlara ve Git'e ekleme.
+
+Mobil debug derlemesi iOS simülatöründe `127.0.0.1:3000`, Android emülatöründe `10.0.2.2:3000` kullanır. Başka bir uç için `--dart-define=DD_API_URL=https://example.test/api/v1` biçiminde tam temel adres ver. Debug dışındaki derlemeler HTTPS adresi gerektirir.
+
+**Otomatik cihaz testi** · Yukarıdaki sunucuyu `Ctrl+C` ile durdur. Aşağıdaki komutları değişkenlerin tanımlı olduğu aynı kabukta çalıştır. Her cihaz için yeni bir dosya ve yalnız test amaçlı boş bir simülatör veya emülatör kullan. Test uygulamayı kurar ve sentetik hesapla giriş yapar.
+
+```sh
+# apps/backend · Android için 127.0.0.1 yerine 10.0.2.2 kullan
+PORT=3000 node dist/main.js &
+api_pid=$!
+export DD_API_URL=http://127.0.0.1:3000/api/v1
+fixture="$DD_MAIL_DIR/device-$(openssl rand -hex 4).json"
+node -r ts-node/register test/device-fixture.ts "$fixture"
+cd ../mobile
+flutter devices
+printf 'Test cihazı kimliği: '
+read -r device
+flutter test integration_test/session_test.dart --no-pub -d "$device" --dart-define-from-file="$fixture"
+cd ../backend
+kill -INT "$api_pid"
+```
+
+İş bitince başlattığın sunucuyu durdur. Aynı kabukta yalnız bu geçici proje için `docker compose down` çalıştır. Test posta dizinini ve geçici cihaz ayarlarını güvenli şekilde kaldır. Yerel test dosyalarıyla oluşturulan uygulamayı dağıtma.
 
 ## Hangi bilgi nerede?
 
