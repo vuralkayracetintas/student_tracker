@@ -10,11 +10,15 @@ class AccountLayout extends StatelessWidget {
     required this.title,
     required this.children,
     this.onBack,
+    this.caption,
+    this.bottom,
     this.action,
     this.rays,
     this.busy = false,
   });
   final String title;
+  final String? caption;
+  final Widget? bottom;
   final List<Widget> children;
   final VoidCallback? onBack;
   final Widget? action;
@@ -26,6 +30,7 @@ class AccountLayout extends StatelessWidget {
     final c = AppColors.of(context);
     final s = AppLocalizations.of(context);
     return Scaffold(
+      bottomNavigationBar: bottom,
       body: SafeArea(
         minimum: const EdgeInsets.only(top: 44, bottom: 24),
         child: Center(
@@ -62,7 +67,7 @@ class AccountLayout extends StatelessWidget {
                               ),
                               Expanded(
                                 child: Text(
-                                  s.appTitle,
+                                  caption ?? s.appTitle,
                                   textAlign: TextAlign.center,
                                   style: AppType.body(15, 20, c.ink),
                                 ),

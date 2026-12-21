@@ -15,6 +15,7 @@ enum StepId {
   create,
   account,
   dashboard,
+  students,
   invite,
 }
 
@@ -57,6 +58,12 @@ class SessionCubit extends Cubit<SessionState> {
     try {
       await action();
     } catch (e) {
+      // A failed resume must not bring back a dismissed student form.
+      if (!lock &&
+          previous.step == StepId.students &&
+          state.step != previous.step) {
+        return;
+      }
       final error = e is Failure ? e : Failure.unavailable;
       if (error == Failure.expired ||
           error == Failure.localLogout ||
@@ -100,11 +107,27 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   Future<void> start() => _run(_load, lock: true);
+
+  Future<void> studentAccessLost(Failure reason) async {
+    if (state.step != StepId.students) return;
+    if (reason == Failure.expired) {
+      _show(StepId.welcome, error: reason);
+    } else if (reason == Failure.forbidden) {
+      if (state.busy) {
+        _show(StepId.checking, error: reason);
+      } else {
+        await start();
+      }
+    }
+  }
+
   Future<void> resume() async {
     if (state.account != null && !state.busy) {
       final previous = state;
       await _run(() async {
         final account = await _repo.restore();
+        // An access error may already have removed the student screen.
+        if (state.step != previous.step) return;
         if (account == null) {
           _show(StepId.welcome);
           return;
@@ -139,6 +162,12 @@ class SessionCubit extends Cubit<SessionState> {
       return;
     }
     if (step == StepId.create && state.account!.ownsWorkspace) return;
+    if (step == StepId.students &&
+        state.step == StepId.dashboard &&
+        state.account!.current?.role == Role.teacher) {
+      _show(step, account: state.account);
+      return;
+    }
     if (const {
       StepId.account,
       StepId.choose,
@@ -157,7 +186,7 @@ class SessionCubit extends Cubit<SessionState> {
         open(_beforeInvite);
       case StepId.create:
         open(StepId.choose);
-      case StepId.account:
+      case StepId.students || StepId.account:
         if (a?.current?.role == Role.teacher) _home(a!);
       case StepId.choose:
         if (a?.current != null) _home(a!);

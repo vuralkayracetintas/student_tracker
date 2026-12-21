@@ -175,6 +175,132 @@ abstract class AppLocalizations {
   /// **'Öğrenciler'**
   String get students;
 
+  /// No description provided for @myStudents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrencilerim'**
+  String get myStudents;
+
+  /// No description provided for @findStudent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci ara'**
+  String get findStudent;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aramayı temizle'**
+  String get clearSearch;
+
+  /// No description provided for @newStudent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni öğrenci'**
+  String get newStudent;
+
+  /// No description provided for @studentProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci profili'**
+  String get studentProfile;
+
+  /// No description provided for @studentCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} öğrenci'**
+  String studentCount(int count);
+
+  /// No description provided for @noStudents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz öğrencin yok. İlk öğrencini ekleyerek başla.'**
+  String get noStudents;
+
+  /// No description provided for @noMatches.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu isimle eşleşen öğrenci yok.'**
+  String get noMatches;
+
+  /// No description provided for @fullName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad ve soyad'**
+  String get fullName;
+
+  /// No description provided for @subject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders'**
+  String get subject;
+
+  /// No description provided for @grade.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf'**
+  String get grade;
+
+  /// No description provided for @goal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef'**
+  String get goal;
+
+  /// No description provided for @optionalField.
+  ///
+  /// In tr, this message translates to:
+  /// **'{label} (isteğe bağlı)'**
+  String optionalField(String label);
+
+  /// No description provided for @requiredField.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu alanı doldur.'**
+  String get requiredField;
+
+  /// No description provided for @saveStudent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenciyi kaydet'**
+  String get saveStudent;
+
+  /// No description provided for @studentDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci bilgileri'**
+  String get studentDetails;
+
+  /// No description provided for @previousPage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki sayfa'**
+  String get previousPage;
+
+  /// No description provided for @nextPage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki sayfa'**
+  String get nextPage;
+
+  /// No description provided for @studentMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci kaydı bulunamadı.'**
+  String get studentMissing;
+
+  /// No description provided for @backToStudents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrencilerime dön'**
+  String get backToStudents;
+
+  /// No description provided for @saveConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu işlem daha önce kaydedilmiş. Öğrenci listesini kontrol et.'**
+  String get saveConflict;
+
   /// No description provided for @weeklyLessons.
   ///
   /// In tr, this message translates to:

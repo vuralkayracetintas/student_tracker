@@ -7,6 +7,7 @@ import 'package:student_tracker/features/account/domain/account.dart';
 import 'package:student_tracker/features/dashboard/data/fake_dashboard_repository.dart';
 
 import 'fake_sessions.dart';
+import 'fake_students.dart';
 import 'test_fonts.dart';
 
 class VerificationSessions extends FakeSessions {
@@ -38,6 +39,7 @@ Future<void> showApp(
     DersDefteriApp(
       repository: FakeDashboardRepository(),
       day: DateTime(2026, 12, 21),
+      students: FakeStudents(),
       sessions: repo,
     ),
   );

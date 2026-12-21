@@ -12,6 +12,7 @@ String failureText(AppLocalizations s, Failure failure) => switch (failure) {
   Failure.code => s.invalidCode,
   Failure.invalid => s.badRequest,
   Failure.forbidden => s.denied,
+  Failure.notFound => s.serviceError,
   Failure.expired => s.expired,
   Failure.offline => s.offline,
   Failure.limit => s.limited,

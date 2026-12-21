@@ -11,6 +11,7 @@ enum Failure implements Exception {
   conflict,
   storage,
   unavailable,
+  notFound,
   localLogout,
   incompleteLogout,
 }

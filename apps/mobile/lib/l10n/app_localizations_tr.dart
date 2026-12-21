@@ -61,6 +61,74 @@ class AppLocalizationsTr extends AppLocalizations {
   String get students => 'Öğrenciler';
 
   @override
+  String get myStudents => 'Öğrencilerim';
+
+  @override
+  String get findStudent => 'Öğrenci ara';
+
+  @override
+  String get clearSearch => 'Aramayı temizle';
+
+  @override
+  String get newStudent => 'Yeni öğrenci';
+
+  @override
+  String get studentProfile => 'Öğrenci profili';
+
+  @override
+  String studentCount(int count) {
+    return '$count öğrenci';
+  }
+
+  @override
+  String get noStudents => 'Henüz öğrencin yok. İlk öğrencini ekleyerek başla.';
+
+  @override
+  String get noMatches => 'Bu isimle eşleşen öğrenci yok.';
+
+  @override
+  String get fullName => 'Ad ve soyad';
+
+  @override
+  String get subject => 'Ders';
+
+  @override
+  String get grade => 'Sınıf';
+
+  @override
+  String get goal => 'Hedef';
+
+  @override
+  String optionalField(String label) {
+    return '$label (isteğe bağlı)';
+  }
+
+  @override
+  String get requiredField => 'Bu alanı doldur.';
+
+  @override
+  String get saveStudent => 'Öğrenciyi kaydet';
+
+  @override
+  String get studentDetails => 'Öğrenci bilgileri';
+
+  @override
+  String get previousPage => 'Önceki sayfa';
+
+  @override
+  String get nextPage => 'Sonraki sayfa';
+
+  @override
+  String get studentMissing => 'Öğrenci kaydı bulunamadı.';
+
+  @override
+  String get backToStudents => 'Öğrencilerime dön';
+
+  @override
+  String get saveConflict =>
+      'Bu işlem daha önce kaydedilmiş. Öğrenci listesini kontrol et.';
+
+  @override
   String get weeklyLessons => 'Haftalık ders';
 
   @override

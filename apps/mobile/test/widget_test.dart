@@ -16,6 +16,7 @@ import 'package:student_tracker/features/dashboard/presentation/dashboard_page.d
 import 'package:student_tracker/main.dart' show resolveDashboardScenario;
 
 import 'fake_sessions.dart';
+import 'fake_students.dart';
 import 'test_fonts.dart';
 
 final _day = DateTime(2026, 12, 19);
@@ -59,6 +60,7 @@ Future<void> _show(
     DersDefteriApp(
       repository: repository,
       day: day ?? _day,
+      students: FakeStudents(),
       sessions: FakeSessions(FakeSessions.teacher),
     ),
   );
@@ -184,7 +186,6 @@ void main() {
     for (final label in [
       'Bildirimler',
       'Ana sayfa',
-      'Öğrenciler',
       'Ekle',
       'Takvim',
       'Cüzdan',

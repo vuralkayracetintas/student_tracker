@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/theme.dart';
+import '../../../design_system/teacher_navigation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/dashboard.dart';
 import 'dashboard_art.dart';
@@ -30,7 +31,7 @@ class DashboardPage extends StatelessWidget {
                 ),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 20),
-                  child: _Navigation(),
+                  child: TeacherNavigation(),
                 ),
               ],
             ),
@@ -179,62 +180,6 @@ class _StatusCard extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _Navigation extends StatelessWidget {
-  const _Navigation();
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context);
-    final items = [
-      (Icons.home_outlined, strings.home),
-      (Icons.people_outline_rounded, strings.students),
-      (Icons.add_rounded, strings.add),
-      (Icons.calendar_today_outlined, strings.calendar),
-      (Icons.account_balance_wallet_outlined, strings.wallet),
-    ];
-
-    final colors = AppColors.of(context);
-    return Container(
-      height: 62,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-        color: colors.nav,
-        borderRadius: BorderRadius.circular(31),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          for (final (index, item) in items.indexed)
-            Flexible(
-              child: Semantics(
-                container: true,
-                label: item.$2,
-                button: true,
-                enabled: false,
-                selected: index == 0,
-                child: Container(
-                  width: 60,
-                  height: 46,
-                  decoration: index == 0
-                      ? BoxDecoration(
-                          color: colors.navInk,
-                          borderRadius: BorderRadius.circular(24),
-                        )
-                      : null,
-                  child: Icon(
-                    item.$1,
-                    size: 23,
-                    color: index == 0 ? colors.nav : colors.navInk,
-                  ),
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }

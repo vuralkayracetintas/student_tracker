@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
 import 'features/auth/data/session_api.dart';
+import 'features/students/data/student_api.dart';
 import 'features/dashboard/data/fake_dashboard_repository.dart';
 
 DashboardScenario resolveDashboardScenario(String name, {required bool debug}) {
@@ -19,9 +20,11 @@ void main() {
     debug: kDebugMode,
   );
   final now = DateTime.now();
+  final sessions = SessionApi.configured();
   runApp(
     DersDefteriApp(
-      sessions: SessionApi.configured(),
+      sessions: sessions,
+      students: StudentApi(sessions),
       repository: FakeDashboardRepository(scenario: scenario),
       day: DateTime(now.year, now.month, now.day),
     ),

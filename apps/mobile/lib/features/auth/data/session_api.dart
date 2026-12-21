@@ -57,9 +57,30 @@ class SessionApi implements SessionRepository {
     }
   }
 
+  Future<void> _clearRejectedToken(String rejected) async {
+    // Retry a transient read failure. Never delete an unverified newer login.
+    for (var attempt = 0; attempt < 2; attempt++) {
+      final String? current;
+      try {
+        current = await store.read();
+      } catch (_) {
+        continue;
+      }
+      if (current == rejected) {
+        try {
+          await store.save(null);
+        } catch (_) {
+          // The server rejects it even if local deletion fails.
+        }
+      }
+      return;
+    }
+  }
+
   Future<Map<String, dynamic>> _send(
     String path, {
     Map<String, String>? body,
+    Map<String, String>? query,
     String? token,
     String method = 'POST',
   }) async {
@@ -76,7 +97,10 @@ class SessionApi implements SessionRepository {
     }
     final req = http.Request(
       method,
-      base.replace(path: base.path.replaceFirst(RegExp(r'/$'), '') + path),
+      base.replace(
+        path: base.path.replaceFirst(RegExp(r'/$'), '') + path,
+        queryParameters: query,
+      ),
     )..followRedirects = false;
     req.headers['Content-Type'] = 'application/json';
     if (token != null) req.headers['Authorization'] = 'Bearer $token';
@@ -93,13 +117,7 @@ class SessionApi implements SessionRepository {
     final status = response.statusCode;
     if (status == 401 && token != null) {
       // A confirmed invalid session must not keep protected content visible.
-      if (path != '/auth/logout') {
-        try {
-          await store.save(null);
-        } catch (_) {
-          // The server already rejects this token.
-        }
-      }
+      if (path != '/auth/logout') await _clearRejectedToken(token);
       throw Failure.expired;
     }
     if (status < 200 || status >= 300) {
@@ -111,6 +129,7 @@ class SessionApi implements SessionRepository {
         400 => Failure.invalid,
         401 => Failure.credentials,
         403 => Failure.forbidden,
+        404 => Failure.notFound,
         409 => Failure.conflict,
         429 => Failure.limit,
         _ => Failure.unavailable,
@@ -122,6 +141,18 @@ class SessionApi implements SessionRepository {
 
   Future<String> _token() async =>
       await _storage<String?>(store.read) ?? (throw Failure.expired);
+
+  Future<Map<String, dynamic>> authenticated(
+    String path, {
+    Map<String, String>? query,
+    Map<String, String>? body,
+  }) async => _send(
+    path,
+    method: body == null ? 'GET' : 'POST',
+    query: query,
+    body: body,
+    token: await _token(),
+  );
 
   @override
   Future<Account?> restore() async {

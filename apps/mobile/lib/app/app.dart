@@ -10,6 +10,8 @@ import '../features/account/presentation/account_page.dart';
 import '../features/dashboard/domain/dashboard.dart';
 import '../features/dashboard/presentation/dashboard_bloc.dart';
 import '../features/dashboard/presentation/dashboard_page.dart';
+import '../features/students/domain/student_repository.dart';
+import '../features/students/presentation/students_page.dart';
 import 'session_cubit.dart';
 import 'theme_cubit.dart';
 
@@ -19,9 +21,11 @@ class DersDefteriApp extends StatelessWidget {
     required this.repository,
     required this.day,
     required this.sessions,
+    required this.students,
   });
   final DashboardRepository repository;
   final SessionRepository sessions;
+  final StudentRepository students;
   final DateTime day;
 
   @override
@@ -42,7 +46,7 @@ class DersDefteriApp extends StatelessWidget {
           darkTheme: AppColors.dark.theme,
           themeMode: mode,
           themeAnimationDuration: Duration.zero,
-          home: _SessionRoot(repository, day),
+          home: _SessionRoot(repository, day, students),
         ),
       ),
     );
@@ -50,7 +54,8 @@ class DersDefteriApp extends StatelessWidget {
 }
 
 class _SessionRoot extends StatefulWidget {
-  const _SessionRoot(this.repository, this.day);
+  const _SessionRoot(this.repository, this.day, this.students);
+  final StudentRepository students;
   final DashboardRepository repository;
   final DateTime day;
   @override
@@ -83,6 +88,12 @@ class _SessionRootState extends State<_SessionRoot> {
       StepId.account => state.account?.current?.role != Role.teacher,
       _ => false,
     };
+    if (state.step == StepId.students) {
+      return StudentsPage(
+        key: ValueKey(state.account!.current),
+        repository: widget.students,
+      );
+    }
     return PopScope(
       canPop: root && !state.busy,
       onPopInvokedWithResult: (didPop, _) {
