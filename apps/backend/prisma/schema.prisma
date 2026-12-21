@@ -47,6 +47,23 @@ model Workspace {
   owner       User         @relation(fields: [ownerId], references: [id])
   active      Boolean      @default(true)
   memberships Membership[]
+  students    Student[]
+}
+
+model Student {
+  id          String    @id @default(uuid()) @db.Uuid
+  workspaceId String    @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  requestId   String    @db.VarChar(32)
+  fullName    String    @db.VarChar(120)
+  searchName  String
+  subject     String    @db.VarChar(80)
+  grade       String?   @db.VarChar(40)
+  goal        String?   @db.VarChar(300)
+  createdAt   DateTime  @default(now())
+
+  @@unique([workspaceId, requestId])
+  @@index([workspaceId, createdAt, id])
 }
 
 model Membership {

@@ -1,5 +1,14 @@
 import { z } from 'zod';
 import * as input from './contracts';
+import { pageSize, studentId, studentInput, studentQuery } from '../students/contracts';
+
+const summary = z.strictObject({
+  id: studentId, fullName: z.string(), subject: z.string(), grade: z.string().nullable(),
+});
+const profile = summary.extend({ goal: z.string().nullable() });
+const studentPage = z.strictObject({
+  items: z.array(summary), total: z.int().nonnegative(), page: z.int().positive(), pageSize: z.literal(pageSize),
+});
 
 const area = z.strictObject({ id: z.uuid(), name: z.string() });
 const me = z.strictObject({
@@ -19,6 +28,9 @@ const code = 'a'.repeat(32);
 const workspace = { id: 'b93291ce-0851-4803-92c2-a5aac031ec07', name: 'Fen' };
 const choice = { membershipId: 'c9fb2472-8e61-44d7-84cf-e9d308a56646', role: 'teacher' };
 const examples: Record<string, { request?: object; response?: object }> = {
+  createStudent: { request: { fullName: 'Örnek Öğrenci', subject: 'Fizik' } },
+  listStudents: { response: { items: [], total: 0, page: 1, pageSize } },
+  getStudent: {},
   health: { response: { status: 'ok' } },
   register: { request: credentials },
   verifyEmail: { request: { code, password: credentials.password } },
@@ -38,17 +50,18 @@ const json = (type: z.ZodType, example?: object) => ({
   'application/json': { schema: z.toJSONSchema(type, { io: 'input' }), example },
 });
 const codes: Record<string, [string, ...string[]]> = {
-  400: ['INVALID_INPUT', 'INVALID_CODE', 'REQUEST_FAILED'],
+  400: ['INVALID_INPUT', 'REQUEST_FAILED'],
   401: ['UNAUTHORIZED'],
   403: ['CONTEXT_FORBIDDEN'],
+  404: ['STUDENT_NOT_FOUND'],
   409: ['WORKSPACE_EXISTS'],
   429: ['RATE_LIMITED'],
   500: ['REQUEST_FAILED'],
   503: ['DATABASE_UNAVAILABLE', 'MAIL_UNAVAILABLE'],
 };
-const error = (status: string) => json(
-  z.strictObject({ code: z.enum(codes[status]) }),
-  { code: codes[status][0] },
+const error = (options: [string, ...string[]]) => json(
+  z.strictObject({ code: z.enum(options) }),
+  { code: options[0] },
 );
 function endpoint(
   method: string,
@@ -58,9 +71,24 @@ function endpoint(
   body?: z.ZodType,
   output?: z.ZodType,
 ) {
+  const students = ['listStudents', 'getStudent', 'createStudent'].includes(operationId);
+  const verifiesCode = operationId === 'verifyEmail' || operationId === 'resetPassword';
+  const errors: typeof codes = { ...codes };
+  if (verifiesCode) errors[400] = ['INVALID_INPUT', 'INVALID_CODE', 'REQUEST_FAILED'];
+  if (students) errors[409] = ['REQUEST_CONFLICT'];
   return {
     [method]: {
       operationId,
+      ...(students && { description: 'Yalnız etkin alanın sahibi olan öğretmen. Alan oturumdan belirlenir.' }),
+      ...(operationId === 'listStudents' && {
+        parameters: Object.entries(studentQuery.shape).map(([name, type]) => ({
+          name, in: 'query', required: false, schema: z.toJSONSchema(type.unwrap()),
+          description: name === 'q' ? 'Türkçe harfler düz karşılıklarıyla da eşleşir' : 'İlk sayfa 1, en yeni kayıt önce, 20 kayıt',
+        })),
+      }),
+      ...(operationId === 'getStudent' && {
+        parameters: [{ name: 'id', in: 'path', required: true, schema: z.toJSONSchema(studentId) }],
+      }),
       security: secured ? [{ bearer: [] }] : [],
       ...(body && { requestBody: { required: true, content: json(body, examples[operationId].request) } }),
       responses: {
@@ -69,10 +97,11 @@ function endpoint(
           Object.entries({
             400: operationId === 'verifyEmail'
               ? 'Geçersiz istek, süresi geçmiş kod veya kod ve kayıt şifresi uyuşmazlığı'
-              : 'Geçersiz istek veya kod',
+              : verifiesCode ? 'Geçersiz istek veya kod' : 'Geçersiz istek',
             401: 'Geçersiz kimlik veya oturum',
             403: 'Yetkisiz seçim',
-            409: 'Alan zaten mevcut',
+            404: 'Öğrenci bu alanda bulunamadı',
+            409: students ? 'İstek kimliği farklı bilgilerle kullanıldı' : 'Alan zaten mevcut',
             429: 'İstek sınırı veya geçici kapasite aşımı',
             500: 'Sunucu hatası',
             503: 'Veritabanı veya posta hizmeti yapılandırılmadı',
@@ -83,12 +112,16 @@ function endpoint(
                 (operationId !== 'health' &&
                   (code === '429' ||
                     (code === '401' && (secured || operationId === 'login')) ||
-                    (code === '403' && operationId === 'selectContext') ||
-                    (code === '409' && operationId === 'createWorkspace') ||
+                    (code === '403' && (students || operationId === 'selectContext')) ||
+                    (code === '404' && operationId === 'getStudent') ||
+                    (code === '409' && ['createWorkspace', 'createStudent'].includes(operationId)) ||
                     code === '503' ||
-                    (code === '400' && body))),
+                    (code === '400' && (body || students)))),
             )
-            .map(([code, description]) => [code, { description, content: error(code) }]),
+            .map(([code, description]) => [code, {
+              description,
+              content: error(errors[code]),
+            }]),
         ),
       },
     },
@@ -101,6 +134,11 @@ export const openapi = {
   servers: [{ url: '/api/v1' }],
   components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } },
   paths: {
+    '/students': {
+      ...endpoint('post', 'createStudent', 201, true, studentInput, profile),
+      ...endpoint('get', 'listStudents', 200, true, undefined, studentPage),
+    },
+    '/students/{id}': endpoint('get', 'getStudent', 200, true, undefined, profile),
     '/health': endpoint(
       'get',
       'health',

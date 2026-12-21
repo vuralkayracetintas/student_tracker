@@ -35,6 +35,7 @@ import { digest, SessionGuard } from './session';
     ]),
   ],
   controllers: [AuthController, AccountController],
+  exports: [Database, SessionGuard],
   providers: [
     Database,
     SessionGuard,
