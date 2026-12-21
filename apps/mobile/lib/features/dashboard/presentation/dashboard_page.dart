@@ -24,7 +24,7 @@ class DashboardPage extends StatelessWidget {
               children: [
                 Expanded(
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(16, 20, 16, 20),
+                    padding: EdgeInsets.fromLTRB(16, 6, 16, 20),
                     child: _DashboardContent(),
                   ),
                 ),

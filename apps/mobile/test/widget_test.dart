@@ -15,6 +15,9 @@ import 'package:student_tracker/features/dashboard/presentation/dashboard_cards.
 import 'package:student_tracker/features/dashboard/presentation/dashboard_page.dart';
 import 'package:student_tracker/main.dart' show resolveDashboardScenario;
 
+import 'fake_sessions.dart';
+import 'test_fonts.dart';
+
 final _day = DateTime(2026, 12, 19);
 
 class _PendingRepository implements DashboardRepository {
@@ -53,8 +56,13 @@ Future<void> _show(
   DateTime? day,
 }) async {
   await tester.pumpWidget(
-    DersDefteriApp(repository: repository, day: day ?? _day),
+    DersDefteriApp(
+      repository: repository,
+      day: day ?? _day,
+      sessions: FakeSessions(FakeSessions.teacher),
+    ),
   );
+  await tester.pump();
   await tester.pump();
 }
 
@@ -69,18 +77,7 @@ Future<void> _reveal(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
-  setUpAll(() async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    await (FontLoader(
-      'MaterialIcons',
-    )..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'))).load();
-    for (final family in ['Fraunces', 'DM Sans']) {
-      final file = family.replaceAll(' ', '');
-      await (FontLoader(
-        family,
-      )..addFont(rootBundle.load('assets/fonts/$file.ttf'))).load();
-    }
-  });
+  setUpAll(loadAppFonts);
 
   test('scenario overrides only apply to debug builds', () {
     for (final scenario in DashboardScenario.values) {

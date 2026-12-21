@@ -1,0 +1,28 @@
+import '../../account/domain/account.dart';
+
+enum Failure implements Exception {
+  credentials,
+  code,
+  invalid,
+  forbidden,
+  expired,
+  offline,
+  limit,
+  conflict,
+  storage,
+  unavailable,
+  localLogout,
+  incompleteLogout,
+}
+
+abstract interface class SessionRepository {
+  Future<Account?> restore();
+  Future<void> register(String email, String password);
+  Future<void> verify(String code, String password);
+  Future<void> forgot(String email);
+  Future<void> reset(String code, String password);
+  Future<void> login(String email, String password);
+  Future<void> createWorkspace(String name);
+  Future<void> select(Choice choice);
+  Future<void> logout();
+}

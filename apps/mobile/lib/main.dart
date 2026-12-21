@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
+import 'features/auth/data/session_api.dart';
 import 'features/dashboard/data/fake_dashboard_repository.dart';
 
 DashboardScenario resolveDashboardScenario(String name, {required bool debug}) {
@@ -20,6 +21,7 @@ void main() {
   final now = DateTime.now();
   runApp(
     DersDefteriApp(
+      sessions: SessionApi.configured(),
       repository: FakeDashboardRepository(scenario: scenario),
       day: DateTime(now.year, now.month, now.day),
     ),

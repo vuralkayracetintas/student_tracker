@@ -1,0 +1,224 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../features/account/domain/account.dart';
+import '../features/auth/domain/session_repository.dart';
+
+enum StepId {
+  checking,
+  welcome,
+  login,
+  register,
+  verify,
+  forgot,
+  reset,
+  choose,
+  create,
+  account,
+  dashboard,
+  invite,
+}
+
+enum Notice { verified, changed }
+
+class SessionState {
+  const SessionState(
+    this.step, {
+    this.account,
+    this.error,
+    this.notice,
+    this.busy = false,
+  });
+  final StepId step;
+  final Account? account;
+  final Failure? error;
+  final Notice? notice;
+  final bool busy;
+}
+
+class SessionCubit extends Cubit<SessionState> {
+  SessionCubit(this._repo) : super(const SessionState(StepId.checking));
+  final SessionRepository _repo;
+  StepId _beforeInvite = StepId.welcome;
+
+  void _show(StepId step, {Account? account, Failure? error, Notice? notice}) {
+    if (!isClosed) {
+      emit(SessionState(step, account: account, error: error, notice: notice));
+    }
+  }
+
+  Future<void> _run(Future<void> Function() action, {bool lock = false}) async {
+    if (state.busy || isClosed) return;
+    final previous = state;
+    if (lock) {
+      emit(const SessionState(StepId.checking, busy: true));
+    } else {
+      emit(SessionState(previous.step, account: previous.account, busy: true));
+    }
+    try {
+      await action();
+    } catch (e) {
+      final error = e is Failure ? e : Failure.unavailable;
+      if (error == Failure.expired ||
+          error == Failure.localLogout ||
+          error == Failure.incompleteLogout) {
+        _show(StepId.welcome, error: error);
+      } else if (lock ||
+          error == Failure.forbidden ||
+          error == Failure.conflict ||
+          state.step == StepId.checking) {
+        _show(StepId.checking, error: error);
+      } else {
+        _show(previous.step, account: previous.account, error: error);
+      }
+    }
+  }
+
+  void _home(Account account) {
+    final selected = account.current;
+    if (selected == null) {
+      _show(StepId.choose, account: account);
+      return;
+    }
+    _show(
+      selected.role == Role.teacher ? StepId.dashboard : StepId.account,
+      account: account,
+    );
+  }
+
+  Future<void> _load({bool choose = false}) async {
+    final account = await _repo.restore();
+    if (account == null) {
+      _show(StepId.welcome);
+      return;
+    }
+    final choices = account.choices.toList();
+    if (!choose && account.current == null && choices.length == 1) {
+      await _repo.select(choices.single);
+      return _load(choose: true);
+    }
+    _home(account);
+  }
+
+  Future<void> start() => _run(_load, lock: true);
+  Future<void> resume() async {
+    if (state.account != null && !state.busy) {
+      final previous = state;
+      await _run(() async {
+        final account = await _repo.restore();
+        if (account == null) {
+          _show(StepId.welcome);
+          return;
+        }
+        final step = previous.step;
+        if (previous.account!.email != account.email ||
+            previous.account!.current != account.current ||
+            (step == StepId.create && account.ownsWorkspace)) {
+          _home(account);
+        } else {
+          _show(step, account: account);
+        }
+      });
+    }
+  }
+
+  void open(StepId step) {
+    if (state.busy) return;
+    if (step == StepId.invite) _beforeInvite = state.step;
+    if (state.account == null) {
+      if (const {
+        StepId.welcome,
+        StepId.login,
+        StepId.register,
+        StepId.verify,
+        StepId.reset,
+        StepId.forgot,
+        StepId.invite,
+      }.contains(step)) {
+        _show(step);
+      }
+      return;
+    }
+    if (step == StepId.create && state.account!.ownsWorkspace) return;
+    if (const {
+      StepId.account,
+      StepId.choose,
+      StepId.create,
+      StepId.invite,
+    }.contains(step)) {
+      _show(step, account: state.account);
+    }
+  }
+
+  void back() {
+    if (state.busy) return;
+    final a = state.account;
+    switch (state.step) {
+      case StepId.invite:
+        open(_beforeInvite);
+      case StepId.create:
+        open(StepId.choose);
+      case StepId.account:
+        if (a?.current?.role == Role.teacher) _home(a!);
+      case StepId.choose:
+        if (a?.current != null) _home(a!);
+      case StepId.verify:
+        open(StepId.register);
+      case StepId.forgot || StepId.reset:
+        open(StepId.login);
+      default:
+        open(StepId.welcome);
+    }
+  }
+
+  Future<void> submit({
+    String email = '',
+    String password = '',
+    String code = '',
+    String name = '',
+  }) => _run(() async {
+    switch (state.step) {
+      case StepId.register:
+        await _repo.register(email, password);
+        _show(StepId.verify);
+      case StepId.verify:
+        await _repo.verify(code, password);
+        _show(StepId.login, notice: Notice.verified);
+      case StepId.forgot:
+        await _repo.forgot(email);
+        _show(StepId.reset);
+      case StepId.reset:
+        await _repo.reset(code, password);
+        _show(StepId.login, notice: Notice.changed);
+      case StepId.login:
+        await _repo.login(email, password);
+        _showChecking();
+        await _load();
+      case StepId.create:
+        await _repo.createWorkspace(name);
+        _showChecking();
+        final account = await _repo.restore();
+        if (account == null) throw Failure.expired;
+        final teacher = account.choices.singleWhere(
+          (c) => c.role == Role.teacher,
+        );
+        await _repo.select(teacher);
+        await _load(choose: true);
+      default:
+        throw Failure.invalid;
+    }
+  });
+
+  void _showChecking() {
+    if (!isClosed) emit(const SessionState(StepId.checking, busy: true));
+  }
+
+  Future<void> select(Choice choice) => _run(() async {
+    await _repo.select(choice);
+    await _load(choose: true);
+  }, lock: true);
+
+  Future<void> logout() => _run(() async {
+    await _repo.logout();
+    _show(StepId.welcome);
+  }, lock: true);
+}

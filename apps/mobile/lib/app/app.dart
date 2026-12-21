@@ -2,10 +2,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/theme.dart';
+import '../features/account/domain/account.dart';
 import '../l10n/app_localizations.dart';
+import '../features/auth/domain/session_repository.dart';
+import '../features/auth/presentation/auth_page.dart';
+import '../features/account/presentation/account_page.dart';
 import '../features/dashboard/domain/dashboard.dart';
 import '../features/dashboard/presentation/dashboard_bloc.dart';
 import '../features/dashboard/presentation/dashboard_page.dart';
+import 'session_cubit.dart';
 import 'theme_cubit.dart';
 
 class DersDefteriApp extends StatelessWidget {
@@ -13,9 +18,10 @@ class DersDefteriApp extends StatelessWidget {
     super.key,
     required this.repository,
     required this.day,
+    required this.sessions,
   });
-
   final DashboardRepository repository;
+  final SessionRepository sessions;
   final DateTime day;
 
   @override
@@ -23,7 +29,7 @@ class DersDefteriApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => ThemeCubit()),
-        BlocProvider(create: (_) => DashboardBloc(repository, day)),
+        BlocProvider(create: (_) => SessionCubit(sessions)..start()),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, mode) => MaterialApp(
@@ -36,9 +42,61 @@ class DersDefteriApp extends StatelessWidget {
           darkTheme: AppColors.dark.theme,
           themeMode: mode,
           themeAnimationDuration: Duration.zero,
-          home: const DashboardPage(),
+          home: _SessionRoot(repository, day),
         ),
       ),
+    );
+  }
+}
+
+class _SessionRoot extends StatefulWidget {
+  const _SessionRoot(this.repository, this.day);
+  final DashboardRepository repository;
+  final DateTime day;
+  @override
+  State<_SessionRoot> createState() => _SessionRootState();
+}
+
+class _SessionRootState extends State<_SessionRoot> {
+  late final AppLifecycleListener listener;
+  @override
+  void initState() {
+    super.initState();
+    listener = AppLifecycleListener(
+      onRestart: () => context.read<SessionCubit>().resume(),
+    );
+  }
+
+  @override
+  void dispose() {
+    listener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final session = context.watch<SessionCubit>();
+    final state = session.state;
+    final root = switch (state.step) {
+      StepId.dashboard || StepId.welcome || StepId.checking => true,
+      StepId.choose => state.account?.current == null,
+      StepId.account => state.account?.current?.role != Role.teacher,
+      _ => false,
+    };
+    return PopScope(
+      canPop: root && !state.busy,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !root) session.back();
+      },
+      child: switch (state.step) {
+        StepId.dashboard => BlocProvider(
+          key: ValueKey(state.account!.current),
+          create: (_) => DashboardBloc(widget.repository, widget.day),
+          child: const DashboardPage(),
+        ),
+        StepId.account || StepId.choose => const AccountPage(),
+        _ => AuthPage(key: ValueKey(state.step)),
+      },
     );
   }
 }

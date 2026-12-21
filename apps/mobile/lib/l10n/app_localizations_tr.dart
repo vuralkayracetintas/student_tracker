@@ -90,4 +90,245 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get wallet => 'Cüzdan';
+
+  @override
+  String get welcome => 'Hoş geldin!';
+
+  @override
+  String get again => 'Tekrar merhaba!';
+
+  @override
+  String get tagline => 'Özel ders takibi';
+
+  @override
+  String get begin => 'Nasıl başlayalım?';
+
+  @override
+  String get newAccount => 'Yeni hesap oluştur';
+
+  @override
+  String get audience => 'Öğretmen, öğrenci veya veli';
+
+  @override
+  String get haveCode => 'Davet kodum var';
+
+  @override
+  String get joinHint => 'Hesabını bir öğrenciyle eşleştir';
+
+  @override
+  String get member => 'Zaten üyeyim';
+
+  @override
+  String get useEmail => 'E-postamla devam et';
+
+  @override
+  String get signIn => 'Giriş yap';
+
+  @override
+  String get signUp => 'Kaydol';
+
+  @override
+  String get forgot => 'Şifremi unuttum';
+
+  @override
+  String get sendReset => 'Yenileme kodu iste';
+
+  @override
+  String get resetPassword => 'Şifreyi yenile';
+
+  @override
+  String get verified => 'E-posta doğrulandı. Giriş yapabilirsin.';
+
+  @override
+  String get changed => 'Şifren yenilendi. Tekrar giriş yap.';
+
+  @override
+  String get verify => 'E-postanı doğrula';
+
+  @override
+  String get registrationPassword => 'Kayıtta belirlediğin şifre';
+
+  @override
+  String get invalidVerification =>
+      'Kodu ve kayıt şifreni kontrol et. Kodun süresi dolmuş olabilir.';
+
+  @override
+  String get incompleteLogout =>
+      'Oturum bilgisi cihazdan silinemedi. Uygulama yeniden açıldığında oturumun devam edebilir. Güvenli depolamayı kontrol et.';
+
+  @override
+  String get verifyAction => 'Doğrula';
+
+  @override
+  String get codeHint =>
+      'E-postana gelen tek kullanımlık kodu gir. Kod 15 dakika geçerlidir.';
+
+  @override
+  String get code => 'Doğrulama kodu';
+
+  @override
+  String get accountDetails => 'Hesap bilgileri';
+
+  @override
+  String get email => 'E-posta adresi';
+
+  @override
+  String get password => 'Şifre';
+
+  @override
+  String get newPassword => 'Yeni şifre';
+
+  @override
+  String get passwordHint => '12–128 karakter kullan.';
+
+  @override
+  String get invalidEmail => 'Geçerli bir e-posta adresi gir.';
+
+  @override
+  String get invalidName => 'Çalışma alanına bir ad ver.';
+
+  @override
+  String get showPassword => 'Şifreyi göster';
+
+  @override
+  String get hidePassword => 'Şifreyi gizle';
+
+  @override
+  String get invite => 'Davetle katıl';
+
+  @override
+  String get inviteInfo =>
+      'Davetle katılma henüz kullanıma açılmadı. Kodunu daha sonra kullanmak üzere sakla.';
+
+  @override
+  String get useInvite => 'Davet kodu kullan';
+
+  @override
+  String get goBack => 'Geri dön';
+
+  @override
+  String get roles => 'Rolünü seç';
+
+  @override
+  String get chooseArea => 'Alanını seç';
+
+  @override
+  String get oneAccount => 'Tek hesap';
+
+  @override
+  String get profiles => 'Profiller';
+
+  @override
+  String get next => 'Devam et';
+
+  @override
+  String get teacher => 'Öğretmen';
+
+  @override
+  String get guardian => 'Veli';
+
+  @override
+  String get student => 'Öğrenci';
+
+  @override
+  String get teacherInfo => 'Öğrencilerimi ve derslerimi yönet';
+
+  @override
+  String get studentInfo => 'Ödevlerimi ve gelişimimi takip et';
+
+  @override
+  String get guardianInfo => 'Çocuğumun haftasını incele';
+
+  @override
+  String get createArea => 'Öğretmen alanı aç';
+
+  @override
+  String get privateArea => 'Sana özel bir çalışma alanı oluştur';
+
+  @override
+  String get areaName => 'Çalışma alanının adı';
+
+  @override
+  String get areaStart => 'Alan oluştur';
+
+  @override
+  String get unassigned => 'Henüz bağlı bir rolün yok.';
+
+  @override
+  String get account => 'Hesabım';
+
+  @override
+  String get settings => 'Ayarlar';
+
+  @override
+  String get changeRole => 'Rol veya alan değiştir';
+
+  @override
+  String get signOut => 'Çıkış yap';
+
+  @override
+  String get logoutInfo => 'Bu cihazdaki oturumu kapat';
+
+  @override
+  String get dashboardSample => 'Örnek program';
+
+  @override
+  String get appearance => 'Görünüm';
+
+  @override
+  String get system => 'Sistem';
+
+  @override
+  String get light => 'Açık';
+
+  @override
+  String get dark => 'Koyu';
+
+  @override
+  String get invalidLogin =>
+      'E-posta veya şifre hatalı ya da hesap doğrulanmadı.';
+
+  @override
+  String get invalidCode => 'Kod geçersiz veya süresi dolmuş.';
+
+  @override
+  String get badRequest => 'Bilgilerini kontrol et.';
+
+  @override
+  String get denied => 'Bu alana erişilemiyor. Üyeliklerini yenile.';
+
+  @override
+  String get expired => 'Oturum sona erdi. Tekrar giriş yap.';
+
+  @override
+  String get offline => 'Sunucuya ulaşılamadı. Bağlantını kontrol et.';
+
+  @override
+  String get limited => 'İstek sınırına ulaşıldı. Biraz bekleyip tekrar dene.';
+
+  @override
+  String get alreadyExists => 'Öğretmen alanın zaten var. Bilgilerini yenile.';
+
+  @override
+  String get storageError => 'Cihazın güvenli depolama alanına erişilemedi.';
+
+  @override
+  String get serviceError => 'İşlem tamamlanamadı. Lütfen tekrar dene.';
+
+  @override
+  String get partialLogout =>
+      'Bu cihazdan çıkış yapıldı. Sunucuda oturumun kapatıldığı doğrulanamadı.';
+
+  @override
+  String get waiting => 'İşlem sürüyor…';
+
+  @override
+  String get registeredHint => 'Yeni hesap için e-posta doğrulaması gerekir.';
+
+  @override
+  String get resetHint =>
+      'Bu adres kayıtlıysa şifre yenileme kodu gönderilecek.';
+
+  @override
+  String get verifyExisting => 'Doğrulama kodum var';
 }

@@ -222,6 +222,474 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Cüzdan'**
   String get wallet;
+
+  /// No description provided for @welcome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldin!'**
+  String get welcome;
+
+  /// No description provided for @again.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar merhaba!'**
+  String get again;
+
+  /// No description provided for @tagline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel ders takibi'**
+  String get tagline;
+
+  /// No description provided for @begin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nasıl başlayalım?'**
+  String get begin;
+
+  /// No description provided for @newAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni hesap oluştur'**
+  String get newAccount;
+
+  /// No description provided for @audience.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen, öğrenci veya veli'**
+  String get audience;
+
+  /// No description provided for @haveCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodum var'**
+  String get haveCode;
+
+  /// No description provided for @joinHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabını bir öğrenciyle eşleştir'**
+  String get joinHint;
+
+  /// No description provided for @member.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaten üyeyim'**
+  String get member;
+
+  /// No description provided for @useEmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-postamla devam et'**
+  String get useEmail;
+
+  /// No description provided for @signIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giriş yap'**
+  String get signIn;
+
+  /// No description provided for @signUp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydol'**
+  String get signUp;
+
+  /// No description provided for @forgot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifremi unuttum'**
+  String get forgot;
+
+  /// No description provided for @sendReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenileme kodu iste'**
+  String get sendReset;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifreyi yenile'**
+  String get resetPassword;
+
+  /// No description provided for @verified.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta doğrulandı. Giriş yapabilirsin.'**
+  String get verified;
+
+  /// No description provided for @changed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifren yenilendi. Tekrar giriş yap.'**
+  String get changed;
+
+  /// No description provided for @verify.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-postanı doğrula'**
+  String get verify;
+
+  /// No description provided for @registrationPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtta belirlediğin şifre'**
+  String get registrationPassword;
+
+  /// No description provided for @invalidVerification.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu ve kayıt şifreni kontrol et. Kodun süresi dolmuş olabilir.'**
+  String get invalidVerification;
+
+  /// No description provided for @incompleteLogout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum bilgisi cihazdan silinemedi. Uygulama yeniden açıldığında oturumun devam edebilir. Güvenli depolamayı kontrol et.'**
+  String get incompleteLogout;
+
+  /// No description provided for @verifyAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğrula'**
+  String get verifyAction;
+
+  /// No description provided for @codeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-postana gelen tek kullanımlık kodu gir. Kod 15 dakika geçerlidir.'**
+  String get codeHint;
+
+  /// No description provided for @code.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğrulama kodu'**
+  String get code;
+
+  /// No description provided for @accountDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap bilgileri'**
+  String get accountDetails;
+
+  /// No description provided for @email.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta adresi'**
+  String get email;
+
+  /// No description provided for @password.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifre'**
+  String get password;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni şifre'**
+  String get newPassword;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'12–128 karakter kullan.'**
+  String get passwordHint;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir e-posta adresi gir.'**
+  String get invalidEmail;
+
+  /// No description provided for @invalidName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma alanına bir ad ver.'**
+  String get invalidName;
+
+  /// No description provided for @showPassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifreyi göster'**
+  String get showPassword;
+
+  /// No description provided for @hidePassword.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şifreyi gizle'**
+  String get hidePassword;
+
+  /// No description provided for @invite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davetle katıl'**
+  String get invite;
+
+  /// No description provided for @inviteInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davetle katılma henüz kullanıma açılmadı. Kodunu daha sonra kullanmak üzere sakla.'**
+  String get inviteInfo;
+
+  /// No description provided for @useInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodu kullan'**
+  String get useInvite;
+
+  /// No description provided for @goBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri dön'**
+  String get goBack;
+
+  /// No description provided for @roles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rolünü seç'**
+  String get roles;
+
+  /// No description provided for @chooseArea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alanını seç'**
+  String get chooseArea;
+
+  /// No description provided for @oneAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek hesap'**
+  String get oneAccount;
+
+  /// No description provided for @profiles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profiller'**
+  String get profiles;
+
+  /// No description provided for @next.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get next;
+
+  /// No description provided for @teacher.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen'**
+  String get teacher;
+
+  /// No description provided for @guardian.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veli'**
+  String get guardian;
+
+  /// No description provided for @student.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci'**
+  String get student;
+
+  /// No description provided for @teacherInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrencilerimi ve derslerimi yönet'**
+  String get teacherInfo;
+
+  /// No description provided for @studentInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevlerimi ve gelişimimi takip et'**
+  String get studentInfo;
+
+  /// No description provided for @guardianInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuğumun haftasını incele'**
+  String get guardianInfo;
+
+  /// No description provided for @createArea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen alanı aç'**
+  String get createArea;
+
+  /// No description provided for @privateArea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sana özel bir çalışma alanı oluştur'**
+  String get privateArea;
+
+  /// No description provided for @areaName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma alanının adı'**
+  String get areaName;
+
+  /// No description provided for @areaStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alan oluştur'**
+  String get areaStart;
+
+  /// No description provided for @unassigned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bağlı bir rolün yok.'**
+  String get unassigned;
+
+  /// No description provided for @account.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabım'**
+  String get account;
+
+  /// No description provided for @settings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get settings;
+
+  /// No description provided for @changeRole.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rol veya alan değiştir'**
+  String get changeRole;
+
+  /// No description provided for @signOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkış yap'**
+  String get signOut;
+
+  /// No description provided for @logoutInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdaki oturumu kapat'**
+  String get logoutInfo;
+
+  /// No description provided for @dashboardSample.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek program'**
+  String get dashboardSample;
+
+  /// No description provided for @appearance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get appearance;
+
+  /// No description provided for @system.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem'**
+  String get system;
+
+  /// No description provided for @light.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get light;
+
+  /// No description provided for @dark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get dark;
+
+  /// No description provided for @invalidLogin.
+  ///
+  /// In tr, this message translates to:
+  /// **'E-posta veya şifre hatalı ya da hesap doğrulanmadı.'**
+  String get invalidLogin;
+
+  /// No description provided for @invalidCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod geçersiz veya süresi dolmuş.'**
+  String get invalidCode;
+
+  /// No description provided for @badRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgilerini kontrol et.'**
+  String get badRequest;
+
+  /// No description provided for @denied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu alana erişilemiyor. Üyeliklerini yenile.'**
+  String get denied;
+
+  /// No description provided for @expired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum sona erdi. Tekrar giriş yap.'**
+  String get expired;
+
+  /// No description provided for @offline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sunucuya ulaşılamadı. Bağlantını kontrol et.'**
+  String get offline;
+
+  /// No description provided for @limited.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek sınırına ulaşıldı. Biraz bekleyip tekrar dene.'**
+  String get limited;
+
+  /// No description provided for @alreadyExists.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen alanın zaten var. Bilgilerini yenile.'**
+  String get alreadyExists;
+
+  /// No description provided for @storageError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazın güvenli depolama alanına erişilemedi.'**
+  String get storageError;
+
+  /// No description provided for @serviceError.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem tamamlanamadı. Lütfen tekrar dene.'**
+  String get serviceError;
+
+  /// No description provided for @partialLogout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdan çıkış yapıldı. Sunucuda oturumun kapatıldığı doğrulanamadı.'**
+  String get partialLogout;
+
+  /// No description provided for @waiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem sürüyor…'**
+  String get waiting;
+
+  /// No description provided for @registeredHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni hesap için e-posta doğrulaması gerekir.'**
+  String get registeredHint;
+
+  /// No description provided for @resetHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu adres kayıtlıysa şifre yenileme kodu gönderilecek.'**
+  String get resetHint;
+
+  /// No description provided for @verifyExisting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğrulama kodum var'**
+  String get verifyExisting;
 }
 
 class _AppLocalizationsDelegate

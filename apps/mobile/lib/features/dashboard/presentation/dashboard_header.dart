@@ -1,3 +1,7 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../app/session_cubit.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/theme.dart';
@@ -22,19 +26,28 @@ class DashboardHeader extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: Text(
-                        teacher == null
-                            ? strings.hello
-                            : strings.helloTeacher(teacher!),
-                        style: AppType.body(19, 24, colors.ink),
-                      ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            teacher == null
+                                ? strings.hello
+                                : strings.helloTeacher(teacher!),
+                            style: AppType.body(19, 24, colors.ink),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        InkMark(Mark.rays, colors.accent, 22, 21),
+                        const SizedBox(width: 12),
+                      ],
                     ),
-                    const SizedBox(width: 8),
-                    InkMark(Mark.rays, colors.accent, 22, 21),
-                    const SizedBox(width: 12),
+                    Text(
+                      strings.dashboardSample,
+                      style: AppType.body(13, 18, colors.muted),
+                    ),
                   ],
                 ),
               ),
@@ -64,9 +77,16 @@ class DashboardHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              const SizedBox(width: 8),
+              IconButton(
+                tooltip: strings.account,
+                icon: const Icon(Icons.account_circle_outlined),
+                onPressed: () =>
+                    context.read<SessionCubit>().open(StepId.account),
+              ),
             ],
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 10),
           Wrap(
             spacing: 8,
             runSpacing: 16,
