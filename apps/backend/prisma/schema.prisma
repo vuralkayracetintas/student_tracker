@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  teacher
+  student
+  guardian
+}
+
+enum Purpose {
+  verify
+  reset
+}
+
+// Only verified accounts exist here. Pending registrations have no privileges.
+model User {
+  id           String       @id @default(uuid()) @db.Uuid
+  email        String       @unique
+  passwordHash String
+  verifiedAt   DateTime     @default(now())
+  active       Boolean      @default(true)
+  memberships  Membership[]
+  workspace    Workspace?
+  sessions     Session[]
+}
+
+model Challenge {
+  digest       String   @id
+  email        String
+  purpose      Purpose
+  passwordHash String?
+  expiresAt    DateTime
+
+  @@index([email, purpose])
+  @@index([expiresAt])
+}
+
+model Workspace {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  ownerId     String       @unique @db.Uuid
+  owner       User         @relation(fields: [ownerId], references: [id])
+  active      Boolean      @default(true)
+  memberships Membership[]
+}
+
+model Membership {
+  id          String           @id @default(uuid()) @db.Uuid
+  userId      String           @db.Uuid
+  workspaceId String           @db.Uuid
+  active      Boolean          @default(true)
+  user        User             @relation(fields: [userId], references: [id])
+  workspace   Workspace        @relation(fields: [workspaceId], references: [id])
+  roles       MembershipRole[]
+
+  @@unique([workspaceId, userId])
+  @@index([userId, active])
+}
+
+model MembershipRole {
+  membershipId String     @db.Uuid
+  role         Role
+  membership   Membership @relation(fields: [membershipId], references: [id])
+  sessions     Session[]
+
+  @@id([membershipId, role])
+}
+
+model Session {
+  digest       String          @id
+  userId       String          @db.Uuid
+  user         User            @relation(fields: [userId], references: [id])
+  lastUsedAt   DateTime        @default(now())
+  revokedAt    DateTime?
+  membershipId String?         @db.Uuid
+  role         Role?
+  selection    MembershipRole? @relation(fields: [membershipId, role], references: [membershipId, role], onDelete: SetNull)
+
+  @@index([userId, revokedAt])
+}
