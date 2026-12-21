@@ -1,10 +1,120 @@
 # İş devri
 
-- **DD-03 · Giriş, üyelik ve rol seçimi · DONE · 21 Aralık 2026** · Kullanıcı sonuçları kabul etti ve görevin kapatılmasını onayladı. [Karar 18–23](DECISIONS.md), [teknik plan](DD-03-TEKNIK-PLAN.md) ve [yerel kurulum](../BASLA.md) geçerli.
+- **DD-04 · Öğrenci yönetimi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D11 liste ve arama, D12 ekleme ve D02 profil [karar 24 ve 25](DECISIONS.md) kapsamında kabul edildi. D65 arşiv ertelendi.
 - **Geçerli düzen** · [Karar 15 ve 17](DECISIONS.md) ile [AI iş akışı](AI_WORKFLOW.md) geçerli. Codex onaylı işi yürütür. Claude Code bağımsız inceleme, Antigravity bağımsız QA yapar. Önceki sohbeti veya bir Codex istemini yeniden göndermek gerekmez.
-- **Sıradaki adım** · DD-03 değişikliklerini inceleyip commit planını kullanıcıya sun. Stage, commit, push veya DD-04 onayı yok.
+- **Sıradaki adım** · Aktif geliştirme görevi yok. DD-05 davet ve hesap bağlantıları için kullanıcı onayını bekle. Kullanıcı DD-04 için kontroller başarılıysa commit ve push yapılmasını onayladı.
+
+## DD-04 · Kapanış kaydı · 22 Aralık 2026
+
+Öğretmenin öğrenci hesabı gerektirmeden kayıt açması, listeleme, Türkçe arama, profili yeniden açma ve başka öğretmenin kaydına erişememe ölçütleri karşılandı. Aynı isimli kayıtlar ayrı kaldı. Kabulü engelleyen bulgu yok.
+
+Kapanışta `main` / `0780529` üzerindeki 35 uygulama dosyasının özeti yeniden hesaplandı ve aşağıdaki 102/102 Flutter testinin geçtiği `52aa8b95…` sürümüyle eşleşti. Claude Code ve Antigravity raporları çift uyarı düzeltmesinden önceki `31ccd6a6…` sürümüne aittir. Kapanışta yalnız STATUS, ROADMAP ve DD-04 teknik planı güncellendi. Yeni test koşusu yapılmadı.
+
+Bağımsız canlı Figma karşılaştırması ve iOS'ta gerçek süreç sonlandırma sonrası oturum kontrolü [takip listesinde](ROADMAP.md#dd-04--öğrenci-yönetimi) açık kaldı. İkisi de geçti sayılmadı. Sesli erişilebilirlik [karar 16](DECISIONS.md) gereği yayın öncesi son QA kapsamındadır.
+
+## DD-04 · QA sonucu ve 403 uyarısı · 22 Aralık 2026
+
+**Kapanış sürümü** · `main` / `0780529`. İzlenmeyenler dahil 13 backend ve 22 mobil dosya. 35 dosyanın SHA-256 değeri `52aa8b95197ba6cf2369d23c9ee8cad5745a861a70614fbda9dc4c55d2f7103f`. Staging alanı boş.
+
+```sh
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+### Bağımsız raporların kapsadığı sürüm
+
+[Claude Code bölüm 16B ve Antigravity bölüm 17](PROMPTS.md) aynı 35 dosyalı `31ccd6a69278fae31484f296ce6bc1a36994fe24485c3b004b5daa34d0a8203e` sürümünü doğruladı. Antigravity'nin başlangıç ve bitiş özetleri düzeltme öncesi yerel özetle eşleşti. Claude Code önceki beş bulguyu kod düzeyinde kapattı. Antigravity çalıştırdığı kontrollerde yeni hata veya regresyon bildirmedi.
+
+| Antigravity kontrolü | Sonuç |
+|---|---|
+| Backend · Node 22.23.4 ve izole PostgreSQL | Prisma istemcisi üretildi, üç migration uygulandı ve şema güncel. Tip kontrolü, derleme ve OpenAPI 3.1.0 üretimi (12 yol) geçti. Birim 13/13, e2e 21/21, atlanan yok. |
+| Gerçek HTTP · 11 senaryo | İkinci öğretmenin listesi ve araması boş, yabancı UUID ile bulunmayan kayıt aynı 404. Aynı adlı kayıtlar ayrı kaldı. Tekrar aynı kimliği, çakışma 409, geçersiz alanlar 400, çıkıştan sonra üç uç da 401 verdi. Türkçe ve NFD arama, yüzde, alt çizgi ve ters eğik çizgi geçti. |
+| Flutter | `flutter analyze --no-pub` temiz. `flutter test --no-pub -r expanded` 101/101 geçti. İki tema, dar ekran, %200 yazı ve klavye ile 401/403 ve geç yanıt senaryoları otomatik test kanıtı. |
+| iPhone 17e · iOS 27.0 ve Android · API 37 | `integration_test/session_test.dart` her platformda ayrı hesapla 1/1 geçti. Alan ve iki kayıt oluşturma, uygulama ağacını yeniden kurup oturumu geri yükleme, “isik” aramasında yalnız “Örnek Işık” kalması, profil ve çıkış doğrulandı. D4 cihaz kontrolü tamamlandı. |
+| Android · Canlı etkileşim | D11 boş liste, D12 hızlı çift dokunmayla tek kayıt, D02 açık/koyu profil, ikinci kayıt, arama ve sonuçsuz durum geçti. API durduğunda form alanları korundu. `am force-stop` sonrası yeni süreçte oturum ve iki öğrenci tekrar görüldü. |
+
+### Codex · QA sonrası düzeltme
+
+- Antigravity eşzamanlı oturum kontrolü ve 403 durumunu cihazda üretemedi. [Kalıcı widget testi](../apps/mobile/test/students_test.dart) düzeltmeden önce bir uyarı beklerken iki tane buldu. [Öğrenci ekranı](../apps/mobile/lib/features/students/presentation/students_page.dart) oturum kontrolü sürüyorsa bekleme ekranındaki uyarıyla yetiniyor. Normal 403'te geçici bildirim korunuyor. Geç yanıt formu veya hesabı geri açmıyor.
+- Önceki ve güncel dosya özetleri karşılaştırıldı. Uygulama kapsamındaki tek farklar yukarıdaki iki dosya. Oturum yönetimi, yetki denetimi, yönlendirme, API ve migration değişmedi. Belgelerde bu kayıt ve [isteğe bağlı fark kontrolleri](PROMPTS.md) güncellendi.
+- `apps/mobile` içinde biçim kontrolü temiz. `flutter test --no-pub -r expanded test/students_test.dart --plain-name "403 during resume"` düzeltmeden sonra 1/1 geçti. `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` 102/102 geçti.
+- [İş akışı](AI_WORKFLOW.md) uyarınca kritik kapsamın bağımsız incelemesi ve QA'sı alındı. Son fark yalnız yinelenen bildirimin gösterimini ve testini etkilediği için tam tur tekrarlanmadı. Yeni özete ait Claude Code, Antigravity veya cihaz koşusu yok. Önceki bağımsız sonuçlar ilk özete ait.
+
+### Açık kontroller ve riskler
+
+- **Canlı Figma** · Antigravity'de Chrome DevToolsActivePort ve alternatif Figma bağlantısı yoktu. D11, D12 ve D02 için iki temada bağımsız canlı karşılaştırma engellendi. Önceki Codex görsel kontrolü ve Android ekran görüntüleri ayrı kanıtlardır.
+- **iOS süreç kontrolü** · Antigravity ortamında Simulator.app, idb ve cliclick erişimi bulunmadığından giriş sonrası gerçek süreç sonlandırma ve tekrar açma doğrulanamadı. iOS entegrasyon testi uygulama ağacını yeniden kurdu. İşletim sistemi düzeyinde kanıt yalnız Android'de var.
+- **Erişilebilirlik ve depolama** · Sesli VoiceOver ve TalkBack [karar 16](DECISIONS.md) gereği yayın öncesine ertelendi. Güvenli depo iki kez okunamazsa reddedilmiş anahtarın cihazda kalmasıyla ilgili D2 riski korunuyor.
+
+## DD-04 · Fark incelemesi ve QA devri · 22 Aralık 2026
+
+**Sürüm** · `main` / `0780529`. İzlenmeyenler dahil 13 backend ve 22 mobil dosyanın SHA-256 değeri `31ccd6a69278fae31484f296ce6bc1a36994fe24485c3b004b5daa34d0a8203e`. Bölüm 16B raporuyla eşleşti. Bu turda yalnız STATUS ve PROMPTS güncellendi.
+
+**Claude Code** · 21 Aralık tarihli salt okunur fark incelemesi alındı. O1 ve D1–D4 kod düzeyinde kapandı. OpenAPI ve etkin olmayan kullanıcı kontrollerinde kabul engeli bulunmadı. Claude Code test veya derleme çalıştırmadı. D4 cihaz sonucu yukarıdaki QA kaydında.
+
+**Codex değerlendirmesi**
+
+- **Y1 · Arama anahtarları** · Repo dışında PostgreSQL 17 üzerinde geçici tabloda gerçek migration SQL'i çalıştırıldı. Eski kuralla üretilen 12 sentetik anahtarın 12'si de dönüşüm sonrası güncel `searchKey(fullName)` sonucuyla eşleşti. Kalıcı otomatik karşılaştırma testi yok. Kural değişirse yeniden veri geçişi değerlendirilmeli. [Teknik plandaki](DD-04-TEKNIK-PLAN.md) sıraya göre önce eski sürümden yazmayı durdur, sonra migration uygula ve yeni sunucuyu başlat.
+- **Y2 · Şapkalı harfler** · â, î ve û karar 25'e dahil değil. Kapsam genişletilmedi.
+- **403 uyarısı · İlk tespit** · Geçici Flutter widget testinde oturum kontrolü sürerken kaydetme 403 döndürdüğünde aynı metin hem bekleme ekranında hem geçici bildirimde göründü. Bildirim kapanınca tek metin kaldı. Form kapandı ve geciken yanıt hesabı geri getirmedi. QA sonrası düzeltme yukarıda kayıtlı.
+- **D2 · Kalan risk** · Güvenli depo arka arkaya iki kez okunamazsa reddedilen anahtar cihazda kalabilir. Sunucu erişimi reddeder. Yeni oturumu yanlışlıkla silmemek için okunamayan anahtar silinmez.
+
+**Antigravity** · Bu devirden sonra aynı sürüme ait bölüm 17 raporu alındı. Sonuçlar ve ortam engelleri yukarıdaki QA kaydında.
+
+## DD-04 · İnceleme sonrası düzeltmeler · 21 Aralık 2026
+
+**Sürüm** · `main` / `0780529`, 27 izlenen değişiklik ve 17 yeni dosya. Staging alanı boş. Aşağıdaki ilk incelemeyle aynı komut kullanıldı. Güncel 35 uygulama dosyası (13 backend, 22 mobil) için SHA-256 `31ccd6a69278fae31484f296ce6bc1a36994fe24485c3b004b5daa34d0a8203e`.
+
+**Claude Code · İlk rapor** · 34 dosyalı `0d108770…` sürümüyle eşleşti. Kabul engeli, kritik veya yüksek bulgu bildirmedi. Yetki ayrımı, alan sahipliği, 404 eşitliği ve istek tekrarını inceledi. Arama anahtarını bellekte denedi. Test veya derleme çalıştırmadı. Bu rapor yeni sürümün incelemesi sayılmıyor.
+
+| Bulgu | Codex değerlendirmesi ve uyguladığı değişiklik |
+|---|---|
+| O1 · Arama | Eski sürümde “iris” sorgusu “Iris” kaydını bulamadı. [Karar 25](DECISIONS.md) ile Türkçe harfler düz karşılıklarıyla da aranıyor. Aynı sonuç anahtarına sahip öğrenciler ayrı kalıyor. [Migration](../apps/backend/prisma/migrations/202612210003_dd04_search/migration.sql) yalnız mevcut arama anahtarlarını güncelliyor. |
+| D1 · Özel karakterler | Gerçek PostgreSQL'de önceki kaçış yöntemi doğru çalıştı. Yüzde, alt çizgi ve ters eğik çizgi için olumlu ve olumsuz testler eklendi. |
+| D2 · Güvenli depo | İlk okuma hatası sonrası temizlik atlanıyordu. 401'de doğrulama okuması bir kez tekrarlanıyor. Yalnız reddedilen anahtar eşleşirse siliniyor. İki okuma da başarısızsa daha yeni oturumu yanlışlıkla silmemek için cihazdaki anahtar korunuyor. Geçersiz anahtar sunucuda reddedilir. |
+| D3 · Erişim kaybı | Formdan 401 ve 403 sonrasında bildirim bulunmadığı testle doğrulandı. Karşılama ekranında oturum sonu veya alan değişiminde erişim uyarısı gösteriliyor. Yetki kaybında taslak kaldırılıyor, bağlantı hatasında korunuyor. Geciken oturum kontrolü öğrenci ekranını geri açamıyor. |
+| D4 · Cihaz testi | İki kayıt oluşturuluyor. “isik” aramasında sonuç sayısının ikiden bire düşmesi, “Örnek Işık” kalırken “Deneme Güneş” kaydının kaybolması aranıyor. Test cihazda henüz koşulmadı. |
+| Diğer | OpenAPI 400 için INVALID_CODE yalnız e-posta doğrulama ve şifre yenileme işlemlerinde kaldı. NFD, geç arama yanıtı ve etkin olmayan kullanıcı sınandı. Görünmeyen Unicode biçim karakterleri için yeni bir ad kuralı konmadı. Davetle paylaşım öncesinde yeniden değerlendir. |
+
+**Değişiklik kapsamı** · Backend'de yeni migration, `src/students/contracts.ts`, `src/auth/openapi.ts`, `test/students.spec.ts` ve `test/students.e2e-spec.ts`. Mobilde `session_api.dart`, `session_cubit.dart`, `students_page.dart`, `students_test.dart` ve `integration_test/session_test.dart`. Belgelerde DECISIONS, PRODUCT, ROADMAP, DD-04-TEKNIK-PLAN, PROMPTS ve STATUS.
+
+**Codex doğrulaması**
+
+- Node 22 ve izole PostgreSQL 17 ile `npm run db:generate`, `npm run db:deploy` ve `npm run db:status` geçti. İlk iki migration sonrasında eklenen sentetik “Ilgın Şule ÇÖĞÜ” adı üçüncü migration sonrası aynı kaldı, anahtar “ilgin sule cogu” oldu. `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` fark bulmadı.
+- `npm run typecheck`, `npm run build`, `npm run --silent openapi`, `npm test` 13/13 ve `npm run test:e2e` 21/21 geçti. Atlanan test yok.
+- `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` 101/101 geçti. Repo dışında bellek deposu ve gerçek yerel API ile Flutter istemci testi 1/1 geçti. İki kayıt, “isik” ve “sule ilgin” araması, oturum geri yükleme, profil ve çıkış doğrulandı. İzole servisler kapatıldı, sentetik kimlik bilgileri temizlendi.
+- **Sonraki durum** · 35 dosyalı bu sürümün Claude Code fark incelemesi ve Antigravity sonuçları yukarıda kayıtlı.
+
+## DD-04 · İlk inceleme sürümü
+
+[Teknik plan](DD-04-TEKNIK-PLAN.md) · [Kabul ölçütleri](ROADMAP.md) · [Yerel çalıştırma](../BASLA.md)
+
+Çalışma ağacı başlangıçta temizdi. İlk incelemede 27 izlenen dosya değişti, 16 yeni dosya var. Staging alanı boş. Dokümantasyon hariç 12 backend ve 22 mobil dosyanın SHA-256 özeti `0d1087703cdc69910cef3141550236e93794324eca3793ca222aa301b5decaa0`.
+
+```sh
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+- **Backend** · `apps/backend` içinde Prisma şeması, `202612210002_dd04/migration.sql`, uygulama ve auth modülleri, OpenAPI, `src/students/` sözleşmesi, denetleyicisi, modülü ve servisi, `test/auth.spec.ts`, `test/students.spec.ts` ve `test/students.e2e-spec.ts`.
+- **Mobil** · `apps/mobile` içinde main, app ve SessionCubit, hesap bileşenleri ve öğretmen alt menüsü, dashboard, oturum istemcisi ve sözleşmesi, auth sayfası, Türkçe ARB ve iki üretilen dosya. Yeni `features/students/` altında repository, API, Cubit, öğrenci ekranları ve form. Testlerde `fake_students.dart`, `students_test.dart`, `account_widget_test.dart`, `widget_test.dart` ve `integration_test/session_test.dart`.
+- **Belgeler** · BASLA, kararlar, ürün, mimari, yol haritası, tasarım, DD-04 teknik planı, devir istemleri ve bu kayıt. Yeni bağımlılık yok.
+
+| Araç ve kontrol | Gerçek sonuç |
+|---|---|
+| Codex · Node 22, izole PostgreSQL 17 | `npm run db:generate`, `db:deploy` ve `db:status` tamamlandı. İki migration uygulandı. `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code` fark bulmadı. |
+| Codex · Backend | `npm run typecheck`, `npm run build` ve `npm run --silent openapi` başarılı. `npm test` 13/13, `npm run test:e2e` 19/19 geçti, atlanan yok. İki öğretmenle arama, liste ve profil ayrımı, aynı isimli ayrı kayıtlar, eşzamanlı gönderim, sayfalama ve etkin üyelik kontrol edildi. |
+| Codex · Flutter | `flutter analyze --no-pub` temiz. `flutter test --no-pub -r expanded` 94/94 geçti. Öğrenci testleri iki temayı, 390 × 844 ve 320 × 568 boyutlarını, %200 metni, klavyeyi, ağ hatasını, yetki kaybını ve sayfaya dönüşü kapsıyor. |
+| Codex · Yerel HTTP | Repo dışında geçici Flutter testi 1/1 geçti. Gerçek SessionApi ve StudentApi ile giriş, alan oluşturma, öğrenci kaydı, aynı bellek deposundan oturumu tekrar yükleme, “ışık” araması, profil ve çıkış yerel NestJS ve PostgreSQL ile çalıştı. Cihazın güvenli deposu sınanmadı. |
+| Codex · Görsel kontrol | Figma eklenti kotası nedeniyle tarayıcıdan D11, D12 ve D02'nin iki teması incelendi. Geçici widget önizleme testleri 2/2 geçti. 390 × 844 boyutundaki altı görünüm [kapsam uyarlamalarıyla](design/DESIGN.md) karşılaştırıldı. |
+| Claude Code | Bu ilk sürüm için rapor alındı. Bulgular yukarıda işlendi. |
+| Antigravity | Bu sürüm için bağımsız doğrulama alınmadı. |
+
+**Açık kontroller** · Ek iOS simülatörü başlatılırken Mac'te yüksek yük görüldü. Geçici simülatör kapatılıp kaldırıldı. Mevcut kullanıcı cihazlarına dokunulmadı. Genişletilmiş cihaz testi iOS ve Android'de çalıştırılmadı. Geçici DD-04 API ve PostgreSQL ortamı kapatıldı, test kimlik bilgileri temizlendi. Cihazda saklama, gerçek dokunma, süreç yeniden başlatma ve bağımsız görsel karşılaştırma bekliyor.
+
+**Sınırlar** · Gerçek listeye D01 alt menüsünün ikinci simgesinden ulaşılır. D01 örnek program sayıları sabittir. Arama metninin günlüklerden dışlanması gerçek veri öncesi doğrulanmalı. İstek tekrarı koruması aynı form ve anahtar için geçerli. Davet, finans, düzenleme ve arşiv eklenmedi.
 
 ## DD-03 · Kapanış kaydı · 21 Aralık 2026
+
+**DONE** · Kullanıcı DD-03'ü kapattı. Sonrasında `5c61828`, `e0c44cf` ve `0780529` commit'leri onayla origin/main dalına gönderildi. Yerel ve uzak dal eşleşti.
 
 Kayıt, e-posta doğrulama, giriş, şifre yenileme, öğretmen alanı oluşturma, rol ve alan seçimi, oturumun geri yüklenmesi ve çıkış kabul edildi. D08 yalnızca bilgilendirme ve geri dönüş sunuyor. Davetle bağlantı kurma DD-05 kapsamında.
 

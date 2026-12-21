@@ -29,6 +29,8 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 21 | Kesin · 2026-12-21 | İlk sürümde üç ürün rolü, tek hesapta çoklu rol, ayrı öğrenci ve veli davetleri onaylandı. Farklı hesaplar otomatik birleşmez. Platform yöneticisinin özel verilere erişimi kapalıdır. Karar 03, 12, 13 ve 20'yi tamamlar. |
 | 22 | Kesin · 2026-12-21 | DD-03'te ilk erişim, role göre açılış, D01'den Hesabım'a geçiş ve Hesabım işlemleri onaylandı. Karar 13 ve 18–21 geçerli. |
 | 23 | Kesin · 2026-12-21 | DD-03'te cihaz başına kalıcı oturum, 30 gün kullanılmama sınırı, güvenli depolama ve sunucudan iptal onaylandı. Normal çıkış yalnız o cihazı, şifre yenileme tüm cihazları etkiler. Karar 19 ve 22'yi tamamlar. |
+| 24 | Kesin · 2026-12-21 | DD-04'te her öğretmen kendi alanında hesapsız öğrenci kaydı açar. Aynı isimli kayıtlar otomatik birleşmez. Ad soyad ve ders zorunlu, sınıf ve hedef isteğe bağlıdır. Liste, arama, ekleme ve profil onaylandı. D65 arşiv ertelendi. Davetler DD-05'te kalır. |
+| 25 | Kesin · 2026-12-21 | DD-04'te İngilizce klavyeyle de arama yapılabilmesi için I, ı, İ, i eşleşir. Ç, ğ, ö, ş, ü düz karşılıklarıyla da bulunur. “ilgin” → “Ilgın”, “sule” → “Şule”. Yalnız arama anahtarı değişir. Özgün ad, kimlik ve öğretmen ayrımı korunur. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15, Codex çalışma oturumlarını 17, uygulamadaki kullanıcı oturumlarını 23 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -109,7 +111,7 @@ Karar 19 ve 23 kapsamındaki düzeltmeler aşağıdadır. Bunlar yeni ürün kar
 
 ## Öneriler
 
-- Aynı öğrenci için her öğretmenin alanında ayrı profil tutulması bir öneridir. [Mimari taslak](ARCHITECTURE.md) içindeki ilişkiler, indeksler ve kısıtlar nihai şema değildir.
+- Ayrı öğrenci profilleri karar 24 ile kesinleşti. [Mimari taslak](ARCHITECTURE.md) içindeki sonraki görevlerin ilişkileri, indeksleri ve kısıtları nihai şema değildir.
 - Docker Compose, otomatik OpenAPI istemci üretimi, ek mobil paketler, servis adayları ve [alt görev dağılımı](ROADMAP.md) ihtiyaç halinde değerlendirilecek.
 
 ## Açık kararlar · 08'in ayrıntıları

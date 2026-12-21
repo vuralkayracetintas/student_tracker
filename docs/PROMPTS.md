@@ -190,3 +190,87 @@ apps/backend içinde npm run db:deploy, npm run db:status, npm run typecheck, np
 
 apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded çalıştır. D06'da yanlış kayıt şifresiyle kod ve şifreyi birlikte belirten mesajı, doğru çiftle tekrar denemeyi ve 429 metnini kontrol et. Depolama okuma ve silme birlikte başarısız olduğunda yeniden açılış testinin sınırını belirt. Yeni hesapla iOS ve Android integration_test/session_test.dart çalıştır. Önceki açık iOS süreç sonlandırma ve canlı Figma D05–D09 iki tema kontrollerini erişim varsa doğrula. Yoksa engeli açık yaz. Uygulama ağacını yenilemeyi işletim sistemi sürecini sonlandırmadan ayrı raporla. Karar 16 geçerli. Sonucu komut, kanıt, beklenen ve gözlenen davranışla yaz.
 ```
+
+## 16 · Claude Code · DD-04 bağımsız kod incelemesi
+
+```text
+Bağımsız kıdemli inceleyici olarak tamamen salt okunur çalış. CLAUDE.md'yi oku. Test veya derleme çalıştırma.
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/ROADMAP.md, docs/DECISIONS.md karar 24 ve docs/DD-04-TEKNIK-PLAN.md üzerinden yalnız DD-04'ü kontrol et. Dal main, başlangıç 0780529. Git durumunu ve izlenmeyen dosyaları kontrol et. Başta ve sonda repo kökünden 34 uygulama dosyasının (12 backend, 22 mobil) SHA-256 değerini doğrula. Beklenen 0d1087703cdc69910cef3141550236e93794324eca3793ca222aa301b5decaa0
+
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm farklıysa dur ve farkı raporla. Kaynak, test, belge, yapılandırma, bağımlılık veya kilit dosyası değiştirme. Paket kurma, otomatik düzeltme, stage, commit, push ve DD-05 çalışması yapma. Yalnız sentetik veriler kullan. Raporlarda sır veya kişisel veri paylaşma.
+
+Git farkına ek olarak izlenmeyen migration, src/students, backend öğrenci testleri, teacher_navigation.dart, features/students ve mobil test yardımcılarını incele. Mevcut oturum doğrulamasını izle. Öğrenci hesabı olmadan kayıt, öğretmenler arası ayrım, etkin alan sahipliği, rol değişimi, başka alandaki kimlikle 404, liste ve arama sızıntısı, eşzamanlı kayıt ve istek tekrarı, Türkçe arama, sayfalama ve OpenAPI uyumunu değerlendir.
+
+Flutter'da D01 → D11 → D12 → D02 ve geri dönüşü, ayrı hesapta veri kalmamasını, geç yanıtları, 401/403 sonrası oturumu, form doğrulamasını, ağ hatası ve çift dokunmayı kontrol et. D65, davet ve ders günlüğü kapsam dışı. Testlerin neyi gerçekten kanıtladığını değerlendir.
+
+Kabul engellerini önce ver. Her bulguya önem, dosya ve satır, tetikleyici, beklenen ve gerçek davranış, etki ve önerilen testi ekle. Olası riskleri doğrulanmış hatalardan ayır. Bulgu yoksa kalan test boşluklarını yaz. Çalıştırmadığın kontrolü geçmiş sayma.
+```
+
+## 16B · Claude Code · DD-04 düzeltmelerinin fark incelemesi
+
+```text
+CLAUDE.md, AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/DECISIONS.md karar 24–25 ve docs/DD-04-TEKNIK-PLAN.md üzerinden yalnız DD-04 düzeltmelerini bağımsız incele. Tam salt okunur çalış. Test, derleme, paket kurulumu, dosya değişikliği, stage, commit, push veya DD-05 çalışması yapma.
+
+Dal main, HEAD 0780529. İlk inceleme 34 dosyaydı. Şimdi 35 uygulama dosyası (13 backend, 22 mobil) var. İzlenmeyen dosyalar dahil özeti başta ve sonda doğrula. Beklenen 31ccd6a69278fae31484f296ce6bc1a36994fe24485c3b004b5daa34d0a8203e
+
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm farklıysa dur ve farkı raporla. Önceki çalışma ağacı commit edilmedi. Git farkı tüm DD-04'ü içerir. STATUS'taki değişiklik listesiyle ilk raporundaki O1 ve D1–D4'e odaklan. contracts.ts ve 202612210003_dd04_search içindeki dönüşümler aynı mı, özgün adlar ve alan ayrımı korunuyor mu? Özel karakterlerin olumlu ve olumsuz testlerini, etkin olmayan kullanıcıyı, OpenAPI 400 ve doğrulama kodlarını kontrol et.
+
+Mobilde 401 sonrası geçici okuma hatası ve yeni oturumun korunması, iki okuma başarısızsa silmeme tercihi, 401/403 bildirimi, eşzamanlı resume, ağ hatası sonrası taslak, geç arama yanıtı ve iki kayıtla cihaz testini değerlendir. Her bulguya kapandı, açık veya gerekçeli risk sonucu ver. Yeni sorunlar için dosya, satır, etki, önem ve önerilen testi yaz. Çalıştırılmamış testleri geçti sayma. Sır veya kişisel veri paylaşma.
+```
+
+## 17 · Antigravity · DD-04 bağımsız QA
+
+```text
+Claude Code bölüm 16B incelemesinden sonra aynı sürümde bağımsız QA yap.
+AGENTS.md, docs/AI_WORKFLOW.md, docs/STATUS.md, docs/ROADMAP.md, docs/DECISIONS.md karar 24–25 ve docs/DD-04-TEKNIK-PLAN.md üzerinden yalnız DD-04'ü kontrol et. Dal main, başlangıç 0780529. Git durumunu ve izlenmeyen dosyaları kontrol et. Başta ve sonda repo kökünden 35 uygulama dosyasının (13 backend, 22 mobil) SHA-256 değerini doğrula. Beklenen 31ccd6a69278fae31484f296ce6bc1a36994fe24485c3b004b5daa34d0a8203e
+
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Sürüm farklıysa dur ve farkı raporla. Kaynak, test, belge, yapılandırma, bağımlılık veya kilit dosyası değiştirme. Paket kurma, otomatik düzeltme, stage, commit, push ve DD-05 çalışması yapma. Yalnız sentetik veriler kullan. Raporlarda sır veya kişisel veri paylaşma.
+
+Yalnız dışlanan test ve derleme çıktıları ile sana ait geçici ortamı kullan. BASLA.md'deki DD-03 ve DD-04 rehberini izle. Dolu portları ve çalışan sunucuları kullanma. Benzersiz Compose proje adı, boş portlar, yerel geçici dd_test ve özel posta dizini kullan. Paylaşılan veritabanına bağlanma veya sıfırlama yapma. Yalnız kendi oluşturduğun servisleri kapat ve geçici kimlik bilgilerini temizle.
+
+apps/backend içinde Node 22 ile npm run db:generate, npm run db:deploy, npm run db:status, npm run typecheck, npm run build, npm run --silent openapi, npm test, npm run test:e2e çalıştır. PostgreSQL testlerinin atlanmadığını doğrula. İki öğretmenle liste, arama ve profil ayrımını, yabancı UUID için 404'ü, aynı isimli ayrı kayıtları, istek tekrarını, zorunlu alanları, sayfalama ve yetki kaybını kontrol et.
+
+Üç migration'ı doğrula. Karar 25 kapsamında ilgin → Ilgın, sule → Şule ve Sule, IPEK → İpek, Türkçe NFD, %, _ ve ters eğik çizgi aramalarını denetle. Özgün adlar ve kimlikler ayrı kalmalı. Etkin olmayan kullanıcı her üç uçta 401 almalı.
+
+apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded çalıştır. Her hedef için ayrı sentetik hesap ve boş test cihazı kullan. iOS ve Android'de integration_test/session_test.dart çalıştır. Kayıt ve oturum geri yükleme sonrasında Türkçe arama, profil, geri dönüş ve çıkışı doğrula. Mümkünse uygulama sürecini gerçekten yeniden başlatmayı ayrıca raporla.
+
+İki sentetik kayıttan isik aramasıyla yalnız Örnek Işık kalmalı, Deneme Güneş görünmemeli. Ağ hatasında formun korunduğunu, 401'de oturum sonu, 403'te erişim uyarısını ve öğrenci verisinin ekrandan kalkmasını kontrol et. Depo okuma ve geç yanıt kontrollerinin widget/birim kanıtını cihaz kanıtından ayrı belirt.
+
+Normal 403 ile uygulama ön plana dönerken oturum kontrolü sürerken alınan 403'ü ayrı değerlendir. İkinci durumda uyarının hem bekleme ekranında hem geçici bildirimde görünmesi bilinen bir sorun. Uygun ortam varsa kaç bildirim görüldüğünü ve geç yanıtın formu veya öğrenci verisini geri getirip getirmediğini kaydet. Eşzamanlı durumu üretemezsen bunu açıkça belirt.
+
+D11, D12, D02'yi docs/design/FIGMA.md açık ve koyu bağlantılarıyla karşılaştır. docs/design/DESIGN.md uyarlamalarını gözet. Boş liste, sonuçsuz arama, hata ve tekrar, hızlı çift dokunma, 320 × 568, %200 yazı, klavye, kaydırma ve çalışma zamanı hatalarını kontrol et. D01 sayıları örnek, gerçek liste alt menünün ikinci simgesindedir. D65 ve davet kapsam dışı.
+
+Komut, ortam, hedef, test sayıları, atlananlar, beklenen ve gözlenen sonuç ile tekrar adımlarını yaz. Ortam engellerini hatalardan ayır. Çalışmayan kontrole geçti deme. Son Git durumunu raporla.
+```
+
+## 18 · Claude Code · DD-04 bildirim farkı için isteğe bağlı inceleme
+
+```text
+DD-04 · AGENTS.md, docs/AI_WORKFLOW.md ve docs/STATUS.md başındaki QA kaydını oku. main / 0780529 üzerinde başta ve sonda izlenmeyenler dahil 35 uygulama dosyasının özetini doğrula. Beklenen 52aa8b95197ba6cf2369d23c9ee8cad5745a861a70614fbda9dc4c55d2f7103f
+
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Özet farklıysa dur ve farkı bildir. Önceki 31ccd6a6 sürümünden bu yana yalnız apps/mobile/lib/features/students/presentation/students_page.dart ve apps/mobile/test/students_test.dart değişti. Çalışma ağacında önceki DD-04 dosyaları da var. Dosya düzenleme, paket kurma, stage, commit, push veya DD-05 çalışması yapma. Gerçek veri veya sır kullanma.
+
+CLAUDE.md'yi oku. Tam salt okunur çalış. Test veya derleme çalıştırma. Yalnız 403 sırasında eşzamanlı oturum kontrolü varsa ikinci bildirimin atlandığını, normal 403 ve 401 yollarının korunduğunu, öğrenci erişiminin geri açılmadığını ve yeni widget testinin bu durumu ayırt ettiğini incele. Dosya ve satırla bulguları, etkisini ve test boşluklarını yaz. Önceki bağımsız testleri bu sürüme atfetme.
+```
+
+## 19 · Antigravity · DD-04 bildirim ve açık kontroller için isteğe bağlı QA
+
+```text
+DD-04 · AGENTS.md, docs/AI_WORKFLOW.md ve docs/STATUS.md başındaki QA kaydını oku. main / 0780529 üzerinde başta ve sonda izlenmeyenler dahil 35 uygulama dosyasının özetini doğrula. Beklenen 52aa8b95197ba6cf2369d23c9ee8cad5745a861a70614fbda9dc4c55d2f7103f
+
+{ git diff --name-only 0780529 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+
+Özet farklıysa dur ve farkı bildir. Önceki 31ccd6a6 sürümünden bu yana yalnız apps/mobile/lib/features/students/presentation/students_page.dart ve apps/mobile/test/students_test.dart değişti. Çalışma ağacında önceki DD-04 dosyaları da var. Dosya düzenleme, paket kurma, stage, commit, push veya DD-05 çalışması yapma. Gerçek veri veya sır kullanma.
+
+Bağımsız fark turu istenirse bölüm 18 incelemesinin ardından çalış. Yalnız dışlanan geçici test ve derleme çıktıları üret. apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded test/students_test.dart çalıştır. “403 during resume” testinde bekleme ekranındaki uyarı tek kalmalı. Normal 403'te bildirim görünmeli, 401'de oturum sonu bildirilmeli ve geç yanıt formu geri açmamalı.
+
+Ortam izin veriyorsa BASLA.md ile yalnız kendine ait izole geçici servisleri, boş test simülatörünü ve sentetik hesabı kullan. iOS'ta giriş ve öğrenci ekleme sonrasında uygulama sürecini sonlandırıp yeniden başlat. Yeni süreçte oturumu ve kayıtları doğrula. Uygulama ağacının yeniden kurulumunu ayrı raporla. D11, D12 ve D02'yi docs/design/FIGMA.md üzerinden canlı açık/koyu referanslarla karşılaştır. docs/design/DESIGN.md uyarlamalarını gözet. Cihazda eşzamanlı 403 üretilirse bildirim sayısını kaydet. Test, canlı cihaz ve görsel kanıtı ayır. Ortam engellerine geçti deme. Kendi geçici kaynaklarını kapat.
+```

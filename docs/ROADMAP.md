@@ -26,7 +26,7 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 
 ## DD-03 · Giriş, üyelik ve rol seçimi
 
-21 Aralık 2026'da kullanıcı onayıyla [kapatıldı](STATUS.md). DD-04 başlatılmadı.
+21 Aralık 2026'da kullanıcı onayıyla [kapatıldı](STATUS.md).
 
 [Teknik plan](DD-03-TEKNIK-PLAN.md) D05, D06, D07 ve D09'un hesap akışını, ilk migration'ı ve yetki kontrollerini ele alır. [Karar 18](DECISIONS.md) ile e-posta ve şifreyle giriş, adres doğrulama, şifre yenileme, özel öğretmen alanı ve rol seçimi netleşti. [Karar 19](DECISIONS.md) kimlik doğrulama sorumluluğunu NestJS'e verir. [Karar 20](DECISIONS.md) öğretmen başına tek özel alanı ve aynı rolle alanlar arası geçişi tanımlar. [Karar 21](DECISIONS.md) üç ürün rolünü, hesap bağlantılarını ve yönetici erişiminin sınırlarını belirler. [Karar 22](DECISIONS.md) ilk erişimi ve Hesabım geçişlerini tanımlar. [Karar 23](DECISIONS.md) cihaz başına oturumu, 30 günlük hareketsizlik sınırını ve sunucudan iptali belirler. Hesap ve oturumlar için [ilk Prisma şeması](../apps/backend/prisma/schema.prisma) uygulandı. D08'e yönlendirme kayıt oluşturmaz. Davet kullanımı DD-05 kapsamındadır. [Kritik görev kontrolleri](AI_WORKFLOW.md) uygulanır.
 
@@ -34,6 +34,15 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 
 - DD-05'te davet veya üyelik yazan uçlar sahip olmayan üyeye öğretmen rolü verememeli. [Hesap servisindeki](../apps/backend/src/auth/account.service.ts) etkin üyelik ve sahiplik denetimleri okuma ve seçimde korunmalı. Yazma sınırı için olumsuz test eklenmeli.
 - Gerçek veri öncesinde oturum ve kod saklama süreleriyle düzenli temizliği belirle. Gerçek e-posta sağlayıcısından önce kalıcı teslimi ve tekrar denemeyi, çoklu sunucu öncesinde paylaşılan hız sınırını ve güvenilen proxy zincirini doğrula. [Açık sınırlar](DECISIONS.md) ve [son kanıtlar](STATUS.md) ayrı izlenir.
+
+## DD-04 · Öğrenci yönetimi
+
+**DONE** · 22 Aralık 2026'da kullanıcı onayıyla [kapatıldı](STATUS.md). [Teknik plan](DD-04-TEKNIK-PLAN.md) ve [karar 24 ve 25](DECISIONS.md) kapsamında D01 → D11 → D12 → D02 akışı, Türkçe arama ve öğretmenler arası veri ayrımı doğrulandı. Migration ve özel veri erişimi için [bağımsız inceleme ve QA](AI_WORKFLOW.md) raporları alındı. D65 ertelendi.
+
+**Kapanış sonrası takip**
+
+- [ ] Canlı Figma erişimi olan ortamda D11, D12 ve D02'yi [açık ve koyu tema referanslarıyla](design/FIGMA.md) bağımsız karşılaştır. [Onaylı uyarlamaları](design/DESIGN.md) dikkate al.
+- [ ] iOS'ta sentetik hesapla giriş ve öğrenci kaydı sonrasında uygulama sürecini sonlandırıp yeniden aç. Yeni süreçte oturumun ve öğrenci listesinin geri geldiğini doğrula. Android'de bu kontrol geçti.
 
 ## Ekran sahipliği ve ölçülebilir kabul
 
@@ -47,7 +56,7 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 |---|---|---|
 | DD-02 | D01 Öğretmenin günü, D59 Görünüm | İki temada yükleniyor, dolu, boş ve hata görünümleri taşmaz. Yeniden deneme başarıya döner. D59 önerisinde tema seçimi D01’e yansır. |
 | DD-03 | D05 Hoş geldin, D06 Giriş yap, D07 Rol seçimi, D09 Hesabım, D01 profil simgesi | NestJS'te kayıt, giriş ve çıkış doğrulanır. Migration çalışır. E-posta doğrulanır, şifre yenilenir, öğretmen tek bir özel alan açabilir. Tek hesap öğretmen, öğrenci ve veli rollerini birlikte taşıyabilir. Hesaplar otomatik birleşmez. Tek rol otomatik seçilir, çoklu rolde yalnız bağlı roller seçilebilir. Aynı role bağlı birden fazla alan varsa kullanıcı seçim ve geçiş yapabilir. Yetkisiz geçiş reddedilir. Rolü olmayan kullanıcı alan açma veya davet seçeneklerini görür. Davet yönlendirmesi kayıt oluşturmaz. Öğretmen D01'den D09'a geçer. Öğrenci ve veli geçici olarak D09'da başlar. D09'dan rol ve alan değişimi ile çıkış çalışır. Geçerli oturum yeniden açılışta korunur. Normal çıkış tek cihazı, şifre yenileme tüm cihazları etkiler. |
-| DD-04 | D02 Öğrenci profili, D11 Öğrencilerim, D12 Yeni öğrenci, D65 Öğrenci arşivi | Hesapsız öğrenci oluşturulur, listelenir ve yeniden açılır. İkinci öğretmen erişemez. Arşiv önerisinde kayıt arşivde bulunur. |
+| DD-04 | D02 Öğrenci profili, D11 Öğrencilerim, D12 Yeni öğrenci | [Karar 24 ve 25](DECISIONS.md) ile hesapsız öğrenci oluşturulur, listelenir, aranır ve yeniden açılır. “isik” araması “Işık” kaydını özgün yazımıyla getirir. İkinci öğretmen erişemez. D65 arşiv ertelendi, yeni görev numarası belirlenmedi. |
 | DD-05 | D08 Davetle katıl, D13 Davetler | Öğrenci ve veli davetleri ayrı çalışır. Davet yalnız hedef rolü bağlar. Geçerli davet bir kez kullanılır, süresi geçen veya kullanılmış davet reddedilir. Bağlantısız kullanıcı çocuğu göremez. |
 | DD-06 | D17 Takvim, D18 Yeni ders, D19 Ders tekrarı, D20 Müsait saatler, D21 Ders talepleri, D22 Saat önerisi gönder, D23 Ders detayı, D24 Aktif ders, D25 Yeni not, D26 Ders sonu, D27 Konu takibi, D28 Ders özeti, D66 Ders durumu, D67 Not görünürlüğü, D82 Gün sonu | Planlanan ders öğrenci programında görünür, başlatılır ve tamamlanır. Eş zamanlı tekrarlar tek sonuç verir. Özel not ve eki yalnız öğretmene açılır. Sonuçsuz geçmiş ders işlem bekler. |
 | DD-07 | D14 Gruplarım, D15 Yeni grup, D16 Yoklama, D29 Ödev takibi, D30 Ödev ata, D31 Ödev kontrolü, D32 Kütüphane, D33 Şablonlar, D34 Öğrenci dosyası | Aynı gruptaki iki öğrencinin yoklaması ve ödev teslimi ayrı kaydedilir. Biri devamsızken diğerinin dersi ve teslimi korunur. Düzeltme yalnız ilgili öğrenciye yansır. |

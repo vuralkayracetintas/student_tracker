@@ -1,6 +1,6 @@
 # Ders Defteri • Başlangıç
 
-Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap akışı için aşağıdaki geçici PostgreSQL ortamını kullan.
+Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap ve DD-04 öğrenci akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
 
 ## Yerel çalışma
 
@@ -49,12 +49,12 @@ curl -i http://127.0.0.1:3000/health
 
 İlk istek HTTP 200, `Cache-Control: no-store` ve tam `{"status":"ok"}` JSON gövdesi döndürür. `X-Powered-By` başlığı gönderilmez. İkinci istek HTTP 404 döndürür. İşin bitince yalnızca kendi başlattığın sunucuyu `Ctrl+C` ile durdur.
 
-### DD-03 · Yerel hesap ve cihaz testi
+### DD-03 ve DD-04 · Yerel hesap, öğrenci ve cihaz testi
 
 Yukarıdaki sağlık sunucusunu durdur. `apps/backend` içinde, Node 22 ve çalışan Docker Engine ile aşağıdaki komutları aynı terminalde çalıştır. Yalnızca sentetik hesaplar kullan. [Compose](apps/backend/compose.yaml) veriyi bellekte tutar. Kapsayıcı durduğunda bu test verileri kaybolur. Paylaşılan veya gerçek bir veritabanını kullanma.
 
 ```sh
-export COMPOSE_PROJECT_NAME="dd03_$(openssl rand -hex 4)"
+export COMPOSE_PROJECT_NAME="dd04_$(openssl rand -hex 4)"
 export DD_DB_PASSWORD="$(openssl rand -hex 24)"
 export DD_DB_PORT=55432
 export DATABASE_URL="postgresql://dd:$DD_DB_PASSWORD@127.0.0.1:$DD_DB_PORT/dd_test"
@@ -62,8 +62,10 @@ export DD_TEST_DATABASE_URL="$DATABASE_URL"
 export NODE_ENV=development
 export DD_MAIL_DIR="$(mktemp -d)"
 docker compose up -d --wait
+npm run db:generate
 npm run db:deploy
 npm run db:status
+npm run build
 npm run test:e2e
 npm run --silent openapi > "$DD_MAIL_DIR/openapi.json"
 PORT=3000 npm start
@@ -73,7 +75,9 @@ Kayıt ve şifre yenileme için gerçek e-posta gönderilmez. `DD_MAIL_DIR` yaln
 
 Mobil debug derlemesi iOS simülatöründe `127.0.0.1:3000`, Android emülatöründe `10.0.2.2:3000` kullanır. Başka bir uç için `--dart-define=DD_API_URL=https://example.test/api/v1` biçiminde tam temel adres ver. Debug dışındaki derlemeler HTTPS adresi gerektirir.
 
-**Otomatik cihaz testi** · Yukarıdaki sunucuyu `Ctrl+C` ile durdur. Aşağıdaki komutları değişkenlerin tanımlı olduğu aynı kabukta çalıştır. Her cihaz için yeni bir dosya ve yalnız test amaçlı boş bir simülatör veya emülatör kullan. Test uygulamayı kurar ve sentetik hesapla giriş yapar.
+**DD-04 manuel kontrolü** · Öğretmen alanını aç. Ana ekranda alttan ikinci simgeye dokun. “Yeni öğrenci” ile “Örnek Işık” ve “Geometri” girip kaydet. Profilde ders görünmeli. Listeye dön ve “ışık” ara. Profili yeniden aç. Ayrı bir öğretmen hesabında bu kayıt görünmemeli. Örnek programdaki sayı sabit kalır. [Teknik plan](docs/DD-04-TEKNIK-PLAN.md) kapsamı ve API'yi açıklar.
+
+**Otomatik cihaz testi** · Yukarıdaki sunucuyu `Ctrl+C` ile durdur. Aşağıdaki komutları değişkenlerin tanımlı olduğu aynı kabukta çalıştır. Her cihaz için yeni bir dosya ve yalnız test amaçlı boş bir simülatör veya emülatör kullan. Test sentetik hesapla giriş yapar, alan ve öğrenci oluşturur, uygulama ağacını yeniden kurup arama ve profil açmayı dener, ardından çıkışı denetler.
 
 ```sh
 # apps/backend · Android için 127.0.0.1 yerine 10.0.2.2 kullan

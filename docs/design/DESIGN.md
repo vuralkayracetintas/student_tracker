@@ -36,3 +36,11 @@ D01 öğretmenin gününde günlük program, öğrenci sayısı, haftalık ders,
 [Karar 22](../DECISIONS.md) ile D01'in sağ üstüne D09 Hesabım ekranını açan bir profil simgesi eklenecek. Bu, DD-02'de incelenen D01 tasarımına gelen bir ek. Bildirim simgesini koru. İki simgenin dokunma alanlarını ve erişilebilirlik etiketlerini ayır. Açık ve koyu temada, dar ekranda ve büyük yazıda selamlama metniyle çakışmadıklarını doğrula.
 
 Öğrenci ve veli, D03 ve D04 hazır olana kadar D09'u ilk ekran olarak kullanır. D09 etkin rolü ve alanı gösterir. Kullanıcı buradan rol veya alan değiştirebilir ve çıkış yapabilir.
+
+## DD-04 · Liste, kayıt ve profil
+
+[Figma bağlantılarındaki](FIGMA.md) iki tema [karar 24](../DECISIONS.md) ile sınırlandı. D01'de örnek programın sayıları korunur. Alt menünün ikinci simgesi öğretmenin gerçek listesini açar.
+
+- D11'de altı çizili başlık, arama, renkli baş harfler ve seçili öğrenci sekmesi korunur. Sayı arama sonucunu gösterir. Üstte “Yeni öğrenci” eylemi bulunur. Grup, arşiv ve ders günü gösterilmez.
+- D12'de ad soyad, ders, sınıf ve hedef yer alır. Son ikisi isteğe bağlı olarak etiketlenir. “Öğrenciyi kaydet” davet göndermeden D02'yi açar.
+- D02'de fotoğraf yerine baş harfler kullanılır. Ders, varsa sınıf ve hedef görünür. Günlük, ilerleme ve ders planı için temsili değer gösterilmez.

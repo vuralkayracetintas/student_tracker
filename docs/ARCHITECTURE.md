@@ -6,7 +6,7 @@ Tek Git kökü `student_tracker/`. Mobilde Flutter, BLoC/Cubit ve feature-first 
 
 ```text
 apps/mobile/    Mevcut Flutter projesi ve altı platform hedefi
-apps/backend/   NestJS + TypeScript iskeleti ve sağlık testleri
+apps/backend/   NestJS, Prisma, sağlık, hesap ve öğrenci modülleri
 apps/admin/     Next.js için ayrıldı
 docs/           Ürün, kararlar, görevler ve tasarım
 ```
@@ -57,9 +57,15 @@ Flutter oturum bilgisini cihazın güvenli depolama alanında tutar. Uygulama ye
 
 [Prisma şeması](../apps/backend/prisma/schema.prisma) User, Challenge, Workspace, Membership, MembershipRole ve Session kayıtlarını içerir. E-posta doğrulaması tamamlanmadan User oluşmaz. Tekil sahip kısıtı Workspace üzerindedir. [NestJS modülü](../apps/backend/src/auth/auth.module.ts) korumalı istekleri oturum ve üyelik üzerinden denetler. [Mobil istemci](../apps/mobile/lib/features/auth/data/session_api.dart) oturum bilgisini güvenli depolamada saklar. Güncel teknik seçimler ve sınırlar [DD-03 planında](DD-03-TEKNIK-PLAN.md) yer alır.
 
+### DD-04 · Öğretmene özel öğrenci kayıtları
+
+[Karar 24](DECISIONS.md) gereği her Student tek bir Workspace'e aittir. Hesap bağı ve ad üzerinde benzersizlik yoktur. [Öğrenci servisi](../apps/backend/src/students/students.service.ts) oturumu, seçilen öğretmen rolünü, etkin üyeliği ve alan sahipliğini birlikte denetler. İstemci alan seçemez. Alan ve istek kimliği birlikte benzersizdir. Liste ve profil farklı alanlar döndürür. Arama anahtarı ve işlem kimliği istemciye dönmez.
+
+Flutter'da SessionCubit öğretmen alanına geçişi, StudentsCubit o alandaki listeyi, formu ve profili yönetir. [DD-04 planı](DD-04-TEKNIK-PLAN.md) kayıt tekrarı, hata ve veri sınırlarını açıklar.
+
 ### Sonraki özellikler için veri modeli önerisi
 
-Öğretmen başına tek özel alan kesinleşti. Aşağıdaki ilişkiler ve kısıtlar Prisma şeması için öneridir. Aynı öğrenciye her öğretmende ayrı profil bir seçenektir.
+Öğretmen başına tek özel alan ve öğretmene özel öğrenci profili kesinleşti. Aşağıdaki diyagramda mevcut şemanın dışındaki bağlantılar ve kısıtlar öneridir.
 
 ```mermaid
 erDiagram
@@ -98,15 +104,18 @@ erDiagram
 | Finans | packages, package_movements, charges, receipts, expenses |
 | Platform | subscriptions, notification_outbox, audit_events |
 
-Bu tablo bir taslak. Her kayıtta ilgili öğretmen alanını ve sahiplik zincirini açık tut. Hesapsız öğrenci için users kaydı zorunlu olmasın. Bir öğrenci farklı öğretmenlerde ayrı kayda bağlanabilir. Kullanıcı e-postasından otomatik aile veya öğretmen ilişkisi çıkarma.
+Bu tablo bir taslak. Her kayıtta ilgili öğretmen alanını ve sahiplik zincirini açık tut. Öğrenci kaydı hesap gerektirmez. Kullanıcı e-postasından otomatik aile veya öğretmen ilişkisi çıkarma.
 
-### DD-03 ve sonrası için önerilen REST yolları
+### REST yollarından örnekler
+
+Hesap ve öğrenci yolları [OpenAPI belgesinde](../apps/backend/src/auth/openapi.ts) tanımlıdır. Ders yolları öneridir.
 
 | Yöntem ve yol | Amaç |
 |---|---|
 | GET /api/v1/me | Sunucunun doğruladığı kimlik, roller, alanlar |
 | POST /api/v1/students | İlgili öğretmen alanında öğrenci oluştur |
-| GET /api/v1/students | Sadece izinli öğrencileri sayfala |
+| GET /api/v1/students | Öğretmenin kendi alanında ada göre ara ve sayfala |
+| GET /api/v1/students/{id} | Aynı alandaki profili getir |
 | POST /api/v1/lessons | Öğretmen bir ders planlar |
 | POST /api/v1/lessons/{id}/start | Yetki ve durum kontrolünden sonra başlat |
 | POST /api/v1/lessons/{id}/complete | Yoklama, not ve ilgili hareketleri bir kez kaydet |

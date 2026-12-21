@@ -13,6 +13,12 @@ Ders Defteri, özel dersin planlanması, ders sırasındaki kayıt ve ardından 
 - Öğrenci kendi programını, paylaşılan ders notlarını ve ödevlerini takip eder. Grup arkadaşlarının ücret ve teslim bilgilerini görmez.
 - Yönetim panelinde öncelik platform aboneliği ve işletim verileridir. Kullanıcı yönetimi, destek, özellik bayrakları ve denetim kayıtları bu kapsamdadır. Platform yöneticisi öğretmenlerin özel notlarına, öğrenci bilgilerine ve öğretmenlerin kişisel finans kayıtlarına erişemez. Platform geliri ile öğretmenin ders gelirini ayır.
 
+## DD-04 · Öğrenci kayıtları
+
+[Karar 24](DECISIONS.md) ile öğretmen kendi alanında ad soyad ve ders girerek öğrenci ekler. Sınıf ve hedef isteğe bağlıdır. Öğrenci hesabı gerekmez. Aynı isimdeki kayıtlar birbirinden bağımsızdır. Öğretmen yalnız kendi listesini arar ve profili yeniden açar. Ücret, iletişim, davet, veli bağlantısı ve arşiv bu teslimde yer almaz.
+
+[Karar 25](DECISIONS.md) ile Türkçe harfler düz karşılıklarıyla da aranabilir. “sule” araması aynı alandaki “Şule” ve “Sule” kayıtlarını ayrı ayrı gösterir. Adlar girildiği biçimde görünür.
+
 ## Girişten sonra
 
 [Karar 22](DECISIONS.md) uyarınca henüz rolü olmayan yeni kullanıcı kendi öğretmen alanını açabilir veya davetle katılmayı seçebilir. DD-03'te davet seçeneği yalnız bilgilendirmeye yönlendirir. Davet kabulü DD-05'te açılır.
