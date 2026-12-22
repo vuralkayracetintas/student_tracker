@@ -1,8 +1,120 @@
 # İş devri
 
+- **DD-05 · Öğrenci ve veli davet sistemi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D08 ve D13, [karar 26](DECISIONS.md) kapsamında kabul edildi. DD-05’e özel çalışma düzeni sona erdi.
+
 - **DD-04 · Öğrenci yönetimi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D11 liste ve arama, D12 ekleme ve D02 profil [karar 24 ve 25](DECISIONS.md) kapsamında kabul edildi. D65 arşiv ertelendi.
 - **Geçerli düzen** · [Karar 15 ve 17](DECISIONS.md) ile [AI iş akışı](AI_WORKFLOW.md) geçerli. Codex onaylı işi yürütür. Claude Code bağımsız inceleme, Antigravity bağımsız QA yapar. Önceki sohbeti veya bir Codex istemini yeniden göndermek gerekmez.
-- **Sıradaki adım** · Aktif geliştirme görevi yok. DD-05 davet ve hesap bağlantıları için kullanıcı onayını bekle. Kullanıcı DD-04 için kontroller başarılıysa commit ve push yapılmasını onayladı.
+- **Sıradaki adım** · Açık [DD-05 takip maddeleri](ROADMAP.md) korunuyor. Yeni görev için kullanıcı onayı bekleniyor. DD-06 başlatılmadı.
+
+## DD-05 · Kapanış kaydı · 22 Aralık 2026
+
+[Plan ve kapsam](DD-05-TEKNIK-PLAN.md) · [Kabul ölçütleri](ROADMAP.md) · [Yerel rehber](../BASLA.md). DD-04 ana dala gönderilmişti. Başlangıçta çalışma ağacı temizdi. Kullanıcı kapanışın ardından DD-05 değişikliklerinin commit edilmesini ve `origin/main` dalına gönderilmesini onayladı.
+
+**Sürüm** · `main` / `24a0bff`. İzlenmeyenler dahil 18 backend ve 28 mobil dosya. 46 dosyanın SHA-256 değeri `6eeee2d0544852062a35c180bee453e13fed2f47f12e6a4a66afcf65055c6cc3`.
+
+```sh
+{ git diff --name-only 24a0bff -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+- Backend değişiklikleri Prisma şeması ve migration, uygulama modülü, davet modülü, ortak alan sahipliği denetimi, hesap, öğrenci, OpenAPI, sentetik cihaz hesapları ve testleri kapsar.
+- Mobilde app ve session, auth, account, students, invitations, ortak kartlar ve avatar, Türkçe yerelleştirme, test destekleri ve cihaz senaryosu değişti. Yeni bağımlılık veya platform kimliği değişikliği yok.
+- Belgeler BASLA, ARCHITECTURE, DD-05-TEKNIK-PLAN, DECISIONS, PRODUCT, PROMPTS, ROADMAP, STATUS ve design/DESIGN.
+
+### Claude Code · Bölüm 20C · 22 Aralık 2026
+
+Kullanıcının ilettiği son bağımsız incelemede Y1 ve geri dönüş notu kapandı. Kabul engeli, kritik, yüksek veya orta önemde bulgu yok. Önceki sürüm commit edilmediği için inceleyen dokuz dosyanın güncel içeriğini ve ilgili oturum, API ve sunucu akışlarını okudu. Derleme, test, cihaz ve Figma kontrolü yapmadı. Codex rapordaki sürümü ve boş staging alanını doğruladı.
+
+- D08'de belirsiz kabulün yeniden gönderilmemesi, önizleme hatasının yeniden denenebilmesi, 401 ve 404 ayrımı, mevcut rolün başarı kanıtı sayılmaması ve iki geri yolu kodda doğrulandı. Oturumsuz D08 davranışı, Türkçe metinler, iki sabit işlem sırası ve eşzamanlılık testi korundu.
+- **T1 · Düşük** · Dört dal için kalıcı widget kapsamı eksik. Doğrulanmış bir uygulama hatası yok. Klavye kapanırken hızlı geri hareketiyle ilgili önceki gözlemin nedeni açık kalıyor.
+
+### Codex · T1 kararı ve geçici doğrulama · 22 Aralık 2026
+
+İncelenmiş 46 dosyayı korumak için yalnız dışlanan mobil derleme dizininde sentetik verilerle dört geçici widget testi çalıştırıldı. `apps/mobile` içinde `flutter test --no-pub -r expanded` komutuyla geçici test dosyasındaki 4/4 senaryo geçti. Kalıcı 126 testin sayısı değişmedi. Bunlar Codex'in ek kontrolleridir.
+
+| Senaryo | Gözlenen sonuç |
+|---|---|
+| Kabul yanıtı beklenirken geri | Yanıt `Completer` ile bekletildi. Ekrandaki geri düğmesine dokunma ve sistem geri hareketi D08'i kapatmadı. Tek kabul isteği tamamlanınca bağlı kayıt göründü. |
+| D08 kabulünde oturum sonu | 401'in mobil karşılığı olan `Failure.expired` verildi. Form ve adres ekrandan kalktı, oturum sonu mesajıyla karşılama açıldı. |
+| Mevcut veli rolüyle belirsiz kabul | `Failure.unavailable` sonrası önce belirsizlik mesajı göründü. Yenileme hesabı tekrar okudu. Yalnız önceden bağlı öğrenci göründü. Kabul ve önizleme tekrarlanmadı. |
+| Oturumsuz D08'de sistem geri | Karşılama açıldı. Hesap, önizleme veya kabul oluşturulmadı. |
+
+T1 kapanışı engellemiyor. Geçici kontroller gelecekteki regresyonları otomatik yakalamaz. Dört senaryoyu bir sonraki D08 değişikliğinde [kalıcı testlere](../apps/mobile/test/invitations_test.dart) ekleme işi [yol haritasında](ROADMAP.md) açık tutuldu.
+
+### Antigravity · Bölüm 21 bağımsız QA · 22 Aralık 2026
+
+Kullanıcının ilettiği raporun başlangıç ve bitiş özeti yukarıdaki 46 dosyayla eşleşti. Codex, raporu alırken dalı, HEAD'i, boş staging alanını, dosya sayısını ve özeti yeniden doğruladı. Aşağıdaki sonuçlar Antigravity'ye aittir. İlk otomasyon denemelerindeki kesintilerden sonra tamamlanan koşular esas alındı. Uygulama hatası veya regresyon bildirilmedi.
+
+- **Backend** · Node 22.23.4 ve ayrı geçici PostgreSQL üzerinde Prisma generate, deploy ve status, dört migration, typecheck, build, 16 yollu OpenAPI, birim 14/14 ve e2e 35/35 geçti. Atlanan test yok. Alan kilidi, iki sabit sıra ve eşzamanlı yenileme/kabul, pasif hesap ve hız sınırı dahil.
+- **HTTP** · Yerel derlenmiş sunucuda 14/14 senaryo geçti. 24 saat, hedef hesap, öğretmen ve alan ayrımı, tek öğrenci, çoklu veli ve çocuk, rol çakışması, iptal, yenileme, süre dolumu ve eski iptal isteği denetlendi. Eşzamanlı iki kabul 204 ve 404 döndü. Son bağlantı kaldırılınca iki oturumun da seçimi ve erişimi temizlendi. Y1 deneyinde API 204, ara sunucu 504 döndürdü. Hesap yeni rolü gösterdi ve kodun tekrar kullanımı 404 aldı.
+- **Mobil** · Flutter analizi temiz. 126/126 test geçti. Bu toplam içindeki 24 davet testi ayrıca 24/24 geçti. D08 önizleme ve kabul hataları, geri dönüş, D13 401/403/404, iki tema, 390×844 ve 320×568 %200 metin otomatik olarak sınandı. Klavye açıkken görsel yerleşim için ayrıca cihaz kanıtı sunulmadı.
+- **Cihaz** · Geçici iPhone 17e (iOS 27.0) ve Android API 37 üzerinde ayrı veli ve öğrenci hesaplarıyla dört koşu da geçti. D13 kod üretimi, D08 onayı, D09 gizlilik, bağlantı kaldırma, rol kaybı, eski kod uyarısı ve çıkış doğrulandı. Önceki Android uyarı kesintisi bu sürümde iki rolde de tekrarlanmadı.
+- **Kanıt sınırı** · [Cihaz testi](../apps/mobile/integration_test/session_test.dart) kodu doğrudan ekrandan okur. Bağlantı kaldırmayı kapsar. Raporun cihaz özetindeki kopyalama, bekleyen daveti iptal ve liste yenileme için [widget testinde](../apps/mobile/test/invitations_test.dart) taklit edilen pano kullanılır. Bu sonuçlar gerçek pano veya iki cihazın aynı anda yenilenmesi olarak sayılmadı.
+- **Ortam** · Canlı Figma D08 ve D13 karşılaştırması DevToolsActivePort eksikliğiyle engellendi. Android'de 504 ve KEYCODE_BACK birlikte denenirken UI Automator kök düğümü okuyamadı. HTTP ve Flutter testleri ayrı ayrı geçti. İki cihazda eşzamanlı görsel yenileme, gerçek pano aktarımı ve gerçek ağ kesintisi için bağımsız cihaz kanıtı yok. VoiceOver ve TalkBack [karar 16](DECISIONS.md) gereği yayın öncesi son QA'da.
+
+### Codex · QA sonrasında iki Android emülatöründe ek kontrol · 22 Aralık 2026
+
+- İki geçici API 37 emülatöründe öğretmen ile veli aynı anda ayrı sentetik hesaplarla bağlıydı. İzole PostgreSQL, yerel NestJS ve geçici bir Flutter entegrasyon testi kullanıldı. Her iki uygulama test kaydı da başarıyla bitti. Bu deney Antigravity raporundan ayrıdır.
+- D13'te “Kodu kopyala” sonrasında öğretmen emülatörünün gerçek Android panosundaki değer, ekrandaki kodun boşluksuz haliyle eşleşti. Test düzeneği bu değeri yalnız yerel bağlantıyla veli uygulamasına aktardı. Harici mesajlaşma veya cihazlar arası pano eşitlemesi kullanılmadı.
+- Kabul veritabanına yazıldıktan sonra yerel test katmanı 204 yerine 504 döndürdü. D08 belirsiz sonucu gösterdi. Uygulama odakta ve klavye kapalıyken Android `KEYCODE_BACK` ile hesap yeniden okundu ve tek rol seçildi. Veli yalnız ilgili öğrenci ile dersi gördü. Diğer öğrenci ve özel hedef görünmedi. Sunucuya toplam bir kabul isteği ulaştı.
+- Öğretmen D13 listesini yenileyip bağlantıyı kaldırdı. Veli kendi açık ekranında “Bağlantıları yenile” seçince öğrenci ve son rol kayboldu. Öğretmen yeni bir davet oluşturup listeyi yeniledi ve bekleyen daveti iptal etti. Veritabanında iki davetin biri kabul edilmiş, ikisi de kaldırılmıştı.
+- İlk denemede sistem uyarısı nedeniyle pano erişimi reddedildi ve diğer emülatörün ağı hazır değildi. Sonraki denemede 504 mesajının hemen ardından gönderilen ilk geri tuşunda beklenen ekran süresinde açılmadı. Android klavye ve uygulama arasında geri tuşu odağını değiştirdi. Nedeni kesinleşmedi. Temiz tekrarda klavye kapandıktan sonra geçti. Klavye geçişi sırasında hızla geri dönme durumunu izlemeye devam et.
+- Uygulama kaynakları ve kalıcı testler değiştirilmedi. Geçici test kopyası, cihazlar, API ve veritabanı kaldırıldı. Bu deney kalıcı otomatik test sayısına eklenmedi.
+
+### Claude Code · Bölüm 20B fark incelemesi · 22 Aralık 2026
+
+Kullanıcının ilettiği salt okunur raporda `main` / `24a0bff` ve 46 dosyalı `4c26779dc000034e6b712c4d19449a60079652693b17dded4ddc74067fa458d9` sürümü başta ve sonda eşleşti. Codex bu özeti düzeltmelere başlamadan doğruladı. Claude Code önceki 13 dosyayı değerlendirdi. D1, D2 ve D3 kapandı. Kabul engeli, kritik, yüksek veya orta önemde bulgu yok. Yeni düşük önemde Y1 ve geri dönüş notu var. Claude Code test, derleme, cihaz veya Figma kontrolü yapmadı.
+
+### Codex · Y1 ve geri dönüş · 22 Aralık 2026
+
+- **Y1** · Kabul kaydedilmiş olsa bile bir ara sunucu 504 dönebilir. İstemci 500, 502 ve 504 yanıtlarını `Failure.unavailable` olarak işler. D08 şimdi kabulde bu sonucu ağ kopması gibi belirsiz sayar. Kod temizlenir ve yenileme önerilir. Önizleme hatası tekrar denenebilir. Kesin ret durumları ve sunucudaki yetki kuralları korunur.
+- **Geri dönüş** · Oturum açıkken D08 geri hareketini kendisi yönetir. Belirsiz sonuçta hem geri düğmesi hem sistem hareketi “Bağlantıları yenile” ile aynı hesap okumasını başlatır. Yeni bir kabul gönderilmez. İstek sırasında geri engellenir. Normal önizlemeden geri dönüş kabul oluşturmaz.
+- **Fark** · 20B sürümünden sonra dokuz dosya değişti. Mobilde `app.dart`, `join_cubit.dart`, `join_page.dart`, `app_tr.arb`, `app_localizations.dart`, `app_localizations_tr.dart`, `invitation_api_test.dart` ve `invitations_test.dart`. Backend tarafında yalnız `test/invitations.e2e-spec.ts`.
+- **Mobil** · Düzeltmeden önce üç HTTP yanıtı ve iki geri dönüş testi başarısız oldu. Düzeltme sonrası `flutter gen-l10n`, Dart biçimlendirmesi ve hedefli davet testleri 24/24 geçti. `flutter analyze --no-pub` temiz. `flutter test --no-pub -r expanded` 126/126 geçti. HTTP yanıtları bu testlerde taklit edildi. D13'te 401 sonrası taslağın kaldırılması ayrıca widget düzeyinde sınandı.
+- **Backend** · Ayrı PostgreSQL 17 üzerinde `npm run db:generate`, `db:deploy`, `db:status`, `typecheck`, `build` ve OpenAPI üretimi başarılı. Dört migration güncel. `npm test` 14/14, `npm run test:e2e` 35/35, atlanan yok. Gerçek eşzamanlı yarışın yanında her iki işlem sırası ayrı ve sabit sırayla sınandı. Önce kabulde yenileme 409 verdi. Önce yenilemede eski kod 404 aldı ve yalnız yeni kod kabul edildi.
+- **iOS 27.0 · Veli · Y1** · Geçici iPhone 17e simülatöründe cihaz testinin ek kopyası 1/1 geçti. İzole yerel API gerçek kabul işlemini tamamladıktan sonra test katmanı 204 yerine bir kez 504 döndürdü. D08 belirsiz sonucu gösterdi, kod alanı kapandı. Ekranın geri düğmesi hesabı yeniden okudu. Yalnız bağlı öğrenci göründü. Sunucu tek kabul isteği kaydetti. Bağlantı kaldırma, son rolün kaybı ve eski kodun reddi de geçti. Gerçek bir ağ geçidi kullanılmadı. Sistem geri hareketi widget düzeyinde sınandı. Geçici test kopyası, simülatör, sunucu ve PostgreSQL kaldırıldı.
+- **Android** · Bu Codex turunda yeniden çalıştırılmadı. Güncel bağımsız cihaz sonuçları yukarıda Antigravity bölümünde yer alır.
+
+### Claude Code · İlk bağımsız inceleme · 22 Aralık 2026
+
+Kullanıcının ilettiği bölüm 20 raporu `main` / `24a0bff` tabanındaki `43e22bae4b9615363424b49d60b43dfa097e0427a1c4f85ce45483273b74731a` sürümüne ait. Codex düzeltmeden önce aynı özeti doğruladı. Claude Code kabul engeli, kritik, yüksek veya orta önemde bulgu bildirmedi. D1–D3 düşük önemde kod gözlemleriydi. İnceleyen derleme, test, cihaz koşusu veya Figma kontrolü yapmadı.
+
+### Codex · D1–D3 düzeltmeleri ve regresyon · 4c26779d… · 22 Aralık 2026
+
+- **D1** · D08 kabulünde yanıt kaybolursa kod silinir. Kullanıcı “Bağlantıları yenile” ile sunucudaki hesabı yeniden okur. Kabul otomatik tekrarlanmaz, önceden var olan rol başarı kanıtı sayılmaz. Önizleme bağlantı hatasında tekrar denenebilir. Sunucuda kabulün gerçekleştiği ve gerçekleşmediği durumlar widget testinde canlandırıldı.
+- **D2** · D13 ve D11 aynı erişim kaybı bildirimini kullanır. 403 sonrası tek uyarı görünür ve form kapanır. Eski iptal için 404 geldiğinde eski liste ve onay temizlenir, kullanıcı yenilemeye yönlendirilir. Sistem geri hareketi formda ekrandaki geri düğmesiyle aynı çalışır. İşlem sürerken geri dönüş engellenir.
+- **D3** · İzole PostgreSQL 17 üzerinde bir işlem alanı kilitliyken diğer bağlantı aynı alana öğrenci ekledi. Önceki `FOR UPDATE` altında bir saniyelik kilit sınırı aşıldı (`55P03`). `FOR NO KEY UPDATE` ile ekleme bu koşuda 10 ms sürdü. Aynı alandaki davet yazmaları hâlâ birbirini bekler. Yenileme ve kabul yarışında yalnız bir kod veya bir bağlantı kalması sınandı.
+- **Fark** · İlk inceleme öncesi ve sonrası dosya özetleri karşılaştırıldı. 13 dosya değişti. Backend altında `src/invitations/access.ts` ve `test/invitations.e2e-spec.ts`. Mobilde `invitations_cubit.dart`, `invitations_page.dart`, `join_cubit.dart`, `join_page.dart`, `students_page.dart`, `app_tr.arb`, `app_localizations.dart`, `app_localizations_tr.dart`, `account_widget_test.dart`, `invitations_test.dart` ve `students_test.dart`.
+- **Backend** · Yeni izole PostgreSQL 17 üzerinde `npm run db:generate`, `db:deploy`, `db:status` ve Prisma migrate diff başarılı. Dört migration güncel, şema farkı yok. Typecheck, build, OpenAPI üretimi geçti. `npm test` 14/14, `npm run test:e2e` 33/33, atlanan yok. Pasif hesap ve önizlemede 20 istekten sonra 429 kontrolü dahil.
+- **Mobil** · İlk koşuda üç yeni regresyon testi beklenen davranışı bulamadı. Düzeltme ve `flutter gen-l10n` sonrasında `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` 119/119 geçti. Oturuma dönüş ile kabulün çakışması ve D09'da erişim kaybı da sınandı.
+- **Android API 37 · Veli** · Geçici emülatörde `flutter test integration_test/session_test.dart --no-pub` ile yerel API üzerinde kabul, yalnız bağlı öğrencinin görünmesi, bağlantının kaldırılması, rol kaybı ve eski kodun reddi 1/1 geçti. İlk koşu son hata metnini bulamadı. Geçici tanılama ile aynı kod için `Failure.notFound` ve doğru mesaj görüldü. Tanılama kaldırılınca özgün test de geçti. İlk kesintinin nedeni belirlenemedi, bağımsız QA'da tekrar kontrol edilmeli.
+- **iOS 27.0 · Öğrenci** · Bu görev için oluşturulan boş iPhone 17e simülatöründe aynı cihaz testi `--dart-define=DD_STUDENT_INVITE=true` ile 1/1 geçti. İki sentetik hesap ve yerel API ile D13 → D08 → D09, diğer öğrenci ve hedef gizliliği, öğretmenin bağlantıyı kaldırması, alıcının son rolünün kaybı, eski kodun reddi ve çıkış doğrulandı.
+- **iOS 27.0 · Veli · D1** · Ek deneyde geçici bir yerel sunucu, gerçek kabul işlemi tamamlanıp HTTP 204 hazır olduğunda istemciye yanıtı göndermeden bağlantıyı kesti. Sunucu tek kabul isteği kaydetti. iPhone 17e simülatöründe belirsiz sonucu açıklayan mesaj göründü, kod alanı kapandı. “Bağlantıları yenile” ile yalnız ilgili öğrenci açıldı. Ardından kaldırma ve eski kodun reddi de geçti (1/1). İşletim sisteminin ağı açık kaldı. Geçici test kopyası ve sunucu deneye özeldi.
+- Geçici cihazlar, sunucular ve izole veritabanı kaldırıldı. Uygulama özetleri, staging alanı, `git diff --check`, JSON ve ARB dosyaları ile değişen belgelerdeki 200 yerel bağlantı kontrol edildi.
+
+### Ürün onayı sonrası Codex kontrolleri · 43e22bae…
+
+- 22 Aralık 2026'da kullanıcı doğrulanmış hedef e-postayı, elle iletilen 24 saatlik tek kullanımlık kodu, yenileme ve iptali, tek öğrenci ve birden çok veli bağlantısını, aynı kayıtta rol ayrımını ve bağlantı kaldırmayı onayladı. Karar 26 kaydedildi. Deneme ayarı ve ona bağlı API hatası kaldırıldı. `DD_TEST_INVITATIONS` yalnızca ikinci sentetik test hesabını oluşturur.
+- Yeni izole PostgreSQL 17 üzerinde dört migration, Prisma generate, deploy, status ve migrate diff geçti. Şema farkı yok. Backend typecheck, build ve OpenAPI üretimi başarılı. Birim 14/14, HTTP e2e 30/30, atlanan yok. Yeni test bekleyen öğrenci kodunu, rol çakışmasını, kod süresinin mevcut bağlantıyı etkilemediğini ve kaldırma sonrası yeni hedefi kapsar.
+- Derlenmiş API, `NODE_ENV=production` ile yalnız yerel ve geçici dd_test üzerinde çalıştırıldı. Ek davet ayarı yokken bir öğrenci ve iki veli için oluşturma, önizleme, kabul, tekrar kullanımın reddi, seçili rolde sınırlı görünürlük ve erişim kaldırma gerçek HTTP üzerinden geçti. Canlı ortama bağlantı veya dağıtım yapılmadı.
+- Mobil kaynaklar aynı kaldı. `flutter analyze --no-pub` temiz ve `flutter test --no-pub -r expanded` 114/114 geçti. Cihaz testleri bu turda tekrarlanmadı. Aşağıdaki cihaz kanıtları önceki backend sürümüne aittir.
+
+### Ürün onayı öncesi Codex kontrolleri · 8b438568…
+
+- Yalnız izole PostgreSQL 17 üzerinde önce üç eski migration, sonra DD-05. Prisma generate, deploy, status ve migrate diff başarılı. Dört migration güncel. Typecheck, build ve OpenAPI üretimi geçti. 16 yol ve beş korumalı davet işlemi. Birim 14/14 ve gerçek PostgreSQL ile HTTP e2e 29/29, atlanan yok.
+- Yetkisiz hedef, yanlış adres, öğretmen rolü ve ek alan reddi, rolü olup bağlantısı olmayan kullanıcı, pasif üyelik, tek kullanımlık eşzamanlı kabul, süresi dolmuş kod, yenileme, iptal, eski iptal isteği, farklı öğretmenler, aynı alanda farklı roller, çoklu çocuk ve son bağlantıda iki oturumun seçim temizliği denendi. Aynı anda son bağlantıyı kaldırma ve başka çocuk ekleme yarışı ile önizleme hız sınırı geçti.
+- Flutter gen-l10n, değişen Dart dosyalarının biçimi, `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` 114/114. D08 ve D13 iki temada 390×844 normal ve 320×568 %200 metinle geçti. Odak yerleşimi beklenerek dar ekranda iki dokunma testi düzeltildi. Yeni iptal gövdesindeki tür hatası giderildi ve HTTP sözleşme testi eklendi. Pano okumasında bekleyen ilk test durduruldu. Pano çağrısını taklit eden son test yalnız ham kodun kopyalandığını doğruladı.
+- Canlı Figma MCP kota nedeniyle kullanılamadı. Tarayıcıda D08 ve D13 referansları incelendi. Yerel açık ve koyu Flutter görüntüleriyle görsel kontrol yapıldı. [Tasarım uyarlamaları](design/DESIGN.md) belgeli. Bağımsız piksel karşılaştırması yapılmadı.
+- Mevcut iPhone 17e üzerinde çalışma, cihazda kullanıcı verisi riski nedeniyle otomatik incelemede reddedildi. Bu görev için oluşturulan boş iPhone 17e, iOS 27.0 simülatöründe gerçek API ile veli daveti ilk koşuda, öğrenci daveti son düzeltmelerden sonra geçti. Her koşuda iki ayrı doğrulanmış sentetik hesap, D13, D08, D09 ve diğer öğrenci ile özel hedefin görünmediği denetlendi. Veli koşusu son iptal gövdesi değişikliğinden önceydi.
+- Android debug APK derlendi. Geçici API 37 emülatöründe veli daveti, oturum yenileme, erişim sınırı ve çıkış testi 1/1 geçti. Genişletilmiş öğrenci senaryosunda ilk koşu klavye geçişinde kaydet düğmesine dokunamadı. Hedefin dokunulabilir olması beklendikten sonra Android öğrenci daveti 1/1 geçti. Öğretmen yeniden giriş yaptı, bağlantı kaldırıldı, öğrencinin rolü kayboldu ve eski kod reddedildi. Son cihaz testi genişletmesi iOS üzerinde tekrarlanmadı.
+- DD-05 geçici API, PostgreSQL, simülatör, emülatör ve sentetik test dosyaları temizlendi. Git farkı, staging alanı, dosya kapsamı ve yerel belge bağlantıları kontrol edildi.
+
+### Açık konular ve bağımsız raporlar
+
+- Sistem panosunda kopyalanan kod kalabilir. Sunucuda kaldırılan erişim mobilde yenileme veya uygulamaya dönüşte görünür. İptal edilen ve süresi geçmiş kayıtların saklama süresi açık. İki emülatörde ekran içeriği ve Android panosu yukarıdaki Codex deneyinde doğrulandı. Fiziksel cihazlarda görsel kontrol ve gerçek ağ kesintisi ayrıca yapılmadı.
+- Süresi dolan bekleyen davet listeden yenilemede düşer. Eşzamanlı yazma testlerinde kısmi benzersizlik ihlali üretilemedi. Beklenmedik `P2002` genel sunucu hatası olarak kalır. Saklama süresi veya yeni bir davet kotası belirlenmedi.
+- **Görsel QA** · Antigravity canlı Figma karşılaştırmasını yapamadı. Codex tekrarında Figma Starter çağrı sınırına ulaşıldı ve tarayıcı bağlantısı kullanılamadı. Önceki Codex tasarım incelemesi ve güncel iki tema widget testleri kayıtlı. Güncel sürüm için bağımsız canlı Figma karşılaştırması açık.
+- **İnceleme sırası** · Claude Code 20 ve 20B önceki sürümlere aittir. Antigravity 21, son fark incelemesi 20C'den önce geldi. Her ikisi de yukarıdaki 46 dosyalı sürümü doğruladı. 20C sonrasında uygulama ve kalıcı testler değişmediği için tamamlanan QA kontrollerinin tekrarı gerekmiyor.
+- **Kapanış kararı** · [DD-05 işlevsel kabul ölçütleri](ROADMAP.md) karşılandı. Kullanıcı üç takip maddesini açık tutarak kapanışı onayladı. Bağımsız canlı Figma karşılaştırması, Android klavye geçişinde hızlı geri ve kalıcı T1 testleri yol haritasında izleniyor. Kapanışta 46 dosyanın özeti Claude Code 20C ve Antigravity 21 sürümüyle yeniden eşleşti. Yalnız STATUS ve ROADMAP güncellendi. Testler yeniden çalıştırılmadı.
 
 ## DD-04 · Kapanış kaydı · 22 Aralık 2026
 

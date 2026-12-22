@@ -44,3 +44,10 @@ D01 öğretmenin gününde günlük program, öğrenci sayısı, haftalık ders,
 - D11'de altı çizili başlık, arama, renkli baş harfler ve seçili öğrenci sekmesi korunur. Sayı arama sonucunu gösterir. Üstte “Yeni öğrenci” eylemi bulunur. Grup, arşiv ve ders günü gösterilmez.
 - D12'de ad soyad, ders, sınıf ve hedef yer alır. Son ikisi isteğe bağlı olarak etiketlenir. “Öğrenciyi kaydet” davet göndermeden D02'yi açar.
 - D02'de fotoğraf yerine baş harfler kullanılır. Ders, varsa sınıf ve hedef görünür. Günlük, ilerleme ve ders planı için temsili değer gösterilmez.
+
+## DD-05 · D08 ve D13
+
+[Figma](FIGMA.md) açık ve koyu temada D08 için 4:1284 ve 4:1696, D13 için 4:2043 ve 4:2436. Başlık, mor alt çizgi, mint kart, ok, yuvarlatılmış satırlar ve alttaki eylem korunur. Dar ekran ve büyük metinde içerik kayar.
+
+- D08'de onaydan önce öğrenci bilgisi açılmadığından mint kartta hedef rol ve bağlantı simgesi vardır. Örnek öğretmen adının yerinde gerçek alan adı bulunur. Kod, alan ve hesap kartları onay öncesinde birlikte gösterilir.
+- D13'te öğrenci fotoğrafı yerine D02 baş harfleri kullanılır. Tek kullanımlık kod dörderli gruplarla gösterilir. Kopyalama yalnız açık dokunuşla yapılır. Yeni kodun ekranında alıcı ve durum görünür. Yenileme ile listeye dönülür ve ham kod kaybolur.

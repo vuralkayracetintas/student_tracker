@@ -1,6 +1,6 @@
 # Ders Defteri • Başlangıç
 
-Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap ve DD-04 öğrenci akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
+Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap, DD-04 öğrenci ve DD-05 davet akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
 
 ## Yerel çalışma
 
@@ -49,12 +49,12 @@ curl -i http://127.0.0.1:3000/health
 
 İlk istek HTTP 200, `Cache-Control: no-store` ve tam `{"status":"ok"}` JSON gövdesi döndürür. `X-Powered-By` başlığı gönderilmez. İkinci istek HTTP 404 döndürür. İşin bitince yalnızca kendi başlattığın sunucuyu `Ctrl+C` ile durdur.
 
-### DD-03 ve DD-04 · Yerel hesap, öğrenci ve cihaz testi
+### DD-03–05 · Yerel hesap, öğrenci ve cihaz testi
 
 Yukarıdaki sağlık sunucusunu durdur. `apps/backend` içinde, Node 22 ve çalışan Docker Engine ile aşağıdaki komutları aynı terminalde çalıştır. Yalnızca sentetik hesaplar kullan. [Compose](apps/backend/compose.yaml) veriyi bellekte tutar. Kapsayıcı durduğunda bu test verileri kaybolur. Paylaşılan veya gerçek bir veritabanını kullanma.
 
 ```sh
-export COMPOSE_PROJECT_NAME="dd04_$(openssl rand -hex 4)"
+export COMPOSE_PROJECT_NAME="ddtest_$(openssl rand -hex 4)"
 export DD_DB_PASSWORD="$(openssl rand -hex 24)"
 export DD_DB_PORT=55432
 export DATABASE_URL="postgresql://dd:$DD_DB_PASSWORD@127.0.0.1:$DD_DB_PORT/dd_test"
@@ -77,6 +77,16 @@ Mobil debug derlemesi iOS simülatöründe `127.0.0.1:3000`, Android emülatör�
 
 **DD-04 manuel kontrolü** · Öğretmen alanını aç. Ana ekranda alttan ikinci simgeye dokun. “Yeni öğrenci” ile “Örnek Işık” ve “Geometri” girip kaydet. Profilde ders görünmeli. Listeye dön ve “ışık” ara. Profili yeniden aç. Ayrı bir öğretmen hesabında bu kayıt görünmemeli. Örnek programdaki sayı sabit kalır. [Teknik plan](docs/DD-04-TEKNIK-PLAN.md) kapsamı ve API'yi açıklar.
 
+### DD-05 · İzole davet testi
+
+Yalnız yerel ve sentetik hesaplarla çalış. [Davet kuralları ve uçlar](docs/DD-05-TEKNIK-PLAN.md). Yukarıdaki kurulumdan sonra davetler ek ayar olmadan çalışır. Aşağıdaki değişken yalnız otomatik cihaz testi için ikinci bir sentetik hesap oluşturur. Fixture komutundan önce aynı kabukta çalıştır.
+
+```sh
+export DD_TEST_INVITATIONS=1
+```
+
+D13 için öğrencinin profilinden Davetler'i aç. Alıcı e-postası ve rolüyle kodu oluştur. İkinci hesapla D08'de önce kontrol et, sonra bağla. D09'da yalnız ilgili öğrenci ve ders görünür. Kodun tekrar kullanımını, yanlış hesabı ve iptali kontrol et. Gerçek öğrenci bilgisi, kod, parola, oturum veya fixture içeriğini raporlara koyma.
+
 **Otomatik cihaz testi** · Yukarıdaki sunucuyu `Ctrl+C` ile durdur. Aşağıdaki komutları değişkenlerin tanımlı olduğu aynı kabukta çalıştır. Her cihaz için yeni bir dosya ve yalnız test amaçlı boş bir simülatör veya emülatör kullan. Test sentetik hesapla giriş yapar, alan ve öğrenci oluşturur, uygulama ağacını yeniden kurup arama ve profil açmayı dener, ardından çıkışı denetler.
 
 ```sh
@@ -94,6 +104,8 @@ flutter test integration_test/session_test.dart --no-pub -d "$device" --dart-def
 cd ../backend
 kill -INT "$api_pid"
 ```
+
+DD-05 cihaz testi veli davetini, bağlantı kaldırmayı ve eski kodun reddini doğrular. Öğrenci daveti için yeni bir fixture ile Flutter komutuna `--dart-define=DD_STUDENT_INVITE=true` ekle. DD-03/DD-04 temel akışını tek başına çalıştırmak için `unset DD_TEST_INVITATIONS` kullan.
 
 İş bitince başlattığın sunucuyu durdur. Aynı kabukta yalnız bu geçici proje için `docker compose down` çalıştır. Test posta dizinini ve geçici cihaz ayarlarını güvenli şekilde kaldır. Yerel test dosyalarıyla oluşturulan uygulamayı dağıtma.
 

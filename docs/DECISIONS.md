@@ -31,6 +31,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 23 | Kesin · 2026-12-21 | DD-03'te cihaz başına kalıcı oturum, 30 gün kullanılmama sınırı, güvenli depolama ve sunucudan iptal onaylandı. Normal çıkış yalnız o cihazı, şifre yenileme tüm cihazları etkiler. Karar 19 ve 22'yi tamamlar. |
 | 24 | Kesin · 2026-12-21 | DD-04'te her öğretmen kendi alanında hesapsız öğrenci kaydı açar. Aynı isimli kayıtlar otomatik birleşmez. Ad soyad ve ders zorunlu, sınıf ve hedef isteğe bağlıdır. Liste, arama, ekleme ve profil onaylandı. D65 arşiv ertelendi. Davetler DD-05'te kalır. |
 | 25 | Kesin · 2026-12-21 | DD-04'te İngilizce klavyeyle de arama yapılabilmesi için I, ı, İ, i eşleşir. Ç, ğ, ö, ş, ü düz karşılıklarıyla da bulunur. “ilgin” → “Ilgın”, “sule” → “Şule”. Yalnız arama anahtarı değişir. Özgün ad, kimlik ve öğretmen ayrımı korunur. |
+| 26 | Kesin · 2026-12-22 | DD-05 davetleri yalnız hedef e-postayı doğrulamış hesaba, tek rol ve tek öğrenci kaydı için açılır. Öğretmen 24 saatlik kodu kendisi iletir. Karar 20, 21 ve 24'ü tamamlar. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15, Codex çalışma oturumlarını 17, uygulamadaki kullanıcı oturumlarını 23 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -75,7 +76,7 @@ Figma MCP kotası nedeniyle ilk plan [yerel konseptin](design/konsept.png) sol e
 2. **DD-05** · Öğrenci ve veli bağlantıları ayrı davetlerle kurulur. Öğrenci daveti veli yetkisi vermez, veli daveti de öğrenci yetkisi vermez. DD-03'te D08'e yönlendirme hiçbir bağlantı kurmaz.
 3. **Platform yönetimi** · Yönetici yetkisiyle öğretmenlerin özel notlarına, öğrenci bilgilerine veya öğretmenlerin kişisel finans kayıtlarına erişilemez. Bu kural API ve yönetim paneli için geçerlidir. Platform aboneliklerinin yönetimi ayrı kalır.
 
-Davetin teknik doğrulama yöntemi DD-05'te ele alınacak. Manuel hesap birleştirme akışı bu kararla onaylanmadı.
+Davetin doğrulama yöntemini ve bağlantı sınırlarını karar 26 belirler. Manuel hesap birleştirme akışı bu kararla onaylanmadı.
 
 ## DD-03 · Karar 22 · İlk erişim ve ekran geçişleri · 21 Aralık 2026
 
@@ -113,6 +114,18 @@ Karar 19 ve 23 kapsamındaki düzeltmeler aşağıdadır. Bunlar yeni ürün kar
 
 - Ayrı öğrenci profilleri karar 24 ile kesinleşti. [Mimari taslak](ARCHITECTURE.md) içindeki sonraki görevlerin ilişkileri, indeksleri ve kısıtları nihai şema değildir.
 - Docker Compose, otomatik OpenAPI istemci üretimi, ek mobil paketler, servis adayları ve [alt görev dağılımı](ROADMAP.md) ihtiyaç halinde değerlendirilecek.
+
+## DD-05 · Karar 26 · Öğrenci ve veli davetleri · 22 Aralık 2026
+
+**Kesin** · Kullanıcı, yanlış kişiye erişim verilmesini önlemek ve öğretmenin bağlantıları yönetebilmesi için aşağıdaki kuralları onayladı.
+
+1. Yalnız öğrencinin kaydına sahip öğretmen, öğrenci veya veli rolü için hedef e-postayı belirtir. Sadece bu adresi doğrulamış hesap daveti kullanabilir.
+2. Öğretmen tek kullanımlık kodu kopyalar ve alıcıya kendisi iletir. Kod üretildiği andan itibaren 24 saat geçerlidir. Bu süre kurulmuş bağlantıyı sonlandırmaz.
+3. Öğretmen kodu yenileyebilir veya iptal edebilir. Aynı kayıt, adres ve rol için yenileme önceki bekleyen kodu geçersiz kılar.
+4. Her öğrenci kaydına en fazla bir öğrenci hesabı ve birden çok veli bağlanabilir. Aynı hesap aynı kayıtta iki rol alamaz. Diğer kayıt ve alanlardaki roller bağımsızdır.
+5. Öğretmen bağlantıyı kaldırabilir. İlgili öğrenciye erişim sona erer. Hesap, öğrenci kaydı ve diğer bağlantılar korunur.
+
+[Teknik plan](DD-05-TEKNIK-PLAN.md) API ve eşzamanlılık kontrollerini açıklar.
 
 ## Açık kararlar · 08'in ayrıntıları
 

@@ -129,3 +129,9 @@ Sunucuya ait ders tamamlama sonuçlarında tekrar gönderime karşı işlem anah
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.
+
+## DD-05 · Davet güvenlik sınırı
+
+[InvitationsModule](../apps/backend/src/invitations/invitations.module.ts) oturum ve alan sahipliği kontrollerini DD-03 ve DD-04 ile paylaşır. [Invitation](../apps/backend/prisma/schema.prisma) bir öğrenci ve tek hedef rol taşır. Kabul ve üyelik rolü aynı işlemde yazılır. Davet üzerinden öğretmen rolü hem sözleşmede hem PostgreSQL'de yasaktır. [Karar 26](DECISIONS.md) gereği doğrulanmış hedef e-posta ve 24 saatlik süre sunucuda denetlenir. Etkin bağlantı için kayıt ve hesap çifti tekildir. Aynı kayda ikinci öğrenci hesabı eklenemez. [Teknik plan](DD-05-TEKNIK-PLAN.md) eşzamanlılık, iptal ve son bağlantının kaldırılmasını açıklar.
+
+Flutter'da [davet özelliği](../apps/mobile/lib/features/invitations/) D08 için JoinCubit, D13 için InvitationsCubit kullanır. InvitationApi doğrulanmış oturumu SessionApi ile paylaşır. D09, GET /me yanıtındaki sınırlı bağlantıları kullanır. Öğrenci ve veli, öğretmenin öğrenci API'sine erişemez.

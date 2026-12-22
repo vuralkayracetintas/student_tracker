@@ -52,3 +52,11 @@ Her cihazdaki oturum, son kullanımından itibaren 30 gün kullanılmazsa sona e
 Ders düzeltme, iptal, telafi ve finans sınırı DD-06 öncesinde ele alınır. [Karar kaydı](DECISIONS.md) hesap silme ve veri saklama dahil tüm açık başlıkları izler.
 
 Öğretmenin “lokal” tutacağı finans bilgilerinin ne kadarı cihazda kalacak? Veliye ödeme durumu göstermek için en azından ilgili öğrenciye ait durum paylaşılmalı. Tam finans verisini sunucuya göndermeden önce kapsamı netleştir. Devamsızlıkta hak düşümü, telafi politikası, abonelik fiyatları, ek erişim rolleri, bulut sağlayıcısı ve yayın kimlikleri henüz kesinleşmedi.
+
+## DD-05 · Öğrenci ve veli davetleri
+
+Öğretmen kendi öğrenci profilinde ayrı davet başlatır. Doğrulanmış hesap kodu inceler ve onaylar. Davet hedef rolü dışında yetki vermez. Kabulden önce çocuk bilgisi görünmez. D09'da etkin alan ve role ait bağlantılar gösterilir. D03/D04 kapsamı açılmaz.
+
+[Karar 26](DECISIONS.md) uyarınca öğretmen 24 saatlik tek kullanımlık kodu kopyalayıp kendisi iletir. Yalnız davet edilen adresi doğrulamış hesap katılabilir. Öğretmen kodu iptal edebilir veya yenileyebilir. Yeni kod eskisini geçersiz kılar.
+
+Bir kayda en fazla bir öğrenci hesabı ve birden çok veli bağlanabilir. Aynı hesap aynı kayıtta iki rol alamaz. Öğretmen bağlantıyı kaldırabilir. [Teknik plan](DD-05-TEKNIK-PLAN.md) erişim ve iptal akışını açıklar.
