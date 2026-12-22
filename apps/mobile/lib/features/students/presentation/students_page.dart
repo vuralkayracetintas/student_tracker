@@ -5,11 +5,13 @@ import '../../../app/session_cubit.dart';
 import '../../../design_system/account_widgets.dart';
 import '../../../design_system/teacher_navigation.dart';
 import '../../../design_system/theme.dart';
+import '../../../design_system/student_avatar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/session_repository.dart';
 import '../../auth/presentation/auth_page.dart' show failureText;
 import '../../dashboard/presentation/dashboard_art.dart';
 import '../domain/student_repository.dart';
+import '../../invitations/presentation/invitations_page.dart';
 import 'students_cubit.dart';
 import 'student_form.dart';
 
@@ -17,21 +19,24 @@ class StudentsPage extends StatelessWidget {
   const StudentsPage({super.key, required this.repository});
   final StudentRepository repository;
 
+  void _accessLost(BuildContext context, Failure? error) {
+    if (error != Failure.expired && error != Failure.forbidden) return;
+    final session = context.read<SessionCubit>();
+    // During resume the checking screen already shows the access warning.
+    if (error == Failure.forbidden && !session.state.busy) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).denied)),
+      );
+    }
+    session.accessLost(error!);
+  }
+
   @override
   Widget build(BuildContext context) => BlocProvider(
     create: (_) => StudentsCubit(repository)..load(),
     child: BlocConsumer<StudentsCubit, StudentsState>(
       listener: (context, state) {
-        final error = state.error;
-        if (error != Failure.expired && error != Failure.forbidden) return;
-        final session = context.read<SessionCubit>();
-        // During resume the checking screen already shows the access warning.
-        if (error == Failure.forbidden && !session.state.busy) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(context).denied)),
-          );
-        }
-        session.studentAccessLost(error!);
+        _accessLost(context, state.error);
       },
       builder: (context, state) {
         final flow = context.read<StudentsCubit>();
@@ -39,21 +44,31 @@ class StudentsPage extends StatelessWidget {
         void back() {
           if (state.view == StudentView.list) {
             session.back();
+          } else if (state.view == StudentView.invitations) {
+            flow.show(state.student!.id);
           } else {
             flow.backToList();
           }
         }
 
+        final page = switch (state.view) {
+          StudentView.list => _Directory(state, back),
+          StudentView.form => StudentForm(state, back),
+          StudentView.invitations => InvitationsPage(
+            state.student!,
+            back,
+            (error) => _accessLost(context, error),
+          ),
+          StudentView.profile => _Profile(state, back),
+        };
+        // D13 handles its own form and confirmation steps.
+        if (state.view == StudentView.invitations) return page;
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (didPop, _) {
             if (!didPop) back();
           },
-          child: switch (state.view) {
-            StudentView.list => _Directory(state, back),
-            StudentView.form => StudentForm(state, back),
-            StudentView.profile => _Profile(state, back),
-          },
+          child: page,
         );
       },
     ),
@@ -217,7 +232,7 @@ class _StudentTile extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                _Avatar(student.fullName, color),
+                StudentAvatar(student.fullName, color),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -237,46 +252,6 @@ class _StudentTile extends StatelessWidget {
                 ),
                 Icon(Icons.chevron_right_rounded, color: c.muted, size: 20),
               ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Avatar extends StatelessWidget {
-  const _Avatar(this.name, this.color, {this.large = false});
-  final String name;
-  final Color color;
-  final bool large;
-  @override
-  Widget build(BuildContext context) {
-    final words = name.trim().split(RegExp(r'\s+'));
-    final initials = [words.first, if (words.length > 1) words.last]
-        .map(
-          (word) => word.characters
-              .take(1)
-              .toString()
-              .replaceAll('i', 'İ')
-              .toUpperCase(),
-        )
-        .join();
-    return ExcludeSemantics(
-      child: CircleAvatar(
-        radius: large ? 44 : 20,
-        backgroundColor: color,
-        child: Padding(
-          padding: const EdgeInsets.all(5),
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Text(
-              initials,
-              style: AppType.body(
-                large ? 32 : 14,
-                large ? 40 : 19,
-                AppColors.of(context).cardInk,
-              ),
             ),
           ),
         ),
@@ -326,7 +301,7 @@ class _Profile extends StatelessWidget {
             runSpacing: 12,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              _Avatar(student.fullName, c.lavender, large: true),
+              StudentAvatar(student.fullName, c.lavender, large: true),
               Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,6 +321,14 @@ class _Profile extends StatelessWidget {
               if (student.grade case final grade?)
                 _Tag('${s.grade} · $grade', c.sun),
             ],
+          ),
+          const SizedBox(height: 18),
+          AccountTile(
+            s.invitations,
+            s.links,
+            Icons.link,
+            c.mint,
+            context.read<StudentsCubit>().invitations,
           ),
           if (student.goal case final goal?) ...[
             AccountSection(s.goal),

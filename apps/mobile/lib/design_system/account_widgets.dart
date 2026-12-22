@@ -129,16 +129,24 @@ class AccountBanner extends StatelessWidget {
     this.label,
     this.title, {
     super.key,
+    this.trailing,
     this.compact = false,
   });
   final String label, title;
+  final Widget? trailing;
   final bool compact;
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     final size = compact ? 96.0 : 124.0;
     return CustomPaint(
-      painter: ProgramBackground(compact ? c.sun : c.lavender),
+      painter: ProgramBackground(
+        trailing != null
+            ? c.mint
+            : compact
+            ? c.sun
+            : c.lavender,
+      ),
       child: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: 16,
@@ -160,10 +168,11 @@ class AccountBanner extends StatelessWidget {
                 ],
               ),
             ),
-            CustomPaint(
-              size: Size(size, size * 134 / 132),
-              painter: const BookStack(),
-            ),
+            trailing ??
+                CustomPaint(
+                  size: Size(size, size * 134 / 132),
+                  painter: const BookStack(),
+                ),
           ],
         ),
       ),
@@ -204,7 +213,7 @@ class AccountTile extends StatelessWidget {
   final bool compact;
   final IconData icon;
   final Color color;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
@@ -245,7 +254,8 @@ class AccountTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
+                if (onTap != null)
+                  Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
               ],
             ),
           ),

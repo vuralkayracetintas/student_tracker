@@ -39,9 +39,12 @@ class SessionState {
 class SessionCubit extends Cubit<SessionState> {
   SessionCubit(this._repo) : super(const SessionState(StepId.checking));
   final SessionRepository _repo;
+  bool _joinAfterLogin = false;
+  bool _acceptedDuringResume = false;
   StepId _beforeInvite = StepId.welcome;
 
   void _show(StepId step, {Account? account, Failure? error, Notice? notice}) {
+    if (step == StepId.welcome) _joinAfterLogin = false;
     if (!isClosed) {
       emit(SessionState(step, account: account, error: error, notice: notice));
     }
@@ -60,7 +63,8 @@ class SessionCubit extends Cubit<SessionState> {
     } catch (e) {
       // A failed resume must not bring back a dismissed student form.
       if (!lock &&
-          previous.step == StepId.students &&
+          (previous.step == StepId.students ||
+              previous.step == StepId.invite) &&
           state.step != previous.step) {
         return;
       }
@@ -98,6 +102,12 @@ class SessionCubit extends Cubit<SessionState> {
       _show(StepId.welcome);
       return;
     }
+    if (_joinAfterLogin) {
+      _joinAfterLogin = false;
+      _beforeInvite = StepId.choose;
+      _show(StepId.invite, account: account);
+      return;
+    }
     final choices = account.choices.toList();
     if (!choose && account.current == null && choices.length == 1) {
       await _repo.select(choices.single);
@@ -108,8 +118,27 @@ class SessionCubit extends Cubit<SessionState> {
 
   Future<void> start() => _run(_load, lock: true);
 
-  Future<void> studentAccessLost(Failure reason) async {
-    if (state.step != StepId.students) return;
+  Future<void> afterJoin() async {
+    if (state.step != StepId.invite || isClosed) return;
+    if (state.busy) {
+      _acceptedDuringResume = true;
+      return;
+    }
+    await _run(() async {
+      final account = await _repo.restore();
+      if (account == null) throw Failure.expired;
+      final choices = account.choices.toList();
+      if (choices.length == 1) {
+        if (account.current == null) await _repo.select(choices.single);
+        await _load(choose: true);
+      } else {
+        _show(StepId.choose, account: account);
+      }
+    }, lock: true);
+  }
+
+  Future<void> accessLost(Failure reason) async {
+    if (state.step != StepId.students && state.step != StepId.invite) return;
     if (reason == Failure.expired) {
       _show(StepId.welcome, error: reason);
     } else if (reason == Failure.forbidden) {
@@ -141,11 +170,20 @@ class SessionCubit extends Cubit<SessionState> {
           _show(step, account: account);
         }
       });
+      if (_acceptedDuringResume) {
+        _acceptedDuringResume = false;
+        await afterJoin();
+      }
     }
   }
 
   void open(StepId step) {
     if (state.busy) return;
+    if (state.step == StepId.invite &&
+        state.account == null &&
+        (step == StepId.login || step == StepId.register)) {
+      _joinAfterLogin = true;
+    }
     if (step == StepId.invite) _beforeInvite = state.step;
     if (state.account == null) {
       if (const {

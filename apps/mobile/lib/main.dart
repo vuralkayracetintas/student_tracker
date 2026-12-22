@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
+import 'features/invitations/data/invitation_api.dart';
 import 'features/auth/data/session_api.dart';
 import 'features/students/data/student_api.dart';
 import 'features/dashboard/data/fake_dashboard_repository.dart';
@@ -24,6 +25,7 @@ void main() {
   runApp(
     DersDefteriApp(
       sessions: sessions,
+      invitations: InvitationApi(sessions),
       students: StudentApi(sessions),
       repository: FakeDashboardRepository(scenario: scenario),
       day: DateTime(now.year, now.month, now.day),

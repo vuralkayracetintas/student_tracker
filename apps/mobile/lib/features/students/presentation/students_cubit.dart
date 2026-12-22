@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../auth/domain/session_repository.dart';
 import '../domain/student_repository.dart';
 
-enum StudentView { list, form, profile }
+enum StudentView { list, form, profile, invitations }
 
 class StudentsState {
   const StudentsState(
@@ -92,6 +92,12 @@ class StudentsCubit extends Cubit<StudentsState> {
         student: await _repository.get(id),
       ),
     );
+  }
+
+  void invitations() {
+    if (state.view == StudentView.profile && state.student != null) {
+      emit(StudentsState(StudentView.invitations, student: state.student));
+    }
   }
 
   void retry() {

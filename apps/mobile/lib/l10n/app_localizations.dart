@@ -556,8 +556,200 @@ abstract class AppLocalizations {
   /// No description provided for @inviteInfo.
   ///
   /// In tr, this message translates to:
-  /// **'Davetle katılma henüz kullanıma açılmadı. Kodunu daha sonra kullanmak üzere sakla.'**
+  /// **'Kodunu kullanmak için önce giriş yap. Hesabın yoksa kaydol ve e-postanı doğrula.'**
   String get inviteInfo;
+
+  /// No description provided for @invitations.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davetler'**
+  String get invitations;
+
+  /// No description provided for @links.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesap bağlantıları'**
+  String get links;
+
+  /// No description provided for @linkedStudents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı öğrenciler'**
+  String get linkedStudents;
+
+  /// No description provided for @inviteUnconfirmed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantının kurulup kurulmadığını doğrulayamadık. Önce bağlantılarını yenile. Yeni bağlantı görünmüyorsa aynı kodu tekrar kontrol edebilirsin.'**
+  String get inviteUnconfirmed;
+
+  /// No description provided for @linksChanged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı bilgileri değişmiş olabilir. Devam etmek için listeyi yenile.'**
+  String get linksChanged;
+
+  /// No description provided for @refreshLinks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıları yenile'**
+  String get refreshLinks;
+
+  /// No description provided for @inviteCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet kodu'**
+  String get inviteCode;
+
+  /// No description provided for @connectingAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlanacak hesap'**
+  String get connectingAccount;
+
+  /// No description provided for @connectionDetails.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı bilgileri'**
+  String get connectionDetails;
+
+  /// No description provided for @checkInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu kontrol et'**
+  String get checkInvite;
+
+  /// No description provided for @connectAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hesabımı bağla'**
+  String get connectAccount;
+
+  /// No description provided for @teacherArea.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen alanı'**
+  String get teacherArea;
+
+  /// No description provided for @unusableInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kod kullanılamıyor. Kodu ve giriş yaptığın hesabı kontrol et veya öğretmeninden yeni bir kod iste.'**
+  String get unusableInvite;
+
+  /// No description provided for @backProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profile dön'**
+  String get backProfile;
+
+  /// No description provided for @inviteStudent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci hesabı'**
+  String get inviteStudent;
+
+  /// No description provided for @inviteGuardian.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veli hesabı'**
+  String get inviteGuardian;
+
+  /// No description provided for @pendingInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet bekliyor'**
+  String get pendingInvite;
+
+  /// No description provided for @connected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlandı'**
+  String get connected;
+
+  /// No description provided for @issueCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod oluştur'**
+  String get issueCode;
+
+  /// No description provided for @singleCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek kullanımlık kod'**
+  String get singleCode;
+
+  /// No description provided for @inviteConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesap veya rol zaten bağlı. Bağlantıları yenile.'**
+  String get inviteConflict;
+
+  /// No description provided for @cancelInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Daveti iptal et'**
+  String get cancelInvite;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantıyı kaldır'**
+  String get disconnect;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancelAction;
+
+  /// No description provided for @newInvitation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni davet'**
+  String get newInvitation;
+
+  /// No description provided for @inviteHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız bu e-postayla doğrulanmış hesap katılabilir. Kod 24 saat geçerlidir. Aynı adrese aynı rol için yeni kod oluşturursan eski kod iptal edilir.'**
+  String get inviteHint;
+
+  /// No description provided for @shareHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu yalnız davet ettiğin kişiye ilet. Bu ekrandan ayrıldığında kodu tekrar göremezsin.'**
+  String get shareHint;
+
+  /// No description provided for @disconnectHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hesabın öğrenciye erişimi sona erecek. Devam etmek istiyor musun?'**
+  String get disconnectHint;
+
+  /// No description provided for @cancelHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kod artık kullanılamayacak. Devam etmek istiyor musun?'**
+  String get cancelHint;
+
+  /// No description provided for @copyCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu kopyala'**
+  String get copyCode;
+
+  /// No description provided for @codeCopied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kod kopyalandı'**
+  String get codeCopied;
+
+  /// No description provided for @noLinks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz bağlı hesap veya bekleyen davet yok.'**
+  String get noLinks;
 
   /// No description provided for @useInvite.
   ///

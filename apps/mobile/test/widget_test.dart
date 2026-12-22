@@ -15,6 +15,7 @@ import 'package:student_tracker/features/dashboard/presentation/dashboard_cards.
 import 'package:student_tracker/features/dashboard/presentation/dashboard_page.dart';
 import 'package:student_tracker/main.dart' show resolveDashboardScenario;
 
+import 'fake_invitations.dart';
 import 'fake_sessions.dart';
 import 'fake_students.dart';
 import 'test_fonts.dart';
@@ -58,6 +59,7 @@ Future<void> _show(
 }) async {
   await tester.pumpWidget(
     DersDefteriApp(
+      invitations: FakeInvitations(),
       repository: repository,
       day: day ?? _day,
       students: FakeStudents(),

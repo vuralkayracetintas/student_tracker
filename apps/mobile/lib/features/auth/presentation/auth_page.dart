@@ -194,7 +194,24 @@ class _AuthPageState extends State<AuthPage> {
         rays: c.mint,
         onBack: flow.back,
         action: AccountAction(s.goBack, flow.back),
-        children: [Text(s.inviteInfo, style: AppType.body(18, 26, c.ink))],
+        children: [
+          Text(s.inviteInfo, style: AppType.body(18, 26, c.ink)),
+          const SizedBox(height: 18),
+          AccountTile(
+            s.signIn,
+            s.useEmail,
+            Icons.login,
+            c.mint,
+            () => flow.open(StepId.login),
+          ),
+          AccountTile(
+            s.newAccount,
+            s.registeredHint,
+            Icons.group_outlined,
+            c.lavender,
+            () => flow.open(StepId.register),
+          ),
+        ],
       );
     }
     void login() => flow.open(StepId.login);

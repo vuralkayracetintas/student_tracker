@@ -12,6 +12,8 @@ import '../features/dashboard/presentation/dashboard_bloc.dart';
 import '../features/dashboard/presentation/dashboard_page.dart';
 import '../features/students/domain/student_repository.dart';
 import '../features/students/presentation/students_page.dart';
+import '../features/invitations/domain/invitation_repository.dart';
+import '../features/invitations/presentation/join_page.dart';
 import 'session_cubit.dart';
 import 'theme_cubit.dart';
 
@@ -21,32 +23,37 @@ class DersDefteriApp extends StatelessWidget {
     required this.repository,
     required this.day,
     required this.sessions,
+    required this.invitations,
     required this.students,
   });
   final DashboardRepository repository;
   final SessionRepository sessions;
+  final InvitationRepository invitations;
   final StudentRepository students;
   final DateTime day;
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (_) => ThemeCubit()),
-        BlocProvider(create: (_) => SessionCubit(sessions)..start()),
-      ],
-      child: BlocBuilder<ThemeCubit, ThemeMode>(
-        builder: (context, mode) => MaterialApp(
-          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-          locale: const Locale('tr'),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          debugShowCheckedModeBanner: false,
-          theme: AppColors.light.theme,
-          darkTheme: AppColors.dark.theme,
-          themeMode: mode,
-          themeAnimationDuration: Duration.zero,
-          home: _SessionRoot(repository, day, students),
+    return RepositoryProvider<InvitationRepository>.value(
+      value: invitations,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => ThemeCubit()),
+          BlocProvider(create: (_) => SessionCubit(sessions)..start()),
+        ],
+        child: BlocBuilder<ThemeCubit, ThemeMode>(
+          builder: (context, mode) => MaterialApp(
+            onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+            locale: const Locale('tr'),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            debugShowCheckedModeBanner: false,
+            theme: AppColors.light.theme,
+            darkTheme: AppColors.dark.theme,
+            themeMode: mode,
+            themeAnimationDuration: Duration.zero,
+            home: _SessionRoot(repository, day, students),
+          ),
         ),
       ),
     );
@@ -93,6 +100,10 @@ class _SessionRootState extends State<_SessionRoot> {
         key: ValueKey(state.account!.current),
         repository: widget.students,
       );
+    }
+    if (state.step == StepId.invite && state.account != null) {
+      // Signed-in D08 handles back according to the acceptance outcome.
+      return const JoinPage();
     }
     return PopScope(
       canPop: root && !state.busy,

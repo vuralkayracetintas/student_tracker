@@ -266,7 +266,111 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get inviteInfo =>
-      'Davetle katılma henüz kullanıma açılmadı. Kodunu daha sonra kullanmak üzere sakla.';
+      'Kodunu kullanmak için önce giriş yap. Hesabın yoksa kaydol ve e-postanı doğrula.';
+
+  @override
+  String get invitations => 'Davetler';
+
+  @override
+  String get links => 'Hesap bağlantıları';
+
+  @override
+  String get linkedStudents => 'Bağlı öğrenciler';
+
+  @override
+  String get inviteUnconfirmed =>
+      'Bağlantının kurulup kurulmadığını doğrulayamadık. Önce bağlantılarını yenile. Yeni bağlantı görünmüyorsa aynı kodu tekrar kontrol edebilirsin.';
+
+  @override
+  String get linksChanged =>
+      'Bağlantı bilgileri değişmiş olabilir. Devam etmek için listeyi yenile.';
+
+  @override
+  String get refreshLinks => 'Bağlantıları yenile';
+
+  @override
+  String get inviteCode => 'Davet kodu';
+
+  @override
+  String get connectingAccount => 'Bağlanacak hesap';
+
+  @override
+  String get connectionDetails => 'Bağlantı bilgileri';
+
+  @override
+  String get checkInvite => 'Kodu kontrol et';
+
+  @override
+  String get connectAccount => 'Hesabımı bağla';
+
+  @override
+  String get teacherArea => 'Öğretmen alanı';
+
+  @override
+  String get unusableInvite =>
+      'Bu kod kullanılamıyor. Kodu ve giriş yaptığın hesabı kontrol et veya öğretmeninden yeni bir kod iste.';
+
+  @override
+  String get backProfile => 'Profile dön';
+
+  @override
+  String get inviteStudent => 'Öğrenci hesabı';
+
+  @override
+  String get inviteGuardian => 'Veli hesabı';
+
+  @override
+  String get pendingInvite => 'Davet bekliyor';
+
+  @override
+  String get connected => 'Bağlandı';
+
+  @override
+  String get issueCode => 'Kod oluştur';
+
+  @override
+  String get singleCode => 'Tek kullanımlık kod';
+
+  @override
+  String get inviteConflict =>
+      'Bu hesap veya rol zaten bağlı. Bağlantıları yenile.';
+
+  @override
+  String get cancelInvite => 'Daveti iptal et';
+
+  @override
+  String get disconnect => 'Bağlantıyı kaldır';
+
+  @override
+  String get cancelAction => 'Vazgeç';
+
+  @override
+  String get newInvitation => 'Yeni davet';
+
+  @override
+  String get inviteHint =>
+      'Yalnız bu e-postayla doğrulanmış hesap katılabilir. Kod 24 saat geçerlidir. Aynı adrese aynı rol için yeni kod oluşturursan eski kod iptal edilir.';
+
+  @override
+  String get shareHint =>
+      'Kodu yalnız davet ettiğin kişiye ilet. Bu ekrandan ayrıldığında kodu tekrar göremezsin.';
+
+  @override
+  String get disconnectHint =>
+      'Bu hesabın öğrenciye erişimi sona erecek. Devam etmek istiyor musun?';
+
+  @override
+  String get cancelHint =>
+      'Bu kod artık kullanılamayacak. Devam etmek istiyor musun?';
+
+  @override
+  String get copyCode => 'Kodu kopyala';
+
+  @override
+  String get codeCopied => 'Kod kopyalandı';
+
+  @override
+  String get noLinks => 'Henüz bağlı hesap veya bekleyen davet yok.';
 
   @override
   String get useInvite => 'Davet kodu kullan';

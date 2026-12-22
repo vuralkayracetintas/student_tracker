@@ -79,7 +79,7 @@ class SessionApi implements SessionRepository {
 
   Future<Map<String, dynamic>> _send(
     String path, {
-    Map<String, String>? body,
+    Map<String, Object>? body,
     Map<String, String>? query,
     String? token,
     String method = 'POST',
@@ -145,7 +145,7 @@ class SessionApi implements SessionRepository {
   Future<Map<String, dynamic>> authenticated(
     String path, {
     Map<String, String>? query,
-    Map<String, String>? body,
+    Map<String, Object>? body,
   }) async => _send(
     path,
     method: body == null ? 'GET' : 'POST',
@@ -178,6 +178,13 @@ class SessionApi implements SessionRepository {
       role == null
           ? null
           : (membershipId: selected['membershipId'] as String, role: role),
+      links: [
+        for (final student in json['linkedStudents'] as List? ?? const [])
+          (
+            fullName: student['fullName'] as String,
+            subject: student['subject'] as String,
+          ),
+      ],
     );
   }
 

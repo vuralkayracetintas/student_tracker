@@ -8,6 +8,10 @@ void main() {
   testWidgets('local API, workspace, student, secure restore and logout', (
     tester,
   ) async {
+    const recipient = String.fromEnvironment('DD_RECIPIENT');
+    const recipientPassword = String.fromEnvironment('DD_RECIPIENT_PASSWORD');
+    const studentInvite = bool.fromEnvironment('DD_STUDENT_INVITE');
+    String? code;
     const email = String.fromEnvironment('DD_FIXTURE_EMAIL');
     const password = String.fromEnvironment('DD_FIXTURE_PASSWORD');
     expect(email.endsWith('@example.test'), isTrue);
@@ -23,18 +27,29 @@ void main() {
     Future<void> tap(String text) async {
       final target = find.text(text, skipOffstage: false).last;
       await tester.pumpAndSettle();
-      await tester.ensureVisible(target);
-      await tester.pumpAndSettle();
+      // Keyboard transitions can move the target after the initial scroll.
+      FocusManager.instance.primaryFocus?.unfocus();
+      for (var attempt = 0; attempt < 10; attempt++) {
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        if (target.hitTestable().evaluate().isNotEmpty) break;
+      }
+      expect(target.hitTestable(), findsOneWidget);
       await tester.tap(target);
       await tester.pump();
     }
 
+    Future<void> login(String address, String secret) async {
+      await tap('Zaten üyeyim');
+      await tester.enterText(find.byType(TextFormField).first, address);
+      await tester.enterText(find.byType(TextFormField).last, secret);
+      await tap('Giriş yap');
+    }
+
     app.main();
     await waitFor(find.text('Hoş geldin!'));
-    await tap('Zaten üyeyim');
-    await tester.enterText(find.byType(TextFormField).first, email);
-    await tester.enterText(find.byType(TextFormField).last, password);
-    await tap('Giriş yap');
+    await login(email, password);
     await waitFor(find.text('Öğretmen alanı aç'));
     await tap('Öğretmen alanı aç');
     await tester.enterText(find.byType(TextFormField), 'Matematik');
@@ -73,6 +88,25 @@ void main() {
     expect(find.text('Örnek Işık'), findsOneWidget);
     await tap('Örnek Işık');
     await waitFor(find.text('Üçgenler'));
+    if (recipient.isNotEmpty) {
+      expect(recipient.endsWith('@example.test'), isTrue);
+      await tap('Davetler');
+      await waitFor(find.textContaining('Henüz bağlı hesap'));
+      await tap(studentInvite ? 'Öğrenci hesabı' : 'Veli hesabı');
+      await waitFor(find.byType(TextField));
+      await tester.enterText(find.byType(TextField), recipient);
+      await tap('Kod oluştur');
+      await waitFor(find.text('Tek kullanımlık kod'));
+      code = tester
+          .widget<Text>(
+            find.textContaining(
+              RegExp(r'^[A-HJ-NP-Z2-9]{4}( [A-HJ-NP-Z2-9]{4}){3}$'),
+            ),
+          )
+          .data!;
+      await tap('Profile dön');
+      await waitFor(find.text('Üçgenler'));
+    }
     await tap('Öğrencilerime dön');
     await waitFor(find.byIcon(Icons.home_outlined));
     await tester.tap(find.byIcon(Icons.home_outlined));
@@ -85,5 +119,67 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     app.main();
     await waitFor(find.text('Hoş geldin!'));
+    if (code != null) {
+      await tap('Davet kodum var');
+      await tap('Giriş yap');
+      await tester.enterText(find.byType(TextFormField).first, recipient);
+      await tester.enterText(
+        find.byType(TextFormField).last,
+        recipientPassword,
+      );
+      await tap('Giriş yap');
+      await waitFor(find.text('Kodu kontrol et'));
+      await tester.enterText(find.byType(TextField), code);
+      await tap('Kodu kontrol et');
+      await waitFor(find.text('Hesabımı bağla'));
+      expect(find.text(studentInvite ? 'Öğrenci' : 'Veli'), findsOneWidget);
+      expect(find.text('Örnek Işık'), findsNothing);
+      await tap('Hesabımı bağla');
+      await waitFor(find.text('Bağlı öğrenciler'));
+      expect(find.text('Örnek Işık'), findsOneWidget);
+      expect(find.text('Deneme Güneş'), findsNothing);
+      expect(find.text('Üçgenler'), findsNothing);
+      await tap('Çıkış yap');
+      await waitFor(find.text('Hoş geldin!'));
+
+      // Reopen D13 on a new teacher session, revoke, then sign in as the
+      // recipient again. The profile remains but the last role is gone.
+      await login(email, password);
+      await waitFor(find.byTooltip('Hesabım'));
+      await tester.tap(find.byIcon(Icons.people_outline_rounded).last);
+      await waitFor(find.text('Örnek Işık'));
+      await tap('Örnek Işık');
+      await waitFor(find.text('Davetler'));
+      await tap('Davetler');
+      await waitFor(find.textContaining(' · Bağlandı'));
+      expect(find.text('Tek kullanımlık kod'), findsNothing);
+      await tap('$recipient · Bağlandı');
+      await waitFor(find.text('Bağlantıyı kaldır'));
+      await tap('Bağlantıyı kaldır');
+      await waitFor(find.textContaining('Henüz bağlı hesap'));
+      await tap('Profile dön');
+      await waitFor(find.text('Üçgenler'));
+      await tap('Öğrencilerime dön');
+      await waitFor(find.byIcon(Icons.home_outlined));
+      await tester.tap(find.byIcon(Icons.home_outlined));
+      await waitFor(find.byTooltip('Hesabım'));
+      await tester.tap(find.byTooltip('Hesabım'));
+      await waitFor(find.text('Çıkış yap'));
+      await tap('Çıkış yap');
+      await waitFor(find.text('Hoş geldin!'));
+      await login(recipient, recipientPassword);
+      await waitFor(find.text('Henüz bağlı bir rolün yok.'));
+      expect(find.text('Örnek Işık'), findsNothing);
+      await tap('Davet kodu kullan');
+      await waitFor(find.text('Kodu kontrol et'));
+      await tester.enterText(find.byType(TextField), code);
+      await tap('Kodu kontrol et');
+      await waitFor(find.textContaining('Bu kod kullanılamıyor'));
+      expect(find.text('Hesabımı bağla'), findsNothing);
+      await tester.tap(find.byTooltip('Geri dön'));
+      await waitFor(find.text('Çıkış yap'));
+      await tap('Çıkış yap');
+      await waitFor(find.text('Hoş geldin!'));
+    }
   });
 }

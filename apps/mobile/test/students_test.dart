@@ -16,6 +16,7 @@ import 'package:student_tracker/features/students/data/student_api.dart';
 import 'package:student_tracker/features/students/domain/student_repository.dart';
 import 'package:student_tracker/features/students/presentation/students_cubit.dart';
 
+import 'fake_invitations.dart';
 import 'fake_sessions.dart';
 import 'fake_students.dart';
 import 'test_fonts.dart';
@@ -92,6 +93,7 @@ Future<void> openDirectory(
   StudentRepository students, {
   FakeSessions? sessions,
   Brightness mode = Brightness.light,
+  FakeInvitations? invitations,
   bool small = false,
 }) async {
   tester.view.devicePixelRatio = 1;
@@ -110,6 +112,7 @@ Future<void> openDirectory(
   });
   await tester.pumpWidget(
     DersDefteriApp(
+      invitations: invitations ?? FakeInvitations(),
       repository: FakeDashboardRepository(),
       sessions: sessions ?? FakeSessions(FakeSessions.teacher),
       students: students,
@@ -304,7 +307,7 @@ void main() {
         session.open(StepId.students);
         repo.delay = true;
         final resume = session.resume();
-        await session.studentAccessLost(failure);
+        await session.accessLost(failure);
         if (offline) {
           repo.pending.completeError(Failure.offline);
         } else {

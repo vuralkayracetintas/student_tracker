@@ -9,8 +9,16 @@ class Membership {
   final List<Role> roles;
 }
 
+typedef LinkedStudent = ({String fullName, String subject});
+
 class Account {
-  const Account(this.email, this.memberships, this.selected);
+  const Account(
+    this.email,
+    this.memberships,
+    this.selected, {
+    this.links = const [],
+  });
+  final List<LinkedStudent> links;
   final String email;
   final List<Membership> memberships;
   final Choice? selected;

@@ -6,6 +6,7 @@ import 'package:student_tracker/features/auth/domain/session_repository.dart';
 import 'package:student_tracker/features/account/domain/account.dart';
 import 'package:student_tracker/features/dashboard/data/fake_dashboard_repository.dart';
 
+import 'fake_invitations.dart';
 import 'fake_sessions.dart';
 import 'fake_students.dart';
 import 'test_fonts.dart';
@@ -20,6 +21,7 @@ class VerificationSessions extends FakeSessions {
 Future<void> showApp(
   WidgetTester tester,
   FakeSessions repo, {
+  FakeInvitations? invitations,
   bool small = false,
   Brightness mode = Brightness.light,
 }) async {
@@ -37,6 +39,7 @@ Future<void> showApp(
   });
   await tester.pumpWidget(
     DersDefteriApp(
+      invitations: invitations ?? FakeInvitations(),
       repository: FakeDashboardRepository(),
       day: DateTime(2026, 12, 21),
       students: FakeStudents(),

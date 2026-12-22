@@ -77,6 +77,18 @@ class AccountPage extends StatelessWidget {
             c.mint,
             () => flow.open(StepId.choose),
           ),
+          if (account.links.isNotEmpty) ...[
+            AccountSection(s.linkedStudents),
+            for (final link in account.links)
+              AccountTile(
+                link.fullName,
+                link.subject,
+                Icons.school_outlined,
+                c.mint,
+                null,
+              ),
+            TextButton(onPressed: flow.start, child: Text(s.refreshLinks)),
+          ],
           logout,
         ],
       );
