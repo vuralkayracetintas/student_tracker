@@ -54,7 +54,32 @@ export class AccountService {
       memberships.some((m) => m.id === membershipId && m.roles.includes(role))
         ? { membershipId, role }
         : null;
-    return { user: { id, email }, memberships, context };
+    const selected = memberships.find(m => m.id === context?.membershipId);
+    // A role alone never discloses a child. Read only the selected area's
+    // current, accepted links and recheck the session in the same query.
+    const linkedStudents = context && selected && context.role !== 'teacher'
+      ? await this.db.student.findMany({
+          where: {
+            workspaceId: selected.workspace.id,
+            invitations: { some: {
+              acceptedById: id, role: context.role, acceptedAt: { not: null }, revokedAt: null,
+            } },
+            workspace: {
+              active: true, owner: { active: true },
+              memberships: { some: {
+                id: context.membershipId, userId: id, active: true,
+                roles: { some: {
+                  role: context.role,
+                  sessions: { some: { ...principal, revokedAt: null, user: { active: true } } },
+                } },
+              } },
+            },
+          },
+          select: { fullName: true, subject: true },
+          orderBy: [{ fullName: 'asc' }, { id: 'asc' }],
+        })
+      : [];
+    return { user: { id, email }, memberships, context, linkedStudents };
   }
 
   async select(principal: Principal, choice: Choice) {

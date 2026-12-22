@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import * as invites from '../invitations/contracts';
+import { redeem } from '../invitations/code';
 import * as input from './contracts';
 import { pageSize, studentId, studentInput, studentQuery } from '../students/contracts';
 
@@ -21,6 +23,7 @@ const me = z.strictObject({
     }),
   ),
   context: input.selection.nullable(),
+  linkedStudents: z.array(z.strictObject({ fullName: z.string(), subject: z.string() })),
 });
 
 const credentials = { email: 'demo@example.test', password: 'synthetic-password' };
@@ -28,6 +31,11 @@ const code = 'a'.repeat(32);
 const workspace = { id: 'b93291ce-0851-4803-92c2-a5aac031ec07', name: 'Fen' };
 const choice = { membershipId: 'c9fb2472-8e61-44d7-84cf-e9d308a56646', role: 'teacher' };
 const examples: Record<string, { request?: object; response?: object }> = {
+  issueInvitation: { request: { email: credentials.email, role: 'guardian' } },
+  listInvitations: { response: { items: [] } },
+  revokeInvitation: { request: { linked: false } },
+  previewInvitation: { request: { code: 'ABCD2345EFGH6789' }, response: { workspace: 'Fen', role: 'guardian' } },
+  acceptInvitation: { request: { code: 'ABCD2345EFGH6789' } },
   createStudent: { request: { fullName: 'Örnek Öğrenci', subject: 'Fizik' } },
   listStudents: { response: { items: [], total: 0, page: 1, pageSize } },
   getStudent: {},
@@ -40,7 +48,7 @@ const examples: Record<string, { request?: object; response?: object }> = {
   me: { response: {
     user: { id: '10348bad-84bc-42a6-8e21-bf6faa4785f8', email: credentials.email },
     memberships: [{ id: choice.membershipId, workspace, roles: [choice.role] }],
-    context: choice,
+    context: choice, linkedStudents: [],
   } },
   selectContext: { request: choice, response: choice },
   createWorkspace: { request: { name: workspace.name }, response: workspace },
@@ -71,14 +79,28 @@ function endpoint(
   body?: z.ZodType,
   output?: z.ZodType,
 ) {
+  const invitation = operationId.includes('Invitation');
+  const manages = invitation && !['previewInvitation', 'acceptInvitation'].includes(operationId);
   const students = ['listStudents', 'getStudent', 'createStudent'].includes(operationId);
   const verifiesCode = operationId === 'verifyEmail' || operationId === 'resetPassword';
   const errors: typeof codes = { ...codes };
   if (verifiesCode) errors[400] = ['INVALID_INPUT', 'INVALID_CODE', 'REQUEST_FAILED'];
+  if (invitation) {
+    errors[404] = ['INVITATION_NOT_FOUND'];
+    errors[409] = ['LINK_CONFLICT'];
+    errors[503] = ['DATABASE_UNAVAILABLE'];
+  }
   if (students) errors[409] = ['REQUEST_CONFLICT'];
   return {
     [method]: {
       operationId,
+      ...(manages && {
+        description: 'Yalnız etkin alan sahibi. 24 saatlik tek kullanımlık kod yalnız üretildiğinde döner. Aynı kayıt, e-posta ve rol için yeni kod önceki bekleyen kodu iptal eder.',
+        parameters: (operationId === 'revokeInvitation' ? ['id', 'invitationId'] : ['id']).map(name => ({
+          name, in: 'path', required: true, schema: z.toJSONSchema(z.uuid()),
+        })),
+      }),
+      ...(invitation && !manages && { description: 'Doğrulanmış alıcı hesabı gerekir. Önizleme kodu tüketmez ve öğrenci bilgisi döndürmez.' }),
       ...(students && { description: 'Yalnız etkin alanın sahibi olan öğretmen. Alan oturumdan belirlenir.' }),
       ...(operationId === 'listStudents' && {
         parameters: Object.entries(studentQuery.shape).map(([name, type]) => ({
@@ -100,11 +122,11 @@ function endpoint(
               : verifiesCode ? 'Geçersiz istek veya kod' : 'Geçersiz istek',
             401: 'Geçersiz kimlik veya oturum',
             403: 'Yetkisiz seçim',
-            404: 'Öğrenci bu alanda bulunamadı',
-            409: students ? 'İstek kimliği farklı bilgilerle kullanıldı' : 'Alan zaten mevcut',
+            404: invitation ? 'Davet veya hedef kullanılamıyor' : 'Öğrenci bu alanda bulunamadı',
+            409: invitation ? 'Bağlantı çakışıyor' : students ? 'İstek kimliği farklı bilgilerle kullanıldı' : 'Alan zaten mevcut',
             429: 'İstek sınırı veya geçici kapasite aşımı',
             500: 'Sunucu hatası',
-            503: 'Veritabanı veya posta hizmeti yapılandırılmadı',
+            503: invitation ? 'Veritabanı yapılandırılmadı' : 'Veritabanı veya posta hizmeti yapılandırılmadı',
           })
             .filter(
               ([code]) =>
@@ -112,11 +134,11 @@ function endpoint(
                 (operationId !== 'health' &&
                   (code === '429' ||
                     (code === '401' && (secured || operationId === 'login')) ||
-                    (code === '403' && (students || operationId === 'selectContext')) ||
-                    (code === '404' && operationId === 'getStudent') ||
-                    (code === '409' && ['createWorkspace', 'createStudent'].includes(operationId)) ||
+                    (code === '403' && (manages || students || operationId === 'selectContext')) ||
+                    (code === '404' && (invitation || operationId === 'getStudent')) ||
+                    (code === '409' && ['createWorkspace', 'createStudent', 'issueInvitation'].includes(operationId)) ||
                     code === '503' ||
-                    (code === '400' && (body || students)))),
+                    (code === '400' && (body || students || manages)))),
             )
             .map(([code, description]) => [code, {
               description,
@@ -134,6 +156,13 @@ export const openapi = {
   servers: [{ url: '/api/v1' }],
   components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } },
   paths: {
+    '/students/{id}/invitations': {
+      ...endpoint('get', 'listInvitations', 200, true, undefined, invites.page),
+      ...endpoint('post', 'issueInvitation', 201, true, invites.issue, invites.issued),
+    },
+    '/students/{id}/invitations/{invitationId}/revoke': endpoint('post', 'revokeInvitation', 204, true, invites.revocation),
+    '/invitations/preview': endpoint('post', 'previewInvitation', 200, true, redeem, invites.preview),
+    '/invitations/accept': endpoint('post', 'acceptInvitation', 204, true, redeem),
     '/students': {
       ...endpoint('post', 'createStudent', 201, true, studentInput, profile),
       ...endpoint('get', 'listStudents', 200, true, undefined, studentPage),

@@ -19,14 +19,15 @@ enum Purpose {
 
 // Only verified accounts exist here. Pending registrations have no privileges.
 model User {
-  id           String       @id @default(uuid()) @db.Uuid
-  email        String       @unique
-  passwordHash String
-  verifiedAt   DateTime     @default(now())
-  active       Boolean      @default(true)
-  memberships  Membership[]
-  workspace    Workspace?
-  sessions     Session[]
+  id                  String       @id @default(uuid()) @db.Uuid
+  email               String       @unique
+  passwordHash        String
+  verifiedAt          DateTime     @default(now())
+  active              Boolean      @default(true)
+  memberships         Membership[]
+  workspace           Workspace?
+  sessions            Session[]
+  acceptedInvitations Invitation[]
 }
 
 model Challenge {
@@ -61,6 +62,8 @@ model Student {
   grade       String?   @db.VarChar(40)
   goal        String?   @db.VarChar(300)
   createdAt   DateTime  @default(now())
+
+  invitations Invitation[]
 
   @@unique([workspaceId, requestId])
   @@index([workspaceId, createdAt, id])
@@ -99,4 +102,23 @@ model Session {
   selection    MembershipRole? @relation(fields: [membershipId, role], references: [membershipId, role], onDelete: SetNull)
 
   @@index([userId, revokedAt])
+}
+
+// A redeemed, non-revoked invitation represents one specific student link.
+model Invitation {
+  id           String    @id @default(uuid()) @db.Uuid
+  studentId    String    @db.Uuid
+  student      Student   @relation(fields: [studentId], references: [id])
+  role         Role
+  email        String    @db.VarChar(254)
+  codeDigest   String    @unique
+  createdAt    DateTime  @default(now())
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  acceptedById String?   @db.Uuid
+  acceptedBy   User?     @relation(fields: [acceptedById], references: [id], onDelete: Restrict)
+  revokedAt    DateTime?
+
+  @@index([studentId, revokedAt, createdAt])
+  @@index([acceptedById, role, revokedAt])
 }

@@ -22,11 +22,19 @@ async function main() {
   const db = new Database();
   const email = randomUUID() + '@example.test';
   const password = secret(16);
+  const recipient = randomUUID() + '@example.test';
+  const recipientPassword = secret(16);
   try {
     await db.user.create({ data: { email, passwordHash: await hash(password) } });
+    if (process.env.DD_TEST_INVITATIONS === '1') {
+      await db.user.create({ data: { email: recipient, passwordHash: await hash(recipientPassword) } });
+    }
     await writeFile(
       output,
       JSON.stringify({
+        ...(process.env.DD_TEST_INVITATIONS === '1' && {
+          DD_RECIPIENT: recipient, DD_RECIPIENT_PASSWORD: recipientPassword,
+        }),
         DD_API_URL: endpoint.href,
         DD_FIXTURE_EMAIL: email,
         DD_FIXTURE_PASSWORD: password,
