@@ -461,3 +461,42 @@ main / 968e33aff579a1e2680d00ff731c1f8f29a37439 tabanını, 45 uygulama dosyası
 
 Türkçe raporda sürüm, komutlar, test sayıları, dosya ve satırıyla Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. İnceleme ve QA'yı iki ayrı başlıkta ver.
 ```
+
+## 29 · Antigravity · DD-08A inceleme ve QA
+
+```text
+Ders Defteri DD-08A değişikliğini bağımsız incele ve doğrula. AGENTS.md, docs/STATUS.md başındaki özet, docs/DD-08A-TEKNIK-PLAN.md ve docs/DECISIONS.md içindeki karar 33'ü oku. Kodun tamamını Claude Code yazdı.
+
+main / 9b11815 tabanını, izlenmeyenler dahil 28 uygulama dosyasını ve 5e05dd57a190779991c4d1760fba0e21825461765e2b11f342da832da0be663c SHA-256 özetini doğrula. Komut: git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256. Eşleşmezse dur ve bildir. Kaynak, test, belge, ayar, kilit veya bağımlılık dosyasını değiştirme. Kurulum, otomatik düzeltme, stage, commit, push ve gerçek veri yok. Yalnız dışlanan geçici çıktıları üret, yalnız kendi başlattığın süreçleri ve kapsayıcıları kapat. Başka kapsayıcılara ve açık simülatöre dokunma. Bitince özeti yeniden hesapla.
+
+AŞAMA 1 · Kod incelemesi (önce bitir, ayrı raporla)
+- Erişim ve gizlilik: apps/backend/src/learning/practice*.ts, learning.service.ts, lessons/command.ts. Öğretmen, veli, başka alan, kaldırılmış bağlantı ve aynı kayda sonradan bağlanan hesap odak, yanlış, deneme veya görsele ulaşabiliyor mu? İşlem anahtarı tekrarında erişim yeniden denetleniyor mu?
+- Süre: tekrar gönderilen veya eşzamanlı başlatma ve bitirme tek kayıt mı veriyor? Duraklatma, planlanan süre sınırı, 1 dakika altı ve 5 saniyelik pay doğru mu?
+- Migration 202612240001_dd08a: mevcut veriyle güvenli mi, kısıtlar doğru mu?
+- Mobil: features/learning. Sayaç, bitişin bir kez gönderilmesi, kaybolan yanıt, taslak koruma, öğrenci kaydı değişimi, net, günlük süre, seri ve rozet hesapları.
+
+AŞAMA 2 · QA
+1. apps/backend: npm run typecheck, npm run build, npm test. BASLA.md adımlarıyla kendi izole PostgreSQL 17 kapsayıcında (55482 portu) npm run db:deploy, npm run db:status, npm run test:e2e.
+2. apps/mobile: flutter analyze --no-pub, flutter test --no-pub.
+3. Mümkünse yeni ve geçici bir iOS simülatöründe BASLA.md davet testi: --dart-define=DD_TEST_LESSONS=true ile veli, ayrıca --dart-define=DD_STUDENT_INVITE=true ile öğrenci. Yapılamazsa engel olarak yaz.
+4. Mümkünse elle: ödevden oturum başlat, arka plana al, dön, duraklat, erken bitir. Soru ve deneme ekle. Velide hiçbiri görünmemeli.
+
+Türkçe raporda sürüm, komutlar, test sayıları, dosya ve satırıyla Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. Çalıştırmadığın kontrolü geçti yazma. İnceleme ve QA'yı iki ayrı başlıkta ver.
+```
+
+## 30 · Antigravity · DD-08A düzeltme incelemesi
+
+```text
+Raporladığın M1, L1 ve L2 bulgularının düzeltmelerini bağımsız incele. docs/STATUS.md içindeki "DD-08A · Bağımsız kontrol ve düzeltmeler" kaydını oku.
+
+Taban aynı (main / 9b11815), 28 dosya, yeni SHA-256 özeti 5fd1d1e832573ce7b0400c26f2132d960bcc148cc27e4a4df053dc9f85fe0ad2. Aynı komutla doğrula, eşleşmezse dur. Önceki sınırlar geçerli: hiçbir proje dosyasını değiştirme, kurulum, stage, commit ve push yok, yalnız kendi başlattığın süreçleri kapat.
+
+Önceki sürümden sonra yalnız şunlar değişti: apps/backend/src/learning/practice.ts, practice.service.ts, test/learning.e2e-spec.ts; apps/mobile lib/features/learning/presentation içinde learning_bloc.dart, learning_page.dart, practice.dart ve test/learning_test.dart.
+
+1. M1: Yanıtı kaybolan soru veya deneme düzenlenince kayıtlı liste taslağın üstünde görünüyor ve taslak korunuyor mu? Farklı türde kayıp kayıt gereksiz uyarı doğuruyor mu?
+2. L1: 5 saniyelik pay yalnız bitirmede mi? Veritabanı kısıtlarıyla uyumlu mu?
+3. L2: Öğrenci kaydı değişince mola ve seçilen ödev temizleniyor, aynı kayıtta kalınca korunuyor mu?
+4. apps/backend: npm run typecheck, npm test, kendi izole PostgreSQL 17 kapsayıcında (55482) npm run db:deploy ve npm run test:e2e. apps/mobile: flutter analyze --no-pub, flutter test --no-pub. Bağımsız olanları aynı anda çalıştır.
+
+Kısa Türkçe rapor ver: sürüm, her bulgu için kapandı veya açık, varsa yeni bulgular dosya ve satırıyla, gerçek test sayıları, denenmeyenler. Çalıştırmadığın kontrolü geçti yazma.
+```

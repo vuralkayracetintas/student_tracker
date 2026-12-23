@@ -1,10 +1,51 @@
 # İş devri
 
-- **DD-08 · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Kullanıcı, [takip maddeleri](ROADMAP.md#dd-08-takip-maddeleri) açık kalacak şekilde kabul etti. Öğrenci ve veli ekranları, uygulamadan ödev teslimi, çalışma planı ve raporlar [karar 32](DECISIONS.md) ile geliştirildi. [Geliştirme](#dd-08--claude-code-geliştirmesi--23-aralık-2026) · [Kontrol ve düzeltmeler](#dd-08--bağımsız-kontrol-ve-düzeltmeler--23-aralık-2026) · [Düzeltme incelemesi](#dd-08--antigravity-28-düzeltme-incelemesi--23-aralık-2026).
-- **Sürüm** · `main` üzerinde `968e33a` tabanından backend `3b5c9b1` ve mobil `9b1e620` commit'leri alındı, belgeler ayrı commit'te. 45 uygulama dosyası, SHA-256 `88e66daec0fa76f3b93a30492736c42c1052aee19f10a4f3ce3e6fc4d6b53423`, son incelenen sürümle aynı.
-- **Bağımsız kontrol** · Antigravity `583e1401…` sürümünde inceleme ve QA'yı tamamladı. Critical/High yok, 1 Medium ve 1 Low bulundu, ikisi de düzeltildi. Düzeltme incelemesi güncel sürümde temiz, mobil 204/204.
-- **Yetki** · Üç yerel commit için onay kullanıldı. Push izni verilmedi. [Aktif yazar yok](HANDOFF.md).
-- **Sıradaki adım** · Sonraki görev için yeni bir Claude Code sohbeti açılması önerilir. DD-08A ve DD-09 başlamadı, sırayı kullanıcı seçer.
+- **DD-08A · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Odak, yanlış defteri, denemeler ve rozetler [karar 33](DECISIONS.md) ile geliştirildi. [Plan](DD-08A-TEKNIK-PLAN.md) · [Kapanış](#dd-08a--kapanış-kaydı--24-aralık-2026) · [Kontrol ve düzeltmeler](#dd-08a--bağımsız-kontrol-ve-düzeltmeler--24-aralık-2026).
+- **Sürüm** · `main`, taban `9b11815`, backend `0a6665d`, mobil `a5db6e7`, belgeler ayrı commit'te. 28 uygulama dosyası, SHA-256 `5fd1d1e832573ce7b0400c26f2132d960bcc148cc27e4a4df053dc9f85fe0ad2`, son incelenen sürümle aynı.
+- **Bağımsız kontrol** · Antigravity inceleme, QA ve düzeltme incelemesini tamamladı. 1 Medium ve 2 Low düzeltildi, açık bulgu yok.
+- **Yetki** · [Karar 34](DECISIONS.md) ile commit, push ve sıradaki göreve geçiş onaylandı.
+- **Sıradaki adım** · DD-09 ürün kararları ve teknik plan. [Takip maddeleri](ROADMAP.md#dd-08a-takip-maddeleri) açık.
+
+## DD-08A · Kapanış kaydı · 24 Aralık 2026
+
+Kullanıcı, kontroller temizse commit, push ve sıradaki göreve geçişi önceden onayladı. Antigravity düzeltme incelemesinde `5fd1d1e8…` sürümünde M1, L1 ve L2 kapandı, yeni bulgu yok. Birim 17/17, e2e 70/70, mobil 215/215. Cihaz koşusu düzeltmelerden önceki `5e05dd57…` sürümündedir.
+
+**Git işlemleri** · Backend `0a6665d`, mobil `a5db6e7`. Belgeler ayrı commit'te. Push kullanıcı onayıyla `origin/main` dalına.
+
+## DD-08A · Bağımsız kontrol ve düzeltmeler · 24 Aralık 2026
+
+**Antigravity raporu** · `5e05dd57…` sürümü başta ve sonda aynı. Critical/High yok.
+
+| Kontrol | Antigravity sonucu |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, e2e 70/70, 8/8 migration, OpenAPI 50 yol. |
+| Mobil | `flutter analyze` temiz, `flutter test` 213/213. |
+| Cihaz | Geçici iOS 27.0 simülatöründe veli 1/1 ve öğrenci 1/1. |
+| Elle, iOS | Ödevden oturum, 65 saniye arka planda sayaç, duraklatma, erken bitirme, soru ve deneme ekleme, veli gizliliği geçti. |
+
+**Bulgular ve düzeltmeler (Claude Code)**
+
+- **M1 · Medium · Düzeltildi** · Yanıtı kaybolan soru veya deneme düzenlenip kaydedilince liste yenileniyor ama formda görünmüyordu. Kayıtlı olanlar artık taslağın üstünde gösterilir. Farklı türdeki kayıp kayıt uyarı doğurmaz.
+- **L1 · Low · Düzeltildi** · 5 saniyelik pay duraklatma ve okumada da uygulanıyordu. Artık yalnız bitirmede geçerli.
+- **L2 · Low · Düzeltildi** · Mola, öğrenci kaydı değişince diğer kayıtta da görünüyordu. Mola ve seçilen ödev kayıt değişince temizlenir.
+- **Uygulanmayan öneri** · Tek açık oturum için kısmi benzersiz indeks. Kuralı alan kilidi sağlıyor ve eşzamanlı başlatma testi geçiyor.
+
+**Düzeltilen sürüm** · 28 dosya, SHA-256 `5fd1d1e832573ce7b0400c26f2132d960bcc148cc27e4a4df053dc9f85fe0ad2`. Mobil 215/215, birim 17/17, e2e 70/70. Her bulgunun testi düzeltmeden önce başarısız oldu. Cihaz koşusu yinelenmedi.
+
+**Açık kalanlar** · Android cihaz ve geri tuşu, gerçek galeri seçimi, canlı Figma karşılaştırması.
+
+## DD-08A · Claude Code geliştirmesi · 24 Aralık 2026
+
+**Sürüm** · `main` / `9b11815`, temiz başlangıç. 28 uygulama dosyası, SHA-256 `5e05dd57a190779991c4d1760fba0e21825461765e2b11f342da832da0be663c`. Özet komutu DD-08 ile aynı.
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, OpenAPI 50 yol. |
+| İzole PostgreSQL 17 | Migration uygulandı, şema farkı yok. E2E 70/70, atlanan yok. Üçü DD-08A için yeni. |
+| Mobil | `flutter analyze` temiz, `flutter test` 213/213. |
+| Görsel | Dokuz ekran görüntüsü iki temada test ortamında incelendi. Özel sürede alanların birbirinin değerini göstermesi bulundu, testi yazılıp düzeltildi. |
+
+**Denenmeyenler** · Cihaz koşusu, gerçek galeri seçimi, gerçek sürede arka planda sayaç, canlı Figma karşılaştırması (D46 açık tema dışında kota engeli).
 
 ## DD-08 · Kapanış kaydı · 24 Aralık 2026
 

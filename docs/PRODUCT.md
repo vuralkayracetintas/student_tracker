@@ -70,3 +70,5 @@ Bir kayda en fazla bir öğrenci hesabı ve birden çok veli bağlanabilir. Ayn�
 [Karar 32](DECISIONS.md) ile öğrenci ödevini isteğe bağlı not ve küçük görselle uygulamadan teslim eder. Her deneme geçmişte kalır. Öğretmen düzeltme istediğinde yeniden teslim edebilir. Çalışma planını kendisi yapar ve yalnız kendisi görür.
 
 Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşılan notları, ödev durumunu, geri bildirimi ve sonuçları okur, kayıt değiştirmez. Birden çok çocuk ayrı gösterilir. Öğretmenin ders sonu değerlendirmesi ve sonraki hedefi iki role de kapalıdır. Raporlar katılımı, ödevleri ve deneme sonuçlarını ayrı gösterir. [Teknik plan](DD-08-TEKNIK-PLAN.md).
+
+[Karar 33](DECISIONS.md) ile öğrenci odak süresini, yanlış defterini, denemelerini ve rozetlerini yalnız kendisi görür. Odak süresini sunucu ölçer, mola sayılmaz. Erken biten oturumun gerçek süresi yazılır. Net, denemede seçilen kurala göre hesaplanır. Rozetler yalnız çabaya dayanır. [Teknik plan](DD-08A-TEKNIK-PLAN.md).

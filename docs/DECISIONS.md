@@ -38,6 +38,8 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 30 | Kesin · 2026-12-23 | Kullanım sınırında veya kesintide aynı görevi ortak ara kayıtla başka bir araca devretme. Tek yazar, bağımsız inceleme ve QA korunur. |
 | 31 | Kesin · 2026-12-23 | Claude Code ana geliştirici ve baş mimar. Antigravity bağımsız QA & Automation Engineer. Codex'in kullanım limiti dolduğu için iki araçlı düzene geçildi. Karar 15'in rol dağılımını, 17 ve 27'nin araç adını, 30'un varsayılan yazarını günceller. |
 | 32 | Kesin · 2026-12-23 | DD-08 ekran kapsamı, uygulamadan ödev teslimi, değerlendirme ve hedefin özel kalması, yalnız öğrenciye görünen çalışma planı aşağıda kesinleşti. DD-08A ve D56 ayrımı onaylandı. |
+| 33 | Kesin · 2026-12-24 | DD-08A'da denemeye göre seçilen net kuralı, erken biten odakta gerçek süre, yalnız öğrenciye görünen odak verisi ve yalnız çabaya dayalı rozetler aşağıda kesinleşti. |
+| 34 | Kesin · 2026-12-24 | DD-08A için Claude Code inceleme ve QA'yı Antigravity'ye kendisi aktarır, raporu kendisi alır. Görev bitince commit ve push, ardından sıradaki görev onaylandı. Roller ve bağımsız kontrol değişmez. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -192,6 +194,15 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Teslim** · Öğrenci isteğe bağlı kısa not ve en fazla 60 KB tek JPEG veya PNG ile teslim eder. Her deneme ayrı saklanır. Harici depolama seçilmediği için görsel PostgreSQL'dedir ve yalnız sentetik veri kullanılır.
 - **Görünürlük** · Ders sonundaki değerlendirme ve sonraki hedef öğretmene özel kalır. Bu alanlar özel oldukları varsayılarak doldurulmuş olabilir. Raporlar katılım, işlenen konular, paylaşılan notlar, ödev durumu, ödev geri bildirimi ve doğru, yanlış, boş sayılarından oluşur.
 - **Çalışma planı** · Öğrenci kendi maddelerini ekler, isterse ödevine bağlar ve tamamlar. Plan yalnız öğrenciye görünür. Öğretmen ve veli göremez.
+
+## DD-08A · Karar 33 · Odak, yanlış defteri, denemeler ve rozetler · 24 Aralık 2026
+
+Ürün sahibi dört seçimi onayladı. Karar 32'yi tamamlar.
+
+- **Net** · Öğrenci her denemede kuralı seçer: 4 yanlış 1 doğruyu, 3 yanlış 1 doğruyu götürür veya yanlış götürmez. Seçim denemeyle saklanır.
+- **Yarım oturum** · En az 1 dakika çalışıldıysa gerçek süre yazılır ve günlük hedefe eklenir. Oturum tamamlanmış sayılmaz, tamamlanan oturum rozetlerine katılmaz. Molalar çalışma süresi değildir.
+- **Görünürlük** · Odak süresi, yanlış defteri, denemeler ve rozetler yalnız öğrenciye görünür. Öğretmen ve veli göremez.
+- **Rozetler** · İlk odak oturumu, 10 tamamlanan oturum, toplam 10 saat, 7 gün üst üste çalışma, ilk deneme ve çözülen 10 yanlış soru. Net veya başarı rozet kazandırmaz. Sıralama ve karşılaştırma yoktur.
 
 ## Açık kararlar · 08'in ayrıntıları
 

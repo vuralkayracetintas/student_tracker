@@ -28,7 +28,7 @@ Her ana DD görevi için aynı depoda yeni bir Claude Code sohbeti açılır. No
 
 ## Araçlar arası devir
 
-Bu bölüm aynı çalışma ağacını kullanan Claude Code ve Antigravity için geçerlidir. Kısa komutlar kullanıcının sohbet mesajlarıdır. Araçlar birbirini başlatmaz. Devir kaydı bir çalışma anlaşmasıdır, süreçleri kilitlemez.
+Bu bölüm aynı çalışma ağacını kullanan Claude Code ve Antigravity için geçerlidir. Kısa komutlar kullanıcının sohbet mesajlarıdır. Araçlar birbirini başlatmaz. Kullanıcı istediğinde Claude Code inceleme ve QA istemini Antigravity'ye komut satırından iletebilir ve raporu alabilir (karar 34). Devir kaydı bir çalışma anlaşmasıdır, süreçleri kilitlemez.
 
 ### Ara kayıt
 

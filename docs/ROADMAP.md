@@ -103,6 +103,20 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] DD-08 ekranlarını iki temada [canlı Figma](design/FIGMA.md) ile karşılaştır.
 - [ ] İşletim sisteminin galerisinden görsel seçip ödev teslimini iOS ve Android'de dene. Çalışma planını, taslak açıkken arka plana alıp dönmeyi ve Android geri tuşunu da cihazda elle kontrol et.
 
+## DD-08A · Odak, yanlış defteri, denemeler ve rozetler
+
+[Karar 33](DECISIONS.md) ve [teknik plan](DD-08A-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-08a--kapanış-kaydı--24-aralık-2026).
+
+- [x] Antigravity bağımsız kod incelemesi.
+- [x] Antigravity e2e, regresyon ve iOS doğrulaması.
+- [x] Antigravity düzeltme incelemesi.
+
+### DD-08A takip maddeleri
+
+- [ ] Android cihazda odak sayacını, arka plandan dönüşü ve sistem geri tuşunu dene.
+- [ ] İşletim sisteminin galerisinden görsel seçip yanlış defterine soru ekle.
+- [ ] D46, D48–D52, D75 ve D76'yı iki temada [canlı Figma](design/FIGMA.md) ile karşılaştır.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

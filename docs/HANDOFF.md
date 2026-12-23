@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | [DD-08](ACTIVE_TASK.md) · 24 Aralık 2026 |
-| Durum | Kapalı. [Kapanış kaydı](STATUS.md#dd-08--kapanış-kaydı--24-aralık-2026). |
+| Görev | [DD-08A](ACTIVE_TASK.md) · 24 Aralık 2026 |
+| Durum | Kapalı. [Kapanış kaydı](STATUS.md#dd-08a--kapanış-kaydı--24-aralık-2026). |
 | Tek yazar | Yok. |
 | Kaynak ve hedef | Devir yok. |
-| Sıradaki rol | Yeni görev kullanıcı talebiyle başlar. |
-| Devredilen kapsam | Yok. DD-08 commit edildi. |
-| Son doğrulama | `main` · `968e33a` · `88e66dae…` · [Antigravity 28](STATUS.md#dd-08--antigravity-28-düzeltme-incelemesi--23-aralık-2026) |
+| Sıradaki rol | DD-09 için Claude Code planlama. |
+| Devredilen kapsam | Yok. |
+| Son doğrulama | `main` · `9b11815` · `5fd1d1e8…` · Antigravity düzeltme incelemesi |
 | Kesinti | Yok. |
 
 ## Kullanım
