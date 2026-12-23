@@ -1,3 +1,4 @@
+import { lessonPaths } from '../lessons/openapi';
 import { z } from 'zod';
 import * as invites from '../invitations/contracts';
 import { redeem } from '../invitations/code';
@@ -156,6 +157,7 @@ export const openapi = {
   servers: [{ url: '/api/v1' }],
   components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } },
   paths: {
+    ...lessonPaths,
     '/students/{id}/invitations': {
       ...endpoint('get', 'listInvitations', 200, true, undefined, invites.page),
       ...endpoint('post', 'issueInvitation', 201, true, invites.issue, invites.issued),

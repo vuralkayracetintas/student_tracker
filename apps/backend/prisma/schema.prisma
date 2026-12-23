@@ -42,13 +42,15 @@ model Challenge {
 }
 
 model Workspace {
-  id          String       @id @default(uuid()) @db.Uuid
-  name        String
-  ownerId     String       @unique @db.Uuid
-  owner       User         @relation(fields: [ownerId], references: [id])
-  active      Boolean      @default(true)
-  memberships Membership[]
-  students    Student[]
+  id           String          @id @default(uuid()) @db.Uuid
+  name         String
+  ownerId      String          @unique @db.Uuid
+  owner        User            @relation(fields: [ownerId], references: [id])
+  active       Boolean         @default(true)
+  memberships  Membership[]
+  students     Student[]
+  availability Availability?
+  commands     LessonCommand[]
 }
 
 model Student {
@@ -63,8 +65,12 @@ model Student {
   goal        String?   @db.VarChar(300)
   createdAt   DateTime  @default(now())
 
-  invitations Invitation[]
+  invitations    Invitation[]
+  lessons        Lesson[]
+  requests       LessonRequest[]
+  packageCredits Int             @default(0)
 
+  @@unique([workspaceId, id])
   @@unique([workspaceId, requestId])
   @@index([workspaceId, createdAt, id])
 }
@@ -121,4 +127,126 @@ model Invitation {
 
   @@index([studentId, revokedAt, createdAt])
   @@index([acceptedById, role, revokedAt])
+}
+
+enum LessonStatus {
+  planned
+  active
+  completed
+  postponed
+  cancelled
+}
+
+enum LessonVisibility {
+  private
+  student
+  guardian
+  both
+}
+
+model Lesson {
+  id           String           @id @default(uuid()) @db.Uuid
+  workspaceId  String           @db.Uuid
+  studentId    String           @db.Uuid
+  student      Student          @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  seriesId     String?          @db.Uuid
+  originalId   String?          @unique @db.Uuid
+  original     Lesson?          @relation("Makeup", fields: [originalId], references: [id])
+  makeup       Lesson?          @relation("Makeup")
+  startsAt     DateTime         @db.Timestamptz(3)
+  endsAt       DateTime         @db.Timestamptz(3)
+  zone         String
+  location     String
+  online       Boolean
+  pricing      String
+  rate         Int
+  status       LessonStatus     @default(planned)
+  runningSince DateTime?        @db.Timestamptz(3)
+  elapsedMs    BigInt           @default(0)
+  version      Int              @default(0)
+  notes        LessonNote[]
+  revisions    LessonRevision[]
+
+  @@index([workspaceId, startsAt])
+  @@index([studentId, startsAt])
+  @@index([workspaceId, seriesId])
+}
+
+model LessonNote {
+  id         String           @id @default(uuid()) @db.Uuid
+  lessonId   String           @db.Uuid
+  lesson     Lesson           @relation(fields: [lessonId], references: [id])
+  text       String
+  visibility LessonVisibility @default(private)
+  attachment String?
+  createdAt  DateTime         @default(now()) @db.Timestamptz(3)
+
+  @@index([lessonId, createdAt])
+}
+
+// Each revision preserves the new result and the signed reversal of its predecessor.
+model LessonRevision {
+  lessonId       String   @db.Uuid
+  lesson         Lesson   @relation(fields: [lessonId], references: [id])
+  version        Int
+  attended       Boolean
+  billable       Boolean
+  seconds        Int
+  topic          String
+  evaluation     String
+  goal           String
+  reason         String?
+  amount         BigInt
+  credits        Int
+  reverseAmount  BigInt
+  reverseCredits Int
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([lessonId, version])
+}
+
+model LessonCommand {
+  workspaceId String    @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  userId      String    @db.Uuid
+  key         String    @db.Uuid
+  fingerprint String
+  resultId    String    @db.Uuid
+  event       String
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+  notifiedAt  DateTime? @db.Timestamptz(3)
+
+  @@id([workspaceId, userId, key])
+}
+
+model Availability {
+  workspaceId String    @id @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id])
+  zone        String
+  weekdays    Int[]
+  start       Int
+  end         Int
+  gap         Int
+  holidays    String[]
+}
+
+enum RequestStatus {
+  pending
+  proposed
+  accepted
+  rejected
+}
+
+model LessonRequest {
+  id          String        @id @default(uuid()) @db.Uuid
+  workspaceId String        @db.Uuid
+  studentId   String        @db.Uuid
+  student     Student       @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  authorId    String        @db.Uuid
+  startsAt    DateTime      @db.Timestamptz(3)
+  minutes     Int
+  zone        String
+  status      RequestStatus @default(pending)
+
+  @@index([workspaceId, status])
 }

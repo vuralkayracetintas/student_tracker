@@ -103,7 +103,7 @@ test('reject extra authority, empty names and non-product roles', () => {
 });
 
 test('API v1 contract includes public authentication and protected context', () => {
-  equal(Object.keys(openapi.paths).length, 16);
+  equal(Object.keys(openapi.paths).length, 26);
   deepStrictEqual(openapi.paths['/me/context'].put.security, [{ bearer: [] }]);
   deepStrictEqual(openapi.paths['/auth/register'].post.security, []);
   equal(openapi.servers[0].url, '/api/v1');

@@ -84,6 +84,13 @@ export class InvitationsService {
       });
       if (!row) throw missing();
       await tx.invitation.update({ where: { id }, data: { revokedAt: new Date() } });
+      if (row.acceptedById && row.role === 'student') {
+        // A replacement account must not inherit this student's pending offers.
+        await tx.lessonRequest.updateMany({
+          where: { studentId, authorId: row.acceptedById, status: { in: ['pending', 'proposed'] } },
+          data: { status: 'rejected' },
+        });
+      }
       if (row.acceptedById) {
         await dropUnusedRole(tx, workspaceId, row.acceptedById, inviteRole.parse(row.role));
       }
