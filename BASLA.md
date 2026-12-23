@@ -1,10 +1,18 @@
 # Ders Defteri • Başlangıç
 
-Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap, DD-04 öğrenci ve DD-05 davet akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
+Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap, DD-04 öğrenci, DD-05 davet ve DD-06 ders akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
+
+## Yeni görev için sohbet açma
+
+Her ana DD görevi için Codex'te aynı `student_tracker/` projesinde yeni bir sohbet aç. Örneğin **DD-06’ya başlayalım** yazman yeterli. Codex [ortak talimatı](AGENTS.md) ve [kısa devir özetini](docs/STATUS.md) okur, Git durumunu doğrular ve [iş akışı](docs/AI_WORKFLOW.md), [kararlar](docs/DECISIONS.md) ile [yol haritasının](docs/ROADMAP.md) ilgili bölümlerini inceler.
+
+Görevin sonuna kadar aynı sohbette kal. Bağımsız kontroller için Codex [istemleri](docs/PROMPTS.md) hazırlar. Claude Code ve Antigravity raporlarını o sohbete ilet. Codex bulguları değerlendirir, kapsam içindeki hataları düzeltir, tekrar test eder ve devri günceller. Hesap anahtarı, `.env` veya gerçek öğrenci verisi paylaşma. Stage, commit ve push için açık yetki gerekir.
+
+Yarıda kalan görev için yeni sohbet gerekirse görev koduyla “DD-06’ya devam edelim” gibi kısa bir mesaj yaz. Eski konuşmayı ve kaydedilmiş raporları tekrar göndermen gerekmez.
 
 ## Yerel çalışma
 
-1. `student_tracker/` kökünü aç. [Ortak talimatı](AGENTS.md), [AI iş akışını](docs/AI_WORKFLOW.md) ve [durum kaydını](docs/STATUS.md) oku. [Kararları](docs/DECISIONS.md) ve [ilgili görevi](docs/ROADMAP.md) incele. `git status --short --branch` ile dalı ve değişiklikleri, `git ls-files --others --exclude-standard` ile izlenmeyen dosyaları kontrol et.
+1. `student_tracker/` kökünde `git status --short --branch -uall` ve `git log -1 --oneline` ile dalı, değişiklikleri ve son commit'i kontrol et.
 2. Mevcut Flutter uygulamasını yeniden oluşturma. Aşağıdaki komutlar Codex'in yerel geliştirme çalışması içindir ve geçici çıktılar yazabilir. Tam salt okunur incelemede yazma. Flutter SDK ile aşağıdaki komutları repo kökünden başlayarak çalıştır. Doğrulanan sürümler [DD-00 kaydında](docs/STATUS.md) yer alır.
 
 ```sh
@@ -16,8 +24,6 @@ flutter devices
 ```
 
 3. API'yi başlattıktan sonra aynı dizinden `flutter run -d <cihaz> --no-pub` çalıştır. Cihazı `flutter devices` listesinden seç. Geçerli oturum yoksa D05 açılır. DD-01 sayacı ve DD-02'nin doğrudan D01 açılışı tarihsel davranışlardır.
-4. Hedefini kısa yaz. Codex onaylanan kapsamı [durum kaydından](docs/STATUS.md) ve ilgili belgelerden çıkarır. Tek bir adım önerildiyse “devam” yeterlidir. Yeni oturumda da önceki sohbeti veya Codex istemlerini yapıştırman gerekmez.
-5. Bağımsız kontrol gerektiğinde Codex ilgili araç için [istem](docs/PROMPTS.md) hazırlar. Claude Code ve Antigravity raporlarını doğrudan ilet. Codex bulguları değerlendirir, kapsam içindeki hataları düzeltir, tekrar test eder ve durumu kaydeder. Hesap anahtarı, `.env` veya gerçek öğrenci verisi ekleme. Açık talimat olmadan stage, commit veya push yapma.
 
 ### NestJS · yerel geliştirme
 
@@ -106,6 +112,8 @@ kill -INT "$api_pid"
 ```
 
 DD-05 cihaz testi veli davetini, bağlantı kaldırmayı ve eski kodun reddini doğrular. Öğrenci daveti için yeni bir fixture ile Flutter komutuna `--dart-define=DD_STUDENT_INVITE=true` ekle. DD-03/DD-04 temel akışını tek başına çalıştırmak için `unset DD_TEST_INVITATIONS` kullan.
+
+**DD-06 cihaz kontrolü** · Yukarıdaki davetli test için her koşuda yeni hesaplar ve geçici cihaz kullan. Flutter komutuna `--dart-define=DD_TEST_LESSONS=true` ekle. Öğrenciyle kontrol için ayrıca `--dart-define=DD_STUDENT_INVITE=true` ekle. Öğretmen takvimden ders planlar, başlatır, duraklatır, özel not kaydeder, devam eder ve işlenen konuyla tamamlar. Bağlı hesap ders özetini ve konuyu görür. Öğretmenin özel notu görünmez. [Ders uçları ve teknik sınırlar](docs/DD-06-TEKNIK-PLAN.md).
 
 İş bitince başlattığın sunucuyu durdur. Aynı kabukta yalnız bu geçici proje için `docker compose down` çalıştır. Test posta dizinini ve geçici cihaz ayarlarını güvenli şekilde kaldır. Yerel test dosyalarıyla oluşturulan uygulamayı dağıtma.
 

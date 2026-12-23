@@ -51,3 +51,9 @@ D01 öğretmenin gününde günlük program, öğrenci sayısı, haftalık ders,
 
 - D08'de onaydan önce öğrenci bilgisi açılmadığından mint kartta hedef rol ve bağlantı simgesi vardır. Örnek öğretmen adının yerinde gerçek alan adı bulunur. Kod, alan ve hesap kartları onay öncesinde birlikte gösterilir.
 - D13'te öğrenci fotoğrafı yerine D02 baş harfleri kullanılır. Tek kullanımlık kod dörderli gruplarla gösterilir. Kopyalama yalnız açık dokunuşla yapılır. Yeni kodun ekranında alıcı ve durum görünür. Yenileme ile listeye dönülür ve ham kod kaybolur.
+
+## DD-06 · Takvim ve ders
+
+[Karar 28](../DECISIONS.md) ile D17–D28 kullanılır. D17'de haftalık gün seçimi, baş harfli ders kartları, talep ve müsaitlik satırları ile alt menü yer alır. D18 içinde D19 tekrar seçenekleri, D25 içinde not ve ek görünürlüğü, D26 ve D28 içinde işlenen konular bulunur. D66, D67 ve D82 ayrı sayfalar değildir. Öğretmen D01'den gerçek takvimi ve sıradaki dersini açar. Öğrenci ve veli D09'dan bağlı programlarına gider.
+
+Figma araç kotasından önce D17 açık tema (4:2693) okundu. [D18 bağlantısından](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p?node-id=4-2790) Brave'de takvim ve ders günlüğü gruplarındaki 24 çerçeve %25 ölçekte incelendi. Kota sürerse [ekran dizinindeki](FIGMA.md) bağlantıları tarayıcıda aç. İki temada el çizimi vurgu, yuvarlatılmış formlar, D21 ve D23'te lavanta kart, D24'te büyük sayaç, D28'de nane yeşili özet kullanılır. D27, ders detayında önceki derslerin kaydedilmiş konularını gösterir. Müfredat ve örnek ilerleme yüzdeleri eklenmez. Birebir ölçü karşılaştırması ve prototip bağlantıları doğrulanmadı.

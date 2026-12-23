@@ -13,7 +13,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 05 | Kesin | Ders ücreti uygulama içinden tahsil edilmeyecek. Ürün aboneliği ayrı. |
 | 06 | Tasarım | Tek giriş, bağlı roller, iki tema. Ders Defteri geçici ad. |
 | 07 | Tarihsel | İlk öneri tek repo, Next.js, Prisma, OpenAPI ve özellik bazlı modüler yapıydı. 09–11 ile kesinleşti. |
-| 08 | Kısmen açık | Kimlik hizmeti DD-03 için karar 19 ile netleşti. Finans verisinin yerel/sunucu sınırı, devamsızlık, yayın kimlikleri ve abonelik fiyatı açık. |
+| 08 | Kısmen açık | Kimlik hizmeti DD-03 için karar 19 ile netleşti. Finans ve devamsızlık karar 28 ile netleşti. Yayın kimlikleri ve abonelik fiyatı açık. |
 | 09 | Kesin · 2026-12-20 | 07 güncellendi. Kullanıcı kararıyla mevcut Flutter projesini koruyarak mobil, API ve yönetimi tek depoda ayırıyoruz. `apps/mobile` Flutter, `apps/backend` NestJS, `apps/admin` Next.js. DD-00 yerleşimi, DD-01 ve DD-10 kapsamlarını etkiler. |
 | 10 | Kesin · 2026-12-20 | 01 ve 07 kapsamındaki mobil seçimler kesinleşti. Mobilde Flutter + BLoC/Cubit, feature-first Clean Architecture. DD-02 ile sunum, domain ve veri sorumluluklarını özellik içinde ayır. |
 | 11 | Kesin · 2026-12-20 | 02 ve 07 kapsamındaki sunucu seçimleri kesinleşti. Özel TypeScript NestJS modüler monoliti, PostgreSQL, Prisma, REST ve OpenAPI. DD-01 yalnız iskelet ve sağlık kontrolü, kimlik ve veri modeli DD-03 kapsamındadır. Firebase veya Supabase veri katmanı eklenmez. |
@@ -32,8 +32,10 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 24 | Kesin · 2026-12-21 | DD-04'te her öğretmen kendi alanında hesapsız öğrenci kaydı açar. Aynı isimli kayıtlar otomatik birleşmez. Ad soyad ve ders zorunlu, sınıf ve hedef isteğe bağlıdır. Liste, arama, ekleme ve profil onaylandı. D65 arşiv ertelendi. Davetler DD-05'te kalır. |
 | 25 | Kesin · 2026-12-21 | DD-04'te İngilizce klavyeyle de arama yapılabilmesi için I, ı, İ, i eşleşir. Ç, ğ, ö, ş, ü düz karşılıklarıyla da bulunur. “ilgin” → “Ilgın”, “sule” → “Şule”. Yalnız arama anahtarı değişir. Özgün ad, kimlik ve öğretmen ayrımı korunur. |
 | 26 | Kesin · 2026-12-22 | DD-05 davetleri yalnız hedef e-postayı doğrulamış hesaba, tek rol ve tek öğrenci kaydı için açılır. Öğretmen 24 saatlik kodu kendisi iletir. Karar 20, 21 ve 24'ü tamamlar. |
+| 27 | Kesin · 2026-12-22 | DD-06'dan itibaren her ana DD görevi yeni bir Codex sohbetinde başlar. Önceki görevlerin bağlamını gereksiz yere taşımamak için Codex kısa devri STATUS başında tutar. Görev koduyla başlama talebi yeterlidir. Karar 17'yi tamamlar. |
+| 28 | Kesin · 2026-12-22 | DD-06 için iptal, telafi, devamsızlık, süre, düzeltme, finans sınırı ve ekran kapsamı aşağıda kesinleşti. |
 
-10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15, Codex çalışma oturumlarını 17, uygulamadaki kullanıcı oturumlarını 23 belirler. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
+10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15, Codex çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
 ## DD-01 · Uygulama kaydı
 
@@ -127,12 +129,33 @@ Karar 19 ve 23 kapsamındaki düzeltmeler aşağıdadır. Bunlar yeni ürün kar
 
 [Teknik plan](DD-05-TEKNIK-PLAN.md) API ve eşzamanlılık kontrollerini açıklar.
 
+## DD-06 · Karar 28 · Takvim ve ders akışı · 22 Aralık 2026
+
+Ürün sahibi beş önerinin ilk seçeneklerini onayladı. Karar 08'in ders ve finans sınırlarını netleştirir. DD-06, DD-07, DD-08 ve DD-09 için geçerlidir.
+
+- İptal ve erteleme ücretsizdir. İlk derse bağlı telafi tamamlanınca bir kez hak düşer veya ücret kaydedilir. Böylece aynı ders iki kez işlenmez.
+- Devamsızlıkta varsayılan olarak hak düşmez ve ücret yazılmaz. Öğretmen ilgili ders için bu seçimi değiştirebilir.
+- Duraklama net süreye dahil değildir. Saatlik bedel net süreye dayanır. Gerekçeli düzeltmede geçmiş korunur, eski etki geri alınır ve yeni sonuç tek kez uygulanır.
+- Giderler öğretmenin cihazında kalır. Ders bedeli, paket ve tahsilatlar cihazlar arasında sunucu üzerinden eşitlenir. Veli yalnız bağlı çocuğun ödeme durumunu görür. Bu ayrım öğretmenin özel giderlerini paylaşmadan ödeme takibi sağlar. Finans yönetimi DD-09'da uygulanır.
+- D17–D28 içinde durum, not görünürlüğü ve bekleyen dersler gösterilir. Aynı işlevler için D66, D67 ve D82 ayrı ekran olarak açılmaz.
+
+### Karar 28 eki · Seri ayrımı · 22 Aralık 2026
+
+Ürün sahibi “Bu ve sonrası” ile gün veya saat değiştirildiğinde taşınan derslerin ayrı bir seri oluşturmasını seçti. Eski seri sonradan düzenlense bile yeni serideki derslerin günü ve saati korunur. Böylece ilerideki bir program değişikliği, önceki düzeni güncellerken yanlışlıkla geri alınmaz.
+
+### Karar 28 eki · Yanlış başlatma ve paylaşımı geri alma · 22 Aralık 2026
+
+DD-06 bağımsız incelemesinin ardından ürün sahibi şu seçimleri yaptı.
+
+- Öğretmen yanlış başlattığı dersi onay vererek planlandı durumuna döndürebilir. Durmuş veya çalışan sayaç sıfırlanır. Notlar korunur. Gerçekte yapılmamış bir ders için katılım, ücret ya da paket hareketi oluşmaz.
+- Yanlış paylaşılan not ve varsa eki birlikte özel yapılabilir. Öğretmen alıcıları yeniden seçip aynı notu tekrar paylaşabilir. Uygulama bundan sonraki erişimi denetler. Daha önce alınmış kopyalar silinmez.
+- Talep yönetimi bu aşamada aynı kalır. Reddedilenler açık listeden çıkar. Öğretmen gönderdiği saat önerisini geri çekemez. Yeni talep durumu veya geçmiş ekranı bu düzeltmeye dahil edilmez.
+
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |
 |---|---|
 | Gerçek veri öncesi | Hesap silme, arşivleme ve geri yükleme, dosya ve çocuk verisi saklama, erişim ve veri minimizasyonu. Karar alınana kadar gerçek veri kullanma. |
-| DD-06 öncesi | İptal, telafi, devamsızlıkta hak düşümü, duraklatmada süre, ders düzeltme ve paket hareketi. Öğretmenin giderleri, ödemeler, veliye gösterilen durum, cihaz/sunucu paylaşımı ve eşitleme sınırı. DD-09 bu kararı uygular. |
 | İlgili entegrasyondan önce | Kalıcı ürün adı ve mağaza kimlikleri, yayın imzası, abonelik fiyatları, dağıtım ve bulut, bildirim, analitik, nesne depolama ve abonelik servisleri. Her biri ayrı karardır. |
 
 Karar değişince tarih, gerekçe, etkilenen görev ve önceki karar numarasını ekle. İlgili ürün ve mimari metnini aynı değişiklikte güncelle.

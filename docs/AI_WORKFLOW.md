@@ -1,6 +1,6 @@
 # Ders Defteri · AI geliştirme iş akışı
 
-[Karar 15 ve 17](DECISIONS.md) görev paylaşımını ve oturum yönetimini belirler. [STATUS](STATUS.md) aktif işi ve kanıtları, [ROADMAP](ROADMAP.md) kabul ölçütlerini, [PROMPTS](PROMPTS.md) harici araçlara devir örneklerini içerir. Ürün ve teknoloji kararları [PRODUCT](PRODUCT.md) ve [ARCHITECTURE](ARCHITECTURE.md) üzerinden izlenir.
+[Karar 15, 17 ve 27](DECISIONS.md) görev paylaşımını ve oturum yönetimini belirler. [STATUS](STATUS.md) aktif işi ve kanıtları, [ROADMAP](ROADMAP.md) kabul ölçütlerini, [PROMPTS](PROMPTS.md) harici araçlara devir örneklerini içerir. Ürün ve teknoloji kararları [PRODUCT](PRODUCT.md) ve [ARCHITECTURE](ARCHITECTURE.md) üzerinden izlenir.
 
 ## Otonom geliştirme ve oturum yönetimi
 
@@ -16,7 +16,15 @@ Codex kullanıcının hedefini ilgili görev kaydıyla birleştirir. Onaylanan i
 
 **Aynı oturumda** değişmeyen bağlamı kullan. Kapsam, dosya veya sürüm değiştiğinde ilgili kısımları yeniden kontrol et. Ayrıntıları görev kaydında tut. Kullanıcıya sonucu, varsa açık riski ve tek sonraki adımı bildir. Aynı onayı tekrar isteme.
 
-**Oturum devrinde** görev sınırında yeni oturuma geçilebilir. STATUS'un başında görev, aşama, onaylı kapsam, sürüm, doğrulanan sonuçlar, açık kararlar ve sıradaki adım bulunsun. Yeni oturumda bu özeti Git durumuyla karşılaştır. İlgili karar ve kabul ölçütlerini oku. Bitmiş işleri tekrarlama. Onaylı aktif iş yoksa sıradaki öneriyi otomatik başlatma.
+### Yeni sohbet ve kısa devir
+
+Her ana DD görevi için aynı repository'de yeni bir Codex sohbeti açılır. Planlama, geliştirme, testler, bağımsız raporların değerlendirilmesi, düzeltmeler, kapanış ve onaylı Git işlemleri görev boyunca aynı sohbette kalır.
+
+1. **Başlangıç** · Kullanıcının “DD-06’ya başlayalım” gibi kısa talebi ilgili görevi başlatır. Codex [AGENTS.md](../AGENTS.md) ile [STATUS.md](STATUS.md) başındaki özeti okur. `git status --short --branch -uall` ve `git log -1 --oneline` ile mevcut durumu doğrular. Önceden var olan değişiklikleri korur. Görev başlangıcını gerçek HEAD üzerinden kaydeder.
+2. **Kapsam** · Yol haritasındaki ilgili satırı, açık kararları ve varsa görev planını incele. Onaylı işi ilerlet. Açık ürün kararlarını kullanıcıyla netleştir. Görev başlatmak Git işlemlerine izin vermez.
+3. **Bağlam ve token kullanımı** · Önce ilgili başlıkları, dosya yollarını ve değişiklikleri bul. Uzun günlüklerden sonuçları ve hata çevresini al. Daha fazla ayrıntıyı teşhis gerektiğinde oku. Eski görevlerin istemlerini, tam raporlarını ve ekran görüntülerini yeni sohbete taşıma. Zorunlu kontrolleri ve sürüm kanıtlarını koru.
+4. **Devir** · Aşama değiştiğinde ve kapanışta STATUS'un ilk `##` başlığından önceki özeti güncelle. Görev ve durum, kapsam, dal ve doğrulanan sürüm, sonuçlar, açık kararlar, yetki sınırı ve tek sonraki adımı kısa tut. Ayrıntıları görev kaydında ve ilgili belgelerde sakla. Yeni sohbet için yalnız görev kodunu ve kısa başlama cümlesini öner.
+5. **Kesinti** · Görev yarıda kaldıysa aynı sohbetten devam edilebilir. Yeni sohbet gerekirse “DD-06’ya devam edelim” gibi bir talepte kayıtlı aşamayı Git ile karşılaştır. Sonuçları yalnız doğrulandıkları sürüm için kullan. Yapılmış işi tekrarlama. Kayıtta açık görev yoksa “devam” ifadesinden yeni görev veya Git onayı çıkarma.
 
 ## Roller ve yazma sınırı
 

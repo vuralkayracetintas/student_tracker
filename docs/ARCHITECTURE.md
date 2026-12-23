@@ -45,6 +45,8 @@ Girişten sonra tek etkin rol otomatik seçilir. Birden fazla rol varsa kullanı
 
 [Karar 21](DECISIONS.md) uyarınca ilk sürümde bir üyeliğe yalnız öğretmen, öğrenci ve veli rolleri atanabilir. Aynı hesap birden çok rol taşıyabilir. Hesapları otomatik birleştirme. DD-05'te öğrenci ve veli davetlerini ayrı doğrula. İstemcinin gönderdiği rol davetin hedef rolünü değiştiremez.
 
+DD-06'da öğretmen ders başlatmayı veya not paylaşımını geri aldığında alan kilidi, işlem anahtarı ve ders sürümü birlikte doğrulanır. Not kimliği seçilen dersle eşleştirilir. Notun görünürlüğü değişince mevcut ekin sonraki okuması da yeni görünürlüğü kullanır. Başlatmayı geri alma işlemi ders revizyonu veya finans hareketi üretmez.
+
 Platform yönetimi bağımsız bir yetkidir ve D07'de seçilemez. Sunucu, yönetici yetkisiyle öğretmenin özel notlarına, öğrenci bilgilerine ve öğretmenin kişisel finans kayıtlarına erişimi reddeder. Yönetim paneli verileri, destek yanıtları ve denetim kayıtları üzerinden de bu bilgileri açma.
 
 ### DD-03 · Kullanıcı oturumları
@@ -108,7 +110,7 @@ Bu tablo bir taslak. Her kayıtta ilgili öğretmen alanını ve sahiplik zincir
 
 ### REST yollarından örnekler
 
-Hesap ve öğrenci yolları [OpenAPI belgesinde](../apps/backend/src/auth/openapi.ts) tanımlıdır. Ders yolları öneridir.
+Hesap, öğrenci, davet ve [ders](../apps/backend/src/lessons/openapi.ts) yolları [OpenAPI belgesinde](../apps/backend/src/auth/openapi.ts) tanımlıdır. [DD-06 teknik planı](DD-06-TEKNIK-PLAN.md) takvim ve ders işlemlerini açıklar.
 
 | Yöntem ve yol | Amaç |
 |---|---|
@@ -117,12 +119,12 @@ Hesap ve öğrenci yolları [OpenAPI belgesinde](../apps/backend/src/auth/openap
 | GET /api/v1/students | Öğretmenin kendi alanında ada göre ara ve sayfala |
 | GET /api/v1/students/{id} | Aynı alandaki profili getir |
 | POST /api/v1/lessons | Öğretmen bir ders planlar |
-| POST /api/v1/lessons/{id}/start | Yetki ve durum kontrolünden sonra başlat |
-| POST /api/v1/lessons/{id}/complete | Yoklama, not ve ilgili hareketleri bir kez kaydet |
+| POST /api/v1/lessons/{id}/transition | Yetki ve sürüm kontrolünden sonra başlat, duraklat, sürdür veya planı değiştir |
+| POST /api/v1/lessons/{id}/complete | Katılım, işlenen konular ve ilgili hareketleri bir kez kaydet |
 
 ### DD-06–DD-09 · Ders ve finans tutarlılığı
 
-DD-06 öncesinde [ürün kurallarındaki](PRODUCT.md) iptal, telafi, devamsızlık, düzeltme ve finans saklama sınırlarını karara bağla. Öğretmenin kişisel giderleriyle veliye gösterilecek ödeme durumunu ayır. Tüm finans verisini varsayılan olarak buluta taşıma.
+Karar 28 uyarınca giderler yalnız öğretmenin cihazında saklanır. Ders bedeli, paket ve tahsilatlar sunucuda tutulup eşitlenir. Veliye yalnız bağlı çocuğun ödeme durumu açılır. Gerekçeli düzeltmeler eski hareketi ters kayıtla kapatır. İptal ve erteleme ücretsizdir. Bağlı telafi tek sonuç üretir. Devamsızlık öğretmen aksini seçmedikçe ücretsizdir. Saatlik ücret duraklamalar hariç net süreden hesaplanır.
 
 Sunucuya ait ders tamamlama sonuçlarında tekrar gönderime karşı işlem anahtarı ve veritabanı kısıtları kullan. Aynı derse eş zamanlı iki istek geldiğinde hem aynı hem farklı işlem anahtarlarıyla tek sonuç ve gerekiyorsa yalnızca bir paket düşümü oluştuğunu test et. Gerekli kayıtları tek transaction içinde yap. Bildirim niyetini aynı transaction içinde sakla, bildirim gönderimini commit sonrasına bırak. Süreleri ve ders serilerini saat dilimiyle modelle. Parayı kayan noktalı sayıda tutma. Saat dilimi ve para hassasiyeti için ayrı testler yaz.
 

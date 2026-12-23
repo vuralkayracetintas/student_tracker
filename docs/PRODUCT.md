@@ -34,10 +34,10 @@ Her cihazdaki oturum, son kullanımından itibaren 30 gün kullanılmazsa sona e
 ## Ders yaşam döngüsü
 
 1. Öğretmen bireysel veya grup dersi planlar. Saat, süre, tür, yer veya bağlantı ve tekrar düzenini seçer. Müsaitlik, tatiller, ders araları ve çakışmalar dikkate alınır. Öğrenci talep gönderir. Öğretmen onaylayınca ders kesinleşir. Başka saat önerirse öğrencinin kabulü gerekir. Erteleme ve iptal taleplerinde de durum görünür olmalıdır.
-2. Dersin ana durumları planlandı, sürüyor, tamamlandı, ertelendi ve iptal edildi. Saati geçip sonuçlanmayanlar işlem bekleyenler listesinde görünür. Devamsızlık kişi bazında tutulur. Grup dersi bir öğrencinin yokluğu yüzünden iptal olmaz.
-3. Öğretmen dersi başlatıp duraklatabilir. Geçen süre, önceki notlar, kontrol edilecek ödevler ve işlenen konular gösterilir. Not seçenekleri yalnızca öğretmen, öğrenciyle, veliyle veya her ikisiyle paylaşım. Varsayılan özel. Dosya bağlantısı notun erişim sınırını korur.
+2. Dersin ana durumları planlandı, sürüyor, tamamlandı, ertelendi ve iptal edildi. Yanlış başlatılan dersi öğretmen onayla planlandı durumuna döndürebilir. Sayaç sıfırlanır, notlar korunur ve katılım ya da bedel yazılmaz. Saati geçip sonuçlanmayanlar işlem bekleyenler listesinde görünür. Devamsızlık kişi bazında tutulur. Grup dersi bir öğrencinin yokluğu yüzünden iptal olmaz.
+3. Öğretmen dersi başlatıp duraklatabilir. Geçen süre, önceki notlar, kontrol edilecek ödevler ve işlenen konular gösterilir. Not seçenekleri yalnızca öğretmen, öğrenciyle, veliyle veya her ikisiyle paylaşım. Varsayılan özel. Dosya bağlantısı notun erişim sınırını korur. Öğretmen paylaşımı geri aldığında not ve eki özel olur. Sonra alıcı seçerek yeniden paylaşabilir.
 4. Grup dersinde içerik ortak olabilir. Yoklama, not, ücret, paket hakkı ve ödev teslimi kişi bazındadır. Bitişte katılım, konu, ödev, değerlendirme, sonraki hedef ve gerekiyorsa paket hareketi veya ders bedeli tutarlı kaydedilir. Tekrar gönderim çifte kayıt yaratmaz. Ders ücreti oluşturulması ödeme alındığı anlamına gelmez.
-5. Sürekli seri için yalnız bu ders, bu ve sonrası, serinin tamamı seçenekleri. Tamamlanan derslerin tarihsel bedeli ve katılımı yeniden hesaplanmaz.
+5. Seri için “Yalnız bu ders”, “Bu ve sonrası” ve tüm seri seçenekleri vardır. “Bu ve sonrası” ile taşınan dersler ayrı bir seri oluşturur. Eski ve yeni seri birbirinden bağımsız düzenlenir. Tamamlanan derslerin tarihsel bedeli ve katılımı yeniden hesaplanmaz.
 
 ## Diğer akışlar
 
@@ -47,11 +47,11 @@ Her cihazdaki oturum, son kullanımından itibaren 30 gün kullanılmazsa sona e
 - Öğrenciye ödeve bağlı Pomodoro, odak süresi, yanlış defteri, hedefler, deneme, kişisel rozetler ve çalışma planı. Veliye bağlı çocuk için paylaşılan ödevler, ilerleme ve haftalık değerlendirme.
 - İlerleyen aşamalarda mesaj, bildirim, şablonlar, arşiv, PDF/Excel dışa aktarma, takvim entegrasyonu, çevrim dışı taslaklar, widget, sesli not ve yapay zekâ destekli taslaklar. Öğretmen onaylamadan yapay zekâ değerlendirmesi paylaşılmaz.
 
-## Karar bekleyenler
+## DD-06 · Ders ve finans sınırı
 
-Ders düzeltme, iptal, telafi ve finans sınırı DD-06 öncesinde ele alınır. [Karar kaydı](DECISIONS.md) hesap silme ve veri saklama dahil tüm açık başlıkları izler.
+[Karar 28](DECISIONS.md) gereği iptal ve erteleme ücretsizdir. Bağlı telafi tamamlandığında bir kez hak düşer veya bedel yazılır. Devamsızlık ücretsizdir, öğretmen ders bazında aksini seçebilir. Saatlik ücret duraklamalar çıkarıldıktan sonraki net süreye dayanır. Gerekçeli düzeltmeler eski etkiyi geri alır ve yeni sonucu bir kez uygular. Geçmiş saklanır.
 
-Öğretmenin “lokal” tutacağı finans bilgilerinin ne kadarı cihazda kalacak? Veliye ödeme durumu göstermek için en azından ilgili öğrenciye ait durum paylaşılmalı. Tam finans verisini sunucuya göndermeden önce kapsamı netleştir. Devamsızlıkta hak düşümü, telafi politikası, abonelik fiyatları, ek erişim rolleri, bulut sağlayıcısı ve yayın kimlikleri henüz kesinleşmedi.
+Giderler yalnız öğretmenin cihazında kalır. Ders bedeli, paket ve tahsilatlar sunucu üzerinden eşitlenir. Veli yalnız bağlı çocuğun ödeme durumunu görebilir. Hesap silme, saklama süreleri, abonelik fiyatları, bulut sağlayıcısı ve yayın kimlikleri için [açık kararlar](DECISIONS.md) geçerlidir.
 
 ## DD-05 · Öğrenci ve veli davetleri
 

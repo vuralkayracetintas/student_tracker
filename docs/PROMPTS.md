@@ -1,6 +1,6 @@
 # Harici araçlara devir ve görev örnekleri
 
-[Karar 17](DECISIONS.md) uyarınca Codex [aktif görevi](STATUS.md) ve [iş akışını](AI_WORKFLOW.md) esas alır. Aynı oturumda veya yeni bir oturumda Codex'e metin kopyalamak gerekmez. 1–4 ve 6–8 numaralı bölümler tamamlanan görevlerin örnekleridir. Eski sürüm bilgilerini veya görevleri otomatik kullanma. 5 ve 9 Codex'in kendi çalışma adımlarıdır. DD-03'te 10 ve 11 ilk sürüm içindir. 12 ve 13 ilk düzeltmeleri kapsar. 14 ve 15, D06 başarı mesajı düzenlemesinden önce tamamlanan N1–N3 kontrolüne aittir. Güncel sürüm [durum kaydındadır](STATUS.md).
+[Karar 17 ve 27](DECISIONS.md) uyarınca Codex [aktif görevi](STATUS.md) ve [iş akışını](AI_WORKFLOW.md) esas alır. Aynı oturumda veya yeni bir oturumda Codex'e metin kopyalamak gerekmez. 1–4 ve 6–8 numaralı bölümler tamamlanan görevlerin örnekleridir. Eski sürüm bilgilerini veya görevleri otomatik kullanma. 5 ve 9 Codex'in kendi çalışma adımlarıdır. DD-03'te 10 ve 11 ilk sürüm içindir. 12 ve 13 ilk düzeltmeleri kapsar. 14 ve 15, D06 başarı mesajı düzenlemesinden önce tamamlanan N1–N3 kontrolüne aittir. Güncel sürüm [durum kaydındadır](STATUS.md).
 
 Yalnız bağımsız kontrol gerektiğinde ilgili araca özel, doğrudan kopyalanabilir istem hazırla. Gerçek dalı, başlangıç commit'ini, güncel farkı, yeni dosyaları, kabul ölçütlerini, riskleri, komutları ve yazma sınırını belirt. İki araç da gerekiyorsa önce Claude Code, ardından Antigravity için ayrı istemler ver. Kritik görevlerde her iki gerçek sonuç da zorunludur. İstem hazırlamak çalıştırma kanıtı sağlamaz.
 
@@ -95,9 +95,9 @@ apps/mobile içinde flutter build ios --simulator --debug --no-pub çalıştır.
 D01 dolu ekranı docs/design/FIGMA.md içindeki canlı 3:9 ve 3:319 ile karşılaştır. Yetkili Brave erişimi varsa kullan. Fontlar, güvenli alan, kartlar, seçili ev ve beş simgeyi denetle. Karar 16 gereği VoiceOver ve TalkBack ile dinlemeyi yayın öncesi son QA aşamasına bırak. Semantik ağacı sesli doğrulama sayma. Önceki sonuçları tekrarlamadan yeni kanıtları ve ortam engellerini platform bazında raporla. D59 ve DD-03 kapsam dışında.
 ```
 
-## 9 · Yeni oturumda devam
+## 9 · Yeni sohbet ve görev devri
 
-Önce STATUS başındaki görev, sürüm, yetki sınırı ve sıradaki adımı kontrol et. Git durumuyla eşleştir. Aynı kapsamda doğrulanmış işleri yineleme. Gerçek bir belirsizlik varsa yalnız eksik bilgiyi sor. Onaylı iş yoksa bir sonraki adımı kısaca öner.
+Her ana görev aynı projede yeni bir Codex sohbetinde başlar. “DD-06’ya başlayalım” gibi kısa bir mesaj yeterlidir. Yarıda kalan görev için “DD-06’ya devam edelim” denebilir. [Devir adımlarını](AI_WORKFLOW.md) uygula. [STATUS başındaki özeti](STATUS.md) Git ile karşılaştır. Aynı sürümde doğrulanmış işleri yineleme. Gerçek bir belirsizlik varsa yalnız eksik bilgiyi sor. Onaylı iş yoksa bir sonraki adımı kısaca öner.
 
 ## 10 · Claude Code · DD-03 bağımsız inceleme
 
@@ -306,4 +306,64 @@ Yalnız DD-05 için bağımsız QA yap. Claude Code bölüm 20B raporu 4c26779d�
 { git diff --name-only 24a0bff -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
 Yalnız izole, benzersiz Compose projesi, boş port, geçici dd_test ve sentetik hesaplar kullan. docs/DECISIONS.md karar 26 ve BASLA.md içindeki yerel test adımlarını kullan. Ek davet ayarı olmadan 24 saatlik kodu, tek öğrenci ve birden fazla veli sınırını, aynı kayıtta iki rolün reddini ve sürenin kabul edilmiş bağlantıyı etkilemediğini doğrula. Mevcut kullanıcı cihazını ve veritabanını kullanma. Backend typecheck, build, OpenAPI, migration, npm test ve npm run test:e2e çalıştır. Atlanan kontrolü geçti sayma. Davet kilidi tutulurken ayrı bağlantıdan öğrenci ekleme testini, kod yenileme ve kabul yarışını ve iki sabit işlem sırasını, pasif hesabı ve hız sınırını özellikle doğrula. Gerçek HTTP üzerinden yanlış hesap, öğretmen rolü isteme, başka alan, eski/iptal edilmiş/süresi dolmuş kod, aynı anda iki kabul, aynı alanda farklı roller, birden fazla çocuk, bekleyen davet kabul edildikten sonra eski iptal isteği, son bağlantı ve ikinci cihaz erişimi senaryolarını dene. Raporuna kod, parola, token ya da fixture içeriğini koyma.
 apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub -r expanded çalıştır. BASLA.md'deki DD-05 cihaz testiyle öğrenci ve veli rollerini ayrı hesaplarda dene. D13'ten oluşturma, kopyalama, iptal, yenileme, D08 doğrulama ve açık onay, D09 yalnız doğru öğrenci, D07 çoklu seçim, bağlantı kaldırma, uygulamaya dönüş ve çevrimdışı davranışı kontrol et. Android'de bağlantı kaldırıldıktan sonra eski kodun reddedildiğini ve uyarının göründüğünü ayrıca doğrula. D13 401 sonrası taslağın temizlenmesini, 403 tek uyarıyı, 404 sonrası yenilemeyi ve formda sistem geri hareketini kontrol et. D08 için önizleme 5xx sonrası kod tekrar kontrol edilebilmeli. Kabul yanıtı kaybolduğunda veya 500/502/504 döndüğünde kod alanı kapanmalı. Yenileme, ekrandan geri ve sistem geri işlemleri yeni bir kabul göndermeden güncel hesabı okumalı. Kabul gerçekleştiğinde yalnız bağlı kayıtlar, gerçekleşmediğinde yalnız eski yetkiler görünmeli. Normal önizlemeden geri dönmek kabul göndermemeli. test/invitation_api_test.dart ve test/invitations_test.dart sonuçlarını ayrıca değerlendir. Mümkünse yalnız izole yerel API üzerinde kabulden sonra 504 yanıtını canlandır. Otomatik test, simülatör, gerçek ağ kesintisi ve çalıştırılamayan kontrolleri açıkça ayır. iOS ve Android'de iki tema, 320×568, %200 yazı ve klavyeyi dene. Figma D08 4:1284/4:1696 ve D13 4:2043/4:2436 ile karşılaştır. Belgelenmiş gizlilik uyarlamalarını dikkate al. Çalıştırılanları, ortam engellerini ve hataları ayrı yaz. Sadece kendi geçici kaynaklarını temizle. Kaynak, test, belge, paket ve Git değişikliği yapma. DD-06'ya geçme.
+```
+
+## 22 · Claude Code · DD-06 bağımsız kod incelemesi
+
+```text
+Ders Defteri DD-06 için yalnız bağımsız, salt okunur kod incelemesi yap. Dosya yazma, test, kurulum, otomatik düzeltme, derleme, Git yazımı ve harici servis çağrısı yapma. AGENTS.md, CLAUDE.md, docs/STATUS.md başındaki DD-06 kaydı, docs/DD-06-TEKNIK-PLAN.md, karar 28 ve ilgili ROADMAP, PRODUCT, ARCHITECTURE, DESIGN ve AI_WORKFLOW bölümlerini kullan.
+
+Başlangıç main / 97366dc. git status --short --branch -uall, git diff, git diff --cached ve git ls-files --others --exclude-standard ile doğrula. STATUS'taki uygulama dosyası sayısı ve SHA-256 özetini yeniden hesapla. Mevcut altı belge değişikliğinin görevden önce başladığını dikkate al. İzlenmeyen DD-06 migration, src/lessons, test/lessons*, Flutter features/lessons ve lessons_test.dart dahil tüm uygulama farkını incele.
+
+D17–D28, D01 ve D09 bağlantıları, öğretmen alanı, öğrenci ve veli bağı, iptal sonrası erişim, özel not ve doğrudan ek erişimi, geçmiş dersler, tekrarlı planlama, saat dilimi ve çakışma, talepte öneri ve onay, sayaç, telafi, devamsızlık, aynı ve farklı işlem anahtarlarıyla eş zamanlı tamamlama, ücret hassasiyeti, paket iadesi ve gerekçeli düzeltme öncelikli. Prisma kısıtları, DTO ve OpenAPI uyumu, mobil katmanlar ve hata sonrası tekrarları değerlendir. Grup, tam öğrenci/veli ana ekranları ve finans yönetimi DD-07–09 kapsamında.
+
+Türkçe raporda sürümü, incelenen ve eksik alanları, önem sırasıyla dosya ve satır, tetikleyici, beklenen ve gerçek sonuç, etki ve önerilen testi belirt. Bulguyu varsayımdan ayır. Düzeltme yapma. Antigravity aşamasını açık bırak.
+```
+
+## 22A · Claude Code · DD-06 düzeltmelerini yeniden incele
+
+```text
+DD-06 için yalnız salt okunur bağımsız kod incelemesi yap. Dosya yazma, test, derleme, kurulum, otomatik düzeltme, Git yazımı ve harici servis çağrısı yapma. AGENTS.md, CLAUDE.md, docs/STATUS.md başındaki DD-06 kaydı, Karar 28 ve ekleri, DD-06-TEKNIK-PLAN.md ve AI_WORKFLOW.md ilgili bölümlerini kullan.
+
+Taban main / 97366dc. git status --short --branch -uall, git diff, git diff --cached ve git ls-files --others --exclude-standard ile doğrula. STATUS'taki komutla uygulama dosyalarının SHA-256 özetini yeniden hesapla. Önceki bölüm 22 raporu 61cdd422…84c3 içindi. Yeni ve izlenen dosyaları güncel sürüm üzerinden değerlendir. O1–O3 ve D1–D6 etiketleri yalnız bölüm 22 raporuna ait.
+
+O1 için D01'de 401, yetkisi değişen ve değişmeyen hesapta 403, tekrar döngüsü ve geç yanıtı incele. O2 için gece yarısı, oturum yenileme, seçilmiş takvim günü, aktif sayaç, bekleyen yazma, taslak ve galeri dönüşü. O3 için D01 → + → geri → + ve kayıt → takvim → +. D1 için paket düzeltme mesajı ve işlemin geri alınması. D2 için ders sonundaki ücret türü. D5 için bitişte 00.00 seçimi, 1440 okuma ve tekrar kaydetme.
+
+D3 ve D6 karar 28 ekine göre uygulandı. undoStart ve noteVisibility eylemlerinde öğretmen sahipliği, alan, ders/not eşleşmesi, geriye alma onayı, sayaç ve notların korunması, finans veya yoklama üretilmemesi, tekrar ve eş zamanlılık, not ve ek erişiminin kesilmesi, yeni alıcıya yeniden paylaşma ve doğrudan ek isteğini denetle. D4 için kullanıcı mevcut akışın korunmasını istedi. Sözleşme, OpenAPI, Flutter, e2e ve cihaz testlerini kaynak üzerinden incele. Sürümü, kapanan ve açık kalan bulguları önem, konum, tetikleyici, etki ve önerilen testle Türkçe bildir. Varsayımı kanıttan ayır. Antigravity doğrulamasını açık bırak.
+```
+
+## 22B · Claude Code · DD-06 öne dönüş ve bekleyen işlemler
+
+```text
+DD-06 için yalnız 22A sonrası değişen beş dosyayı salt okunur incele. Önceki tam incelemeyi tekrarlama. Komutla test, derleme, kurulum, otomatik düzeltme, Git yazımı veya dosya değişikliği yapma. AGENTS.md, CLAUDE.md, docs/STATUS.md üstündeki 22A kaydı ve teknik plandaki “Bölüm 22A sonrası öne dönüş” yeterlidir. main / 97366dc, çalışma ağacı, staging ve STATUS'taki SHA-256 özetini doğrula. İzlenmeyen dosyaları da oku.
+
+apps/mobile/lib/app/app.dart, lib/features/lessons/presentation/{lesson_bloc,lesson_page}.dart, test/lessons_test.dart ve apps/backend/test/lessons.e2e-spec.ts kapsamda. Y3 için yenileme sırasında onaylanan not paylaşımı, paylaşımı geri alma ve başlatmayı geri alma işlemlerinde kayıp, çift gönderim, eski sürüm ve erişim kaybını denetle. Y1 için çevrim dışı dönüş, eski içeriğin gizlenmesi ve yeniden deneme. Y2 için form, bekleyen yazma, elle seçilen gün ve gece yarısı. Y4 için öğrenci taslağı, kayıp yanıt anahtarı, aynı ve değişen hesap/rol, öğrenci veya veli not ve eklerinin yeniden doğrulanması. Yeni iki eş zamanlılık testini de değerlendir.
+
+Kısa Türkçe raporda sürümü, Y1–Y4 durumunu, yalnız doğrulanmış açık riskleri önem, dosya, satır ve tekrar adımıyla belirt. Test çalıştırma. Antigravity QA açık kalır.
+```
+
+## 22C · Claude Code · DD-06 çevrim dışı dönüş ve ek erişimi
+
+```text
+DD-06 için yalnız 22B sonrası B1–B3 düzeltmelerini salt okunur incele. AGENTS.md, CLAUDE.md ve docs/STATUS.md başındaki 22B kaydını kullan. main / 97366dc tabanını, çalışma ağacını ve STATUS'taki uygulama özetini doğrula. Önceki 23ead4c4…3624 sürümüne ait tam incelemeyi tekrarlama. Test, derleme, dosya değişikliği, Git yazımı ve harici servis çağrısı yok.
+
+Yalnız apps/mobile içindeki lib/app/app.dart, lib/features/lessons/presentation/{lesson_page,lesson_bloc,schedule}.dart ve test/lessons_test.dart kapsamda. İzlenmeyen dosyaları da oku. B1 için üç rolde oturum beklerken gösterge, çevrim dışı dönüşte görünür hata, çıkış, yeniden deneme ve form taslağı. B2 için gece yarısı haftalık istek başarısızken elle seçilen gün. B3 için ek isteği sürerken öğrenci veya velinin geri dönüşünde yetki yenilemesi ve eski başarı ya da hata yanıtının göz ardı edilmesi. Önceki Y3 bekleyen onay ve Y4 talep anahtarı korunuyor mu kontrol et.
+
+Kısa Türkçe rapor ver. Sürümü, B1–B3 durumunu, varsa kabulü etkileyen somut hatanın dosya, satır ve tetikleyicisini yaz. Varsayımları ayır. Antigravity QA açık kalsın.
+```
+
+## 23 · Antigravity · DD-06 bağımsız QA
+
+```text
+DD-06 için yalnız Claude Code tarafından incelenmiş güncel sürümde bağımsız QA yap. AGENTS.md, docs/STATUS.md DD-06 kaydı, karar 28, docs/DD-06-TEKNIK-PLAN.md, BASLA.md ve AI_WORKFLOW.md ilgili bölümlerini oku. main / 97366dc tabanını, git status --short --branch -uall, git diff, git diff --cached ve izlenmeyen dosyaları kontrol et. STATUS'taki sayı ve SHA-256 ile eşleşmiyorsa farklı sürümdeki sonuçları taşıma. Prisma şeması ve yeni migration, NestJS ders modülü, davet iptali, REST, OpenAPI, Flutter ders özelliği, oturum ve takvim bağlantıları, yerelleştirme, eklentiler ve testler kapsamda. Kaynak, belge, konfigürasyon, bağımlılık ve kilit yazma. Kurulum, otomatik düzeltme, Git yazımı ve gerçek veri yok. Yalnız dışlanan geçici ve derleme çıktıları üret.
+
+apps/backend içinde npm run typecheck, npm run build, npm test, npm run --silent openapi çalıştır. BASLA.md ile ayrı geçici PostgreSQL 17 kullan, yalnız kendi izole veritabanına npm run db:deploy, npm run db:status ve DD_TEST_DATABASE_URL tanımlıyken npm run test:e2e uygula. Atlanan testleri ayır. apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub çalıştır. Geçici iOS ve Android cihazlarında sentetik öğretmen ve alıcıyla BASLA.md davet akışına --dart-define=DD_TEST_LESSONS=true ekle. Ayrı verilerle öğrenci ve veli seçeneklerini dene. Yalnız kendi test kaynaklarını kapat.
+
+22C'nin incelediği sürüm 6b04a675…a668. Aşağıdaki riskleri öncelikli olarak cihazda dene. Her biri için platformu, beklenen ve gözlenen sonucu, tekrar adımlarını ve varsa engeli ayrı belirt. Kaynak okumasını çalıştırılmış test sayma.
+
+- C2 · Veli ders detayını elle yenilerken yanıtı geciktir. Uygulamayı arka plana al. Öğretmen not ve ek paylaşımını geri çeksin. İlk istek sürerken veli geri dönsün, ilk istek bağlantı hatasıyla bitsin. Eski not ve ek gizlenmeli. Ağ döndüğünde doğrudan ek isteği reddedilmeli. Ekranda kalan eski veri ile sunucudan yeni erişimi ayrı raporla.
+- C1 · Android'de dolu not veya ders sonu formundan çevrim dışı dön. Hata ekranında sistem geri tuşuna bas, bağlantıyı açıp yeniden dene. Taslak korunmalı.
+- C3 · Takvimde tarih seçici açıkken arka plana geç. Dönüşte haftalık yanıt gelmeden farklı bir tarih seç. Yenileme bitince seçilen gün ilk seferde korunmalı.
+
+D01, D09, D17–D28 akışlarında iki tema, 390 × 844, dar ekran ve büyük yazı, klavye, tarih ve saat seçimi, bağlantı hatası ve geri dönüşleri incele. Müsaitlik, tekrar, çakışma, talep ve öneri kabulü, başlat/duraklat/devam/bitir, geçmişte bekleyenler, iptal, telafi, ücretsiz devamsızlık ve öğretmen istisnası, ücret ve paket düzeltmesi, aynı ve farklı anahtarla yarışan talepleri doğrula. Bağlı öğrenci dersini görmeli. Özel not ve eki öğretmen dışına çıkmamalı. İkinci çocuk bağlantısı sürerken ilk bağlantının kaldırılması erişimi kesmeli. Öğrenci saat önerisini değiştirmeye kalktığında 403, ardından kabulde yalnız öğretmenin saati beklenir. Başka bir aktif ders sırasında geçmişte bekleyeni doğrudan sonuçlandır. 24 saati aşan sayacın net süre istemesini ve paket hatası mesajını dene. Seri iptali başka geçmiş kayıtları değiştirmemeli. “Bu ve sonrası” ile taşınan dersler ayrı seri olmalı. Eski ve yeni seriyi sırayla düzenleyip diğerindeki gün ve saatin korunduğunu doğrula. D27 geçmişinde son düzeltilmiş konu görünüp özel bilgiler gizli kalmalı. Bölüm 22C sonrası B1–B3 için üç rolde çevrim dışı takvim ve ders detayı, taslakla yeniden deneme, program yükleme hatasından sonra elle gün seçimi ve paylaşımı geri alınan ekin gecikmiş yanıtını dene. Y1–Y4 için öne dönüşte bağlantı kaybı ve yeniden deneme, formdan yeni güne dönüş, yenileme anında not paylaşımını geri alma, öğrenci taslağı ve işlem anahtarını doğrula. D01 401 ve 403, yeni güne dönüş, aktif sayaç, not taslağı, art arda “+”, gün sonu 1440, ücret türü ve paket düzeltmesini dene. Yanlış başlatmayı onayla geri al, katılım ve ücret oluşmadığını doğrula. Notu ve ekini geri alıp başka alıcıya tekrar paylaş. Eski alıcı ek bağlantısını açamamalı. D25 galeri seçimini ayrıca kontrol et. Figma kotası sürerse docs/design/FIGMA.md D18 bağlantısından iki temayı tarayıcıda incele. Sürüm, komut, platform, gerçek sonuçlar, açık riskler, yeniden üretim adımları ve ortam engellerini Türkçe raporla. Düzeltme yapma.
 ```

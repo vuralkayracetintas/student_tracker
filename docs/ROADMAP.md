@@ -54,6 +54,27 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 - [ ] Android'de 504 sonrası klavye kapanırken hızlı sistem geri hareketini tekrar dene. Klavye kapalıyken geçiş doğrulandı. İlk kesintinin nedeni açık.
 - [ ] T1 kapsamında bir sonraki D08 değişikliğinde kabul beklerken iki geri yolunu, D08 oturum sonunu, mevcut veli rolüyle belirsiz kabulü ve oturumsuz sistem geri hareketini kalıcı widget testlerine ekle. [Geçici doğrulama sonuçları](STATUS.md) 4/4.
 
+## DD-06 · Takvim ve ders akışı
+
+[Karar 28 ve seri ayrımı](DECISIONS.md) ile [teknik plan](DD-06-TEKNIK-PLAN.md) uygulandı. “Bu ve sonrası” ile taşınan dersler kendi serisine geçer. Eski ve yeni seri bağımsız düzenlenir. Kullanıcı 23 Aralık 2026’da aşağıdaki takip maddelerini açık tutarak [işlevsel kapanışı](STATUS.md#dd-06--kapanış-kaydı--23-aralık-2026) onayladı.
+
+### DD-06 takip maddeleri
+
+22C incelemesinden kalan üç düşük öncelikli risk için Antigravity 23’te cihaz senaryoları tamamlanamadı. [QA kaydında](STATUS.md#dd-06--antigravity-23-bağımsız-qa--23-aralık-2026) otomatik testler ve ortam engelleri ayrı gösterildi.
+
+- [ ] **C2** · Veli ders detayını elle yenilerken uygulamayı arka plana alın ve öğretmen hesabından paylaşımı geri çekin. İlk istek sürerken geri dönün. İstek bağlantı hatasıyla bittiğinde eski not ve ek gizli kalmalı. Geciken ek yanıtı ayrı bir testte doğrulandı.
+- [x] **C2 sunucu erişimi** · Antigravity 23’te paylaşım geri alınınca veliye 0 not döndü, doğrudan ek isteği 404 aldı. Öğrenciye yeniden paylaşılınca veli erişimi kapalı kaldı.
+- [ ] **C1** · Android’de çevrim dışı hata ekranında sistem geri tuşunun alttaki not veya ders sonu taslağını kapatıp kapatmadığını sınayın.
+- [ ] **C3** · Açık tarih penceresinde yenileme tamamlanmadan seçilen günün ilk seçimde uygulanıp uygulanmadığını sınayın.
+
+Diğer takip maddeleri
+
+- [ ] [D18 tarayıcı bağlantısından](design/FIGMA.md) D17–D28 için iki temayı cihaz görünümüyle bağımsız karşılaştır.
+- [ ] D25’te işletim sisteminin galerisinden görsel seçip nota eklemeyi cihazda doğrula.
+- [ ] Aktif ders sırasında cihazı uykuya alıp geri dönünce sayacın doğru süreyi gösterdiğini doğrula.
+- [ ] Android'de arama sonrası öğrenci profiline geçişte “Üçgenler” hedefinin bulunamadığı tekil sonucu izle. Arama, klavye ve profil geçişlerini ayrı gözlemle.
+- [ ] Geçmiş saatli talepleri ve bekleyen talep sayısı sınırını ürün sahibiyle netleştir. Bekleyenlerin sayfalanmasını ve seri çakışmasının tarihini göstermeyi değerlendir.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.
@@ -68,7 +89,7 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 | DD-03 | D05 Hoş geldin, D06 Giriş yap, D07 Rol seçimi, D09 Hesabım, D01 profil simgesi | NestJS'te kayıt, giriş ve çıkış doğrulanır. Migration çalışır. E-posta doğrulanır, şifre yenilenir, öğretmen tek bir özel alan açabilir. Tek hesap öğretmen, öğrenci ve veli rollerini birlikte taşıyabilir. Hesaplar otomatik birleşmez. Tek rol otomatik seçilir, çoklu rolde yalnız bağlı roller seçilebilir. Aynı role bağlı birden fazla alan varsa kullanıcı seçim ve geçiş yapabilir. Yetkisiz geçiş reddedilir. Rolü olmayan kullanıcı alan açma veya davet seçeneklerini görür. Davet yönlendirmesi kayıt oluşturmaz. Öğretmen D01'den D09'a geçer. Öğrenci ve veli geçici olarak D09'da başlar. D09'dan rol ve alan değişimi ile çıkış çalışır. Geçerli oturum yeniden açılışta korunur. Normal çıkış tek cihazı, şifre yenileme tüm cihazları etkiler. |
 | DD-04 | D02 Öğrenci profili, D11 Öğrencilerim, D12 Yeni öğrenci | [Karar 24 ve 25](DECISIONS.md) ile hesapsız öğrenci oluşturulur, listelenir, aranır ve yeniden açılır. “isik” araması “Işık” kaydını özgün yazımıyla getirir. İkinci öğretmen erişemez. D65 arşiv ertelendi, yeni görev numarası belirlenmedi. |
 | DD-05 | D08 Davetle katıl, D13 Davetler | Öğrenci ve veli davetleri ayrı çalışır. Davet yalnız hedef rolü bağlar. Yalnız hedef adresi doğrulayan hesap 24 saat içinde bir kez katılır. İptal edilmiş, yenilenmiş, süresi geçmiş veya kullanılmış kod reddedilir. Tek öğrenci ve çoklu veli sınırları korunur. Bağlantı kaldırıldığında yalnız ilgili erişim sonlanır. Bağlantısız kullanıcı çocuğu göremez. |
-| DD-06 | D17 Takvim, D18 Yeni ders, D19 Ders tekrarı, D20 Müsait saatler, D21 Ders talepleri, D22 Saat önerisi gönder, D23 Ders detayı, D24 Aktif ders, D25 Yeni not, D26 Ders sonu, D27 Konu takibi, D28 Ders özeti, D66 Ders durumu, D67 Not görünürlüğü, D82 Gün sonu | Planlanan ders öğrenci programında görünür, başlatılır ve tamamlanır. Eş zamanlı tekrarlar tek sonuç verir. Özel not ve eki yalnız öğretmene açılır. Sonuçsuz geçmiş ders işlem bekler. |
+| DD-06 | D17 Takvim, D18 Yeni ders, D19 Ders tekrarı, D20 Müsait saatler, D21 Ders talepleri, D22 Saat önerisi gönder, D23 Ders detayı, D24 Aktif ders, D25 Yeni not, D26 Ders sonu, D27 Konu takibi, D28 Ders özeti · Karar 28 ile durum, görünürlük ve gün sonu mevcut ekranlara dahil | Planlanan ders öğrenci programında görünür, başlatılır ve tamamlanır. Eş zamanlı tekrarlar tek sonuç verir. Özel not ve eki yalnız öğretmene açılır. Sonuçsuz geçmiş ders işlem bekler. |
 | DD-07 | D14 Gruplarım, D15 Yeni grup, D16 Yoklama, D29 Ödev takibi, D30 Ödev ata, D31 Ödev kontrolü, D32 Kütüphane, D33 Şablonlar, D34 Öğrenci dosyası | Aynı gruptaki iki öğrencinin yoklaması ve ödev teslimi ayrı kaydedilir. Biri devamsızken diğerinin dersi ve teslimi korunur. Düzeltme yalnız ilgili öğrenciye yansır. |
 | DD-08 | D03 Öğrencinin günü, D04 Veli özeti, D41 Derslerim, D42 Ders talebi, D43 Saat önerisini onayla, D44 Ödevlerim, D45 Ödev teslimi, D47 Gelişimim, D53 Çocuklarım, D54 Ders geçmişi, D55 Ödev durumu, D57 Haftalık rapor, D58 Gelişim raporu, D71 Konularım, D72 Ders ayrıntısı, D73 Talep gönderildi, D74 Çalışma planı, D79 İkinci çocuk | Öğretmenin saat önerisi öğrenci onayından sonra kesinleşir. Katılım ve gelişim bağlı çocukla sınırlıdır. Çocuk değişiminde önceki çocuğun verisi görünmez. |
 | DD-08A | D46 Odaklan, D48 Yanlış defteri, D49 Soru ekle, D50 Denemelerim, D51 Yeni deneme, D52 Rozetler, D75 Odak süresi, D76 Odak oturumu | Ödeve bağlı bir odak oturumu yeniden gönderilse de bir kez kaydedilir. Yanlış soru, net ve rozet yalnız sahibine görünür. Süre başarıdan ayrı ölçülür. |
@@ -84,7 +105,7 @@ Bağımlılık DD-00. Codex geliştirme ve testleri üstlenir. Aşağıdaki kabu
 
 - DD-02 önce D01 ile başlar. DashboardBloc, ThemeCubit, sahte repository ve ortak tema kullanılır. [Tasarım ölçütleri](design/DESIGN.md) uyarınca 390 × 844, dar ekran ve büyük yazıda iki tema denenir. BLoC ve widget testleri hatadan yeniden denemeyi kapsar. Gerçek API ve auth eklenmez.
 - DD-03 API sözleşmesini, Prisma şemasını ve izole PostgreSQL test ortamını [yerel rehber](../BASLA.md) üzerinden doğrula. DD-04 ilk uçtan uca öğrenci akışıdır. DD-05 ayrı öğrenci ve veli davetlerini bu kayıtlarla eşler. [Mimari](ARCHITECTURE.md) veri modeli ve olumsuz erişim testlerini açıklar.
-- DD-06 öncesinde iptal, telafi, devamsızlık, ders düzeltme ve finans verisinin cihaz/sunucu sınırını karara bağla. Aynı ve farklı işlem anahtarlarıyla tekrar, saat dilimi ve para hassasiyetini test et. DD-07 grup ve ödevi, DD-08 öğrenci ve veli erişimini, DD-09 finans işlemlerini genişletir.
+- DD-06 için [karar 28](DECISIONS.md) ve [teknik planı](DD-06-TEKNIK-PLAN.md) uygula. Aynı ve farklı işlem anahtarlarıyla tekrar, saat dilimi ve para hassasiyetini test et. DD-07 grup ve ödevi, DD-08 öğrenci ve veli erişimini, DD-09 finans işlemlerini genişletir.
 - DD-10 yayın hazırlığı ve ek özellikleri kapsar. Önceki genel plandaki odak modu DD-08A'ya önerildi. Bildirim, abonelik, rapor, erişim ve cihaz kontrolleri bağımsız değerlendirilebilir.
 
 ### Mobil ekran kodu olmayan DD-10 önerileri

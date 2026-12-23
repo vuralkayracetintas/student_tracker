@@ -1,10 +1,182 @@
 # İş devri
 
-- **DD-05 · Öğrenci ve veli davet sistemi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D08 ve D13, [karar 26](DECISIONS.md) kapsamında kabul edildi. DD-05’e özel çalışma düzeni sona erdi.
+- **DD-06 · 23 Aralık 2026 · İşlevsel kapsam kapandı** · Kullanıcı takvim ve ders akışını [takip maddeleri](ROADMAP.md#dd-06-takip-maddeleri) açık kalacak şekilde kabul etti. Claude Code 22C, B1–B3 düzeltmelerini doğruladı. Antigravity 23’te backend 17/17 birim ve 52/52 e2e, mobil 158/158 ve cihaz entegrasyonu 4/4 geçti.
+- **Sürüm** · `main` üzerinde `97366dc` tabanından backend `3881ad1` ve mobil `ef13bc0` commit’leri alındı. 49 uygulama dosyasının SHA-256 özeti `6b04a675…a668`. Kullanıcı DD-06 commit’lerini ve `origin/main` dalına gönderimi ayrıca onayladı.
+- **Sıradaki adım** · DD-07 için yeni bir Codex sohbeti açılması önerilir. DD-07 henüz başlamadı.
 
-- **DD-04 · Öğrenci yönetimi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D11 liste ve arama, D12 ekleme ve D02 profil [karar 24 ve 25](DECISIONS.md) kapsamında kabul edildi. D65 arşiv ertelendi.
-- **Geçerli düzen** · [Karar 15 ve 17](DECISIONS.md) ile [AI iş akışı](AI_WORKFLOW.md) geçerli. Codex onaylı işi yürütür. Claude Code bağımsız inceleme, Antigravity bağımsız QA yapar. Önceki sohbeti veya bir Codex istemini yeniden göndermek gerekmez.
-- **Sıradaki adım** · Açık [DD-05 takip maddeleri](ROADMAP.md) korunuyor. Yeni görev için kullanıcı onayı bekleniyor. DD-06 başlatılmadı.
+## DD-06 · Kapanış kaydı · 23 Aralık 2026
+
+Kullanıcı D17–D28 kapsamının işlevsel kapanışını onayladı. C1–C3 cihaz senaryoları, D25 galeri seçimi, cihaz uykusunda sayaç ve bağımsız Figma karşılaştırması açık kaldı. C2’de sunucu erişiminin kesildiği doğrulandı. Geciken ders yenilemesi hata verdiğinde eski notun veli ekranında kalıp kalmadığı henüz sınanmadı.
+
+Codex kapanışta dalı, HEAD’i, çalışma ağacını ve boş staging alanını doğruladı. 49 uygulama dosyasının özeti 22C ve Antigravity 23 ile eşleşti. Kapanışta yalnız `docs/STATUS.md` ve `docs/ROADMAP.md` güncellendi. Uygulama değişmediği için testler tekrarlanmadı.
+
+**Git işlemleri** · Kapanıştan sonra kullanıcı commit ve push için ayrıca talimat verdi. Yerel ve uzak `main` başlangıçta `97366dc` üzerindeydi. Commit öncesi Git’e eklenen 17 backend ve 32 mobil dosyasının toplam özeti QA sürümüyle eşleşti. Teknik plan, proje talimatları ve kapanış kaydı ayrı belge commit’inde yer alıyor.
+
+## DD-06 · Antigravity 23 bağımsız QA · 23 Aralık 2026
+
+**Codex değerlendirmesi** · [DD-06 işlevsel kabul ölçütleri](ROADMAP.md#dd-06--takvim-ve-ders-akışı) için bağımsız kanıt var. Dersin öğrenci programında görünmesi, başlatılıp tamamlanması, eş zamanlı işlemlerin tek sonuç üretmesi, özel not ve eklerin korunması ve geçmişte sonuçlanmamış derslerin beklemesi doğrulandı. Çalıştırılan senaryolarda kabulü engelleyen yeni hata bildirilmedi. En önemli açık kontrol, paylaşım geri alındıktan sonra daha önce yüklenen içeriğin veli ekranından kalkması (C2).
+
+**Antigravity sonuçları** · [Bölüm 23](PROMPTS.md#23--antigravity--dd-06-bağımsız-qa) kapsamında sentetik veriler, izole PostgreSQL 17 ve geçici cihazlar kullanıldı.
+
+| Kapsam | Komut ve sonuç |
+| --- | --- |
+| Backend | `apps/backend` içinde `npm run db:generate`, `npm run db:deploy` (5/5), `npm run db:status`, `npm run typecheck`, `npm run build` ve `npm run --silent openapi` (3.1.0, 26 yol) geçti. |
+| Otomatik testler | `npm test` 17/17, `DD_TEST_DATABASE_URL` ile `npm run test:e2e` 52/52 geçti. Atlanan yok. Seri ayrımı, paket iadesi, ücret hassasiyeti, başlatmayı geri alma ve paylaşım yarışları kapsandı. |
+| Yerel API | `PORT=31060 node dist/main.js` ile HTTP kontrolleri 4/4 geçti. Paylaşım geri alınınca veliye 0 not döndü ve ek isteği 404 aldı. Öğrenciye yeniden paylaşılınca öğrenci 200, veli 404 aldı. Başlatmayı geri alma dersi planlandı durumuna döndürdü ve notu korudu. |
+| Flutter | `apps/mobile` içinde `flutter analyze --no-pub` temiz. `flutter test --no-pub --reporter expanded` 158/158 geçti. İki tema, dar ekran, büyük yazı ve B1–B3 otomatik testleri dahil. |
+| Cihaz entegrasyonu | `flutter test --no-pub integration_test/session_test.dart` ile `DD_TEST_LESSONS=true` ve öğrenci/veli seçenekleri ayrı çalıştırıldı. iPhone 17e simülatöründe (iOS 27.0) 2/2, Android API 37 emülatöründe 2/2 geçti. Öğretmen işlemleri ve alıcı görünürlüğü iki platformda da sınandı. |
+
+İlk iOS veli denemesi Android ile paralel derlemede ortak `build/test/listener_0.dart` çıktısı çakışınca durdu. Tek başına tekrarlandığında geçti. Aynı çalışma dizininde cihaz koşularını sırayla çalıştırın. Antigravity oluşturduğu geçici kaynakları temizlediğini bildirdi.
+
+**Kanıt sınırları** · Android’de `UiTestAutomationBridge` ekran ağacını okuyamadığı için C1 ve C2 cihazda doğrulanamadı. C2’de geçen gecikmiş ek testi, elle başlatılmış ders yenilemesinin ağ hatasıyla bitmesini kapsamıyor. C3 için tarih seçimiyle haftalık yanıtın zamanlaması kontrol edilemedi. D25 sistem galerisi denenmedi. Cihaz uykusunda sayaç için ayrı sonuç yok. `DevToolsActivePort` bulunamadığından bağımsız Figma karşılaştırması yapılamadı. Bunlar [açık takip maddeleri](ROADMAP.md#dd-06-takip-maddeleri).
+
+**Sürüm kontrolü** · Codex `git status --short --branch`, `git log -1 --oneline`, `git diff --cached --stat` ve 22B kaydındaki özet komutuyla 22C, QA başlangıcı, QA bitişi ve yerel uygulama dosyalarının eşleştiğini doğruladı. SHA-256 `6b04a6755dae7203afd129c3e28963f7bdf55444b82292f1b996f2ab808da668`. Bu değerlendirmede yalnız `docs/STATUS.md` ve `docs/ROADMAP.md` güncellendi. Uygulama değişmedi, Codex testleri yeniden çalıştırmadı.
+
+## DD-06 · 22C incelemesi · 23 Aralık 2026
+
+Claude Code beş mobil dosyayı salt okunur inceledi. Çevrim dışı dönüş ekranı, elle seçilen takvim günü ve geç gelen ek yanıtındaki düzeltmeleri doğruladı. Bekleyen onayın tek gönderimi ve öğrenci talebinin tekrar anahtarı korunuyor. Test veya cihaz koşusu yapmadı.
+
+Codex `git status --short --branch`, `git log -1 --oneline`, `git diff --cached --stat` ve aşağıdaki özet komutuyla incelenen sürümü doğruladı. SHA-256 `6b04a6755dae7203afd129c3e28963f7bdf55444b82292f1b996f2ab808da668`. Yalnız STATUS, ROADMAP ve PROMPTS güncellendi. Uygulama değişmediği için testler tekrarlanmadı.
+
+C1–C3 düşük öncelikli riskler olarak Antigravity 23’e aktarıldı. C2’de eski içeriğin ekranda kalması ile yeni erişim isteğinin reddedilmesi ayrı değerlendirildi.
+
+## DD-06 · 22B incelemesi ve düzeltmeler · 23 Aralık 2026
+
+Claude Code, önceki `23ead4c4…3624` sürümünün özetini doğruladı. Kaynak incelemesinde Y3 kapandı, Y2 ve Y4 ana akışları geçti. Y1 yalnız D01'de kapandı. Test ve derleme çalıştırmadı. B1 yüksek, B2 ve B3 düşük önemdeydi.
+
+**Güncel sürüm** · 49 uygulama dosyası (30 izlenen, 19 yeni). Belgeler hariç SHA-256 aşağıdaki komutla hesaplandı.
+
+```sh
+git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+`6b04a6755dae7203afd129c3e28963f7bdf55444b82292f1b996f2ab808da668`
+
+- **B1** · `apps/mobile/lib/app/app.dart` içinde oturum bekleme ve hata görünümü artık ayrı bir katmanda çiziliyor. Üç rol için takvim ve ders detayında gösterge, erişim hatası ve yeniden deneme sınandı. Öğretmen ve öğrenci form taslakları korundu.
+- **B2** · `lib/features/lessons/presentation/schedule.dart` içinde elle seçim bekleyen gün geçişini iptal ediyor. Başarısız hafta yenilemesinden sonra seçilen gün korunuyor.
+- **B3** · Aynı dizindeki `lesson_page.dart` ve `lesson_bloc.dart` bağlantılı hesap dönüşünde bekleyen ek isteğini geçersiz kılıyor. Yeniden doğrulama sırasında eski not ve ek gizleniyor. Geç gelen başarı veya hata yeni durumu değiştirmiyor.
+- **Codex** · `apps/mobile/test/lessons_test.dart` içinde sekiz yeni senaryo düzeltme öncesi başarısız oldu. Düzeltme sonrası ders testleri 32/32 geçti. `dart format`, `flutter analyze --no-pub` ve `git diff --check` temiz. `flutter test --no-pub test/{session_test,account_widget_test,dashboard_bloc_test,widget_test,lessons_test}.dart --reporter expanded` 114/114 geçti. Bu sayı ders testlerini de içerir.
+- **Bu turdaki kapsam** · [22C ve 23](PROMPTS.md) güncellendi. Bu turda backend değişmedi. Backend, tam mobil paket ve cihaz koşuları tekrarlanmadı. Önceki sonuçlar bu sürüme aktarılmadı. Cihazda uyku, galeriden görsel seçimi ve bağımsız Figma karşılaştırması açık.
+
+## DD-06 · 22A incelemesi ve düzeltmeler · 23 Aralık 2026
+
+Claude Code `d01f1f04…42f6` sürümünün 49 uygulama dosyasını ve özetini doğruladı. Salt okunur 22A raporunda kritik, yüksek veya orta açık bulgu yok. Bölüm 22'deki O1, O3, D1–D3, D5 ve D6 kapandı. O2 ana akışı geçti. D4 kullanıcı kararıyla mevcut davranışta kaldı. İnceleme test veya derleme çalıştırmadı.
+
+**Güncel sürüm** · 30 izlenen ve 19 yeni uygulama dosyası. Belgeler özete dahil değildir.
+
+```sh
+git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+`23ead4c49248791d8290cfe0295984c4a893b59c972b6a3fd4988774bd633624`
+
+- **Y3** · `apps/mobile/lib/features/lessons/presentation/lesson_bloc.dart` aynı ders yenilenirken onaylanan ilk işlemi sıraya alır. Aynı işlem anahtarını ve sürümü korur. Erişim kaybında eski detayla yazmaz.
+- **Y1 ve Y4** · `apps/mobile/lib/app/app.dart` oturum doğrulaması sırasında içeriği gizler. Çevrim dışı dönüşte yeniden deneme sunar. Öğrenci formu ve kayıp yanıt anahtarı aynı oturumda korunur. Ağ geri geldiğinde kullanıcı yeniden deneyebilir.
+- **Y2** · `apps/mobile/lib/features/lessons/presentation/lesson_page.dart` takvimdeki gün değişimini taslağı bozmadan dönüşe erteler.
+- **Testler** · `apps/mobile/test/lessons_test.dart` ve `apps/backend/test/lessons.e2e-spec.ts` genişletildi. Dört senaryo düzeltme öncesi üretildi. Y4 için gecikmeli oturum kontrolü kullanıldı. Üyelik değişiminde 403, geç yanıt, kayıt sonrası “+”, 1440 dakika okuma ve yeniden kaydetme, başlatmayı geri alma ile tamamlama yarışı ve iki farklı not alıcısının yarışı sınandı.
+- **Codex** · Mobilde `dart format`, `flutter analyze --no-pub` temiz. `flutter test --no-pub test/{session_test,account_widget_test,dashboard_bloc_test,widget_test,lessons_test}.dart --reporter expanded` 106/106 geçti. Ders testleri 24/24 bu sayıya dahil. Backend `npm run typecheck` geçti. İzole PostgreSQL 17 üzerinde `docker compose up -d --wait`, `npm run db:deploy`, `node --require ts-node/register --test test/lessons.e2e-spec.ts` 17/17, atlanan yok. `docker compose down` ile bu geçici proje kaldırıldı.
+- **Bekleyenler** · Yeni özette Claude Code 22B ve Antigravity 23 bekliyor. Bu turda tam paketler ve cihaz testleri tekrarlanmadı. Cihazda uyku ve sayaç, galeriden ekli not ve bağımsız Figma karşılaştırması açık. DD-10 bildirim gönderiminden önce güncel durum ve görünürlük yeniden denetlenmeli.
+
+## DD-06 · Bölüm 22 raporu ve düzeltmeler · 22 Aralık 2026
+
+Kullanıcının ilettiği salt okunur Claude Code incelemesi önceki `61cdd422…84c3` sürümüyle eşleşti. 48 uygulama dosyasını ve özeti yeniden doğruladı. Test çalıştırmadı. Kritik veya yüksek bulgu yok. Aşağıdaki etiketler bu incelemeye özgüdür. Eski inceleme ve QA kayıtları önceki sürüme aittir.
+
+- **O1** · D01 oturum kaybını ayırt eder. 401 girişe döner. 403 üyeliği yeniden yükler ve aynı alan reddediliyorsa sonsuz istek döngüsüne girmez.
+- **O2** · Doğrulanmış oturumla arka plandan dönünce D01, bugüne bakılan takvim ve açık aktif ders yenilenir. Saat gün değişimi, sunucu süresi ve not taslağı widget testlerinde doğrulandı. Gerçek cihaz uyku süresi ayrıca ölçülmedi.
+- **O3** · Takvimdeki “+” mevcut ekranda yeni form açar. D01 → “+” → geri → “+” testi geçti.
+- **D1, D2, D5** · Paket yetersizliğinde düzeltme için ayrı açıklama, ders sonu ücret türü ve bitişin 1440 dakika olarak kaydı eklendi. Paket düzeltmesinde eski kayıt korunur.
+- **D3 ve D6** · [Teknik plandaki](DD-06-TEKNIK-PLAN.md) öğretmen onayı, not ve ek paylaşımını geri alma, yeni alıcı seçimi, yetkisiz erişim, sürüm ve tekrar kontrolleri eklendi. Davet iptali ile saat kabulünün yarışması da e2e kapsamında. Geri alma gelecekteki erişimi keser. Önceden alınmış kopyaları silmez.
+- **D4** · Reddedilen taleplerin listede kalması veya öğretmenin saat önerisini geri çekmesi istenmedi. Mevcut davranış korunuyor.
+
+**Değişiklikler** · Bu turda `apps/backend/src/lessons/{contracts,scheduling}.ts`, `test/lessons.e2e-spec.ts`, mobil `lib/app/{app,session_cubit}.dart`, `lib/design_system/teacher_navigation.dart`, `lib/features/dashboard/presentation/dashboard_bloc.dart`, `lib/features/lessons/presentation/`, `lib/l10n/`, `test/lessons_test.dart`, `integration_test/session_test.dart` ve ilgili karar, ürün, mimari, teknik plan, istem ve devir belgeleri değişti. Prisma değişmedi. Güncel uygulama özeti 49 dosya, 30 izlenen ve 19 yeni.
+
+```sh
+git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+`d01f1f04235aa92f9ae4592326fb0fbf2a8ac55b4c791981e4d924de3afa42f6`
+
+**Codex** · Backend `npm run typecheck`, `npm run build`, `npm test` 17/17 ve `npm run --silent openapi` 26 yol geçti. Ayrı PostgreSQL 17 üzerinde `docker compose up -d --wait`, `npm run db:deploy`, `npm run db:status` ile 5 migration güncel. `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` boş çıktı. `npm run test:e2e` 50/50, atlanan yok. Geçici proje kapatıldı. Mobilde `flutter gen-l10n`, `dart format`, `flutter analyze --no-pub` temiz. İlk altı yeni senaryo önce başarısız oldu. Yaşam döngüsü testi tam platform geçişiyle düzeltildi. `flutter test --no-pub --reporter expanded` 144/144 geçti.
+
+**Cihazlar** · Codex geçici iPhone 17e (iOS 27.0) ve Android API 37 emülatörlerinde ayrı geçici PostgreSQL ve yerel API ile `flutter test --no-pub integration_test/session_test.dart -d "$device" --dart-define-from-file="$fixture" --dart-define=DD_STUDENT_INVITE=true --dart-define=DD_TEST_LESSONS=true --reporter expanded` çalıştırdı. Android için öğrenci bayrağı `false`. iOS öğrenci 1/1, Android veli 1/1 geçti. Paylaşımı geri alma, seçilen alıcıyla yeniden paylaşma, başlatmayı geri alma, notları koruyarak tekrar başlatma ve özel notun gizliliği sınandı. Önceki Android profil hatası tekrarlanmadı. Geçici kaynaklar kaldırıldı.
+
+**Bekleyenler** · Bu sürümün bağımsız incelemesi [22A](PROMPTS.md#22a--claude-code--dd-06-düzeltmelerini-yeniden-incele) ve sonrasında [23](PROMPTS.md#23--antigravity--dd-06-bağımsız-qa) ile yürütülecek. [Görsel karşılaştırma ve galeriden ek seçimi](ROADMAP.md#dd-06-takip-maddeleri) açık. Önceki sürüm sonuçları yeni sürüm için bağımsız doğrulama sayılmadı.
+
+## DD-06 · Önceki sürümde uygulama ve kontroller · 22 Aralık 2026
+
+**Kapsam** · [Karar 28](DECISIONS.md) uygulandı. Öğretmen D01'den gerçek derslere, öğrenci ve veli D09'dan bağlı programa geçer. D17–D28 içinde seri, müsaitlik, talep ve saat önerisi, ders durumu, süre, not görünürlüğü, görsel ek, ders sonu, konu ve özet yer alır. [Teknik plan](DD-06-TEKNIK-PLAN.md) API, veri sınırları ve test senaryolarını açıklar.
+
+**Sürüm** · Başlangıç `main` / `97366dc`. Aşağıdaki komut 48 uygulama dosyasının (29 izlenen, 19 yeni) özetini verir. Belgeler bu özete dahil değildir.
+
+```sh
+git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+`61cdd42264c7906385598a42a5940998d2ee8f9d7beaca65ea09d0124e7c84c3`
+
+- **Backend** · `prisma/schema.prisma`, `prisma/migrations/202612220002_dd06/migration.sql`, `src/app.module.ts`, `src/auth/openapi.ts`, `src/invitations/invitations.service.ts`, `src/lessons/*.ts`, `test/auth.spec.ts` ve `test/lessons*.ts`.
+- **Mobil** · `lib/features/lessons/`, `lib/app/{app,session_cubit}.dart`, `lib/main.dart`, `lib/design_system/teacher_navigation.dart`, D01 ve D09 bağlantıları, `lib/features/auth/` hata eşlemesi, `lib/l10n/`, pubspec ve kilidi, iOS fotoğraf açıklaması, Linux, macOS ve Windows eklenti kayıtları, `test/lessons_test.dart`, `integration_test/session_test.dart`. Görsel seçimi, saat dilimi ve işlem anahtarı için image_picker, flutter_timezone ve uuid eklendi.
+- **Belgeler** · BASLA, DD-06-TEKNIK-PLAN, DECISIONS, PRODUCT, ARCHITECTURE, ROADMAP, design/DESIGN, design/FIGMA, STATUS ve PROMPTS. Önceden değişmiş bölümler korundu. Stage, commit veya push yapılmadı.
+
+| Kontrol | Codex sonucu |
+|---|---|
+| Prisma ve NestJS | `npm run db:generate`, `npm run typecheck`, `npm run build`, `npm run --silent openapi` başarılı. OpenAPI 26 yol. `npm test` 17/17. |
+| İzole PostgreSQL 17 | Yeni Compose projesinde `docker compose up -d --wait`, `npm run db:deploy` ile 5 migration, `npm run db:status` güncel, `npm run test:e2e` 46/46 geçti. Atlanan yok. `docker compose down` yalnız bu test projesine uygulandı. |
+| Flutter | `flutter pub get --offline`, `flutter gen-l10n`, `dart format`, `flutter analyze --no-pub` başarılı. `flutter test --no-pub --reporter expanded` 136/136 geçti. Açık ve koyu temada 390 × 844 ve 320 × 568, ikinci boyutta iki kat yazı sınandı. |
+| iOS | Geçici iPhone 17e, iOS 27.0 ve yerel API ile `flutter test --no-pub integration_test/session_test.dart -d "$device" --dart-define-from-file="$fixture" --dart-define=DD_STUDENT_INVITE=true --dart-define=DD_TEST_LESSONS=true --reporter expanded` 1/1 geçti. Öğretmen dersi oluşturdu, duraklattı, özel not ekledi, sürdürdü ve tamamladı. Öğrenci konuyu gördü, özel notu göremedi. Bağlantı kaldırma ve çıkış geçti. |
+| Android | API 37.0 geçici emülatöründe aynı komut ve `--dart-define=DD_STUDENT_INVITE=false` ile veli 1/1 geçti. Veli konuyu gördü, öğretmenin özel notunu göremedi. Her iki cihaz testi için ayrı sentetik hesaplar ve yerel API kullanıldı. Geçici cihazlar, sunucular ve veritabanları kaldırıldı. |
+| Bağımsız kontroller | Claude Code ve Antigravity sonuçları aşağıda. [İstemler 22 ve 23](PROMPTS.md) kullanıldı. |
+
+İlk iOS koşusunda istemci değişirken eski sunucu açık kaldı ve “Yeni ders” görünmedi. Güncel sunucu ile yeni geçici ortamda tekrar geçti. İlk mobil testte servis olmadan etkin görünen menü düğmeleri düzeltildi. Dar ekran testinde metin girişinden sonra kaydırmanın bitmesi beklendi. İkinci uygulama turunda daveti kaldırılan öğrencinin talepleri kapatıldı, gün ışığından yararlanma saati geçişleri için haftanın iki yerel sınırı gönderildi, tamamlama öncesi ücret türü düzenleme ve aynı isteği yeniden deneme eklendi.
+
+### Claude Code incelemesi ve düzeltmeler
+
+İlk salt okunur incelemede Claude Code'a 45 uygulama dosyasının farkı ve yeni dosyalar komut çalıştırma yetkisi kapalı olarak verildi. Sürüm özeti `3965660434e72b087c4aad50f37963e0a6865abe2a4aa642e52e214d07491694`. Araç bu özeti yeniden hesaplamadı ve test çalıştırmadı.
+
+- **Y1** · Öğrencinin öneriyi değiştirme girişimi düzeltme öncesinde e2e'de 403 yerine 201 döndü. Saat önerisi öğretmenle sınırlandı. Tekrarda 403, ardından öğretmenin saatiyle kabul doğrulandı. Veli isteği ve başka öğretmenin doğrudan ek isteği de sınandı.
+- **O1–O3** · Başka ders sürerken geçmişi doğrudan tamamlama, 24 saati geçen sayaçta net süre girme ve toplu işlemde diğer geçmiş dersleri koruma uygulandı. Ücretin ters kaydı ve son konu sürümü sınandı.
+- **O4** · Prisma 7.10.1 ile `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` boş döndü. SQL kısıtları teknik planda kaydedildi.
+- **D1, D3–D5 ve D7** · Paket ve süre hataları ayrıldı. Konum D01 konu satırından çıkarıldı. Arama StudentsCubit'e taşındı. Liste içeren isteği yeniden deneme, meşgulken başlık eylemleri, fiyat kısıtı, tarih sütunları ve OpenAPI enumları güncellendi. Formdaki dokunma efektini örten kart için Material kullanıldı. D17–D28 başlık, kart, sayaç ve özet stilleri güncellendi. D27 öğretmene önceki konuları gösterir.
+- **Açık düşük öncelikli konular** · Seri çakışması tüm işlemi geri alır ve hatalı tarihi ayrı vermez. Geçmiş talep ve hesap başına bekleyen talep kotası için ürün sınırı tanımlanmadı. Bekleyenlerin listesi sayfalanmıyor. Ortak hata metni hâlâ oturum sunum katmanında.
+
+İkinci incelemede Claude Code `51428f9810abd7afe67cc13f078a0b86850a97d23a22d14082a639bb15350569` özetli 48 dosyalık uygulama farkını ve ilgili yardımcı modülleri salt okunur değerlendirdi. Yetki, net süre ve geçmiş ders korumasını doğruladı. O4 için Codex ölçümünü kullandı. Engelleyici bulgu bildirmedi. iOS öğrenci ve Android veli testleri bu sürümde yeniden geçti.
+
+- **M1** · İlk uygulamada “Bu ve sonrası” ile taşınan dersler eski seriye bağlı kalıyordu. Ürün sahibi ayrı seriyi seçti. [Karar 28 eki](DECISIONS.md) ve aşağıdaki tekrar kontrolü geçerli.
+- **M2** · Ders detayında tüm ekleri çekme kaldırıldı. Yalnız ek içeren görünür not kimlikleri okunur. Gövde için ayrı yetkili uç kullanılır.
+- **D1–D4** · Planlanan bitişi geçen aktif derslerde çakışma halen takvim aralığını kullanır, ikinci ders aynı anda başlatılamaz. Geçmiş talepler için karar açık. Boş düzeltme gerekçesiyle kayıt düğmesi kapatıldı. Son sürümlerin gizliliği, dinamik süre girişi ve D27 görünümü testleri genişletildi. Codex birim, e2e, şema karşılaştırması, OpenAPI, analiz ve Flutter testlerini tekrarladı.
+
+Üçüncü incelemede `24d3ec7cb3d1686b43ee111e6039b12bc9f3839f23fbcf75fcd47e03c7161d05` sürümünün M2 düzeltmesi doğrulandı. Sonrasında yalnız `lessons.e2e-spec.ts` ve `lessons_test.dart` genişletildi. Önceki derse özel not eklenip öğretmen için varlığı, öğrenci ve veli için yokluğu sınandı. Eksiz not, devamsızlık, boş konu, geçersiz ve geçerli gerekçe denetlendi. Seri ayrımı öncesinde `fd4799f08cb8e92b0ade08901291ceee852df6a7de6756c66be833be6d22b00d` ile 17 birim, 45 e2e ve 136 Flutter testi geçti. Claude Code iki testin ilgili kesitlerini değerlendirdi. Kesitte görünmeyen `version: 1` değeri ortak `result` nesnesinden geliyor. Dördüncü dersin geçmişi yalnız “Üçgen” içeriyor. Codex dosyanın tamamından doğruladı. API ek girişinde Base64 denetimi var. Bozuk sunucu yanıtında istemcinin görseli çözememesi düşük öncelikli risk.
+
+### Antigravity bağımsız QA
+
+- `agy --sandbox` ilk etkileşimsiz oturumda komut izni isteyemedi. Sonraki çalıştırmalarda tek oturumluk izinler yalnız her kontrole ait komutlarla sınırlandı. CLI plan modunda kendi çalışma alanında bir plan yazdığını bildirdi. Proje dosyaları değişmedi. Antigravity `git status --short --branch -uall`, `git log -1 --oneline`, `git diff --check` ve `git diff --cached --stat` ile tabanı, 48 uygulama dosyasını ve boş staging alanını doğruladı. SHA-256 özetini Codex hesapladı.
+- Alt dizin geçişi eklenince backend `npm run typecheck`, `npm run build`, `npm test` (17/17), `npm run --silent openapi`, mobil `flutter analyze --no-pub` ve `flutter test --no-pub --reporter expanded` (136/136) başarılı. Node MockTimers deneysel API uyarısı verdi.
+- Codex ayrı yerel PostgreSQL 17 hazırladı. Antigravity `npm run db:deploy` ile 5 migration uyguladı. `npm run db:status` güncel ve `npm run test:e2e` 45/45 geçti. Atlanan yok. Geçici proje kaldırıldı.
+- Codex güncel uygulamada iOS öğrenci ve Android veli testlerini tekrar çalıştırdı. Her ikisi 1/1 geçti. Bağımsız iOS denemesinde hazırlık betiğindeki zsh değişken adı çakıştı. Test başlamadı. Bu denemenin simülatörü, sentetik hesap dosyası ve Compose projesi kaldırıldı.
+
+### Karar 28 eki ve son sürüm
+
+`fd4799f0` üstüne yalnız `apps/backend/src/lessons/scheduling.ts` ve `apps/backend/test/lessons.e2e-spec.ts` değişti. Yeni testte eski seriyi taşıyınca diğer dersler de iki gün kaydı. “Bu ve sonrası” ile taşınan derslerin tamamına tek bir yeni seri kimliği verildi. Tek ders taşıma o dersi eskiden olduğu gibi seriden çıkarır. İki serinin birbirinden bağımsız düzenlenmesi için `node --require ts-node/register --test --test-name-pattern="rescheduling this and following" test/lessons.e2e-spec.ts` önce başarısız oldu, düzeltme sonrası 1/1 geçti. Codex tip denetimi, derleme, OpenAPI, 17/17 birim ve 46/46 e2e kontrollerini tekrarladı. Claude Code güncel seri mantığını ve testini salt okunur yeniden inceledi, M1'i kapattı. Mobil uygulama ve cihaz senaryosu değişmedi.
+
+Antigravity ayrı geçici PostgreSQL üzerinde son sürümde `npm run typecheck`, `npm test` (17/17), `npm run db:deploy`, `npm run db:status`, `npm run test:e2e` (46/46, atlanan yok) kontrollerini tekrarladı. M1 iki yönlü seri testini ayrıca doğruladı. Geçici test ortamı kaldırıldı.
+
+Bağımsız cihaz koşularında Codex yalnız geçici ortamları hazırlayıp kapattı. Antigravity yukarıdaki entegrasyon komutlarını her cihaz için ayrı çalıştırdı. Seri ayrımından önce başlatılan iOS öğrenci testi 1/1 geçti. Android veli testinde ilk deneme `integration_test/session_test.dart:91` satırında, derslere geçmeden arama sonrasında “Üçgenler” hedefi bulunamayınca başarısız oldu. Hedef ilk kayıtta görüldü. Aynı test hiçbir değişiklik yapılmadan ayrı, temiz bir Android emülatöründe yeniden koşuldu. Arama sonrası profil, ders, veli, bağlantı kaldırma ve çıkış dahil 1/1 geçti. Kök neden doğrulanmadı. [Takip maddelerine](ROADMAP.md#dd-06-takip-maddeleri) eklendi. Her iki ortam kapatıldı.
+
+**Sınırlar** · Figma araç kotası sürdü. Brave'de [kayıtlı bağlantı](design/FIGMA.md) üzerinden D17–D28 iki temada grup görünümünde incelendi. Antigravity canlı Figma görsel karşılaştırması yapmadı. Birebir görsel eşleşme, prototip ve cihazda galeriden görsel seçimi bekliyor. D25 mobil eki 60 KB'a kadar görseldir. DD-09 paket yükleme, gider ve tahsilat yönetimi yapılmadı. Gerçek çocuk verisi kullanılmadı. Kritik görev bağımsız sonuçlar olmadan kapatılmaz.
+
+## DD-06 · Başlangıç ve teknik plan · 22 Aralık 2026
+
+- `git status --short --branch -uall`, `git log -1 --oneline`, `git rev-parse HEAD` ve `git diff --stat` ile `main` / `97366dcf96628aab49e27ec15441fda09227c360` doğrulandı. Başlangıçta `AGENTS.md`, `BASLA.md`, `docs/AI_WORKFLOW.md`, `docs/DECISIONS.md`, `docs/PROMPTS.md` ve `docs/STATUS.md` değişmişti. Stage edilmiş veya izlenmeyen dosya yoktu.
+- Codex `docs/DD-06-TEKNIK-PLAN.md` dosyasını ekledi ve `docs/STATUS.md` içindeki devri güncelledi. Önceki devir aşağıda korundu. Uygulama kodu ve veritabanı şeması değişmedi.
+- `apps/backend` · `npm run typecheck` geçti. `npm test` 14/14 geçti. Geçici yerel PostgreSQL 17 ile `docker compose up -d --wait`, `npm run db:deploy` (4 migration), `npm run db:status` ve `npm run test:e2e` (35/35, atlanan yok) başarılı. Yalnız bu koşunun ortamı `docker compose down` ile kapatıldı.
+- `apps/mobile` · `flutter analyze --no-pub` bulgusuz, `flutter test --no-pub --reporter expanded` 126/126 geçti. Flutter SDK önbelleği ve Docker erişim engelleri izinli çalıştırmayla aşıldı.
+- Bunlar karar 28 öncesindeki başlangıç ölçümleridir. Yetki, çocuk verisi ve eş zamanlı işlemler nedeniyle kritik görev. Uygulama sonrası Codex testleri, Claude Code incelemesi ve Antigravity QA bekliyor.
+
+## DD-05 · Önceki devir
+
+- **DD-05 · Öğrenci ve veli davet sistemi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D08 ve D13, [karar 26](DECISIONS.md) kapsamında kabul edildi. DD-05’e özel çalışma düzeni sona erdi.
+- **Son sürüm** · DD-05 için `033026f`, `0198e6e` ve `97366dc` commitleri `origin/main` dalına gönderildi. Claude Code 20C ve Antigravity 21 aynı 46 dosyayı değerlendirdi. Antigravity sonuçları backend birim 14/14, e2e 35/35, Flutter 126/126. [Takip maddeleri](ROADMAP.md) açık.
+- **Çalışma düzeni** · [Karar 15, 17 ve 27](DECISIONS.md) ile [AI iş akışı](AI_WORKFLOW.md) geçerli. Her ana görev yeni bir sohbette başlar. Codex dalı, HEAD'i ve mevcut değişiklikleri kontrol eder. Önceki Git izinleri yeni göreve taşınmaz.
 
 ## DD-05 · Kapanış kaydı · 22 Aralık 2026
 
@@ -117,6 +289,8 @@ Kullanıcının ilettiği bölüm 20 raporu `main` / `24a0bff` tabanındaki `43e
 - **Kapanış kararı** · [DD-05 işlevsel kabul ölçütleri](ROADMAP.md) karşılandı. Kullanıcı üç takip maddesini açık tutarak kapanışı onayladı. Bağımsız canlı Figma karşılaştırması, Android klavye geçişinde hızlı geri ve kalıcı T1 testleri yol haritasında izleniyor. Kapanışta 46 dosyanın özeti Claude Code 20C ve Antigravity 21 sürümüyle yeniden eşleşti. Yalnız STATUS ve ROADMAP güncellendi. Testler yeniden çalıştırılmadı.
 
 ## DD-04 · Kapanış kaydı · 22 Aralık 2026
+
+- **DD-04 · Öğrenci yönetimi · DONE · 22 Aralık 2026** · Kullanıcı onayıyla kapatıldı. D11 liste ve arama, D12 ekleme ve D02 profil [karar 24 ve 25](DECISIONS.md) kapsamında kabul edildi. D65 arşiv ertelendi.
 
 Öğretmenin öğrenci hesabı gerektirmeden kayıt açması, listeleme, Türkçe arama, profili yeniden açma ve başka öğretmenin kaydına erişememe ölçütleri karşılandı. Aynı isimli kayıtlar ayrı kaldı. Kabulü engelleyen bulgu yok.
 
