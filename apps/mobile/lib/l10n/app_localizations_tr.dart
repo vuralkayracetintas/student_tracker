@@ -544,6 +544,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ddMove => 'Saati değiştir';
 
   @override
+  String get ddRefreshed =>
+      'Saat uygun değil veya kayıt başka yerde değişti. Bilgiler yenilendi. Kontrol edip yeniden kaydet.';
+
+  @override
   String get ddConflict =>
       'Saat, ders durumu veya paket hakkı uygun değil. Programı yenileyip kontrol et.';
 
@@ -780,4 +784,174 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get ddComplete => 'Dersi tamamla';
+
+  @override
+  String get classGroups => 'Gruplarım';
+
+  @override
+  String get classNew => 'Yeni grup';
+
+  @override
+  String get classEdit => 'Grubu düzenle';
+
+  @override
+  String get className => 'Grup adı';
+
+  @override
+  String get classMembers => 'Grup üyeleri';
+
+  @override
+  String get classSnapshot =>
+      'Üye değişiklikleri yalnızca yeni ders ve ödevleri etkiler.';
+
+  @override
+  String get classAttendance => 'Yoklama';
+
+  @override
+  String get classPersonal =>
+      'Notlar ve ücret seçili öğrenciye aittir. Sayaç ve program tüm grup için ortaktır.';
+
+  @override
+  String get classDefault =>
+      'Ortak ücret türünü ders detayında öğrenciye göre değiştirebilirsin.';
+
+  @override
+  String get classWork => 'Ödev takibi';
+
+  @override
+  String get classAssign => 'Ödev ata';
+
+  @override
+  String get classReview => 'Ödev kontrolü';
+
+  @override
+  String get classLibrary => 'Kütüphane';
+
+  @override
+  String get classTemplates => 'Şablonlar';
+
+  @override
+  String get classFile => 'Öğrenci dosyası';
+
+  @override
+  String get classTitle => 'Başlık';
+
+  @override
+  String get classText => 'Açıklama';
+
+  @override
+  String get classUrl => 'Bağlantı (https)';
+
+  @override
+  String get classDue => 'Son teslim';
+
+  @override
+  String get classTarget => 'Kime atanacak?';
+
+  @override
+  String get classType => 'Ödev türü';
+
+  @override
+  String get classQuestions => 'Soru';
+
+  @override
+  String get classPages => 'Sayfa';
+
+  @override
+  String get classPhoto => 'Fotoğraf';
+
+  @override
+  String get classDocument => 'Dosya';
+
+  @override
+  String get classVideo => 'Video';
+
+  @override
+  String get classRevision => 'Tekrar';
+
+  @override
+  String get classExam => 'Deneme';
+
+  @override
+  String get classAssigned => 'Teslim bekliyor';
+
+  @override
+  String get classSubmitted => 'Kontrol bekliyor';
+
+  @override
+  String get classRevise => 'Düzeltme bekliyor';
+
+  @override
+  String get classDone => 'Tamamlandı';
+
+  @override
+  String get classLate => 'Gecikti';
+
+  @override
+  String get classHandIn => 'Elden teslim al';
+
+  @override
+  String get classReturn => 'Düzeltme iste';
+
+  @override
+  String get classConfirm => 'Kontrolü kaydet';
+
+  @override
+  String get classCorrect => 'Doğru';
+
+  @override
+  String get classWrong => 'Yanlış';
+
+  @override
+  String get classBlank => 'Boş';
+
+  @override
+  String get classFeedback => 'Geri bildirim';
+
+  @override
+  String get classHistory => 'İşlem geçmişi';
+
+  @override
+  String get classEmpty => 'Henüz kayıt yok.';
+
+  @override
+  String get classResource => 'Kaynak ekle';
+
+  @override
+  String get classTemplate => 'Şablon oluştur';
+
+  @override
+  String get classAddFile => 'Özel kayıt ekle';
+
+  @override
+  String get classPrivate => 'Yalnızca sana görünür.';
+
+  @override
+  String get classUse => 'Ödevde kullan';
+
+  @override
+  String get classChoose => 'Kaynak veya şablon seç';
+
+  @override
+  String get classRefresh =>
+      'Kayıt değişti. Güncel bilgileri yükleyip yeniden dene.';
+
+  @override
+  String get classReload => 'Yenile';
+
+  @override
+  String get classRecheck =>
+      'Önceki kayıt sunucuya ulaşmış olabilir. Liste yenilendi. Kontrol ettikten sonra kaydet.';
+
+  @override
+  String get classOpen => 'Gruplar ve ödevler';
+
+  @override
+  String get classImageError => 'En fazla 60 KB boyutunda JPEG veya PNG seç.';
+
+  @override
+  String get classInvalid => 'Başlığı, bağlantıyı ve sayıları kontrol et.';
+
+  @override
+  String get classAll => 'Tümü';
 }

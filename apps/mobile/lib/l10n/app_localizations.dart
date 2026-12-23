@@ -1087,6 +1087,12 @@ abstract class AppLocalizations {
   /// **'Saati değiştir'**
   String get ddMove;
 
+  /// No description provided for @ddRefreshed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat uygun değil veya kayıt başka yerde değişti. Bilgiler yenilendi. Kontrol edip yeniden kaydet.'**
+  String get ddRefreshed;
+
   /// No description provided for @ddConflict.
   ///
   /// In tr, this message translates to:
@@ -1548,6 +1554,336 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Dersi tamamla'**
   String get ddComplete;
+
+  /// No description provided for @classGroups.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gruplarım'**
+  String get classGroups;
+
+  /// No description provided for @classNew.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni grup'**
+  String get classNew;
+
+  /// No description provided for @classEdit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grubu düzenle'**
+  String get classEdit;
+
+  /// No description provided for @className.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grup adı'**
+  String get className;
+
+  /// No description provided for @classMembers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Grup üyeleri'**
+  String get classMembers;
+
+  /// No description provided for @classSnapshot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üye değişiklikleri yalnızca yeni ders ve ödevleri etkiler.'**
+  String get classSnapshot;
+
+  /// No description provided for @classAttendance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yoklama'**
+  String get classAttendance;
+
+  /// No description provided for @classPersonal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notlar ve ücret seçili öğrenciye aittir. Sayaç ve program tüm grup için ortaktır.'**
+  String get classPersonal;
+
+  /// No description provided for @classDefault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortak ücret türünü ders detayında öğrenciye göre değiştirebilirsin.'**
+  String get classDefault;
+
+  /// No description provided for @classWork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev takibi'**
+  String get classWork;
+
+  /// No description provided for @classAssign.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev ata'**
+  String get classAssign;
+
+  /// No description provided for @classReview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev kontrolü'**
+  String get classReview;
+
+  /// No description provided for @classLibrary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kütüphane'**
+  String get classLibrary;
+
+  /// No description provided for @classTemplates.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablonlar'**
+  String get classTemplates;
+
+  /// No description provided for @classFile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci dosyası'**
+  String get classFile;
+
+  /// No description provided for @classTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlık'**
+  String get classTitle;
+
+  /// No description provided for @classText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama'**
+  String get classText;
+
+  /// No description provided for @classUrl.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı (https)'**
+  String get classUrl;
+
+  /// No description provided for @classDue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son teslim'**
+  String get classDue;
+
+  /// No description provided for @classTarget.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kime atanacak?'**
+  String get classTarget;
+
+  /// No description provided for @classType.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev türü'**
+  String get classType;
+
+  /// No description provided for @classQuestions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru'**
+  String get classQuestions;
+
+  /// No description provided for @classPages.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayfa'**
+  String get classPages;
+
+  /// No description provided for @classPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf'**
+  String get classPhoto;
+
+  /// No description provided for @classDocument.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya'**
+  String get classDocument;
+
+  /// No description provided for @classVideo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Video'**
+  String get classVideo;
+
+  /// No description provided for @classRevision.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar'**
+  String get classRevision;
+
+  /// No description provided for @classExam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deneme'**
+  String get classExam;
+
+  /// No description provided for @classAssigned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim bekliyor'**
+  String get classAssigned;
+
+  /// No description provided for @classSubmitted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrol bekliyor'**
+  String get classSubmitted;
+
+  /// No description provided for @classRevise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzeltme bekliyor'**
+  String get classRevise;
+
+  /// No description provided for @classDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı'**
+  String get classDone;
+
+  /// No description provided for @classLate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikti'**
+  String get classLate;
+
+  /// No description provided for @classHandIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elden teslim al'**
+  String get classHandIn;
+
+  /// No description provided for @classReturn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzeltme iste'**
+  String get classReturn;
+
+  /// No description provided for @classConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrolü kaydet'**
+  String get classConfirm;
+
+  /// No description provided for @classCorrect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru'**
+  String get classCorrect;
+
+  /// No description provided for @classWrong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış'**
+  String get classWrong;
+
+  /// No description provided for @classBlank.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boş'**
+  String get classBlank;
+
+  /// No description provided for @classFeedback.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri bildirim'**
+  String get classFeedback;
+
+  /// No description provided for @classHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem geçmişi'**
+  String get classHistory;
+
+  /// No description provided for @classEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıt yok.'**
+  String get classEmpty;
+
+  /// No description provided for @classResource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak ekle'**
+  String get classResource;
+
+  /// No description provided for @classTemplate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şablon oluştur'**
+  String get classTemplate;
+
+  /// No description provided for @classAddFile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel kayıt ekle'**
+  String get classAddFile;
+
+  /// No description provided for @classPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca sana görünür.'**
+  String get classPrivate;
+
+  /// No description provided for @classUse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevde kullan'**
+  String get classUse;
+
+  /// No description provided for @classChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak veya şablon seç'**
+  String get classChoose;
+
+  /// No description provided for @classRefresh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt değişti. Güncel bilgileri yükleyip yeniden dene.'**
+  String get classRefresh;
+
+  /// No description provided for @classReload.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenile'**
+  String get classReload;
+
+  /// No description provided for @classRecheck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki kayıt sunucuya ulaşmış olabilir. Liste yenilendi. Kontrol ettikten sonra kaydet.'**
+  String get classRecheck;
+
+  /// No description provided for @classOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gruplar ve ödevler'**
+  String get classOpen;
+
+  /// No description provided for @classImageError.
+  ///
+  /// In tr, this message translates to:
+  /// **'En fazla 60 KB boyutunda JPEG veya PNG seç.'**
+  String get classImageError;
+
+  /// No description provided for @classInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlığı, bağlantıyı ve sayıları kontrol et.'**
+  String get classInvalid;
+
+  /// No description provided for @classAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get classAll;
 }
 
 class _AppLocalizationsDelegate

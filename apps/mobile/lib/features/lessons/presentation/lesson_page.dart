@@ -14,6 +14,8 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/session_repository.dart';
 import '../../auth/presentation/auth_page.dart' show failureText;
 import '../../dashboard/presentation/dashboard_art.dart';
+import '../../classroom/domain/classroom.dart';
+import '../../classroom/presentation/work_types.dart';
 import '../../students/domain/student_repository.dart';
 import '../../students/presentation/students_cubit.dart';
 import '../domain/lessons.dart';
@@ -114,8 +116,34 @@ class _LessonPageState extends State<LessonPage> {
     }
   }
 
+  // Survives a visit to the lesson detail, such as changing a student's price.
+  ({(String, LessonStatus) key, _RecordDraft draft})? _recordDraft;
+  _RecordDraft? recordDraft(Lesson lesson) {
+    if (lesson.status == LessonStatus.completed) return null;
+    final id = lesson.participants.firstOrNull?.id ?? lesson.id;
+    final key = (id, lesson.status);
+    if (_recordDraft?.key != key) {
+      _recordDraft = (key: key, draft: _RecordDraft(lesson));
+    }
+    return _recordDraft!.draft;
+  }
+
   void listen(BuildContext context, LessonState next) {
     if (next.busy) return;
+    if (next.week != null && next.detail?.status != _recordDraft?.key.$2) {
+      _recordDraft = null;
+    }
+    if (next.keepForm) {
+      final closed =
+          view == _View.finish &&
+          next.detail?.status != LessonStatus.planned &&
+          next.detail?.status != LessonStatus.active;
+      if (closed) {
+        show(_View.detail);
+      } else if (next.failure == null) {
+        return;
+      }
+    }
     if (next.failure case final error?) {
       if (scroll.hasClients) scroll.jumpTo(0);
       if (error == Failure.expired || error == Failure.forbidden) {
@@ -160,7 +188,11 @@ class _LessonPageState extends State<LessonPage> {
     },
     _View.note => s.ddNote,
     _View.finish =>
-      state.detail?.status == LessonStatus.completed ? s.ddCorrect : s.ddFinish,
+      state.detail?.status == LessonStatus.completed
+          ? s.ddCorrect
+          : state.detail?.groupName != null
+          ? s.classAttendance
+          : s.ddFinish,
     _View.makeup => s.ddMakeup,
     _View.reschedule => s.ddMove,
   };
@@ -314,11 +346,37 @@ class _LessonPageState extends State<LessonPage> {
                                       children: [
                                         Text(
                                           switch (failure) {
+                                            Failure.conflict
+                                                when current.keepForm =>
+                                              s.ddRefreshed,
                                             Failure.conflict => s.ddConflict,
                                             Failure.packageEmpty
                                                 when current.detail?.status ==
                                                     LessonStatus.completed =>
                                               s.ddCorrectionPackageEmpty,
+                                            Failure.packageEmpty
+                                                when current
+                                                    .failedLessonIds
+                                                    .isNotEmpty =>
+                                              () {
+                                                final names = [
+                                                  for (final p
+                                                      in current
+                                                              .detail
+                                                              ?.participants ??
+                                                          const <Participant>[])
+                                                    if (current.failedLessonIds
+                                                        .contains(p.id))
+                                                      p.name,
+                                                ];
+                                                final base = failureText(
+                                                  s,
+                                                  failure,
+                                                );
+                                                return names.isEmpty
+                                                    ? base
+                                                    : '$base (${names.join(', ')})';
+                                              }(),
                                             _ => failureText(s, failure),
                                           },
                                           style: TextStyle(
@@ -330,7 +388,12 @@ class _LessonPageState extends State<LessonPage> {
                                         TextButton(
                                           onPressed: () =>
                                               bloc.add(current.retry!),
-                                          child: Text(s.retry),
+                                          child: Text(
+                                            current.retry is Refresh &&
+                                                    failure == Failure.conflict
+                                                ? s.classReload
+                                                : s.retry,
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -367,6 +430,9 @@ class _LessonPageState extends State<LessonPage> {
                                       _RecordForm(
                                         current.detail!,
                                         note: view == _View.note,
+                                        draft: view == _View.finish
+                                            ? recordDraft(current.detail!)
+                                            : null,
                                       ),
                                     ],
                                     _ => [
@@ -450,11 +516,13 @@ Widget _field(
   ValueChanged<String> change, {
   bool number = false,
   int lines = 1,
+  int? limit,
 }) => TextFormField(
   key: ValueKey(label),
   initialValue: value,
   onChanged: change,
   maxLines: lines,
+  maxLength: limit,
   keyboardType: number ? TextInputType.number : TextInputType.text,
   decoration: InputDecoration(
     labelText: label,

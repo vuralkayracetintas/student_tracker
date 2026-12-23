@@ -67,8 +67,13 @@ class _Repository implements LessonRepository {
   int seconds = 0;
   String pricing = 'free';
   final weeks = <DateTime>[];
-  Failure? writeFailure;
+  Object? writeFailure;
   bool pending = false;
+  bool group = false;
+  int groupVersion = 4, memberVersion = 2;
+  bool memberLeft = false;
+  Failure? conflictOnce;
+  void Function()? beforeConflict;
   bool durationRequired = false;
   Fields? last;
   final start = DateTime.now();
@@ -78,6 +83,26 @@ class _Repository implements LessonRepository {
   final notes = <LessonNote>[];
   Lesson get row => Lesson(
     id: 'lesson',
+    groupName: group ? 'Fen grubu' : null,
+    participants: group
+        ? [
+            (
+              id: 'lesson',
+              name: 'Ada',
+              version: 1,
+              pricing: 'package',
+              attended: null,
+            ),
+            if (!memberLeft)
+              (
+                id: 'second',
+                name: 'Ece',
+                version: memberVersion,
+                pricing: 'package',
+                attended: null,
+              ),
+          ]
+        : const [],
     name: 'Örnek Işık',
     subject: 'Fen',
     start: start,
@@ -101,6 +126,16 @@ class _Repository implements LessonRepository {
     return CalendarWeek(
       [row],
       hours: hours,
+      groups: group
+          ? [
+              (
+                id: 'g',
+                version: groupVersion,
+                name: 'Fen grubu',
+                subject: 'Fen',
+              ),
+            ]
+          : const [],
       students: const [Student('child', 'Örnek Işık', 'Fen')],
       requests: [
         (
@@ -132,6 +167,11 @@ class _Repository implements LessonRepository {
   ) async {
     last = fields;
     if (writeFailure case final error?) throw error;
+    if (conflictOnce case final error?) {
+      conflictOnce = null;
+      beforeConflict?.call();
+      throw error;
+    }
     keys.add(key);
     if (fail) {
       fail = false;
@@ -160,7 +200,7 @@ class _Repository implements LessonRepository {
         !fields.containsKey('seconds')) {
       throw Failure.durationRequired;
     }
-    if (operation == Operation.complete) {
+    if (operation == Operation.complete || operation == Operation.attendance) {
       status = LessonStatus.completed;
       running = false;
     }
@@ -786,6 +826,50 @@ void main() {
   }
   for (final brightness in Brightness.values) {
     for (final small in [false, true]) {
+      testWidgets('D16 separate group attendance $brightness small=$small', (
+        tester,
+      ) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = small
+            ? const Size(320, 568)
+            : const Size(390, 844);
+        tester.platformDispatcher.platformBrightnessTestValue = brightness;
+        tester.platformDispatcher.textScaleFactorTestValue = small ? 2 : 1;
+        addTearDown(() {
+          tester.view.resetPhysicalSize();
+          tester.view.resetDevicePixelRatio();
+          tester.platformDispatcher.clearTextScaleFactorTestValue();
+          tester.platformDispatcher.clearPlatformBrightnessTestValue();
+        });
+        final repo = _Repository()..group = true;
+        await start(tester, repo);
+        await tapOn(tester, find.byIcon(Icons.calendar_today_outlined));
+        await tapOn(tester, find.text('Yeni ders'));
+        await tapOn(tester, find.text('Gruplarım'));
+        await tapOn(tester, find.text('Fen grubu'));
+        await tapOn(tester, find.text('Kaydet'));
+        expect(repo.last!['groupVersion'], 4);
+        expect(repo.last!.containsKey('studentId'), false);
+        await tapOn(tester, find.text('Dersi başlat'));
+        await tapOn(tester, find.text('Yoklama'));
+        await tapOn(tester, find.text('Katılmadı').last);
+        await tapOn(tester, find.text('Ödev ata'));
+        await tapOn(tester, find.widgetWithText(FilterChip, 'Ece'));
+        await tester.enterText(
+          find.byKey(const ValueKey('Başlık')),
+          'Yeni deneme',
+        );
+        await tester.pumpAndSettle();
+        await tapOn(tester, find.text('Dersi tamamla'));
+        expect((repo.last!['homework'] as Map)['lessonIds'], ['lesson']);
+        final entries = repo.last!['participants'] as List;
+        expect(entries.first['attended'], true);
+        expect(entries.last['attended'], false);
+        expect(entries.last['chargeAbsent'], false);
+        expect(entries.last['id'], 'second');
+        expect(entries.last['version'], 2);
+        expect(tester.takeException(), isNull);
+      });
       testWidgets(
         'calendar, plan, requests, note and completion $brightness small=$small',
         (tester) async {
@@ -887,4 +971,177 @@ void main() {
       );
     }
   }
+
+  testWidgets(
+    'M2 group attendance shows participant pricing, names failing package students, and keeps draft',
+    (tester) async {
+      final repo = _Repository()
+        ..group = true
+        ..pricing = 'package';
+      await start(tester, repo);
+      await tapOn(tester, find.byIcon(Icons.calendar_today_outlined));
+      await tapOn(tester, find.text('Yeni ders'));
+      await tapOn(tester, find.text('Gruplarım'));
+      await tapOn(tester, find.text('Fen grubu'));
+      await tapOn(tester, find.text('Kaydet'));
+      await tapOn(tester, find.text('Dersi başlat'));
+      await tapOn(tester, find.text('Yoklama'));
+      expect(find.textContaining('Paket'), findsAtLeastNWidgets(2));
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'Korunan konu taslağı',
+      );
+      await tester.pumpAndSettle();
+      repo.writeFailure = const PackageEmptyFailure(['lesson', 'second']);
+      await tapOn(tester, find.text('Dersi tamamla'));
+      expect(find.textContaining('Ada, Ece'), findsOneWidget);
+      expect(find.text('Korunan konu taslağı'), findsOneWidget);
+    },
+  );
+
+  Future<_Repository> planGroup(WidgetTester tester) async {
+    final repo = _Repository()..group = true;
+    await start(tester, repo);
+    await tapOn(tester, find.byIcon(Icons.calendar_today_outlined));
+    await tapOn(tester, find.text('Yeni ders'));
+    await tapOn(tester, find.text('Gruplarım'));
+    await tapOn(tester, find.text('Fen grubu'));
+    return repo;
+  }
+
+  Future<_Repository> rollCall(WidgetTester tester) async {
+    final repo = await planGroup(tester);
+    await tapOn(tester, find.text('Kaydet'));
+    await tapOn(tester, find.text('Dersi başlat'));
+    await tapOn(tester, find.text('Yoklama'));
+    await tapOn(tester, find.text('Katılmadı').last);
+    final topic = find.widgetWithText(TextFormField, 'Korunan taslak');
+    await tester.enterText(find.byType(TextFormField).first, 'Korunan taslak');
+    await tester.pumpAndSettle();
+    expect(topic, findsOneWidget);
+    return repo;
+  }
+
+  int sentVersion(_Repository repo) =>
+      (repo.last!['participants'] as List).last['version'] as int;
+
+  testWidgets('L2 a changed group keeps the plan and sends its new version', (
+    tester,
+  ) async {
+    final repo = await planGroup(tester);
+    await tester.enterText(
+      find.widgetWithText(TextFormField, '60').first,
+      '45',
+    );
+    repo
+      ..conflictOnce = Failure.conflict
+      ..beforeConflict = () => repo.groupVersion = 5;
+    await tapOn(tester, find.text('Kaydet'));
+    expect(repo.last!['groupVersion'], 4);
+    expect(repo.keys, isEmpty);
+    expect(find.textContaining('Bilgiler yenilendi'), findsOneWidget);
+    await tapOn(tester, find.text('Kaydet'));
+    expect(repo.last!['groupVersion'], 5);
+    expect(repo.last!['minutes'], 45);
+    expect(repo.keys, hasLength(1));
+  });
+
+  testWidgets('L2 a failed refresh after a conflict can be repeated', (
+    tester,
+  ) async {
+    final repo = await planGroup(tester);
+    repo
+      ..conflictOnce = Failure.conflict
+      ..beforeConflict = () {
+        repo
+          ..groupVersion = 5
+          ..failWeek = true;
+      };
+    await tapOn(tester, find.text('Kaydet'));
+    repo.failWeek = false;
+    await tapOn(tester, find.text('Yenile'));
+    expect(find.text('Fen grubu'), findsOneWidget);
+    await tapOn(tester, find.text('Kaydet'));
+    expect(repo.last!['groupVersion'], 5);
+  });
+
+  testWidgets('L3 a changed member keeps the roll call and sends new version', (
+    tester,
+  ) async {
+    final repo = await rollCall(tester);
+    repo
+      ..conflictOnce = Failure.conflict
+      ..beforeConflict = () => repo.memberVersion = 3;
+    await tapOn(tester, find.text('Dersi tamamla'));
+    expect(sentVersion(repo), 2);
+    expect(find.text('Korunan taslak'), findsOneWidget);
+    await tapOn(tester, find.text('Dersi tamamla'));
+    expect(sentVersion(repo), 3);
+    expect(repo.last!['topic'], 'Korunan taslak');
+    expect((repo.last!['participants'] as List).last['attended'], false);
+    expect(find.text('Ders özeti'), findsOneWidget);
+  });
+
+  testWidgets('N1 a roll call finished elsewhere opens the summary', (
+    tester,
+  ) async {
+    final repo = await rollCall(tester);
+    repo
+      ..conflictOnce = Failure.conflict
+      ..beforeConflict = () => repo.status = LessonStatus.completed;
+    await tapOn(tester, find.text('Dersi tamamla'));
+    expect(find.text('Ders özeti'), findsOneWidget);
+    expect(find.text('Dersi tamamla'), findsNothing);
+  });
+
+  testWidgets('M2 the roll call survives a price change in lesson detail', (
+    tester,
+  ) async {
+    final repo = await rollCall(tester);
+    repo.writeFailure = const PackageEmptyFailure(['second']);
+    await tapOn(tester, find.text('Dersi tamamla'));
+    repo.writeFailure = null;
+    await tapOn(tester, find.byIcon(Icons.arrow_back_ios_new));
+    repo.memberVersion = 3;
+    await tapOn(tester, find.widgetWithText(ExpansionTile, 'Ücretsiz'));
+    await tapOn(tester, find.text('Kaydet'));
+    expect(repo.last!['action'], 'price');
+    await tapOn(tester, find.text('Yoklama'));
+    expect(find.text('Korunan taslak'), findsOneWidget);
+    await tapOn(tester, find.text('Dersi tamamla'));
+    expect(sentVersion(repo), 3);
+    expect((repo.last!['participants'] as List).last['attended'], false);
+  });
+
+  testWidgets('M2 undoing the start discards the roll call draft', (
+    tester,
+  ) async {
+    await rollCall(tester);
+    await tapOn(tester, find.byIcon(Icons.arrow_back_ios_new));
+    await tapOn(tester, find.byIcon(Icons.undo_rounded));
+    await tapOn(tester, find.byType(FilledButton));
+    await tapOn(tester, find.text('Dersi başlat'));
+    await tapOn(tester, find.text('Yoklama'));
+    expect(find.text('Korunan taslak'), findsNothing);
+  });
+
+  testWidgets('L3 a removed member is dropped from the homework recipients', (
+    tester,
+  ) async {
+    final repo = await rollCall(tester);
+    await tapOn(tester, find.text('Ödev ata'));
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Başlık'),
+      'Tekrar',
+    );
+    await tester.pumpAndSettle();
+    repo
+      ..conflictOnce = Failure.conflict
+      ..beforeConflict = () => repo.memberLeft = true;
+    await tapOn(tester, find.text('Dersi tamamla'));
+    expect((repo.last!['homework'] as Map)['lessonIds'], ['lesson', 'second']);
+    await tapOn(tester, find.text('Dersi tamamla'));
+    expect((repo.last!['homework'] as Map)['lessonIds'], ['lesson']);
+    expect(repo.last!['participants'], hasLength(1));
+  });
 }

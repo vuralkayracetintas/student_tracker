@@ -1,3 +1,5 @@
+import 'features/classroom/data/classroom_api.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,6 +32,7 @@ void main() {
       invitations: InvitationApi(sessions),
       students: StudentApi(sessions),
       lessons: lessons,
+      classroom: ClassroomApi(sessions),
       repository:
           kDebugMode && const String.fromEnvironment('DD_SCENARIO').isNotEmpty
           ? FakeDashboardRepository(scenario: scenario)

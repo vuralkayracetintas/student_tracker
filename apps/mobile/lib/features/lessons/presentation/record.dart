@@ -145,13 +145,42 @@ extension _Record on _LessonPageState {
       ),
       if (bloc.teaching) ...[
         const SizedBox(height: 12),
+        if (l.groupName case final name?) ...[
+          heading(name),
+          Text(s.classPersonal),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final p in l.participants)
+                ChoiceChip(
+                  label: Text(
+                    [
+                      p.name,
+                      if (p.attended != null)
+                        p.attended! ? s.ddAttended : s.ddAbsent,
+                    ].join(' · '),
+                  ),
+                  selected: p.id == l.id,
+                  onSelected: (_) => bloc.add(Refresh(state.day, p.id)),
+                ),
+            ],
+          ),
+        ],
+        if (finished && l.homework.isNotEmpty) ...[
+          heading(s.classWork),
+          for (final title in l.homework) Text(title),
+        ],
+        if (active && l.checks.isNotEmpty) ...[
+          heading(s.classSubmitted),
+          for (final title in l.checks) Text(title),
+        ],
         if (active || l.status == LessonStatus.planned)
           _Pricing(l, key: ValueKey(l.version)),
         if (l.status == LessonStatus.planned) ...[
           if (l.pending)
             FilledButton(
               onPressed: () => show(_View.finish),
-              child: Text(s.ddFinish),
+              child: Text(l.groupName == null ? s.ddFinish : s.classAttendance),
             ),
           FilledButton(onPressed: () => act('start'), child: Text(s.ddStart)),
           OutlinedButton(
@@ -166,7 +195,7 @@ extension _Record on _LessonPageState {
           ),
           FilledButton(
             onPressed: () => show(_View.finish),
-            child: Text(s.ddFinish),
+            child: Text(l.groupName == null ? s.ddFinish : s.classAttendance),
           ),
           TextButton.icon(
             icon: const Icon(Icons.undo_rounded),
@@ -368,28 +397,133 @@ class _ClockState extends State<_Clock> {
 }
 
 class _RecordForm extends StatefulWidget {
-  const _RecordForm(this.lesson, {required this.note});
+  const _RecordForm(this.lesson, {required this.note, this.draft});
   final Lesson lesson;
+  final _RecordDraft? draft;
   final bool note;
   @override
   State<_RecordForm> createState() => _RecordFormState();
 }
 
-class _RecordFormState extends State<_RecordForm> {
-  late final l = widget.lesson;
-  late final correcting = l.status == LessonStatus.completed;
-  late bool attended = l.attended, chargeAbsent = !l.attended && l.billable;
-  late String topic = l.topic,
+class _AttendanceDraft {
+  bool attended = true, charge = false;
+  String evaluation = '', goal = '';
+  Fields serialize(Participant p) => {
+    'id': p.id,
+    'version': p.version,
+    'attended': attended,
+    'chargeAbsent': !attended && charge,
+    'evaluation': evaluation,
+    'goal': goal,
+  };
+}
+
+class _RecordDraft {
+  _RecordDraft(Lesson l)
+    : attended = l.attended,
+      chargeAbsent = !l.attended && l.billable,
+      topic = l.topic,
       evaluation = l.evaluation,
       goal = l.goal,
-      seconds = correcting ? '${l.seconds}' : '';
-  late bool manual =
-      correcting || l.status == LessonStatus.planned || l.seconds > 86400;
-  bool get needsSeconds => manual && (correcting || attended || chargeAbsent);
+      seconds = l.status == LessonStatus.completed ? '${l.seconds}' : '',
+      drafts = {for (final p in l.participants) p.id: _AttendanceDraft()},
+      assigned = {for (final p in l.participants) p.id};
+  bool attended, chargeAbsent, manual = false, assign = false;
+  String topic, evaluation, goal, seconds;
+  String workTitle = '', workText = '', workType = 'questions';
+  DateTime deadline = DateUtils.dateOnly(DateTime.now())
+      .add(const Duration(days: 1, hours: 18));
+  final Map<String, _AttendanceDraft> drafts;
+  final Set<String> assigned;
+}
+
+class _RecordFormState extends State<_RecordForm> {
+  Lesson get l => widget.lesson;
+  late final correcting = l.status == LessonStatus.completed;
+  late final group = !widget.note && !correcting && l.participants.isNotEmpty;
+  late final draft = widget.draft ?? _RecordDraft(l);
+  bool get manual =>
+      correcting ||
+      l.status == LessonStatus.planned ||
+      l.seconds > 86400 ||
+      draft.manual;
+  bool get needsSeconds =>
+      manual &&
+      (group
+          ? l.participants.map(entry).any((d) => d.attended || d.charge)
+          : correcting || draft.attended || draft.chargeAbsent);
   String note = '', visibility = 'private', reason = '';
+  // A refresh may drop a participant while the draft still remembers them.
+  List<String> get recipients => [
+    for (final p in l.participants)
+      if (draft.assigned.contains(p.id)) p.id,
+  ];
+  _AttendanceDraft entry(Participant p) =>
+      draft.drafts.putIfAbsent(p.id, _AttendanceDraft.new);
+  Fields get homework => {
+    'title': draft.workTitle,
+    'text': draft.workText,
+    'type': draft.workType,
+    'dueAt': draft.deadline.toUtc().toIso8601String(),
+    if (group) 'lessonIds': recipients,
+  };
   String? attachment;
   bool imageError = false, picking = false;
 
+  Widget attendanceRow(AppLocalizations s, Participant p, _AttendanceDraft d) =>
+      Card(
+        key: ValueKey(p.id),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                p.name,
+                style: AppType.body(18, 24, AppColors.of(context).ink),
+              ),
+              Text(
+                '${s.ddPriceType} · ${_priceLabels(s)[p.pricing]}',
+                style: AppType.body(
+                  14,
+                  20,
+                  AppColors.of(context).muted,
+                  bold: false,
+                ),
+              ),
+              _choices(
+                {'yes': s.ddAttended, 'no': s.ddAbsent},
+                d.attended ? 'yes' : 'no',
+                (v) => setState(() {
+                  d.attended = v == 'yes';
+                  d.charge = false;
+                }),
+              ),
+              if (!d.attended)
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: d.charge,
+                  onChanged: (v) => setState(() => d.charge = v!),
+                  title: Text(s.ddCharge),
+                ),
+              ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                title: Text(s.ddEvaluation),
+                children: [
+                  _field(
+                    s.ddEvaluation,
+                    d.evaluation,
+                    (v) => d.evaluation = v,
+                    lines: 2,
+                  ),
+                  const SizedBox(height: 10),
+                  _field(s.ddGoal, d.goal, (v) => d.goal = v),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
   Future<void> pick() async {
     setState(() => picking = true);
     try {
@@ -421,14 +555,24 @@ class _RecordFormState extends State<_RecordForm> {
             'visibility': visibility,
             'attachment': ?attachment,
           }, id: l.id)
+        : group
+        ? Submit(Operation.attendance, {
+            'topic': draft.topic,
+            if (draft.assign) 'homework': homework,
+            if (needsSeconds) 'seconds': int.parse(draft.seconds),
+            'participants': [
+              for (final p in l.participants) entry(p).serialize(p),
+            ],
+          }, id: l.id)
         : Submit(correcting ? Operation.correct : Operation.complete, {
             'version': l.version,
-            'attended': attended,
-            'chargeAbsent': !attended && chargeAbsent,
-            'topic': topic,
-            'evaluation': evaluation,
-            'goal': goal,
-            if (needsSeconds) 'seconds': int.parse(seconds),
+            'attended': draft.attended,
+            'chargeAbsent': !draft.attended && draft.chargeAbsent,
+            'topic': draft.topic,
+            if (draft.assign) 'homework': homework,
+            'evaluation': draft.evaluation,
+            'goal': draft.goal,
+            if (needsSeconds) 'seconds': int.parse(draft.seconds),
             if (correcting) 'reason': reason,
           }, id: l.id);
     context.read<LessonBloc>().add(event);
@@ -438,19 +582,26 @@ class _RecordFormState extends State<_RecordForm> {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
     final colors = AppColors.of(context);
-    final parsed = int.tryParse(seconds);
+    final parsed = int.tryParse(draft.seconds);
     final invalid =
         !widget.note &&
-        ((correcting && reason.trim().isEmpty) ||
+        ((draft.assign &&
+                (draft.workTitle.trim().isEmpty ||
+                    draft.workTitle.trim().length > 120 ||
+                    (group && recipients.isEmpty))) ||
+            (correcting && reason.trim().isEmpty) ||
             (needsSeconds &&
                 (parsed == null ||
                     parsed < (correcting ? 0 : 1) ||
                     parsed > 86400)));
     return BlocListener<LessonBloc, LessonState>(
       listenWhen: (_, next) => next.failure == Failure.durationRequired,
-      listener: (_, next) => setState(() => manual = true),
+      listener: (_, next) => setState(() => draft.manual = true),
       child: _FormColumn([
-        Text(l.name, style: AppType.display(22, 28, colors.ink)),
+        Text(
+          group ? l.groupName! : l.name,
+          style: AppType.display(22, 28, colors.ink),
+        ),
         if (widget.note) ...[
           _field(s.ddNotes, note, (v) => note = v, lines: 4),
           Text(s.ddVisibility),
@@ -472,10 +623,11 @@ class _RecordFormState extends State<_RecordForm> {
             ),
           ],
         ] else ...[
-          Text(
-            '${s.ddPriceType} · ${_priceLabels(s)[l.pricing]}',
-            style: AppType.body(16, 22, colors.ink),
-          ),
+          if (!group)
+            Text(
+              '${s.ddPriceType} · ${_priceLabels(s)[l.pricing]}',
+              style: AppType.body(16, 22, colors.ink),
+            ),
           if (!manual) ...[
             Text(s.ddRecordedTime),
             DecoratedBox(
@@ -486,32 +638,132 @@ class _RecordFormState extends State<_RecordForm> {
               child: _Clock(widget.lesson, key: ObjectKey(widget.lesson)),
             ),
           ],
-          _choices(
-            {'yes': s.ddAttended, 'no': s.ddAbsent},
-            attended ? 'yes' : 'no',
-            (v) => setState(() => attended = v == 'yes'),
-          ),
-          if (!attended)
+          if (group)
+            for (final p in l.participants) attendanceRow(s, p, entry(p))
+          else
+            _choices(
+              {'yes': s.ddAttended, 'no': s.ddAbsent},
+              draft.attended ? 'yes' : 'no',
+              (v) => setState(() => draft.attended = v == 'yes'),
+            ),
+          if (!group && !draft.attended)
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
-              value: chargeAbsent,
-              onChanged: (v) => setState(() => chargeAbsent = v!),
+              value: draft.chargeAbsent,
+              onChanged: (v) => setState(() => draft.chargeAbsent = v!),
               title: Text(s.ddCharge),
             ),
           if (needsSeconds) ...[
             if (!correcting) Text(s.ddDurationRequired),
             _field(
               s.ddSeconds,
-              seconds,
-              (v) => setState(() => seconds = v),
+              draft.seconds,
+              (v) => setState(() => draft.seconds = v),
               number: true,
             ),
           ],
-          if (!correcting && attended && l.status == LessonStatus.active)
+          if (!correcting && draft.attended && l.status == LessonStatus.active)
             Text(s.ddWhat, style: AppType.display(23, 28, colors.ink)),
-          _field(s.ddTopics, topic, (v) => topic = v, lines: 2),
-          _field(s.ddEvaluation, evaluation, (v) => evaluation = v, lines: 2),
-          _field(s.ddGoal, goal, (v) => goal = v),
+          _field(s.ddTopics, draft.topic, (v) => draft.topic = v, lines: 2),
+          if (!group)
+            _field(
+              s.ddEvaluation,
+              draft.evaluation,
+              (v) => draft.evaluation = v,
+              lines: 2,
+            ),
+          if (!group) _field(s.ddGoal, draft.goal, (v) => draft.goal = v),
+          if (!correcting)
+            CheckboxListTile(
+              title: Text(s.classAssign),
+              value: draft.assign,
+              onChanged: (v) => setState(() => draft.assign = v!),
+              contentPadding: EdgeInsets.zero,
+            ),
+          if (draft.assign) ...[
+            if (group) ...[
+              Text(s.classTarget),
+              Wrap(
+                spacing: 6,
+                children: [
+                  for (final p in l.participants)
+                    FilterChip(
+                      label: Text(p.name),
+                      selected: draft.assigned.contains(p.id),
+                      onSelected: (v) => setState(() {
+                        if (v) {
+                          draft.assigned.add(p.id);
+                        } else {
+                          draft.assigned.remove(p.id);
+                        }
+                      }),
+                    ),
+                ],
+              ),
+            ],
+            _field(
+              s.classTitle,
+              draft.workTitle,
+              (v) => setState(() => draft.workTitle = v),
+              limit: 120,
+            ),
+            _field(
+              s.classText,
+              draft.workText,
+              (v) => draft.workText = v,
+              lines: 2,
+            ),
+            _choices(
+              workTypes(s),
+              draft.workType,
+              (v) => setState(() => draft.workType = v),
+            ),
+            Text(s.classDue),
+            Wrap(
+              spacing: 8,
+              children: [
+                OutlinedButton(
+                  onPressed: () async {
+                    final d = await _pickDay(context, draft.deadline);
+                    if (mounted && d != null) {
+                      setState(
+                        () => draft.deadline = DateTime(
+                          d.year,
+                          d.month,
+                          d.day,
+                          draft.deadline.hour,
+                          draft.deadline.minute,
+                        ),
+                      );
+                    }
+                  },
+                  child: Text(DateFormat.yMMMd('tr').format(draft.deadline)),
+                ),
+                OutlinedButton(
+                  onPressed: () async {
+                    final t = await showTimePicker(
+                      context: context,
+                      initialTime: TimeOfDay.fromDateTime(draft.deadline),
+                    );
+                    if (mounted && t != null) {
+                      setState(
+                        () => draft.deadline = DateTime(
+                          draft.deadline.year,
+                          draft.deadline.month,
+                          draft.deadline.day,
+                          t.hour,
+                          t.minute,
+                        ),
+                      );
+                    }
+                  },
+                  child: Text(
+                    TimeOfDay.fromDateTime(draft.deadline).format(context),
+                  ),
+                ),
+              ],
+            ),
+          ],
           if (correcting)
             _field(s.ddReason, reason, (v) => setState(() => reason = v)),
         ],

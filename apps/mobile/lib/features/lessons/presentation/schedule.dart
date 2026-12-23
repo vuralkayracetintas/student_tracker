@@ -228,6 +228,11 @@ class _PlanFormState extends State<_PlanForm> {
       rate = '',
       scope = 'one';
   Student? selected;
+  GroupSummary? group;
+  // Membership may have changed since the group was picked.
+  GroupSummary? get currentGroup =>
+      bloc.state.week?.groups.where((g) => g.id == group?.id).firstOrNull ??
+      group;
   late final students = context.read<StudentsCubit>();
 
   @override
@@ -280,10 +285,16 @@ class _PlanFormState extends State<_PlanForm> {
       );
       return;
     }
+    final currentGroup = this.currentGroup;
     bloc.add(
       Submit(Operation.plan, {
         ...slot,
-        'studentId': selected!.id,
+        if (currentGroup == null)
+          'studentId': selected!.id
+        else ...{
+          'groupId': currentGroup.id,
+          'groupVersion': currentGroup.version,
+        },
         'count': int.tryParse(count) ?? 0,
         'intervalWeeks': int.tryParse(interval) ?? 0,
         'pricing': pricing,
@@ -302,7 +313,15 @@ class _PlanFormState extends State<_PlanForm> {
     final page = lookup.page;
     return _FormColumn([
       if (planning) ...[
-        if (selected case final student?)
+        if (currentGroup case final g?) ...[
+          ListTile(
+            title: Text(g.name),
+            subtitle: Text(g.subject),
+            trailing: const Icon(Icons.edit_outlined),
+            onTap: () => setState(() => group = null),
+          ),
+          Text(s.classDefault),
+        ] else if (selected case final student?)
           ListTile(
             title: Text(student.fullName),
             subtitle: Text(student.subject),
@@ -311,6 +330,18 @@ class _PlanFormState extends State<_PlanForm> {
           )
         else ...[
           if (bloc.teaching) ...[
+            if (bloc.state.week!.groups.isNotEmpty)
+              ExpansionTile(
+                title: Text(s.classGroups),
+                children: [
+                  for (final g in bloc.state.week!.groups)
+                    ListTile(
+                      title: Text(g.name),
+                      subtitle: Text(g.subject),
+                      onTap: () => setState(() => group = g),
+                    ),
+                ],
+              ),
             _field(s.ddSearch, students.query, students.search),
             if (lookup.error != null)
               TextButton(onPressed: students.retry, child: Text(s.retry))
@@ -405,7 +436,9 @@ class _PlanFormState extends State<_PlanForm> {
           _choices(_scope(s), scope, (v) => setState(() => scope = v)),
       ],
       FilledButton(
-        onPressed: planning && selected == null ? null : submit,
+        onPressed: planning && selected == null && group == null
+            ? null
+            : submit,
         child: Text(proposing ? s.ddPropose : s.ddSave),
       ),
     ]);

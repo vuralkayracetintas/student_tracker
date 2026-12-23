@@ -139,6 +139,15 @@ class _DirectoryState extends State<_Directory> {
             ),
           ],
         ),
+        if (context.read<SessionCubit>().hasClassroom)
+          AccountTile(
+            s.classOpen,
+            s.classLibrary,
+            Icons.groups_outlined,
+            c.lavender,
+            () => context.read<SessionCubit>().classroom(),
+            compact: true,
+          ),
         AccountSection(s.findStudent),
         TextField(
           controller: _query,
@@ -330,6 +339,14 @@ class _Profile extends StatelessWidget {
             c.mint,
             context.read<StudentsCubit>().invitations,
           ),
+          if (context.read<SessionCubit>().hasClassroom)
+            AccountTile(
+              s.classFile,
+              s.classWork,
+              Icons.folder_outlined,
+              c.sun,
+              () => context.read<SessionCubit>().classroom(student.id),
+            ),
           if (student.goal case final goal?) ...[
             AccountSection(s.goal),
             CustomPaint(

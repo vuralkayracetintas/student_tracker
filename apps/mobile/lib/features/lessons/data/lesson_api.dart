@@ -15,6 +15,19 @@ class LessonApi implements LessonRepository, DashboardRepository {
   Lesson _lesson(_Json row) => Lesson(
     id: row['id'],
     name: row['fullName'],
+    groupName: row['groupName'],
+    homework: List<String>.from(row['homework'] ?? []),
+    checks: List<String>.from(row['checks'] ?? []),
+    participants: [
+      for (final p in row['participants'] ?? [])
+        (
+          id: p['id'] as String,
+          name: p['fullName'] as String,
+          version: p['version'] as int,
+          pricing: (p['pricing'] as String?) ?? 'free',
+          attended: p['attended'] as bool?,
+        ),
+    ],
     subject: row['subject'],
     start: DateTime.parse(row['startsAt']).toLocal(),
     end: DateTime.parse(row['endsAt']).toLocal(),
@@ -74,6 +87,15 @@ class LessonApi implements LessonRepository, DashboardRepository {
       (data['items'] as List).cast<_Json>().map(_lesson).toList(),
       pending: (data['pending'] as List).cast<_Json>().map(_lesson).toList(),
       studentCount: data['studentCount'],
+      groups: [
+        for (final g in data['groups'] ?? [])
+          (
+            id: g['id'] as String,
+            name: g['name'] as String,
+            subject: g['subject'] as String,
+            version: g['version'] as int,
+          ),
+      ],
       students: [
         for (final s in data['students'])
           Student(s['id'], s['fullName'], s['subject']),

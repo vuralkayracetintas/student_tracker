@@ -1,3 +1,4 @@
+import '../../classroom/domain/classroom.dart';
 import '../../students/domain/student_repository.dart';
 
 typedef Fields = Map<String, Object>;
@@ -12,6 +13,7 @@ enum Operation {
   transition,
   notes,
   complete,
+  attendance,
   correct,
 }
 
@@ -36,6 +38,14 @@ typedef Availability = ({
   List<String> holidays,
 });
 
+typedef Participant = ({
+  String id,
+  String name,
+  int version,
+  String pricing,
+  bool? attended,
+});
+
 class Lesson {
   const Lesson({
     required this.id,
@@ -53,6 +63,10 @@ class Lesson {
     this.version = 0,
     this.seconds = 0,
     this.notes = const [],
+    this.groupName,
+    this.participants = const [],
+    this.checks = const [],
+    this.homework = const [],
     this.previous = const [],
     this.topics = const [],
     this.topic = '',
@@ -70,6 +84,9 @@ class Lesson {
   final LessonStatus status;
   final bool online, pending, series, hasMakeup, running, attended, billable;
   final int version, seconds, credits, amount, rate;
+  final String? groupName;
+  final List<Participant> participants;
+  final List<String> checks, homework;
   final List<LessonNote> notes;
   final List<String> previous;
   final List<({DateTime start, String topic})> topics;
@@ -80,11 +97,13 @@ class CalendarWeek {
   const CalendarWeek(
     this.items, {
     this.pending = const [],
+    this.groups = const [],
     this.requests = const [],
     this.students = const [],
     this.hours,
     this.studentCount = 0,
   });
+  final List<GroupSummary> groups;
   final List<Lesson> items, pending;
   final List<LessonRequest> requests;
   final List<Student> students;

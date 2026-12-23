@@ -123,8 +123,14 @@ class SessionApi implements SessionRepository {
     if (status == 409 && path.startsWith('/lessons/')) {
       try {
         final data = jsonDecode(utf8.decode(response.bodyBytes));
+        if (data is Map && data['code'] == 'PACKAGE_EMPTY') {
+          final ids = data['lessonIds'];
+          if (ids is List && ids.every((e) => e is String)) {
+            throw PackageEmptyFailure(ids.cast<String>());
+          }
+          throw Failure.packageEmpty;
+        }
         throw switch (data) {
-          {'code': 'PACKAGE_EMPTY'} => Failure.packageEmpty,
           {'code': 'DURATION_REQUIRED'} => Failure.durationRequired,
           _ => Failure.conflict,
         };

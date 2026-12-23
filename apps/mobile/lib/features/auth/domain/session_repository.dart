@@ -18,6 +18,11 @@ enum Failure implements Exception {
   incompleteLogout,
 }
 
+class PackageEmptyFailure implements Exception {
+  const PackageEmptyFailure(this.lessonIds);
+  final List<String> lessonIds;
+}
+
 abstract interface class SessionRepository {
   Future<Account?> restore();
   Future<void> register(String email, String password);

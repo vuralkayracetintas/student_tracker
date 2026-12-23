@@ -109,6 +109,56 @@ void main() {
       await waitFor(find.text('Üçgenler'));
     }
     await tap('Öğrencilerime dön');
+    if (const bool.fromEnvironment('DD_TEST_CLASSROOM')) {
+      await waitFor(find.text('Gruplar ve ödevler'));
+      await tap('Gruplar ve ödevler');
+      await waitFor(find.text('Yeni grup'));
+      await tap('Yeni grup');
+      await waitFor(fields);
+      await tester.enterText(fields.first, 'Deneme sınıfı');
+      await tester.enterText(fields.last, 'Fen');
+      await tap('Deneme Güneş');
+      await tap('Örnek Işık');
+      await tap('Kaydet');
+      await waitFor(find.text('Deneme sınıfı'));
+      await tap('Yeni ders');
+      await waitFor(find.text('Gruplarım'));
+      await tap('Gruplarım');
+      await waitFor(find.text('Deneme sınıfı'));
+      await tap('Deneme sınıfı');
+      await tap('Kaydet');
+      await waitFor(find.text('Dersi başlat'));
+      await tap('Dersi başlat');
+      await waitFor(find.text('Yoklama'));
+      await tap('Yoklama');
+      await waitFor(find.text('Katılmadı'));
+      await tap('Katılmadı');
+      await tap('Ödev ata');
+      await waitFor(find.byKey(const ValueKey('Başlık')));
+      await tester.enterText(
+        find.byKey(const ValueKey('Başlık')),
+        'Deneme ödevi',
+      );
+      await tap('Dersi tamamla');
+      await waitFor(find.text('Ders özeti'));
+      expect(find.textContaining(' · Katılmadı'), findsOneWidget);
+      expect(find.textContaining(' · Katıldı'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+      await waitFor(find.byIcon(Icons.people_outline_rounded));
+      await tester.tap(find.byIcon(Icons.people_outline_rounded).last);
+      await waitFor(find.text('Gruplar ve ödevler'));
+      await tap('Gruplar ve ödevler');
+      await waitFor(find.text('Ödev takibi'));
+      await tap('Ödev takibi');
+      await waitFor(find.text('Deneme ödevi'));
+      expect(find.text('Deneme ödevi'), findsNWidgets(2));
+      await tap('Deneme ödevi');
+      await waitFor(find.text('Elden teslim al'));
+      await tap('Elden teslim al');
+      await waitFor(find.textContaining(' · Kontrol bekliyor'));
+      expect(find.textContaining(' · Teslim bekliyor'), findsOneWidget);
+      await tester.tap(find.byTooltip('Geri dön'));
+    }
     await waitFor(find.byIcon(Icons.home_outlined));
     await tester.tap(find.byIcon(Icons.home_outlined));
     await waitFor(find.byTooltip('Hesabım'));

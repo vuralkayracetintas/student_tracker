@@ -1,3 +1,7 @@
+import '../features/classroom/domain/classroom.dart';
+import '../features/classroom/presentation/classroom_bloc.dart';
+import '../features/classroom/presentation/classroom_page.dart';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,11 +33,13 @@ class DersDefteriApp extends StatelessWidget {
     required this.invitations,
     required this.students,
     this.lessons,
+    this.classroom,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
   final DashboardRepository repository;
   final LessonRepository? lessons;
+  final ClassroomRepository? classroom;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -47,8 +53,11 @@ class DersDefteriApp extends StatelessWidget {
         providers: [
           BlocProvider(create: (_) => ThemeCubit()),
           BlocProvider(
-            create: (_) =>
-                SessionCubit(sessions, hasCalendar: lessons != null)..start(),
+            create: (_) => SessionCubit(
+              sessions,
+              hasCalendar: lessons != null,
+              hasClassroom: classroom != null,
+            )..start(),
           ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
@@ -62,7 +71,14 @@ class DersDefteriApp extends StatelessWidget {
             darkTheme: AppColors.dark.theme,
             themeMode: mode,
             themeAnimationDuration: Duration.zero,
-            home: _SessionRoot(repository, day, students, lessons, now),
+            home: _SessionRoot(
+              repository,
+              day,
+              students,
+              lessons,
+              now,
+              classroom,
+            ),
           ),
         ),
       ),
@@ -77,9 +93,11 @@ class _SessionRoot extends StatefulWidget {
     this.students,
     this.lessons,
     this.now,
+    this.classroom,
   );
   final DateTime Function() now;
   final LessonRepository? lessons;
+  final ClassroomRepository? classroom;
   final StudentRepository students;
   final DashboardRepository repository;
   final DateTime day;
@@ -137,6 +155,28 @@ class _SessionRootState extends State<_SessionRoot> {
                 resumeRevision: session.resumeRevision,
                 today: widget.now(),
               ),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.classroom && widget.classroom != null) {
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: BlocProvider(
+              key: ValueKey((
+                state.account!.email,
+                state.account!.current,
+                session.fileStudent,
+              )),
+              create: (_) => ClassroomBloc(widget.classroom!),
+              child: ClassroomPage(studentId: session.fileStudent),
             ),
           ),
           if (checking) const _SessionRetry(),

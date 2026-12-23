@@ -12,9 +12,10 @@ sealed class LessonEvent {
 }
 
 class Refresh extends LessonEvent {
-  const Refresh(this.day, [this.id]) : returned = false;
-  const Refresh.onReturn(this.day, this.id) : returned = true;
-  final bool returned;
+  const Refresh(this.day, [this.id]) : returned = false, keepForm = false;
+  const Refresh.onReturn(this.day, this.id) : returned = true, keepForm = false;
+  const Refresh.keepForm(this.day, this.id) : returned = false, keepForm = true;
+  final bool returned, keepForm;
   final DateTime day;
   final String? id;
 }
@@ -39,15 +40,19 @@ class LessonState {
     this.detail,
     this.busy = false,
     this.returned = false,
+    this.keepForm = false,
     this.failure,
+    this.failedLessonIds = const [],
     this.retry,
     this.image,
   });
   final DateTime day;
   final CalendarWeek? week;
   final Lesson? detail;
-  final bool busy, returned;
+  // keepForm: records were refreshed underneath an open draft.
+  final bool busy, returned, keepForm;
   final Failure? failure;
+  final List<String> failedLessonIds;
   final LessonEvent? retry;
   final String? image;
 }
@@ -137,24 +142,66 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
           week: week,
           detail: detail,
           returned: event is Refresh && event.returned,
+          keepForm: event is Refresh && event.keepForm,
         ),
       );
     } catch (e) {
       if (!identical(state, loading)) return;
-      final error = e is Failure ? e : Failure.unavailable;
+      var error = e is PackageEmptyFailure
+          ? Failure.packageEmpty
+          : e is Failure
+          ? e
+          : Failure.unavailable;
+      final failedLessonIds = e is PackageEmptyFailure
+          ? e.lessonIds
+          : const <String>[];
+      var week = old.week;
+      var detail = old.detail;
+      var keepForm = false;
+      // The write succeeded and only the reload failed.
+      final saved = event is Submit && retry is Refresh;
+      if (error == Failure.conflict &&
+          event is Submit &&
+          !saved &&
+          const [
+            Operation.plan,
+            Operation.attendance,
+            Operation.complete,
+          ].contains(event.operation)) {
+        // Resending old versions can never succeed. Read the current ones and
+        // let the teacher review the draft before saving again.
+        retry = Refresh.keepForm(old.day, detail?.id);
+        try {
+          final fresh = detail == null
+              ? null
+              : await repository.lesson(detail.id);
+          week = await repository.week(old.day);
+          detail = fresh;
+          keepForm = true;
+        } catch (e) {
+          if (const [
+            Failure.expired,
+            Failure.forbidden,
+            Failure.notFound,
+          ].contains(e)) {
+            error = e as Failure;
+          }
+        }
+      }
       final accessLost = [
         Failure.expired,
         Failure.forbidden,
         Failure.notFound,
       ].contains(error);
-      final clear =
-          accessLost || recheckLinks || (event is Submit && retry is Refresh);
+      final clear = accessLost || recheckLinks || saved;
       emit(
         LessonState(
           old.day,
-          week: clear ? null : old.week,
-          detail: clear ? null : old.detail,
+          week: clear ? null : week,
+          detail: clear ? null : detail,
+          keepForm: keepForm,
           failure: error,
+          failedLessonIds: failedLessonIds,
           retry: accessLost ? Refresh(old.day) : retry,
         ),
       );
