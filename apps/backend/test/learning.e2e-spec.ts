@@ -1,0 +1,373 @@
+import { deepStrictEqual, equal, ok } from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { afterEach, beforeEach, test } from 'node:test';
+import { Role } from '@prisma/client';
+import { createApp } from '../src/create-app';
+import { Database } from '../src/auth/database';
+import { digest, secret } from '../src/auth/session';
+import { view as contract } from '../src/learning/openapi';
+
+const url = process.env.DD_TEST_DATABASE_URL;
+const opts = { skip: !url && 'Set DD_TEST_DATABASE_URL for isolated PostgreSQL tests' };
+let app: Awaited<ReturnType<typeof createApp>>;
+let db: Database;
+let base: string;
+beforeEach(async () => {
+  if (!url) return;
+  const target = new URL(url);
+  if (target.hostname !== '127.0.0.1' || target.pathname !== '/dd_test' || target.search) {
+    throw new Error('Expected isolated local dd_test database');
+  }
+  process.env.DATABASE_URL = url;
+  process.env.NODE_ENV = 'test';
+  app = await createApp();
+  db = app.get(Database);
+  await app.listen(0, '127.0.0.1');
+  base = (await app.getUrl()) + '/api/v1';
+});
+afterEach(async () => {
+  await app?.close();
+});
+
+const png =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=';
+const past = '2026-01-05T09:00:00.000Z';
+const future = '2099-01-05T09:00:00.000Z';
+
+async function call(token: string, status: number, path: string, data?: object) {
+  const res = await fetch(base + path, {
+    method: data ? 'POST' : 'GET',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
+    body: data && JSON.stringify(data),
+  });
+  equal(res.status, status, path + ' returned ' + res.status);
+  return (await res.json()) as any;
+}
+const write = (token: string, status: number, path: string, data: object) =>
+  call(token, status, path, { key: randomUUID(), ...data });
+
+async function account() {
+  const token = secret();
+  const user = await db.user.create({
+    data: { email: randomUUID() + '@example.test', passwordHash: 'unused' },
+  });
+  await db.session.create({ data: { userId: user.id, digest: digest(token) } });
+  return { token, userId: user.id };
+}
+type Actor = Awaited<ReturnType<typeof account>>;
+
+async function teacher() {
+  const actor = await account();
+  const area = await db.workspace.create({ data: { name: 'Test', ownerId: actor.userId } });
+  await join(actor, area.id, 'teacher');
+  const child = (fullName: string) =>
+    db.student.create({
+      data: {
+        workspaceId: area.id,
+        requestId: secret(16),
+        fullName,
+        searchName: fullName,
+        subject: 'Fen',
+        goal: 'Özel hedef',
+      },
+    });
+  return { ...actor, areaId: area.id, child };
+}
+
+async function join(actor: Actor, workspaceId: string, role: Role) {
+  const membership = await db.membership.upsert({
+    where: { workspaceId_userId: { workspaceId, userId: actor.userId } },
+    create: { workspaceId, userId: actor.userId },
+    update: {},
+  });
+  const selection = { membershipId: membership.id, role };
+  await db.membershipRole.upsert({
+    where: { membershipId_role: selection },
+    create: selection,
+    update: {},
+  });
+  await db.session.update({ where: { digest: digest(actor.token) }, data: selection });
+}
+
+async function link(actor: Actor, student: { id: string; workspaceId: string }, role: Role) {
+  await join(actor, student.workspaceId, role);
+  return db.invitation.create({
+    data: {
+      studentId: student.id,
+      role,
+      email: 'linked@example.test',
+      codeDigest: secret(),
+      expiresAt: new Date(future),
+      acceptedAt: new Date(),
+      acceptedById: actor.userId,
+    },
+  });
+}
+
+async function classroom() {
+  const t = await teacher();
+  const a = await t.child('Ada'),
+    b = await t.child('Ece');
+  const { id: groupId } = await write(t.token, 201, '/classroom/groups', {
+    name: 'Gizli grup',
+    subject: 'Fizik',
+    students: [a.id, b.id],
+  });
+  const student = await account(),
+    guardian = await account();
+  await link(student, a, 'student');
+  const childLink = await link(guardian, a, 'guardian');
+  return { t, a, b, groupId, student, guardian, childLink };
+}
+const work = { title: 'Alıştırma', text: 'Sayfa 5', type: 'questions', dueAt: future };
+async function see(actor: Actor, id: string, status = 200) {
+  const body = await call(actor.token, status, '/learning/students/' + id);
+  // Undocumented fields fail here, so a private column cannot slip in unnoticed.
+  return status === 200 ? contract.parse(body) as any : body;
+}
+
+test('DD08 a linked student and guardian read one child without private or group data', opts, async () => {
+  const { t, a, b, groupId, student, guardian } = await classroom();
+  const { id: lessonId } = await write(t.token, 201, '/lessons', {
+    groupId,
+    groupVersion: 0,
+    startsAt: past,
+    zone: 'Europe/Istanbul',
+    minutes: 60,
+    location: 'Sınıf',
+    online: false,
+    count: 1,
+    intervalWeeks: 1,
+    pricing: 'fixed',
+    rate: 98765,
+  });
+  const detail = await call(t.token, 200, '/lessons/' + lessonId);
+  const own = await db.lesson.findFirstOrThrow({ where: { meetingId: lessonId, studentId: a.id } });
+  for (const visibility of ['private', 'student', 'guardian', 'both']) {
+    await write(t.token, 201, '/lessons/' + own.id + '/notes', { text: 'not-' + visibility, visibility });
+  }
+  await write(t.token, 201, '/lessons/' + lessonId + '/attendance', {
+    topic: 'Kuvvet',
+    seconds: 3600,
+    participants: detail.participants.map((p: any) => ({
+      id: p.id,
+      version: p.version,
+      attended: p.id === own.id,
+      evaluation: 'Gizli değerlendirme',
+      goal: 'Gizli sonraki hedef',
+    })),
+  });
+  for (const [actor, role] of [
+    [student, 'student'],
+    [guardian, 'guardian'],
+  ] as const) {
+    const { students } = await call(actor.token, 200, '/learning');
+    deepStrictEqual(students, [{ id: a.id, fullName: 'Ada', subject: 'Fen' }]);
+    const view = await see(actor, a.id);
+    equal(view.lessons.length, 1);
+    const [lesson] = view.lessons;
+    equal(lesson.id, own.id);
+    equal(lesson.attended, true);
+    equal(lesson.topic, 'Kuvvet');
+    equal(lesson.subject, 'Fizik');
+    deepStrictEqual(lesson.notes.map((n: any) => n.text).sort(), ['not-both', 'not-' + role].sort());
+    ok(!/98765|Gizli|Özel|Ece|rate|amount|not-private/.test(JSON.stringify(view)));
+    equal('plan' in view, role === 'student');
+    equal('requests' in view, role === 'student');
+    await see(actor, b.id, 404);
+  }
+  await call(t.token, 403, '/learning');
+  await see(t, a.id, 403);
+});
+
+test('DD08 hand-ins keep every attempt, replay once and stay between student and teacher', opts, async () => {
+  const { t, a, groupId, student, guardian } = await classroom();
+  const { id: materialId } = await write(t.token, 201, '/classroom/materials', {
+    title: 'Föy',
+    text: 'Oku',
+    type: 'photo',
+    kind: 'resource',
+    url: 'https://example.test',
+    image: png,
+  });
+  await write(t.token, 201, '/classroom/assignments', { ...work, groupId, groupVersion: 0, materialId });
+  const [item] = (await see(student, a.id)).homework;
+  deepStrictEqual(item.resource, { title: 'Föy', text: 'Oku', url: 'https://example.test', hasImage: true });
+  equal(item.groupName, undefined);
+  const path = '/learning/homework/' + item.id;
+  for (const actor of [student, guardian]) {
+    equal((await call(actor.token, 200, path + '/resource')).image, png);
+  }
+
+  const other = await db.recipient.findFirstOrThrow({
+    where: { workspaceId: t.areaId, studentId: { not: a.id } },
+  });
+  await write(student.token, 404, '/learning/homework/' + other.id, { version: 0, text: '' });
+  await call(student.token, 404, '/learning/homework/' + other.id + '/resource');
+  await write(guardian.token, 403, path, { version: 0, text: '' });
+  await write(t.token, 403, path, { version: 0, text: '' });
+  await write(student.token, 400, path, { version: 0, text: '', image: 'YWJjZGVm' });
+  await write(student.token, 400, path, { version: 0, text: 'x'.repeat(1001) });
+
+  const first = { key: randomUUID(), version: 0, text: 'İlk deneme', image: png };
+  await Promise.all([first, first].map((body) => call(student.token, 201, path, body)));
+  await call(student.token, 409, path, { ...first, text: 'Farklı' });
+  await write(student.token, 409, path, { version: 1, text: 'Kontrol beklerken' });
+  await write(t.token, 201, '/classroom/recipients/' + item.id, {
+    version: 1,
+    status: 'revise',
+    feedback: 'Birimleri yaz',
+    correct: 4,
+    wrong: 1,
+    blank: 0,
+  });
+  await write(student.token, 201, path, { version: 2, text: 'İkinci deneme' });
+
+  const [mine] = (await see(student, a.id)).homework;
+  equal(mine.status, 'submitted');
+  deepStrictEqual(
+    mine.history.map((e: any) => [e.version, e.text, e.hasImage, e.fromStudent, e.feedback]),
+    [
+      [3, 'İkinci deneme', false, true, ''],
+      [2, '', false, false, 'Birimleri yaz'],
+      [1, 'İlk deneme', true, true, ''],
+    ],
+  );
+  const [theirs] = (await see(guardian, a.id)).homework;
+  ok(!/deneme/.test(JSON.stringify(theirs)));
+  equal(theirs.history.some((e: any) => e.hasImage), false);
+  equal(theirs.history[1].feedback, 'Birimleri yaz');
+
+  equal((await call(student.token, 200, path + '/image/1')).image, png);
+  await call(student.token, 404, path + '/image/3');
+  await call(guardian.token, 403, path + '/image/1');
+  const board = await call(t.token, 200, '/classroom');
+  const row = board.assignments[0].recipients.find((r: any) => r.id === item.id);
+  deepStrictEqual(
+    row.history.map((e: any) => [e.text, e.hasImage, e.image]),
+    [
+      ['İkinci deneme', false, undefined],
+      ['', false, undefined],
+      ['İlk deneme', true, undefined],
+    ],
+  );
+  const teacherImage = '/classroom/recipients/' + item.id + '/image/';
+  equal((await call(t.token, 200, teacherImage + '1')).image, png);
+  await call(t.token, 404, teacherImage + '2');
+  await call(t.token, 400, teacherImage + 'x');
+  await call(student.token, 403, teacherImage + '1');
+  await call((await teacher()).token, 404, teacherImage + '1');
+  // The classmate's assignment did not move.
+  equal((await db.recipient.findUniqueOrThrow({ where: { id: other.id } })).version, 0);
+});
+
+test('DD08 concurrent app and teacher hand-ins produce one attempt', opts, async () => {
+  const { t, a, student } = await classroom();
+  await write(t.token, 201, '/classroom/assignments', { ...work, dueAt: past, studentId: a.id });
+  const [item] = (await see(student, a.id)).homework;
+  equal(item.late, true);
+  const send = (token: string, path: string, body: object) =>
+    fetch(base + path, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
+      body: JSON.stringify({ key: randomUUID(), version: 0, ...body }),
+    }).then((r) => r.status);
+  const results = await Promise.all([
+    send(student.token, '/learning/homework/' + item.id, { text: '' }),
+    send(student.token, '/learning/homework/' + item.id, { text: '' }),
+    send(t.token, '/classroom/recipients/' + item.id, { status: 'submitted' }),
+  ]);
+  deepStrictEqual(results.sort(), [201, 409, 409]);
+  equal(await db.workEntry.count({ where: { recipientId: item.id } }), 1);
+});
+
+test('DD08 a study plan is readable and writable only by the student account that wrote it', opts, async () => {
+  const { t, a, b, student, guardian } = await classroom();
+  await write(t.token, 201, '/classroom/assignments', { ...work, studentId: b.id });
+  await write(t.token, 201, '/classroom/assignments', { ...work, studentId: a.id });
+  const foreign = await db.recipient.findFirstOrThrow({ where: { studentId: b.id } });
+  const [item] = (await see(student, a.id)).homework;
+  const entry = { studentId: a.id, title: 'Tekrar yap', day: '2026-12-24' };
+  await write(student.token, 404, '/learning/plan', { ...entry, recipientId: foreign.id });
+  await write(student.token, 404, '/learning/plan', { ...entry, studentId: b.id });
+  await write(student.token, 400, '/learning/plan', { ...entry, day: '2026-02-30' });
+  await write(guardian.token, 403, '/learning/plan', entry);
+  const body = { key: randomUUID(), ...entry, recipientId: item.id };
+  const [{ id }] = await Promise.all([body, body].map((x) => call(student.token, 201, '/learning/plan', x)));
+  const plan = async () => (await see(student, a.id)).plan;
+  const saved = { id, title: 'Tekrar yap', day: '2026-12-24', done: false, recipientId: item.id };
+  deepStrictEqual(await plan(), [saved]);
+  ok(!JSON.stringify(await see(guardian, a.id)).includes('Tekrar yap'));
+  ok(!JSON.stringify(await call(t.token, 200, '/classroom')).includes('Tekrar yap'));
+
+  const path = '/learning/plan/' + id;
+  await write(guardian.token, 403, path, { action: 'remove' });
+  await write(t.token, 403, path, { action: 'remove' });
+  await write(student.token, 201, path, { action: 'mark', done: true });
+  equal((await plan())[0].done, true);
+
+  // A later account linked to the same record does not inherit the plan.
+  await db.invitation.updateMany({
+    where: { studentId: a.id, role: 'student' },
+    data: { revokedAt: new Date() },
+  });
+  await see(student, a.id, 404);
+  await write(student.token, 404, path, { action: 'remove' });
+  const next = await account();
+  await link(next, a, 'student');
+  deepStrictEqual((await see(next, a.id)).plan, []);
+  await write(next.token, 404, path, { action: 'remove' });
+  await db.invitation.updateMany({
+    where: { studentId: a.id, acceptedById: next.userId },
+    data: { revokedAt: new Date() },
+  });
+  await link(student, a, 'student');
+
+  const removal = { key: randomUUID(), action: 'remove' };
+  await call(student.token, 201, path, removal);
+  await call(student.token, 201, path, removal);
+  deepStrictEqual(await plan(), []);
+});
+
+test('DD08 a second child is separate and unlinking one keeps the other', opts, async () => {
+  const { t, a, b, guardian, childLink } = await classroom();
+  await link(guardian, b, 'guardian');
+  await write(t.token, 201, '/classroom/assignments', { ...work, title: 'Ada ödevi', studentId: a.id });
+  await write(t.token, 201, '/classroom/assignments', { ...work, title: 'Ece ödevi', studentId: b.id });
+  equal((await call(guardian.token, 200, '/learning')).students.length, 2);
+  const titles = async (id: string) => (await see(guardian, id)).homework.map((h: any) => h.title);
+  deepStrictEqual(await titles(a.id), ['Ada ödevi']);
+  deepStrictEqual(await titles(b.id), ['Ece ödevi']);
+  await db.invitation.update({ where: { id: childLink.id }, data: { revokedAt: new Date() } });
+  await see(guardian, a.id, 404);
+  deepStrictEqual(await titles(b.id), ['Ece ödevi']);
+
+  // The same account keeps its guardian link out of the student role.
+  const both = await account();
+  const c = await t.child('Can');
+  await link(both, c, 'student');
+  await link(both, b, 'guardian');
+  await see(both, c.id, 404);
+  equal((await see(both, b.id)).plan, undefined);
+});
+
+test('DD08 offered times reach only the requesting student', opts, async () => {
+  const { t, a, student, guardian } = await classroom();
+  const time = { startsAt: future, minutes: 60, zone: 'Europe/Istanbul' };
+  const { id } = await write(student.token, 201, '/lessons/requests', { ...time, studentId: a.id });
+  await write(t.token, 201, '/lessons/requests/' + id, {
+    ...time,
+    startsAt: '2099-01-05T11:00:00.000Z',
+    action: 'propose',
+  });
+  const view = await see(student, a.id);
+  deepStrictEqual(view.requests, [
+    { id, startsAt: '2099-01-05T11:00:00.000Z', minutes: 60, status: 'proposed' },
+  ]);
+  deepStrictEqual(view.lessons, []);
+  equal((await see(guardian, a.id)).requests, undefined);
+  await write(student.token, 201, '/lessons/requests/' + id, { action: 'accept' });
+  const after = await see(student, a.id);
+  equal(after.lessons[0].startsAt, '2099-01-05T11:00:00.000Z');
+  deepStrictEqual(after.requests, []);
+});

@@ -6,6 +6,7 @@ import { access, missing } from '../lessons/access';
 import { writeCommand } from '../lessons/command';
 import { conflict } from '../lessons/rules';
 import { groupFields, resolveTarget } from './groups';
+import { advance, history, isLate, pictured } from './work';
 import * as c from './contracts';
 
 @Injectable()
@@ -41,12 +42,11 @@ export class ClassroomService {
             recipients: {
               orderBy: [{ studentId: 'asc' }, { id: 'asc' }],
               omit: { workspaceId: true, assignmentId: true, lessonId: true },
-              include: {
-                history: { orderBy: { version: 'desc' }, omit: { recipientId: true } },
-              },
+              include: { history },
             },
           },
         });
+        const hasImage = await pictured(tx, where);
         const now = new Date();
         return {
           students,
@@ -56,7 +56,8 @@ export class ClassroomService {
             ...a,
             recipients: a.recipients.map((r) => ({
               ...r,
-              late: (r.status === 'revise' ? now : (r.submittedAt ?? now)) > a.dueAt,
+              late: isLate(r, a.dueAt, now),
+              history: r.history.map((e) => ({ ...e, hasImage: hasImage(r.id, e.version) })),
             })),
           })),
         };
@@ -70,6 +71,21 @@ export class ClassroomService {
       async (tx) => {
         const { workspaceId } = await access(tx, actor, ['teacher']);
         const item = await tx.material.findFirst({ where: { workspaceId, id }, select: { image: true } });
+        if (!item?.image) missing();
+        return item;
+      },
+      { isolationLevel: 'RepeatableRead' },
+    );
+  }
+
+  handInImage(actor: Principal, recipientId: string, version: number) {
+    return this.db.$transaction(
+      async (tx) => {
+        const { workspaceId } = await access(tx, actor, ['teacher']);
+        const item = await tx.workEntry.findFirst({
+          where: { recipientId, version, recipient: { workspaceId } },
+          select: { image: true },
+        });
         if (!item?.image) missing();
         return item;
       },
@@ -140,30 +156,11 @@ export class ClassroomService {
     return writeCommand(this.db, actor, 'review/' + id, input, async (tx, { workspaceId }) => {
       const row = await tx.recipient.findFirst({ where: { workspaceId, id } });
       if (!row) missing();
-      const { status, version } = input;
-      const submitting = status === 'submitted';
-      if (
-        row.version !== version ||
-        (submitting
-          ? !['assigned', 'revise'].includes(row.status)
-          : !['submitted', 'completed'].includes(row.status))
-      )
-        conflict();
-      const now = new Date();
       const entry =
         input.status === 'submitted'
           ? { feedback: '' }
           : { feedback: input.feedback, correct: input.correct, wrong: input.wrong, blank: input.blank };
-      return tx.recipient.update({
-        where: { id },
-        data: {
-          status,
-          version: { increment: 1 },
-          ...(submitting && { submittedAt: now }),
-          history: { create: { ...entry, status, version: version + 1, createdAt: now } },
-        },
-        select: { id: true },
-      });
+      return advance(tx, row, input.version, input.status, entry);
     });
   }
 }

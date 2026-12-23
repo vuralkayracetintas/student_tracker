@@ -28,6 +28,7 @@ model User {
   workspace           Workspace?
   sessions            Session[]
   acceptedInvitations Invitation[]
+  studyItems          StudyItem[]
 }
 
 model Challenge {
@@ -74,6 +75,7 @@ model Student {
   materials      Material[]
   homework       Recipient[]
   requests       LessonRequest[]
+  studyItems     StudyItem[]
   packageCredits Int             @default(0)
 
   @@unique([workspaceId, id])
@@ -350,7 +352,10 @@ model Recipient {
   lessonId     String?     @db.Uuid
   lesson       Lesson?     @relation(fields: [workspaceId, studentId, lessonId], references: [workspaceId, studentId, id], onDelete: Restrict)
 
+  studyItems StudyItem[]
+
   @@unique([assignmentId, studentId])
+  @@unique([workspaceId, studentId, id])
   @@index([lessonId])
   @@index([workspaceId, studentId])
 }
@@ -364,7 +369,28 @@ model WorkEntry {
   correct     Int?
   wrong       Int?
   blank       Int?
+  // Written only when the student hands work in from the app.
+  fromStudent Boolean    @default(false)
+  text        String     @default("")
+  image       String?
   createdAt   DateTime   @default(now()) @db.Timestamptz(3)
 
   @@id([recipientId, version])
+}
+
+// A private study plan entry. Only the account that wrote it can read it.
+model StudyItem {
+  id          String     @id @default(uuid()) @db.Uuid
+  workspaceId String     @db.Uuid
+  studentId   String     @db.Uuid
+  student     Student    @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  userId      String     @db.Uuid
+  user        User       @relation(fields: [userId], references: [id])
+  title       String     @db.VarChar(120)
+  day         DateTime   @db.Date
+  done        Boolean    @default(false)
+  recipientId String?    @db.Uuid
+  recipient   Recipient? @relation(fields: [workspaceId, studentId, recipientId], references: [workspaceId, studentId, id], onDelete: Restrict)
+
+  @@index([studentId, userId, day])
 }

@@ -104,7 +104,9 @@ export function operation(
       name,
       in: ['from', 'until'].includes(name) ? 'query' : 'path',
       required: name !== 'until',
-      schema: z.toJSONSchema(['from', 'until'].includes(name) ? c.range.shape.from : id),
+      schema: z.toJSONSchema(
+        ['from', 'until'].includes(name) ? c.range.shape.from : name === 'version' ? z.int().positive() : id,
+      ),
     })),
     ...(body && { requestBody: { required: true, content: content(body) } }),
     responses: {

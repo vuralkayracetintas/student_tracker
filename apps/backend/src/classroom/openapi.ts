@@ -7,13 +7,16 @@ const id = z.uuid(),
   version = z.int(),
   status = z.enum(['assigned', 'submitted', 'revise', 'completed']);
 const count = z.int().nullable();
-const entry = z.strictObject({
+export const entry = z.strictObject({
   version,
   status,
   feedback: str,
   correct: count,
   wrong: count,
   blank: count,
+  fromStudent: z.boolean(),
+  text: str,
+  hasImage: z.boolean(),
   createdAt: str,
 });
 const recipient = z.strictObject({
@@ -58,6 +61,9 @@ export const classroomPaths = {
   '/classroom/materials': { post: operation('createMaterial', [], c.material) },
   '/classroom/materials/{id}/image': {
     get: operation('materialImage', ['id'], undefined, z.strictObject({ image: str })),
+  },
+  '/classroom/recipients/{id}/image/{version}': {
+    get: operation('handInImage', ['id', 'version'], undefined, z.strictObject({ image: str })),
   },
   '/classroom/assignments': { post: operation('assignWork', [], c.assignment) },
   '/classroom/recipients/{id}': { post: operation('reviewWork', ['id'], c.review) },

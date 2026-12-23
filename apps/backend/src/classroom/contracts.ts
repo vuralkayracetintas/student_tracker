@@ -2,8 +2,9 @@ import { z } from 'zod';
 
 const key = z.uuid();
 const version = z.int().nonnegative();
-const title = z.string().trim().min(1).max(120);
-const text = z.string().trim().max(1000);
+export const entryVersion = z.coerce.number().int().positive().max(2147483647);
+export const title = z.string().trim().min(1).max(120);
+export const text = z.string().trim().max(1000);
 const type = z.enum(['questions', 'pages', 'photo', 'file', 'video', 'revision', 'exam']);
 export const groupTarget = { groupId: key, groupVersion: version };
 export const group = z.strictObject({
@@ -18,6 +19,19 @@ export const group = z.strictObject({
     .describe('1-100 distinct student UUIDs in the same workspace.'),
 });
 export const editGroup = group.extend({ version });
+export const picture = z
+  .string()
+  .min(4)
+  .max(80000)
+  .pipe(z.base64())
+  .refine((value) => {
+    const bytes = Buffer.from(value, 'base64');
+    return (
+      bytes.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')) ||
+      bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))
+    );
+  })
+  .describe('Base64-encoded JPEG or PNG image (magic header verified, max 60 KB decoded).');
 const content = { title, text, type };
 export const material = z
   .strictObject({
@@ -37,20 +51,7 @@ export const material = z
           }),
       ])
       .describe('Empty string or HTTPS URL without embedded username/password.'),
-    image: z
-      .string()
-      .min(4)
-      .max(80000)
-      .pipe(z.base64())
-      .refine((value) => {
-        const bytes = Buffer.from(value, 'base64');
-        return (
-          bytes.subarray(0, 3).equals(Buffer.from('ffd8ff', 'hex')) ||
-          bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))
-        );
-      })
-      .optional()
-      .describe('Base64-encoded JPEG or PNG image (magic header verified, max 60 KB decoded).'),
+    image: picture.optional(),
   })
   .refine((v) => (v.kind === 'file') === !!v.studentId)
   .describe('studentId is required when kind is "file" and forbidden for "resource" or "template".');

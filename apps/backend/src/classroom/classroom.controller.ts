@@ -19,6 +19,10 @@ export class ClassroomController {
   image(@Req() req: AuthRequest, @Param('id') item: string) {
     return this.service.image(req.principal, parse(id, item));
   }
+  @Get('recipients/:id/image/:version')
+  handInImage(@Req() req: AuthRequest, @Param('id') item: string, @Param('version') version: string) {
+    return this.service.handInImage(req.principal, parse(id, item), parse(c.entryVersion, version));
+  }
   @Post('groups')
   create(@Req() req: AuthRequest, @Body() body: unknown) {
     return this.service.saveGroup(req.principal, parse(c.group, body));

@@ -22,9 +22,16 @@ export function writeCommand(
       if (receipt) {
         if (receipt.fingerprint !== fingerprint) conflict('REQUEST_CONFLICT');
         if (!area.teacher) {
-          const where = { id: receipt.resultId, student: area.student };
-          if (!(await tx.lessonRequest.findFirst({ where })) && !(await tx.lesson.findFirst({ where })))
-            missing();
+          const { resultId: id } = receipt;
+          const where = { id, student: area.student };
+          const found =
+            (await tx.lessonRequest.findFirst({ where, select: { id: true } })) ??
+            (await tx.lesson.findFirst({ where, select: { id: true } })) ??
+            (await tx.recipient.findFirst({ where, select: { id: true } })) ??
+            (await tx.studyItem.findFirst({ where: { ...where, userId: actor.userId }, select: { id: true } })) ??
+            // A removed study item leaves only its student to authorize the replay.
+            (await tx.student.findFirst({ where: { ...area.student, id }, select: { id: true } }));
+          if (!found) missing();
         }
         return { id: receipt.resultId };
       }
