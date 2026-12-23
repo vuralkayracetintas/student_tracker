@@ -20,6 +20,9 @@ import '../features/invitations/domain/invitation_repository.dart';
 import '../features/invitations/presentation/join_page.dart';
 import 'session_cubit.dart';
 import 'theme_cubit.dart';
+import '../features/learning/domain/learning.dart';
+import '../features/learning/presentation/learning_bloc.dart';
+import '../features/learning/presentation/learning_page.dart';
 import '../features/lessons/domain/lessons.dart';
 import '../features/lessons/presentation/lesson_bloc.dart';
 import '../features/lessons/presentation/lesson_page.dart';
@@ -34,12 +37,14 @@ class DersDefteriApp extends StatelessWidget {
     required this.students,
     this.lessons,
     this.classroom,
+    this.learning,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
   final DashboardRepository repository;
   final LessonRepository? lessons;
   final ClassroomRepository? classroom;
+  final LearningRepository? learning;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -57,6 +62,7 @@ class DersDefteriApp extends StatelessWidget {
               sessions,
               hasCalendar: lessons != null,
               hasClassroom: classroom != null,
+              hasLearning: learning != null,
             )..start(),
           ),
         ],
@@ -78,6 +84,7 @@ class DersDefteriApp extends StatelessWidget {
               lessons,
               now,
               classroom,
+              learning,
             ),
           ),
         ),
@@ -94,10 +101,12 @@ class _SessionRoot extends StatefulWidget {
     this.lessons,
     this.now,
     this.classroom,
+    this.learning,
   );
   final DateTime Function() now;
   final LessonRepository? lessons;
   final ClassroomRepository? classroom;
+  final LearningRepository? learning;
   final StudentRepository students;
   final DashboardRepository repository;
   final DateTime day;
@@ -121,6 +130,29 @@ class _SessionRootState extends State<_SessionRoot> {
     super.dispose();
   }
 
+  Widget _lessonPage(SessionState state, SessionCubit session) {
+    final current = state.account!.current!;
+    final id = session.initialLesson;
+    final direct = id != null && id != 'new' && id != 'requests';
+    return BlocProvider(
+      key: ValueKey((state.account!.email, current, id)),
+      create: (_) => LessonBloc(
+        widget.lessons!,
+        current.role,
+        widget.now(),
+        initialId: direct ? id : null,
+      ),
+      child: LessonPage(
+        widget.students,
+        create: id == 'new',
+        offers: id == 'requests',
+        direct: direct && session.hasLearning && current.role != Role.teacher,
+        resumeRevision: session.resumeRevision,
+        today: widget.now(),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = context.watch<SessionCubit>();
@@ -128,35 +160,43 @@ class _SessionRootState extends State<_SessionRoot> {
     final root = switch (state.step) {
       StepId.dashboard || StepId.welcome || StepId.checking => true,
       StepId.choose => state.account?.current == null,
-      StepId.account => state.account?.current?.role != Role.teacher,
+      StepId.account => !session.hasHome,
       _ => false,
     };
-    if (state.step == StepId.lessons && widget.lessons != null) {
-      final current = state.account!.current!;
-      final id = session.initialLesson;
+    final onLessons = state.step == StepId.lessons && widget.lessons != null;
+    final learner =
+        widget.learning != null &&
+        state.account?.current != null &&
+        state.account!.current!.role != Role.teacher;
+    if (onLessons || state.step == StepId.learning && learner) {
       final checking = state.busy || state.error != null;
       return Stack(
         fit: StackFit.expand,
         children: [
-          Visibility(
-            visible: !checking,
-            maintainState: true,
-            child: BlocProvider(
-              key: ValueKey((state.account!.email, current, id)),
-              create: (_) => LessonBloc(
-                widget.lessons!,
-                current.role,
-                widget.now(),
-                initialId: id == 'new' ? null : id,
-              ),
-              child: LessonPage(
-                widget.students,
-                create: id == 'new',
-                resumeRevision: session.resumeRevision,
-                today: widget.now(),
+          // Kept underneath a lesson, so going back returns to the same place.
+          if (learner)
+            Visibility(
+              key: const ValueKey('learning'),
+              visible: !checking && !onLessons,
+              maintainState: true,
+              child: BlocProvider(
+                key: ValueKey((state.account!.email, state.account!.current)),
+                create: (_) => LearningBloc(widget.learning!),
+                child: LearningPage(
+                  student: state.account!.current!.role == Role.student,
+                  active: !onLessons,
+                  resumeRevision: session.resumeRevision,
+                  now: widget.now,
+                ),
               ),
             ),
-          ),
+          if (onLessons)
+            Visibility(
+              key: const ValueKey('lessons'),
+              visible: !checking,
+              maintainState: true,
+              child: _lessonPage(state, session),
+            ),
           if (checking) const _SessionRetry(),
         ],
       );

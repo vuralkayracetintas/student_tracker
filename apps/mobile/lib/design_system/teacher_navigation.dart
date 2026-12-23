@@ -49,6 +49,27 @@ class TeacherNavigation extends StatelessWidget {
       }
     }
 
+    final available = session.hasCalendar ? 4 : 2;
+    return CapsuleNavigation([
+      for (final (index, item) in items.indexed)
+        (
+          icon: item.$1,
+          label: item.$2,
+          open: index < available ? () => change(index) : null,
+        ),
+    ], selected);
+  }
+}
+
+typedef Destination = ({IconData icon, String label, VoidCallback? open});
+
+class CapsuleNavigation extends StatelessWidget {
+  const CapsuleNavigation(this.items, this.selected, {super.key});
+  final List<Destination> items;
+  final int selected;
+
+  @override
+  Widget build(BuildContext context) {
     final colors = AppColors.of(context);
     return Container(
       height: 62,
@@ -64,17 +85,13 @@ class TeacherNavigation extends StatelessWidget {
             Flexible(
               child: Semantics(
                 container: true,
-                label: item.$2,
+                label: item.label,
                 button: true,
-                enabled:
-                    index < (session.hasCalendar ? 4 : 2) && index != selected,
+                enabled: item.open != null && index != selected,
                 selected: index == selected,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap:
-                      index < (session.hasCalendar ? 4 : 2) && index != selected
-                      ? () => change(index)
-                      : null,
+                  onTap: index != selected ? item.open : null,
                   child: Container(
                     width: 60,
                     height: 46,
@@ -85,7 +102,7 @@ class TeacherNavigation extends StatelessWidget {
                           )
                         : null,
                     child: Icon(
-                      item.$1,
+                      item.icon,
                       size: 23,
                       color: index == selected ? colors.nav : colors.navInk,
                     ),

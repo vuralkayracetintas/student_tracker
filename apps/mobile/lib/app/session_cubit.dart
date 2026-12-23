@@ -18,6 +18,7 @@ enum StepId {
   students,
   classroom,
   lessons,
+  learning,
   invite,
 }
 
@@ -43,11 +44,18 @@ class SessionCubit extends Cubit<SessionState> {
     this._repo, {
     this.hasCalendar = false,
     this.hasClassroom = false,
+    this.hasLearning = false,
   }) : super(const SessionState(StepId.checking));
   final SessionRepository _repo;
   bool _joinAfterLogin = false;
   bool _acceptedDuringResume = false;
-  final bool hasCalendar, hasClassroom;
+  final bool hasCalendar, hasClassroom, hasLearning;
+  // Students and guardians had no home screen before D03 and D04.
+  bool get hasHome {
+    final role = state.account?.current?.role;
+    return role == Role.teacher || role != null && hasLearning;
+  }
+
   String? fileStudent;
   void classroom([String? studentId]) {
     if (!hasClassroom ||
@@ -93,6 +101,7 @@ class SessionCubit extends Cubit<SessionState> {
               previous.step == StepId.lessons ||
               previous.step == StepId.students ||
               previous.step == StepId.classroom ||
+              previous.step == StepId.learning ||
               previous.step == StepId.invite) &&
           state.step != previous.step) {
         return;
@@ -120,7 +129,11 @@ class SessionCubit extends Cubit<SessionState> {
       return;
     }
     _show(
-      selected.role == Role.teacher ? StepId.dashboard : StepId.account,
+      selected.role == Role.teacher
+          ? StepId.dashboard
+          : hasLearning
+          ? StepId.learning
+          : StepId.account,
       account: account,
     );
   }
@@ -171,6 +184,7 @@ class SessionCubit extends Cubit<SessionState> {
         state.step != StepId.lessons &&
         state.step != StepId.students &&
         state.step != StepId.classroom &&
+        state.step != StepId.learning &&
         state.step != StepId.invite) {
       return;
     }
@@ -179,7 +193,8 @@ class SessionCubit extends Cubit<SessionState> {
     } else if (reason == Failure.forbidden) {
       if (state.busy) {
         _show(StepId.checking, error: reason);
-      } else if (state.step == StepId.dashboard) {
+      } else if (state.step == StepId.dashboard ||
+          state.step == StepId.learning) {
         final denied = state.account?.current;
         await _run(() async {
           final account = await _repo.restore();
@@ -280,7 +295,7 @@ class SessionCubit extends Cubit<SessionState> {
       case StepId.classroom:
         _show(StepId.students, account: a);
       case StepId.students || StepId.account:
-        if (a?.current?.role == Role.teacher) _home(a!);
+        if (hasHome) _home(a!);
       case StepId.choose:
         if (a?.current != null) _home(a!);
       case StepId.verify:

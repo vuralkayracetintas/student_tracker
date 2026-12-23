@@ -1884,6 +1884,330 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Tümü'**
   String get classAll;
+
+  /// No description provided for @learnPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuç bekleniyor'**
+  String get learnPending;
+
+  /// No description provided for @learnToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get learnToday;
+
+  /// No description provided for @learnNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki ders'**
+  String get learnNext;
+
+  /// No description provided for @learnNoNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlanmış ders yok'**
+  String get learnNoNext;
+
+  /// No description provided for @learnOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmenin yeni bir saat önerdi'**
+  String get learnOffer;
+
+  /// No description provided for @learnMyLessons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derslerim'**
+  String get learnMyLessons;
+
+  /// No description provided for @learnMyWork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevlerim'**
+  String get learnMyWork;
+
+  /// No description provided for @learnWork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevler'**
+  String get learnWork;
+
+  /// No description provided for @learnWorkStatus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev durumu'**
+  String get learnWorkStatus;
+
+  /// No description provided for @learnWorkDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev'**
+  String get learnWorkDetail;
+
+  /// No description provided for @learnProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelişimim'**
+  String get learnProgress;
+
+  /// No description provided for @learnGrowth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelişim raporu'**
+  String get learnGrowth;
+
+  /// No description provided for @learnTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konularım'**
+  String get learnTopics;
+
+  /// No description provided for @learnPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma planı'**
+  String get learnPlan;
+
+  /// No description provided for @learnPlanPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planını yalnızca sen görürsün.'**
+  String get learnPlanPrivate;
+
+  /// No description provided for @learnPlanTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne çalışacaksın?'**
+  String get learnPlanTitle;
+
+  /// No description provided for @learnPlanAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plana ekle'**
+  String get learnPlanAdd;
+
+  /// No description provided for @learnPlanLink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeve bağla'**
+  String get learnPlanLink;
+
+  /// No description provided for @learnPlanRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Plandan çıkar'**
+  String get learnPlanRemove;
+
+  /// No description provided for @learnPlanEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu gün için plan yok.'**
+  String get learnPlanEmpty;
+
+  /// No description provided for @learnPlanOverdue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalanlar'**
+  String get learnPlanOverdue;
+
+  /// No description provided for @learnPlanPast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlanan eski maddeler'**
+  String get learnPlanPast;
+
+  /// No description provided for @learnChildren.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çocuklarım'**
+  String get learnChildren;
+
+  /// No description provided for @learnChildrenInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilgilerini görmek istediğin çocuğu seç.'**
+  String get learnChildrenInfo;
+
+  /// No description provided for @learnHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders geçmişi'**
+  String get learnHistory;
+
+  /// No description provided for @learnUpcoming.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşan dersler'**
+  String get learnUpcoming;
+
+  /// No description provided for @learnPast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmiş dersler'**
+  String get learnPast;
+
+  /// No description provided for @learnWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık rapor'**
+  String get learnWeek;
+
+  /// No description provided for @learnThisWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get learnThisWeek;
+
+  /// No description provided for @learnReport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rapor'**
+  String get learnReport;
+
+  /// No description provided for @learnAttendance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katılım'**
+  String get learnAttendance;
+
+  /// No description provided for @learnExercises.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alıştırma sonuçları'**
+  String get learnExercises;
+
+  /// No description provided for @learnExams.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deneme sonuçları'**
+  String get learnExams;
+
+  /// No description provided for @learnFeedback.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmenin geri bildirimi'**
+  String get learnFeedback;
+
+  /// No description provided for @learnShared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşılan notlar'**
+  String get learnShared;
+
+  /// No description provided for @learnNoRecords.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu dönemde kayıt yok.'**
+  String get learnNoRecords;
+
+  /// No description provided for @learnNoWork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ödev yok.'**
+  String get learnNoWork;
+
+  /// No description provided for @learnNoOpenWork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen ödev yok.'**
+  String get learnNoOpenWork;
+
+  /// No description provided for @learnNoTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz işlenen konu kaydedilmedi.'**
+  String get learnNoTopics;
+
+  /// No description provided for @learnNoHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz ders kaydı yok.'**
+  String get learnNoHistory;
+
+  /// No description provided for @learnHandIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödevi teslim et'**
+  String get learnHandIn;
+
+  /// No description provided for @learnHandInAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden teslim et'**
+  String get learnHandInAgain;
+
+  /// No description provided for @learnHandInNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim notu (isteğe bağlı)'**
+  String get learnHandInNote;
+
+  /// No description provided for @learnHandInInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notu ve görseli öğretmenin görür.'**
+  String get learnHandInInfo;
+
+  /// No description provided for @learnFromApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulamadan'**
+  String get learnFromApp;
+
+  /// No description provided for @learnResource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaynak'**
+  String get learnResource;
+
+  /// No description provided for @learnOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyenler'**
+  String get learnOpen;
+
+  /// No description provided for @learnUnlinked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu bağlantı artık kullanılamıyor. Listeyi yenile.'**
+  String get learnUnlinked;
+
+  /// No description provided for @learnSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Talep gönderildi'**
+  String get learnSent;
+
+  /// No description provided for @learnSentInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmenin onayladığında ders programına eklenir. Başka bir saat önerirse onayın beklenir.'**
+  String get learnSentInfo;
+
+  /// No description provided for @learnAttended.
+  ///
+  /// In tr, this message translates to:
+  /// **'{attended} derse katıldı · {missed} derse katılmadı'**
+  String learnAttended(int attended, int missed);
+
+  /// No description provided for @learnWorkCounts.
+  ///
+  /// In tr, this message translates to:
+  /// **'{assigned} ödev · {completed} tamamlandı · {waiting} kontrol bekliyor · {late} gecikti'**
+  String learnWorkCounts(int assigned, int completed, int waiting, int late);
+
+  /// No description provided for @learnScore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{correct} doğru · {wrong} yanlış · {blank} boş'**
+  String learnScore(int correct, int wrong, int blank);
+
+  /// No description provided for @learnOpenCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ödev bekliyor'**
+  String learnOpenCount(int count);
 }
 
 class _AppLocalizationsDelegate

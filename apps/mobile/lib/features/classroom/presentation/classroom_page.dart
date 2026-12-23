@@ -21,15 +21,6 @@ enum _Tab { groups, work, library, templates, file }
 
 enum _Form { group, source, assign, review }
 
-String _status(AppLocalizations s, WorkStatus status) => switch (status) {
-  WorkStatus.assigned => s.classAssigned,
-  WorkStatus.submitted => s.classSubmitted,
-  WorkStatus.revise => s.classRevise,
-  WorkStatus.completed => s.classDone,
-};
-String _date(DateTime date) =>
-    DateFormat('d MMM yyyy · HH:mm', 'tr').format(date);
-
 class ClassroomPage extends StatefulWidget {
   const ClassroomPage({super.key, this.studentId});
   final String? studentId;
@@ -290,7 +281,7 @@ class _ClassroomPageState extends State<ClassroomPage> {
           children: [
             for (final value in <WorkStatus?>[null, ...WorkStatus.values])
               ChoiceChip(
-                label: Text(value == null ? s.classAll : _status(s, value)),
+                label: Text(value == null ? s.classAll : workStatus(s, value)),
                 selected: filter == value,
                 onSelected: (_) => setState(() => filter = value),
               ),
@@ -305,8 +296,8 @@ class _ClassroomPageState extends State<ClassroomPage> {
           [
             data.students[r.studentId]!.fullName,
             ?a.group,
-            _date(a.due),
-            _status(s, r.status),
+            workDate(a.due),
+            workStatus(s, r.status),
             if (r.late) s.classLate,
           ].join(' · '),
           r.status == WorkStatus.completed

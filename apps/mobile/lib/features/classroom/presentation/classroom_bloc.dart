@@ -16,8 +16,10 @@ class LoadClassroom extends ClassroomEvent {
 class DismissResult extends ClassroomEvent {}
 
 class LoadImage extends ClassroomEvent {
-  LoadImage(this.id);
+  LoadImage(this.id, {this.version});
   final String id;
+  // Set for a student's hand-in, where the id is the recipient.
+  final int? version;
 }
 
 class SaveRecord extends ClassroomEvent {
@@ -38,6 +40,7 @@ class ClassroomState {
     this.recheck = false,
     this.image,
     this.imageId,
+    this.imageVersion,
   });
   final Classroom? board;
   // recheck: the list was reloaded because an earlier save may have succeeded.
@@ -45,6 +48,7 @@ class ClassroomState {
   final Failure? failure;
   final ClassroomEvent? retry;
   final String? image, imageId;
+  final int? imageVersion;
 }
 
 class ClassroomBloc extends Bloc<ClassroomEvent, ClassroomState> {
@@ -95,7 +99,10 @@ class ClassroomBloc extends Bloc<ClassroomEvent, ClassroomState> {
           ClassroomState(
             board: board,
             imageId: event.id,
-            image: await repository.image(event.id),
+            imageVersion: event.version,
+            image: event.version == null
+                ? await repository.image(event.id)
+                : await repository.handInImage(event.id, event.version!),
           ),
         );
         return;

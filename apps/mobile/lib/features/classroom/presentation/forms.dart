@@ -404,8 +404,8 @@ class _ReviewFormState extends State<_ReviewForm> {
           [
             a.title,
             workTypes(s)[a.type]!,
-            _date(a.due),
-            _status(s, row.status),
+            workDate(a.due),
+            workStatus(s, row.status),
             if (row.late) s.classLate,
           ].join(' · '),
           Icons.assignment_outlined,
@@ -473,21 +473,37 @@ class _ReviewFormState extends State<_ReviewForm> {
           ),
         ],
         if (row.history.isNotEmpty) AccountSection(s.classHistory),
-        for (final e in row.history)
+        for (final e in row.history) ...[
           AccountTile(
-            _status(s, e.status),
-            [
-              _date(e.date),
-              if (e.correct != null) '${s.classCorrect} ${e.correct}',
-              if (e.wrong != null) '${s.classWrong} ${e.wrong}',
-              if (e.blank != null) '${s.classBlank} ${e.blank}',
-              if (e.feedback.isNotEmpty) e.feedback,
-            ].join(' · '),
+            workStatus(s, e.status),
+            workEntrySummary(s, e),
             Icons.history,
             c.mint,
             null,
             compact: true,
           ),
+          if (e.hasImage) ...[
+            TextButton.icon(
+              onPressed: () => context.read<ClassroomBloc>().add(
+                LoadImage(row.id, version: e.version),
+              ),
+              icon: const Icon(Icons.image_outlined),
+              label: Text(s.ddOpenImage),
+            ),
+            if (context.watch<ClassroomBloc>().state
+                case ClassroomState(
+                  image: final image?,
+                  imageId: final id,
+                  imageVersion: final version,
+                )
+                when id == row.id && version == e.version)
+              Image.memory(
+                base64Decode(image),
+                cacheWidth: 720,
+                errorBuilder: (_, _, _) => Text(s.classImageError),
+              ),
+          ],
+        ],
       ],
     );
   }

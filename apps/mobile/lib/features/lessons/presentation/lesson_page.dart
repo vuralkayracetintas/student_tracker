@@ -33,6 +33,7 @@ enum _View {
   note,
   finish,
   proposal,
+  sent,
   makeup,
   reschedule,
 }
@@ -42,19 +43,26 @@ class LessonPage extends StatefulWidget {
     this.students, {
     super.key,
     this.create = false,
+    this.offers = false,
+    this.direct = false,
     required this.resumeRevision,
     required this.today,
   });
   final int resumeRevision;
   final DateTime today;
   final StudentRepository students;
-  final bool create;
+  // offers opens the requests. direct returns to the screen that opened a lesson.
+  final bool create, offers, direct;
   @override
   State<LessonPage> createState() => _LessonPageState();
 }
 
 class _LessonPageState extends State<LessonPage> {
-  late _View view = widget.create ? _View.plan : _View.calendar;
+  late _View view = widget.create
+      ? _View.plan
+      : widget.offers
+      ? _View.requests
+      : _View.calendar;
   late final bloc = context.read<LessonBloc>();
   AppLocalizations get s => AppLocalizations.of(context);
   AppColors get c => AppColors.of(context);
@@ -106,6 +114,8 @@ class _LessonPageState extends State<LessonPage> {
     }
     switch (view) {
       case _View.calendar:
+        context.read<SessionCubit>().back();
+      case _View.detail when widget.direct:
         context.read<SessionCubit>().back();
       case _View.note || _View.finish || _View.reschedule || _View.makeup:
         show(_View.detail);
@@ -159,11 +169,15 @@ class _LessonPageState extends State<LessonPage> {
       return;
     }
     if (next.returned && view == _View.requests) return;
-    if (first && widget.create && next.detail == null) {
+    if (first && (widget.create || widget.offers) && next.detail == null) {
       first = false;
       return;
     }
     first = false;
+    if (next.requested) {
+      show(_View.sent);
+      return;
+    }
     if (next.detail == null && deferredDay != null) {
       final day = deferredDay!;
       deferredDay = null;
@@ -181,6 +195,7 @@ class _LessonPageState extends State<LessonPage> {
     _View.hours => s.ddHours,
     _View.requests => s.ddRequests,
     _View.proposal => s.ddPropose,
+    _View.sent => s.learnSent,
     _View.detail => switch (state.detail?.status) {
       LessonStatus.active => s.ddActive,
       LessonStatus.completed => s.ddSummary,
@@ -424,6 +439,7 @@ class _LessonPageState extends State<LessonPage> {
                                   ...switch (view) {
                                     _View.calendar => calendar(week),
                                     _View.requests => requests(week),
+                                    _View.sent => sent(week),
                                     _View.detail => record(current.detail!),
                                     _View.hours => [_Hours(week.hours)],
                                     _View.finish || _View.note => [

@@ -41,6 +41,7 @@ class LessonState {
     this.busy = false,
     this.returned = false,
     this.keepForm = false,
+    this.requested = false,
     this.failure,
     this.failedLessonIds = const [],
     this.retry,
@@ -51,6 +52,8 @@ class LessonState {
   final Lesson? detail;
   // keepForm: records were refreshed underneath an open draft.
   final bool busy, returned, keepForm;
+  // A student's request was just stored.
+  final bool requested;
   final Failure? failure;
   final List<String> failedLessonIds;
   final LessonEvent? retry;
@@ -143,6 +146,7 @@ class LessonBloc extends Bloc<LessonEvent, LessonState> {
           detail: detail,
           returned: event is Refresh && event.returned,
           keepForm: event is Refresh && event.keepForm,
+          requested: event is Submit && event.operation == Operation.request,
         ),
       );
     } catch (e) {

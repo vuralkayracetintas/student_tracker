@@ -243,6 +243,14 @@ void main() {
       expect(find.text(studentInvite ? 'Öğrenci' : 'Veli'), findsOneWidget);
       expect(find.text('Örnek Işık'), findsNothing);
       await tap('Hesabımı bağla');
+      // D03 or D04 is the first screen of a linked account.
+      await waitFor(find.text('Bugün'));
+      if (lessons) {
+        await tester.tap(find.byIcon(Icons.insights_outlined).last);
+        await waitFor(find.text('1 derse katıldı · 0 derse katılmadı'));
+        expect(find.text('Özel ders notu'), findsNothing);
+      }
+      await tester.tap(find.byIcon(Icons.person_outline).last);
       await waitFor(find.text('Bağlı öğrenciler'));
       expect(find.text('Örnek Işık'), findsOneWidget);
       expect(find.text('Deneme Güneş'), findsNothing);
@@ -258,6 +266,8 @@ void main() {
         await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
         await waitFor(find.textContaining('·  Örnek Işık'));
         await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+        await waitFor(find.text('Bugün'));
+        await tester.tap(find.byIcon(Icons.person_outline).last);
         await waitFor(find.text('Çıkış yap'));
       }
       await tap('Çıkış yap');

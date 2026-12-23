@@ -16,12 +16,17 @@ typedef Source = ({
 enum WorkStatus { assigned, submitted, revise, completed }
 
 typedef WorkEntry = ({
+  int version,
   WorkStatus status,
   DateTime date,
   String feedback,
   int? correct,
   int? wrong,
   int? blank,
+  // Content sent by the student from the app.
+  bool fromStudent,
+  String text,
+  bool hasImage,
 });
 typedef Recipient = ({
   String id,
@@ -60,4 +65,5 @@ abstract interface class ClassroomRepository {
     String key,
   );
   Future<String> image(String id);
+  Future<String> handInImage(String recipientId, int version);
 }

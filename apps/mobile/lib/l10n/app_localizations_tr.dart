@@ -954,4 +954,176 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get classAll => 'Tümü';
+
+  @override
+  String get learnPending => 'Sonuç bekleniyor';
+
+  @override
+  String get learnToday => 'Bugün';
+
+  @override
+  String get learnNext => 'Sıradaki ders';
+
+  @override
+  String get learnNoNext => 'Planlanmış ders yok';
+
+  @override
+  String get learnOffer => 'Öğretmenin yeni bir saat önerdi';
+
+  @override
+  String get learnMyLessons => 'Derslerim';
+
+  @override
+  String get learnMyWork => 'Ödevlerim';
+
+  @override
+  String get learnWork => 'Ödevler';
+
+  @override
+  String get learnWorkStatus => 'Ödev durumu';
+
+  @override
+  String get learnWorkDetail => 'Ödev';
+
+  @override
+  String get learnProgress => 'Gelişimim';
+
+  @override
+  String get learnGrowth => 'Gelişim raporu';
+
+  @override
+  String get learnTopics => 'Konularım';
+
+  @override
+  String get learnPlan => 'Çalışma planı';
+
+  @override
+  String get learnPlanPrivate => 'Planını yalnızca sen görürsün.';
+
+  @override
+  String get learnPlanTitle => 'Ne çalışacaksın?';
+
+  @override
+  String get learnPlanAdd => 'Plana ekle';
+
+  @override
+  String get learnPlanLink => 'Ödeve bağla';
+
+  @override
+  String get learnPlanRemove => 'Plandan çıkar';
+
+  @override
+  String get learnPlanEmpty => 'Bu gün için plan yok.';
+
+  @override
+  String get learnPlanOverdue => 'Kalanlar';
+
+  @override
+  String get learnPlanPast => 'Tamamlanan eski maddeler';
+
+  @override
+  String get learnChildren => 'Çocuklarım';
+
+  @override
+  String get learnChildrenInfo => 'Bilgilerini görmek istediğin çocuğu seç.';
+
+  @override
+  String get learnHistory => 'Ders geçmişi';
+
+  @override
+  String get learnUpcoming => 'Yaklaşan dersler';
+
+  @override
+  String get learnPast => 'Geçmiş dersler';
+
+  @override
+  String get learnWeek => 'Haftalık rapor';
+
+  @override
+  String get learnThisWeek => 'Bu hafta';
+
+  @override
+  String get learnReport => 'Rapor';
+
+  @override
+  String get learnAttendance => 'Katılım';
+
+  @override
+  String get learnExercises => 'Alıştırma sonuçları';
+
+  @override
+  String get learnExams => 'Deneme sonuçları';
+
+  @override
+  String get learnFeedback => 'Öğretmenin geri bildirimi';
+
+  @override
+  String get learnShared => 'Paylaşılan notlar';
+
+  @override
+  String get learnNoRecords => 'Bu dönemde kayıt yok.';
+
+  @override
+  String get learnNoWork => 'Henüz ödev yok.';
+
+  @override
+  String get learnNoOpenWork => 'Bekleyen ödev yok.';
+
+  @override
+  String get learnNoTopics => 'Henüz işlenen konu kaydedilmedi.';
+
+  @override
+  String get learnNoHistory => 'Henüz ders kaydı yok.';
+
+  @override
+  String get learnHandIn => 'Ödevi teslim et';
+
+  @override
+  String get learnHandInAgain => 'Yeniden teslim et';
+
+  @override
+  String get learnHandInNote => 'Teslim notu (isteğe bağlı)';
+
+  @override
+  String get learnHandInInfo => 'Notu ve görseli öğretmenin görür.';
+
+  @override
+  String get learnFromApp => 'Uygulamadan';
+
+  @override
+  String get learnResource => 'Kaynak';
+
+  @override
+  String get learnOpen => 'Bekleyenler';
+
+  @override
+  String get learnUnlinked =>
+      'Bu bağlantı artık kullanılamıyor. Listeyi yenile.';
+
+  @override
+  String get learnSent => 'Talep gönderildi';
+
+  @override
+  String get learnSentInfo =>
+      'Öğretmenin onayladığında ders programına eklenir. Başka bir saat önerirse onayın beklenir.';
+
+  @override
+  String learnAttended(int attended, int missed) {
+    return '$attended derse katıldı · $missed derse katılmadı';
+  }
+
+  @override
+  String learnWorkCounts(int assigned, int completed, int waiting, int late) {
+    return '$assigned ödev · $completed tamamlandı · $waiting kontrol bekliyor · $late gecikti';
+  }
+
+  @override
+  String learnScore(int correct, int wrong, int blank) {
+    return '$correct doğru · $wrong yanlış · $blank boş';
+  }
+
+  @override
+  String learnOpenCount(int count) {
+    return '$count ödev bekliyor';
+  }
 }

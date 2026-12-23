@@ -4,6 +4,19 @@ import '../domain/classroom.dart';
 
 typedef _Json = Map<String, dynamic>;
 
+WorkEntry readWorkEntry(Map<String, dynamic> row) => (
+  version: row['version'],
+  status: WorkStatus.values.byName(row['status']),
+  date: DateTime.parse(row['createdAt']).toLocal(),
+  feedback: row['feedback'],
+  correct: row['correct'],
+  wrong: row['wrong'],
+  blank: row['blank'],
+  fromStudent: row['fromStudent'],
+  text: row['text'],
+  hasImage: row['hasImage'],
+);
+
 class ClassroomApi implements ClassroomRepository {
   ClassroomApi(this.api);
   final SessionApi api;
@@ -59,19 +72,16 @@ class ClassroomApi implements ClassroomRepository {
     version: row['version'],
     status: WorkStatus.values.byName(row['status']),
     late: row['late'],
-    history: (row['history'] as List).cast<_Json>().map(_entry).toList(),
-  );
-  WorkEntry _entry(_Json row) => (
-    status: WorkStatus.values.byName(row['status']),
-    date: DateTime.parse(row['createdAt']).toLocal(),
-    feedback: row['feedback'],
-    correct: row['correct'],
-    wrong: row['wrong'],
-    blank: row['blank'],
+    history: (row['history'] as List).cast<_Json>().map(readWorkEntry).toList(),
   );
   @override
   Future<String> image(String id) async =>
       (await api.authenticated('$path/materials/$id/image'))['image'];
+  @override
+  Future<String> handInImage(String recipientId, int version) async =>
+      (await api.authenticated(
+        '$path/recipients/$recipientId/image/$version',
+      ))['image'];
   @override
   Future<void> save(
     ClassroomAction action,

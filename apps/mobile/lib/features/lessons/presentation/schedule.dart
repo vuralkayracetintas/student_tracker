@@ -136,6 +136,25 @@ extension _Schedule on _LessonPageState {
     ];
   }
 
+  List<Widget> sent(CalendarWeek week) => [
+    CustomPaint(
+      painter: ProgramBackground(c.mint),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 28),
+        child: Text(s.learnSentInfo, style: AppType.body(17, 24, c.cardInk)),
+      ),
+    ),
+    const SizedBox(height: 14),
+    FilledButton(
+      onPressed: () => show(_View.requests),
+      child: Text(s.ddRequests),
+    ),
+    TextButton(
+      onPressed: () => bloc.add(Refresh(calendarDay)),
+      child: Text(s.calendar),
+    ),
+  ];
+
   List<Widget> requests(CalendarWeek week) => [
     if (week.requests.isEmpty) Text(s.ddEmpty),
     for (final r in week.requests) ...[

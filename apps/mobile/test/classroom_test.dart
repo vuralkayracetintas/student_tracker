@@ -32,6 +32,7 @@ class _Store implements SessionStore {
 
 class _Repo implements ClassroomRepository {
   final writes = <String>[];
+  final images = <(String, int)>[];
   bool fail = false;
   bool loadFail = false;
   Failure? saveError;
@@ -91,6 +92,12 @@ class _Repo implements ClassroomRepository {
 
   @override
   Future<String> image(String id) async => '';
+  @override
+  Future<String> handInImage(String recipientId, int version) async {
+    images.add((recipientId, version));
+    return '';
+  }
+
   @override
   Future<void> save(
     ClassroomAction action,
@@ -379,5 +386,68 @@ void main() {
       await bloc.stream.firstWhere((s) => s.saved);
       expect(repo.writes.toSet(), hasLength(2));
     });
+  });
+
+  testWidgets('DD08 teacher sees the note and image a student sent', (
+    tester,
+  ) async {
+    final repo = _Repo();
+    repo.extraAssignments.add((
+      title: 'Uygulama teslimi',
+      text: '',
+      type: 'photo',
+      group: null,
+      sourceId: null,
+      due: DateTime(2027),
+      recipients: [
+        (
+          id: 'app',
+          studentId: 'a',
+          version: 1,
+          status: WorkStatus.submitted,
+          late: false,
+          history: [
+            (
+              version: 1,
+              status: WorkStatus.submitted,
+              date: DateTime(2026, 12, 23),
+              feedback: '',
+              correct: null,
+              wrong: null,
+              blank: null,
+              fromStudent: true,
+              text: 'İkinci soruda takıldım',
+              hasImage: true,
+            ),
+          ],
+        ),
+      ],
+    ));
+    await tester.pumpWidget(
+      DersDefteriApp(
+        repository: FakeDashboardRepository(),
+        sessions: FakeSessions(FakeSessions.teacher),
+        invitations: FakeInvitations(),
+        students: FakeStudents()..records.addAll(students.values),
+        day: DateTime.now(),
+        classroom: repo,
+      ),
+    );
+    await tester.pumpAndSettle();
+    Future<void> tap(Finder target) async {
+      await tester.ensureVisible(target.first);
+      await tester.pumpAndSettle();
+      await tester.tap(target.first);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.byIcon(Icons.people_outline_rounded));
+    await tap(find.text('Gruplar ve ödevler'));
+    await tap(find.text('Ödev takibi'));
+    await tap(find.text('Uygulama teslimi'));
+    expect(find.textContaining('Uygulamadan'), findsOneWidget);
+    expect(find.textContaining('İkinci soruda takıldım'), findsOneWidget);
+    await tap(find.text('Görseli aç'));
+    expect(repo.images, [('app', 1)]);
   });
 }

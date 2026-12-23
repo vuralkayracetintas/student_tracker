@@ -51,7 +51,7 @@ class AccountPage extends StatelessWidget {
       };
       return AccountLayout(
         title: s.account,
-        onBack: current?.role == Role.teacher ? flow.back : null,
+        onBack: flow.hasHome ? flow.back : null,
         children: [
           Text(account.email, style: AppType.body(15, 22, c.muted)),
           AccountSection(s.appearance),
