@@ -1008,6 +1008,546 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Doğrulama kodum var'**
   String get verifyExisting;
+
+  /// No description provided for @ddPlan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ders'**
+  String get ddPlan;
+
+  /// No description provided for @ddRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders talep et'**
+  String get ddRequest;
+
+  /// No description provided for @ddHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'Müsait saatlerim'**
+  String get ddHours;
+
+  /// No description provided for @ddRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders talepleri'**
+  String get ddRequests;
+
+  /// No description provided for @ddPropose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat önerisi gönder'**
+  String get ddPropose;
+
+  /// No description provided for @ddActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aktif ders'**
+  String get ddActive;
+
+  /// No description provided for @ddSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders özeti'**
+  String get ddSummary;
+
+  /// No description provided for @ddDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders detayı'**
+  String get ddDetail;
+
+  /// No description provided for @ddNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni not'**
+  String get ddNote;
+
+  /// No description provided for @ddCorrect.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi düzelt'**
+  String get ddCorrect;
+
+  /// No description provided for @ddFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders sonu'**
+  String get ddFinish;
+
+  /// No description provided for @ddMakeup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telafi planla'**
+  String get ddMakeup;
+
+  /// No description provided for @ddMove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saati değiştir'**
+  String get ddMove;
+
+  /// No description provided for @ddConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat, ders durumu veya paket hakkı uygun değil. Programı yenileyip kontrol et.'**
+  String get ddConflict;
+
+  /// No description provided for @ddMin.
+  ///
+  /// In tr, this message translates to:
+  /// **'dk'**
+  String get ddMin;
+
+  /// No description provided for @ddPrev.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki'**
+  String get ddPrev;
+
+  /// No description provided for @ddNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki'**
+  String get ddNext;
+
+  /// No description provided for @ddWaiting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanıt bekliyor'**
+  String get ddWaiting;
+
+  /// No description provided for @ddEditWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık düzeni değiştir'**
+  String get ddEditWeek;
+
+  /// No description provided for @ddPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem bekleyen dersler'**
+  String get ddPending;
+
+  /// No description provided for @ddEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen talep yok.'**
+  String get ddEmpty;
+
+  /// No description provided for @ddAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla'**
+  String get ddAccept;
+
+  /// No description provided for @ddReject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get ddReject;
+
+  /// No description provided for @ddSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci ara'**
+  String get ddSearch;
+
+  /// No description provided for @ddNoStudent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci bulunamadı.'**
+  String get ddNoStudent;
+
+  /// No description provided for @ddMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre (dakika)'**
+  String get ddMinutes;
+
+  /// No description provided for @ddOnline.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrim içi'**
+  String get ddOnline;
+
+  /// No description provided for @ddPlace.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüz yüze'**
+  String get ddPlace;
+
+  /// No description provided for @ddLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yer veya bağlantı'**
+  String get ddLocation;
+
+  /// No description provided for @ddRepeat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders tekrarı'**
+  String get ddRepeat;
+
+  /// No description provided for @ddCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam ders sayısı (1–52)'**
+  String get ddCount;
+
+  /// No description provided for @ddInterval.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaç haftada bir (1–4)'**
+  String get ddInterval;
+
+  /// No description provided for @ddFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretsiz'**
+  String get ddFree;
+
+  /// No description provided for @ddPackage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket'**
+  String get ddPackage;
+
+  /// No description provided for @ddFixed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders başına'**
+  String get ddFixed;
+
+  /// No description provided for @ddHourly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saatlik'**
+  String get ddHourly;
+
+  /// No description provided for @ddRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücret (kuruş)'**
+  String get ddRate;
+
+  /// No description provided for @ddSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get ddSave;
+
+  /// No description provided for @ddStartAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get ddStartAt;
+
+  /// No description provided for @ddEndAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get ddEndAt;
+
+  /// No description provided for @ddGap.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders arası (dakika)'**
+  String get ddGap;
+
+  /// No description provided for @ddHoliday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tatil günü ekle'**
+  String get ddHoliday;
+
+  /// No description provided for @ddOne.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız bu ders'**
+  String get ddOne;
+
+  /// No description provided for @ddFollowing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ve sonrası'**
+  String get ddFollowing;
+
+  /// No description provided for @ddSeries.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serideki gelecek dersler'**
+  String get ddSeries;
+
+  /// No description provided for @ddPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnız ben'**
+  String get ddPrivate;
+
+  /// No description provided for @ddBoth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci ve veli'**
+  String get ddBoth;
+
+  /// No description provided for @ddPlanned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Planlandı'**
+  String get ddPlanned;
+
+  /// No description provided for @ddCompleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlandı'**
+  String get ddCompleted;
+
+  /// No description provided for @ddCancelled.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal edildi'**
+  String get ddCancelled;
+
+  /// No description provided for @ddPostponed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertelendi'**
+  String get ddPostponed;
+
+  /// No description provided for @ddStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi başlat'**
+  String get ddStart;
+
+  /// No description provided for @ddPause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get ddPause;
+
+  /// No description provided for @ddResume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get ddResume;
+
+  /// No description provided for @ddDebited.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paketten 1 ders düşüldü.'**
+  String get ddDebited;
+
+  /// No description provided for @ddTopics.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlenen konular'**
+  String get ddTopics;
+
+  /// No description provided for @ddAttended.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katıldı'**
+  String get ddAttended;
+
+  /// No description provided for @ddAbsent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katılmadı'**
+  String get ddAbsent;
+
+  /// No description provided for @ddNotes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders notları'**
+  String get ddNotes;
+
+  /// No description provided for @ddOpenImage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görseli aç'**
+  String get ddOpenImage;
+
+  /// No description provided for @ddPrevious.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki derslerden notlar'**
+  String get ddPrevious;
+
+  /// No description provided for @ddChange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ertele veya iptal et'**
+  String get ddChange;
+
+  /// No description provided for @ddNoCharge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücret yazılmaz, paket hakkı düşmez.'**
+  String get ddNoCharge;
+
+  /// No description provided for @ddPostpone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi ertele'**
+  String get ddPostpone;
+
+  /// No description provided for @ddCancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi iptal et'**
+  String get ddCancel;
+
+  /// No description provided for @ddVisibility.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notu ve ekini kim görebilir?'**
+  String get ddVisibility;
+
+  /// No description provided for @ddImage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel ekle'**
+  String get ddImage;
+
+  /// No description provided for @ddImageError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel eklenemedi. Daha küçük bir görsel seç (en fazla 60 KB).'**
+  String get ddImageError;
+
+  /// No description provided for @ddRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görseli kaldır'**
+  String get ddRemove;
+
+  /// No description provided for @ddCharge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücret yaz veya paket hakkını düş'**
+  String get ddCharge;
+
+  /// No description provided for @ddEvaluation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirme'**
+  String get ddEvaluation;
+
+  /// No description provided for @ddGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki hedef'**
+  String get ddGoal;
+
+  /// No description provided for @ddTopicHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki derslerde işlenen konular'**
+  String get ddTopicHistory;
+
+  /// No description provided for @ddWhat.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün neler yaptık?'**
+  String get ddWhat;
+
+  /// No description provided for @ddCorrectionPackageEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu düzeltme için yeterli paket hakkı yok. Önceki kayıt korundu.'**
+  String get ddCorrectionPackageEmpty;
+
+  /// No description provided for @ddUndoStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlatmayı geri al'**
+  String get ddUndoStart;
+
+  /// No description provided for @ddUndoTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders planlandı durumuna dönsün mü?'**
+  String get ddUndoTitle;
+
+  /// No description provided for @ddUndoHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayaç sıfırlanır ve notlar korunur. Katılım, ücret veya paket hareketi kaydedilmez.'**
+  String get ddUndoHint;
+
+  /// No description provided for @ddRevokeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşımı geri al'**
+  String get ddRevokeNote;
+
+  /// No description provided for @ddRevokeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not tekrar özel olsun mu?'**
+  String get ddRevokeTitle;
+
+  /// No description provided for @ddRevokeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not ve varsa eki artık yalnızca sana görünür. Önceden alınmış kopyalar silinmez.'**
+  String get ddRevokeHint;
+
+  /// No description provided for @ddShareNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notu paylaş'**
+  String get ddShareNote;
+
+  /// No description provided for @ddShareAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get ddShareAction;
+
+  /// No description provided for @ddPriceType.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücret türü'**
+  String get ddPriceType;
+
+  /// No description provided for @ddPackageEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket hakkı kalmadı. Ders detayına dönüp ücret türünü değiştirebilirsin.'**
+  String get ddPackageEmpty;
+
+  /// No description provided for @ddDurationRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Net süreyi saniye olarak gir. En fazla 86.400 saniye kaydedebilirsin.'**
+  String get ddDurationRequired;
+
+  /// No description provided for @ddRecordedTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayaç süresi'**
+  String get ddRecordedTime;
+
+  /// No description provided for @ddSeconds.
+  ///
+  /// In tr, this message translates to:
+  /// **'Net süre (saniye)'**
+  String get ddSeconds;
+
+  /// No description provided for @ddReason.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzeltme gerekçesi'**
+  String get ddReason;
+
+  /// No description provided for @ddComplete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersi tamamla'**
+  String get ddComplete;
 }
 
 class _AppLocalizationsDelegate

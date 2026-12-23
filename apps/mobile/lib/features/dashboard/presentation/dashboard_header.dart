@@ -33,7 +33,7 @@ class DashboardHeader extends StatelessWidget {
                       children: [
                         Flexible(
                           child: Text(
-                            teacher == null
+                            teacher == null || teacher!.isEmpty
                                 ? strings.hello
                                 : strings.helloTeacher(teacher!),
                             style: AppType.body(19, 24, colors.ink),
@@ -44,10 +44,11 @@ class DashboardHeader extends StatelessWidget {
                         const SizedBox(width: 12),
                       ],
                     ),
-                    Text(
-                      strings.dashboardSample,
-                      style: AppType.body(13, 18, colors.muted),
-                    ),
+                    if (teacher?.isNotEmpty == true)
+                      Text(
+                        strings.dashboardSample,
+                        style: AppType.body(13, 18, colors.muted),
+                      ),
                   ],
                 ),
               ),

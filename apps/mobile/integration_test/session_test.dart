@@ -10,6 +10,7 @@ void main() {
   ) async {
     const recipient = String.fromEnvironment('DD_RECIPIENT');
     const recipientPassword = String.fromEnvironment('DD_RECIPIENT_PASSWORD');
+    const lessons = bool.fromEnvironment('DD_TEST_LESSONS');
     const studentInvite = bool.fromEnvironment('DD_STUDENT_INVITE');
     String? code;
     const email = String.fromEnvironment('DD_FIXTURE_EMAIL');
@@ -111,6 +112,63 @@ void main() {
     await waitFor(find.byIcon(Icons.home_outlined));
     await tester.tap(find.byIcon(Icons.home_outlined));
     await waitFor(find.byTooltip('Hesabım'));
+    if (lessons) {
+      await tester.tap(find.byIcon(Icons.calendar_today_outlined).last);
+      await waitFor(find.text('Yeni ders'));
+      await tap('Yeni ders');
+      await waitFor(find.text('Örnek Işık'));
+      await tap('Örnek Işık');
+      await tap('Kaydet');
+      await waitFor(find.text('Dersi başlat'));
+      await tap('Dersi başlat');
+      await waitFor(find.text('Duraklat'));
+      await tap('Duraklat');
+      await waitFor(find.text('Devam et'));
+      await tap('Yeni not');
+      await waitFor(find.byType(TextFormField));
+      await tester.enterText(find.byType(TextFormField).first, 'Ortak çalışma');
+      await tap('Öğrenci ve veli');
+      await tap('Kaydet');
+      await waitFor(find.text('Paylaşımı geri al'));
+      await tap('Paylaşımı geri al');
+      await waitFor(find.text('Not tekrar özel olsun mu?'));
+      await tap('Paylaşımı geri al');
+      await waitFor(find.text('Notu paylaş'));
+      await tap('Notu paylaş');
+      await waitFor(find.text('Notu ve ekini kim görebilir?'));
+      await tap(studentInvite ? 'Öğrenci' : 'Veli');
+      await tap('Paylaş');
+      await waitFor(find.text('Paylaşımı geri al'));
+      await tap('Başlatmayı geri al');
+      await waitFor(find.text('Ders planlandı durumuna dönsün mü?'));
+      await tap('Başlatmayı geri al');
+      await waitFor(find.text('Dersi başlat'));
+      expect(find.text('Ortak çalışma'), findsOneWidget);
+      await tap('Dersi başlat');
+      await waitFor(find.text('Duraklat'));
+      await tap('Duraklat');
+      await waitFor(find.text('Devam et'));
+      await tap('Yeni not');
+      await waitFor(find.byType(TextFormField));
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'Özel ders notu',
+      );
+      await tap('Kaydet');
+      await waitFor(find.text('Özel ders notu'));
+      await tap('Devam et');
+      await waitFor(find.text('Duraklat'));
+      await tap('Ders sonu');
+      await waitFor(find.byType(TextFormField));
+      await tester.enterText(find.byType(TextFormField).first, 'Açılar');
+      await tap('Dersi tamamla');
+      await waitFor(find.text('Ders özeti'));
+      expect(find.text('Açılar'), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+      await waitFor(find.byIcon(Icons.home_outlined));
+      await tester.tap(find.byIcon(Icons.home_outlined));
+      await waitFor(find.byTooltip('Hesabım'));
+    }
     await tester.tap(find.byTooltip('Hesabım'));
     await tester.pumpAndSettle();
     expect(find.text('Öğretmen · Matematik'), findsOneWidget);
@@ -139,6 +197,19 @@ void main() {
       expect(find.text('Örnek Işık'), findsOneWidget);
       expect(find.text('Deneme Güneş'), findsNothing);
       expect(find.text('Üçgenler'), findsNothing);
+      if (lessons) {
+        await tap('Takvim');
+        await waitFor(find.textContaining('·  Örnek Işık'));
+        await tap('14:00  ·  Örnek Işık');
+        await waitFor(find.text('Ders özeti'));
+        expect(find.text('Açılar'), findsOneWidget);
+        expect(find.text('Ortak çalışma'), findsOneWidget);
+        expect(find.text('Özel ders notu'), findsNothing);
+        await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+        await waitFor(find.textContaining('·  Örnek Işık'));
+        await tester.tap(find.byIcon(Icons.arrow_back_ios_new));
+        await waitFor(find.text('Çıkış yap'));
+      }
       await tap('Çıkış yap');
       await waitFor(find.text('Hoş geldin!'));
 

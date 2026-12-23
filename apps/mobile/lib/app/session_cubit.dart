@@ -16,6 +16,7 @@ enum StepId {
   account,
   dashboard,
   students,
+  lessons,
   invite,
 }
 
@@ -37,10 +38,20 @@ class SessionState {
 }
 
 class SessionCubit extends Cubit<SessionState> {
-  SessionCubit(this._repo) : super(const SessionState(StepId.checking));
+  SessionCubit(this._repo, {this.hasCalendar = false})
+    : super(const SessionState(StepId.checking));
   final SessionRepository _repo;
   bool _joinAfterLogin = false;
   bool _acceptedDuringResume = false;
+  final bool hasCalendar;
+  int resumeRevision = 0;
+  String? initialLesson;
+  void calendar([String? id]) {
+    if (!hasCalendar || state.busy || state.account?.current == null) return;
+    initialLesson = id;
+    _show(StepId.lessons, account: state.account);
+  }
+
   StepId _beforeInvite = StepId.welcome;
 
   void _show(StepId step, {Account? account, Failure? error, Notice? notice}) {
@@ -63,7 +74,9 @@ class SessionCubit extends Cubit<SessionState> {
     } catch (e) {
       // A failed resume must not bring back a dismissed student form.
       if (!lock &&
-          (previous.step == StepId.students ||
+          (previous.step == StepId.dashboard ||
+              previous.step == StepId.lessons ||
+              previous.step == StepId.students ||
               previous.step == StepId.invite) &&
           state.step != previous.step) {
         return;
@@ -138,12 +151,30 @@ class SessionCubit extends Cubit<SessionState> {
   }
 
   Future<void> accessLost(Failure reason) async {
-    if (state.step != StepId.students && state.step != StepId.invite) return;
+    if (state.step != StepId.dashboard &&
+        state.step != StepId.lessons &&
+        state.step != StepId.students &&
+        state.step != StepId.invite) {
+      return;
+    }
     if (reason == Failure.expired) {
       _show(StepId.welcome, error: reason);
     } else if (reason == Failure.forbidden) {
       if (state.busy) {
         _show(StepId.checking, error: reason);
+      } else if (state.step == StepId.dashboard) {
+        final denied = state.account?.current;
+        await _run(() async {
+          final account = await _repo.restore();
+          if (account == null) {
+            _show(StepId.welcome);
+          } else if (account.current == denied) {
+            // Avoid re-opening a dashboard that still returns 403.
+            _show(StepId.checking, error: reason);
+          } else {
+            _home(account);
+          }
+        }, lock: true);
       } else {
         await start();
       }
@@ -167,6 +198,7 @@ class SessionCubit extends Cubit<SessionState> {
             (step == StepId.create && account.ownsWorkspace)) {
           _home(account);
         } else {
+          resumeRevision++;
           _show(step, account: account);
         }
       });
@@ -201,7 +233,7 @@ class SessionCubit extends Cubit<SessionState> {
     }
     if (step == StepId.create && state.account!.ownsWorkspace) return;
     if (step == StepId.students &&
-        state.step == StepId.dashboard &&
+        (state.step == StepId.dashboard || state.step == StepId.lessons) &&
         state.account!.current?.role == Role.teacher) {
       _show(step, account: state.account);
       return;
@@ -224,6 +256,8 @@ class SessionCubit extends Cubit<SessionState> {
         open(_beforeInvite);
       case StepId.create:
         open(StepId.choose);
+      case StepId.lessons:
+        if (a != null) _home(a);
       case StepId.students || StepId.account:
         if (a?.current?.role == Role.teacher) _home(a!);
       case StepId.choose:

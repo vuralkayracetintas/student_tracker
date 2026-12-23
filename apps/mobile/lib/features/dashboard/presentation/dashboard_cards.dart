@@ -202,7 +202,12 @@ class NextLessonCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 7),
                       Text(
-                        strings.lessonDetails(lesson.subject, lesson.topic),
+                        lesson.topic.isEmpty
+                            ? lesson.subject
+                            : strings.lessonDetails(
+                                lesson.subject,
+                                lesson.topic,
+                              ),
                         style: AppType.body(14, 18, colors.muted, bold: false),
                       ),
                     ],

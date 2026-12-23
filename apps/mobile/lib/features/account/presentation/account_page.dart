@@ -78,6 +78,13 @@ class AccountPage extends StatelessWidget {
             () => flow.open(StepId.choose),
           ),
           if (account.links.isNotEmpty) ...[
+            AccountTile(
+              s.calendar,
+              s.linkedStudents,
+              Icons.calendar_today_outlined,
+              c.lavender,
+              () => flow.calendar(),
+            ),
             AccountSection(s.linkedStudents),
             for (final link in account.links)
               AccountTile(

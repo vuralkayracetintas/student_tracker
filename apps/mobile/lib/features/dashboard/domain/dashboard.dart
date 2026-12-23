@@ -21,7 +21,9 @@ class DashboardSummary {
 }
 
 class NextLesson {
+  final String? id;
   const NextLesson({
+    this.id,
     required this.start,
     required this.participant,
     required this.subject,

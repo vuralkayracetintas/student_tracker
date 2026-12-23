@@ -6,8 +6,14 @@ import '../l10n/app_localizations.dart';
 import 'theme.dart';
 
 class TeacherNavigation extends StatelessWidget {
-  const TeacherNavigation({super.key, this.students = false});
-  final bool students;
+  const TeacherNavigation({
+    super.key,
+    this.students = false,
+    this.calendar = false,
+    this.onAdd,
+  });
+  final bool students, calendar;
+  final VoidCallback? onAdd;
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +26,29 @@ class TeacherNavigation extends StatelessWidget {
       (Icons.account_balance_wallet_outlined, strings.wallet),
     ];
 
-    final selected = students ? 1 : 0;
+    final selected = calendar
+        ? 3
+        : students
+        ? 1
+        : 0;
     final session = context.read<SessionCubit>();
-    final change = students
-        ? session.back
-        : () => session.open(StepId.students);
+    void change(int index) {
+      switch (index) {
+        case 0:
+          session.back();
+        case 1:
+          session.open(StepId.students);
+        case 2:
+          if (onAdd != null) {
+            onAdd!();
+          } else {
+            session.calendar('new');
+          }
+        case 3:
+          session.calendar();
+      }
+    }
+
     final colors = AppColors.of(context);
     return Container(
       height: 62,
@@ -42,11 +66,15 @@ class TeacherNavigation extends StatelessWidget {
                 container: true,
                 label: item.$2,
                 button: true,
-                enabled: index < 2 && index != selected,
+                enabled:
+                    index < (session.hasCalendar ? 4 : 2) && index != selected,
                 selected: index == selected,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTap: index < 2 && index != selected ? change : null,
+                  onTap:
+                      index < (session.hasCalendar ? 4 : 2) && index != selected
+                      ? () => change(index)
+                      : null,
                   child: Container(
                     width: 60,
                     height: 46,

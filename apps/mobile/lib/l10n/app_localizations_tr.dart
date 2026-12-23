@@ -503,4 +503,281 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get verifyExisting => 'Doğrulama kodum var';
+
+  @override
+  String get ddPlan => 'Yeni ders';
+
+  @override
+  String get ddRequest => 'Ders talep et';
+
+  @override
+  String get ddHours => 'Müsait saatlerim';
+
+  @override
+  String get ddRequests => 'Ders talepleri';
+
+  @override
+  String get ddPropose => 'Saat önerisi gönder';
+
+  @override
+  String get ddActive => 'Aktif ders';
+
+  @override
+  String get ddSummary => 'Ders özeti';
+
+  @override
+  String get ddDetail => 'Ders detayı';
+
+  @override
+  String get ddNote => 'Yeni not';
+
+  @override
+  String get ddCorrect => 'Dersi düzelt';
+
+  @override
+  String get ddFinish => 'Ders sonu';
+
+  @override
+  String get ddMakeup => 'Telafi planla';
+
+  @override
+  String get ddMove => 'Saati değiştir';
+
+  @override
+  String get ddConflict =>
+      'Saat, ders durumu veya paket hakkı uygun değil. Programı yenileyip kontrol et.';
+
+  @override
+  String get ddMin => 'dk';
+
+  @override
+  String get ddPrev => 'Önceki';
+
+  @override
+  String get ddNext => 'Sonraki';
+
+  @override
+  String get ddWaiting => 'Yanıt bekliyor';
+
+  @override
+  String get ddEditWeek => 'Haftalık düzeni değiştir';
+
+  @override
+  String get ddPending => 'İşlem bekleyen dersler';
+
+  @override
+  String get ddEmpty => 'Bekleyen talep yok.';
+
+  @override
+  String get ddAccept => 'Onayla';
+
+  @override
+  String get ddReject => 'Reddet';
+
+  @override
+  String get ddSearch => 'Öğrenci ara';
+
+  @override
+  String get ddNoStudent => 'Öğrenci bulunamadı.';
+
+  @override
+  String get ddMinutes => 'Süre (dakika)';
+
+  @override
+  String get ddOnline => 'Çevrim içi';
+
+  @override
+  String get ddPlace => 'Yüz yüze';
+
+  @override
+  String get ddLocation => 'Yer veya bağlantı';
+
+  @override
+  String get ddRepeat => 'Ders tekrarı';
+
+  @override
+  String get ddCount => 'Toplam ders sayısı (1–52)';
+
+  @override
+  String get ddInterval => 'Kaç haftada bir (1–4)';
+
+  @override
+  String get ddFree => 'Ücretsiz';
+
+  @override
+  String get ddPackage => 'Paket';
+
+  @override
+  String get ddFixed => 'Ders başına';
+
+  @override
+  String get ddHourly => 'Saatlik';
+
+  @override
+  String get ddRate => 'Ücret (kuruş)';
+
+  @override
+  String get ddSave => 'Kaydet';
+
+  @override
+  String get ddStartAt => 'Başlangıç';
+
+  @override
+  String get ddEndAt => 'Bitiş';
+
+  @override
+  String get ddGap => 'Ders arası (dakika)';
+
+  @override
+  String get ddHoliday => 'Tatil günü ekle';
+
+  @override
+  String get ddOne => 'Yalnız bu ders';
+
+  @override
+  String get ddFollowing => 'Bu ve sonrası';
+
+  @override
+  String get ddSeries => 'Serideki gelecek dersler';
+
+  @override
+  String get ddPrivate => 'Yalnız ben';
+
+  @override
+  String get ddBoth => 'Öğrenci ve veli';
+
+  @override
+  String get ddPlanned => 'Planlandı';
+
+  @override
+  String get ddCompleted => 'Tamamlandı';
+
+  @override
+  String get ddCancelled => 'İptal edildi';
+
+  @override
+  String get ddPostponed => 'Ertelendi';
+
+  @override
+  String get ddStart => 'Dersi başlat';
+
+  @override
+  String get ddPause => 'Duraklat';
+
+  @override
+  String get ddResume => 'Devam et';
+
+  @override
+  String get ddDebited => 'Paketten 1 ders düşüldü.';
+
+  @override
+  String get ddTopics => 'İşlenen konular';
+
+  @override
+  String get ddAttended => 'Katıldı';
+
+  @override
+  String get ddAbsent => 'Katılmadı';
+
+  @override
+  String get ddNotes => 'Ders notları';
+
+  @override
+  String get ddOpenImage => 'Görseli aç';
+
+  @override
+  String get ddPrevious => 'Önceki derslerden notlar';
+
+  @override
+  String get ddChange => 'Ertele veya iptal et';
+
+  @override
+  String get ddNoCharge => 'Ücret yazılmaz, paket hakkı düşmez.';
+
+  @override
+  String get ddPostpone => 'Dersi ertele';
+
+  @override
+  String get ddCancel => 'Dersi iptal et';
+
+  @override
+  String get ddVisibility => 'Notu ve ekini kim görebilir?';
+
+  @override
+  String get ddImage => 'Görsel ekle';
+
+  @override
+  String get ddImageError =>
+      'Görsel eklenemedi. Daha küçük bir görsel seç (en fazla 60 KB).';
+
+  @override
+  String get ddRemove => 'Görseli kaldır';
+
+  @override
+  String get ddCharge => 'Ücret yaz veya paket hakkını düş';
+
+  @override
+  String get ddEvaluation => 'Değerlendirme';
+
+  @override
+  String get ddGoal => 'Sonraki hedef';
+
+  @override
+  String get ddTopicHistory => 'Önceki derslerde işlenen konular';
+
+  @override
+  String get ddWhat => 'Bugün neler yaptık?';
+
+  @override
+  String get ddCorrectionPackageEmpty =>
+      'Bu düzeltme için yeterli paket hakkı yok. Önceki kayıt korundu.';
+
+  @override
+  String get ddUndoStart => 'Başlatmayı geri al';
+
+  @override
+  String get ddUndoTitle => 'Ders planlandı durumuna dönsün mü?';
+
+  @override
+  String get ddUndoHint =>
+      'Sayaç sıfırlanır ve notlar korunur. Katılım, ücret veya paket hareketi kaydedilmez.';
+
+  @override
+  String get ddRevokeNote => 'Paylaşımı geri al';
+
+  @override
+  String get ddRevokeTitle => 'Not tekrar özel olsun mu?';
+
+  @override
+  String get ddRevokeHint =>
+      'Not ve varsa eki artık yalnızca sana görünür. Önceden alınmış kopyalar silinmez.';
+
+  @override
+  String get ddShareNote => 'Notu paylaş';
+
+  @override
+  String get ddShareAction => 'Paylaş';
+
+  @override
+  String get ddPriceType => 'Ücret türü';
+
+  @override
+  String get ddPackageEmpty =>
+      'Paket hakkı kalmadı. Ders detayına dönüp ücret türünü değiştirebilirsin.';
+
+  @override
+  String get ddDurationRequired =>
+      'Net süreyi saniye olarak gir. En fazla 86.400 saniye kaydedebilirsin.';
+
+  @override
+  String get ddRecordedTime => 'Sayaç süresi';
+
+  @override
+  String get ddSeconds => 'Net süre (saniye)';
+
+  @override
+  String get ddReason => 'Düzeltme gerekçesi';
+
+  @override
+  String get ddComplete => 'Dersi tamamla';
 }

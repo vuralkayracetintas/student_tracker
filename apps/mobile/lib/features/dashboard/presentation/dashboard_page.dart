@@ -6,6 +6,7 @@ import '../../../design_system/teacher_navigation.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/dashboard.dart';
 import 'dashboard_art.dart';
+import '../../../app/session_cubit.dart';
 import 'dashboard_bloc.dart';
 import 'dashboard_cards.dart';
 import 'dashboard_header.dart';
@@ -137,7 +138,12 @@ class _NextLesson extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         if (lesson case final next?)
-          NextLessonCard(next)
+          InkWell(
+            onTap: next.id == null
+                ? null
+                : () => context.read<SessionCubit>().calendar(next.id),
+            child: NextLessonCard(next),
+          )
         else
           Text(
             strings.noMoreLessons,

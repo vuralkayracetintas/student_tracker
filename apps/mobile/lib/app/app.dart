@@ -16,6 +16,9 @@ import '../features/invitations/domain/invitation_repository.dart';
 import '../features/invitations/presentation/join_page.dart';
 import 'session_cubit.dart';
 import 'theme_cubit.dart';
+import '../features/lessons/domain/lessons.dart';
+import '../features/lessons/presentation/lesson_bloc.dart';
+import '../features/lessons/presentation/lesson_page.dart';
 
 class DersDefteriApp extends StatelessWidget {
   const DersDefteriApp({
@@ -25,8 +28,12 @@ class DersDefteriApp extends StatelessWidget {
     required this.sessions,
     required this.invitations,
     required this.students,
+    this.lessons,
+    this.now = DateTime.now,
   });
+  final DateTime Function() now;
   final DashboardRepository repository;
+  final LessonRepository? lessons;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -39,7 +46,10 @@ class DersDefteriApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider(create: (_) => ThemeCubit()),
-          BlocProvider(create: (_) => SessionCubit(sessions)..start()),
+          BlocProvider(
+            create: (_) =>
+                SessionCubit(sessions, hasCalendar: lessons != null)..start(),
+          ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, mode) => MaterialApp(
@@ -52,7 +62,7 @@ class DersDefteriApp extends StatelessWidget {
             darkTheme: AppColors.dark.theme,
             themeMode: mode,
             themeAnimationDuration: Duration.zero,
-            home: _SessionRoot(repository, day, students),
+            home: _SessionRoot(repository, day, students, lessons, now),
           ),
         ),
       ),
@@ -61,7 +71,15 @@ class DersDefteriApp extends StatelessWidget {
 }
 
 class _SessionRoot extends StatefulWidget {
-  const _SessionRoot(this.repository, this.day, this.students);
+  const _SessionRoot(
+    this.repository,
+    this.day,
+    this.students,
+    this.lessons,
+    this.now,
+  );
+  final DateTime Function() now;
+  final LessonRepository? lessons;
   final StudentRepository students;
   final DashboardRepository repository;
   final DateTime day;
@@ -95,6 +113,36 @@ class _SessionRootState extends State<_SessionRoot> {
       StepId.account => state.account?.current?.role != Role.teacher,
       _ => false,
     };
+    if (state.step == StepId.lessons && widget.lessons != null) {
+      final current = state.account!.current!;
+      final id = session.initialLesson;
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: BlocProvider(
+              key: ValueKey((state.account!.email, current, id)),
+              create: (_) => LessonBloc(
+                widget.lessons!,
+                current.role,
+                widget.now(),
+                initialId: id == 'new' ? null : id,
+              ),
+              child: LessonPage(
+                widget.students,
+                create: id == 'new',
+                resumeRevision: session.resumeRevision,
+                today: widget.now(),
+              ),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
     if (state.step == StepId.students) {
       return StudentsPage(
         key: ValueKey(state.account!.current),
@@ -111,14 +159,68 @@ class _SessionRootState extends State<_SessionRoot> {
         if (!didPop && !root) session.back();
       },
       child: switch (state.step) {
+        StepId.dashboard when state.error != null || state.busy =>
+          const _SessionRetry(),
         StepId.dashboard => BlocProvider(
-          key: ValueKey(state.account!.current),
-          create: (_) => DashboardBloc(widget.repository, widget.day),
-          child: const DashboardPage(),
+          key: ValueKey((state.account!.current, session.resumeRevision)),
+          create: (_) => DashboardBloc(
+            widget.repository,
+            widget.lessons == null ? widget.day : widget.now(),
+          ),
+          child: BlocListener<DashboardBloc, DashboardState>(
+            listener: (context, result) {
+              if (result case DashboardFailure(:final reason?)) {
+                if (reason == Failure.expired || reason == Failure.forbidden) {
+                  session.accessLost(reason);
+                }
+              }
+            },
+            child: const DashboardPage(),
+          ),
         ),
         StepId.account || StepId.choose => const AccountPage(),
         _ => AuthPage(key: ValueKey(state.step)),
       },
+    );
+  }
+}
+
+class _SessionRetry extends StatelessWidget {
+  const _SessionRetry();
+
+  @override
+  Widget build(BuildContext context) {
+    final session = context.watch<SessionCubit>();
+    final error = session.state.error;
+    final strings = AppLocalizations.of(context);
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: error == null
+              ? const CircularProgressIndicator()
+              : SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        failureText(strings, error),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: session.resume,
+                        child: Text(strings.retry),
+                      ),
+                      TextButton(
+                        onPressed: session.logout,
+                        child: Text(strings.signOut),
+                      ),
+                    ],
+                  ),
+                ),
+        ),
+      ),
     );
   }
 }

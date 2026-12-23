@@ -9,6 +9,8 @@ enum Failure implements Exception {
   offline,
   limit,
   conflict,
+  packageEmpty,
+  durationRequired,
   storage,
   unavailable,
   notFound,

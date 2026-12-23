@@ -120,6 +120,18 @@ class SessionApi implements SessionRepository {
       if (path != '/auth/logout') await _clearRejectedToken(token);
       throw Failure.expired;
     }
+    if (status == 409 && path.startsWith('/lessons/')) {
+      try {
+        final data = jsonDecode(utf8.decode(response.bodyBytes));
+        throw switch (data) {
+          {'code': 'PACKAGE_EMPTY'} => Failure.packageEmpty,
+          {'code': 'DURATION_REQUIRED'} => Failure.durationRequired,
+          _ => Failure.conflict,
+        };
+      } on FormatException {
+        throw Failure.conflict;
+      }
+    }
     if (status < 200 || status >= 300) {
       throw switch (status) {
         400

@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../auth/domain/session_repository.dart';
 import '../domain/dashboard.dart';
 
 sealed class DashboardState {
@@ -11,7 +12,8 @@ final class DashboardLoading extends DashboardState {
 }
 
 final class DashboardFailure extends DashboardState {
-  const DashboardFailure();
+  const DashboardFailure([this.reason]);
+  final Failure? reason;
 }
 
 final class DashboardLoaded extends DashboardState {
@@ -54,6 +56,10 @@ class DashboardBloc extends Bloc<DashboardRequested, DashboardState> {
       summary = await _repository.load(day).timeout(_requestTimeout);
     } catch (error, stackTrace) {
       if (emit.isDone) return;
+      if (error is Failure) {
+        emit(DashboardFailure(error));
+        return;
+      }
       emit(const DashboardFailure());
       addError(error, stackTrace);
       return;
