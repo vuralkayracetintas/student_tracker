@@ -23,7 +23,7 @@ Ders Defteri, özel dersin planlanması, ders sırasındaki kayıt ve ardından 
 
 [Karar 22](DECISIONS.md) uyarınca henüz rolü olmayan yeni kullanıcı kendi öğretmen alanını açabilir veya davetle katılmayı seçebilir. DD-03'te davet seçeneği yalnız bilgilendirmeye yönlendirir. Davet kabulü DD-05'te açılır.
 
-Etkin rol ve alan doğrulandığında öğretmen “Öğretmenin günü” ekranına gider. Sağ üstteki profil simgesi “Hesabım” ekranını açar. Öğrenci ve veli kendi ana sayfaları hazır olana kadar doğrudan “Hesabım” ekranına gider. Kullanıcı buradan rolünü veya çalışma alanını değiştirebilir ve çıkış yapabilir.
+Etkin rol ve alan doğrulandığında öğretmen “Öğretmenin günü” ekranına gider. Sağ üstteki profil simgesi “Hesabım” ekranını açar. Öğrenci “Öğrencinin günü”, veli “Veli özeti” ekranına gider ve “Hesabım”ı alt menüden açar. Kullanıcı buradan rolünü veya çalışma alanını değiştirebilir ve çıkış yapabilir.
 
 ## Oturum ve çıkış
 
@@ -64,3 +64,9 @@ Bir kayda en fazla bir öğrenci hesabı ve birden çok veli bağlanabilir. Ayn�
 ## DD-07 · Gruplar ve teslimler
 
 [Karar 29](DECISIONS.md) ile gruba sonradan katılan ya da gruptan ayrılan öğrenci için önceki planlar ve ödevler değişmez. Ortak ders fiyatı kişi bazında değiştirilebilir. Öğretmen elden teslimi kaydeder, kontrol eder ve gerektiğinde ilgili öğrenciden düzeltme ister. Kaynaklar, öğrenci dosyası ve şablonlar öğretmen alanındadır. İlk kapsam metin, bağlantı ve küçük görselle sınırlıdır.
+
+## DD-08 · Öğrenci ve veli deneyimi
+
+[Karar 32](DECISIONS.md) ile öğrenci ödevini isteğe bağlı not ve küçük görselle uygulamadan teslim eder. Her deneme geçmişte kalır. Öğretmen düzeltme istediğinde yeniden teslim edebilir. Çalışma planını kendisi yapar ve yalnız kendisi görür.
+
+Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşılan notları, ödev durumunu, geri bildirimi ve sonuçları okur, kayıt değiştirmez. Birden çok çocuk ayrı gösterilir. Öğretmenin ders sonu değerlendirmesi ve sonraki hedefi iki role de kapalıdır. Raporlar katılımı, ödevleri ve deneme sonuçlarını ayrı gösterir. [Teknik plan](DD-08-TEKNIK-PLAN.md).

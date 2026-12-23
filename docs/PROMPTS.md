@@ -416,3 +416,48 @@ Rol ayrımı: Codex'in ilk uygulamasında bağımsız QA yap. 94f0a57d… sonras
 
 DD-08 öğrenci teslimi, DD-09 finans yönetimi, M4 sayfalama ve L5 ortak ödev işlevi kapsam dışı. Türkçe raporda sürüm, komutlar, test sayıları, beklenen ve gözlenen sonuçlar, Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. İnceleme, bağımsız QA ve geliştirici regresyonunu üç ayrı başlıkta ver.
 ```
+
+## 27 · Antigravity · DD-08 bağımsız inceleme ve QA
+
+```text
+Ders Defteri DD-08 için bağımsız QA & Automation Engineer olarak çalış. AGENTS.md, docs/ACTIVE_TASK.md, docs/HANDOFF.md, docs/STATUS.md başındaki DD-08 kaydı, docs/DD-08-TEKNIK-PLAN.md, karar 26, 28, 29, 31 ve 32, BASLA.md ve ilgili AI_WORKFLOW bölümlerini oku.
+
+main / 968e33aff579a1e2680d00ff731c1f8f29a37439 tabanını, izlenmeyenler dahil 45 uygulama dosyasını ve STATUS'taki SHA-256 özetini (583e1401af2824954082b8314dad699c9b02e8501f65a2cf07f597734a660b3f) doğrula. Eşleşmezse dur ve bildir. Kaynak, test, belge, ayar, kilit veya bağımlılık dosyasını değiştirme. Kurulum, otomatik düzeltme, stage, commit, push ve gerçek veri yok. Yalnız dışlanan geçici çıktıları üret, yalnız kendi başlattığın süreçleri kapat. Kodun tamamını Claude Code yazdı.
+
+AŞAMA 1 · Kod incelemesi (önce bitir, ayrı raporla)
+- Erişim: apps/backend/src/learning, lessons/command.ts, classroom/work.ts. Bağlı olmayan çocuk, kaldırılmış bağlantı, başka alan, aynı hesabın farklı rolü ve veli yazması reddediliyor mu? İşlem anahtarı tekrarında erişim yeniden denetleniyor mu?
+- Gizlilik: ücret, özel not, değerlendirme, sonraki hedef, grup bilgisi ve grup arkadaşı yanıtlarda var mı? Çalışma planı öğretmene, veliye veya kayda sonradan bağlanan hesaba açılıyor mu? Teslim notu ve görseli veliye kapalı mı?
+- Migration 202612230002_dd08: mevcut veriyle güvenli mi, kısıtlar doğru mu?
+- Mobil: çocuk değişiminde geç gelen yanıt, kaybolan yazma yanıtı, 403 döngüsü, ders ekranından geri dönüş, uygulamaya dönüşte taslak. Rapor hesapları ve hafta sınırı.
+
+AŞAMA 2 · QA
+1. apps/backend: npm run typecheck, npm run build, npm test, npm run --silent openapi. İzole PostgreSQL 17 üzerinde npm run db:deploy, npm run db:status, npm run test:e2e.
+2. apps/mobile: flutter analyze --no-pub, flutter test --no-pub.
+3. iOS ve Android: her koşuda yeni sentetik hesaplar ve geçici cihazla BASLA.md davet testi, --dart-define=DD_TEST_LESSONS=true. Veli ve --dart-define=DD_STUDENT_INVITE=true ile öğrenci koşularını sırayla yap. DD-07 regresyonu için ayrı koşuda DD_TEST_CLASSROOM=true.
+4. Elle senaryolar:
+   - Öğretmen ödev atar, öğrenci galeriden görsel ve notla teslim eder, öğretmen görüp düzeltme ister, öğrenci yeniden teslim eder. Önceki deneme korunur. Veli durumu ve geri bildirimi görür, teslim notunu görmez.
+   - Öğrenci ders talep eder, "Talep gönderildi" görünür. Öğretmenin saat önerisi yalnız öğrenci onayından sonra programa girer.
+   - İki çocuklu veli çocuk değiştirir. Yavaş bağlantıda önceki çocuğun verisi görünmez. Bağlantı kaldırılınca o çocuk kaybolur, diğeri kalır.
+   - Öğrenci ve öğretmen aynı ödevi iki cihazdan aynı anda teslim eder. Tek deneme kaydedilir.
+   - Çevrim dışı teslimde taslak korunur. Android geri tuşu her ekranda doğru yere döner.
+5. Görsel: D03, D04, D41–D45, D47, D53–D55, D57, D58, D71–D74, D79. Açık ve koyu tema, 390 × 844 ve 320 × 568 büyük yazı. Canlı Figma ile karşılaştır, erişim yoksa engel olarak yaz.
+
+DD-08A (odak, yanlış defteri, denemeler, rozetler), D56 ve DD-09, harici depolama ve geçmiş sayfalaması kapsam dışı. Türkçe raporda sürüm, komutlar, test sayıları, beklenen ve gözlenen sonuçlar, dosya ve satırıyla Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. İnceleme ve QA'yı iki ayrı başlıkta ver.
+```
+
+## 28 · Antigravity · DD-08 düzeltme incelemesi
+
+```text
+Ders Defteri DD-08'de raporladığın M1 ve L1 düzeltmelerini bağımsız incele. AGENTS.md, docs/STATUS.md içindeki "DD-08 · Bağımsız kontrol ve düzeltmeler" kaydı ve docs/DD-08-TEKNIK-PLAN.md dosyalarını oku.
+
+main / 968e33aff579a1e2680d00ff731c1f8f29a37439 tabanını, 45 uygulama dosyasını ve 88e66daec0fa76f3b93a30492736c42c1052aee19f10a4f3ce3e6fc4d6b53423 SHA-256 özetini doğrula. Eşleşmezse dur ve bildir. Hiçbir proje dosyasını değiştirme. Kurulum, otomatik düzeltme, stage, commit, push ve gerçek veri yok. Yalnız kendi başlattığın süreçleri kapat.
+
+Önceki rapordan sonra yalnız apps/mobile içinde lib/features/learning/presentation/learning_bloc.dart, learning_page.dart ve test/learning_test.dart değişti.
+
+1. M1: Teslim veya plan formu açıkken ya da kayıt yanıt beklerken uygulamaya dönüşte taslak ve işlem anahtarı korunuyor mu? Ertelenen yenileme formdan çıkınca yapılıyor mu? Diğer ekranlarda dönüş yenilemesi sürüyor mu? Kaldırılmış bağlantının verisi ertelemeyle gereğinden uzun kalıyor mu?
+2. L1: Yanıtı kaybolan plan maddesi aynı içerikle eski anahtarı kullanıyor mu? Düzenlenince önce plan yenilenip uyarı gösteriliyor, taslak korunuyor mu? Öğrenci kaydı değişince ve kontrol okuması başarısız olunca davranış doğru mu?
+3. apps/mobile: flutter analyze --no-pub ve flutter test --no-pub.
+4. Mümkünse geçici iOS ve Android cihazda elle: galeriden görsel seçip ödev teslim et, çalışma planına madde ekle, taslak açıkken uygulamayı arka plana alıp dön, Android geri tuşunu dene. Yapılamazsa engel olarak yaz.
+
+Türkçe raporda sürüm, komutlar, test sayıları, dosya ve satırıyla Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. İnceleme ve QA'yı iki ayrı başlıkta ver.
+```

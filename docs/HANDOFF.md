@@ -2,14 +2,14 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | [DD-07](ACTIVE_TASK.md) · 23 Aralık 2026 |
-| Durum | Kapalı. [Kapanış kaydı](STATUS.md#dd-07--kapanış-kaydı--23-aralık-2026). |
+| Görev | [DD-08](ACTIVE_TASK.md) · 24 Aralık 2026 |
+| Durum | Kapalı. [Kapanış kaydı](STATUS.md#dd-08--kapanış-kaydı--24-aralık-2026). |
 | Tek yazar | Yok. |
-| Kaynak ve hedef | Antigravity → Claude Code. Tamamlandı. |
+| Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Yeni görev kullanıcı talebiyle başlar. |
-| Devredilen kapsam | Yok. DD-07 commit edildi. |
-| Son doğrulama | `main` · `ff67928` · `6252f44a…` · [Antigravity 26](STATUS.md#dd-07--antigravity-26-bağımsız-inceleme-ve-qa--23-aralık-2026) |
-| Kesinti | Yok. Antigravity planlı devirle yazmayı bıraktı. |
+| Devredilen kapsam | Yok. DD-08 commit edildi. |
+| Son doğrulama | `main` · `968e33a` · `88e66dae…` · [Antigravity 28](STATUS.md#dd-08--antigravity-28-düzeltme-incelemesi--23-aralık-2026) |
+| Kesinti | Yok. |
 
 ## Kullanım
 

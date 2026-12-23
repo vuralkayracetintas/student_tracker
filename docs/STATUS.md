@@ -1,9 +1,66 @@
 # İş devri
 
-- **DD-07 · 23 Aralık 2026 · İşlevsel kapsam kapandı** · Kullanıcı grup, yoklama ve ödev akışını [takip maddeleri](ROADMAP.md#dd-07-takip-maddeleri) açık kalacak şekilde kabul etti. Bağımsız inceleme ve QA'da yeni bulgu yok.
-- **Sürüm** · `main` üzerinde `ff67928` tabanından backend `a3c12a5` ve mobil `6da46b0` commit'leri alındı. 47 uygulama dosyasının SHA-256 özeti QA sürümüyle aynı, `6252f44a89de5e69e7b03ac70d6e4601b8b55fbb54a6924e93b2b1e87807afaa`. Kullanıcı commit'leri ve `origin/main` dalına gönderimi onayladı.
-- **Karar 31** · Claude Code ana geliştirici, Antigravity bağımsız QA & Automation Engineer. [Aktif yazar yok](HANDOFF.md).
-- **Sıradaki adım** · DD-08 için yeni bir Claude Code sohbeti açılması önerilir. DD-08 başlamadı.
+- **DD-08 · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Kullanıcı, [takip maddeleri](ROADMAP.md#dd-08-takip-maddeleri) açık kalacak şekilde kabul etti. Öğrenci ve veli ekranları, uygulamadan ödev teslimi, çalışma planı ve raporlar [karar 32](DECISIONS.md) ile geliştirildi. [Geliştirme](#dd-08--claude-code-geliştirmesi--23-aralık-2026) · [Kontrol ve düzeltmeler](#dd-08--bağımsız-kontrol-ve-düzeltmeler--23-aralık-2026) · [Düzeltme incelemesi](#dd-08--antigravity-28-düzeltme-incelemesi--23-aralık-2026).
+- **Sürüm** · `main` üzerinde `968e33a` tabanından backend `3b5c9b1` ve mobil `9b1e620` commit'leri alındı, belgeler ayrı commit'te. 45 uygulama dosyası, SHA-256 `88e66daec0fa76f3b93a30492736c42c1052aee19f10a4f3ce3e6fc4d6b53423`, son incelenen sürümle aynı.
+- **Bağımsız kontrol** · Antigravity `583e1401…` sürümünde inceleme ve QA'yı tamamladı. Critical/High yok, 1 Medium ve 1 Low bulundu, ikisi de düzeltildi. Düzeltme incelemesi güncel sürümde temiz, mobil 204/204.
+- **Yetki** · Üç yerel commit için onay kullanıldı. Push izni verilmedi. [Aktif yazar yok](HANDOFF.md).
+- **Sıradaki adım** · Sonraki görev için yeni bir Claude Code sohbeti açılması önerilir. DD-08A ve DD-09 başlamadı, sırayı kullanıcı seçer.
+
+## DD-08 · Kapanış kaydı · 24 Aralık 2026
+
+Kullanıcı DD-08'in işlevsel kapanışını onayladı. Gerçek galeri seçimi, cihazda elle ödev teslimi ve çalışma planı, taslak açıkken arka plana alıp dönme, Android geri tuşu ve canlı Figma karşılaştırması [takip maddesi](ROADMAP.md#dd-08-takip-maddeleri) olarak açık. Cihaz koşuları M1 ve L1 düzeltmelerinden önceki sürümdedir.
+
+Claude Code commit'ten önce HEAD'i, boş staging alanını ve 45 dosyanın son incelenen sürümle aynı özeti verdiğini doğruladı. Uygulama değişmediği için testler tekrarlanmadı.
+
+**Git işlemleri** · Backend `3b5c9b1`, mobil `9b1e620`. Belgeler ayrı commit'te. Push yapılmadı.
+
+## DD-08 · Antigravity 28 düzeltme incelemesi · 23 Aralık 2026
+
+**Sonuç** · `88e66dae…` sürümünde M1 ve L1 kapandı. Critical, High, Medium veya Low yeni bulgu yok. `flutter analyze` temiz, `flutter test` 204/204.
+
+**Claude Code değerlendirmesi** · Dosya özeti rapordan sonra aynı. Raporda iki hata var, sonucu değiştirmiyor. `refreshTick` adı kodda yok, doğrusu `resumeRevision`. Kontrol okuması başarısız olduğunda korumanın sürdüğünü sınayan kalıcı bir test de yok. Bu davranış geçici bir geliştirici testiyle doğrulandı, test silindi.
+
+**Açık kontroller** · Ortam engeli nedeniyle denenmedi: gerçek galeri seçimi, cihazda elle ödev teslimi ve çalışma planı, taslak açıkken arka plana alıp dönme, Android geri tuşu, canlı Figma karşılaştırması. Cihaz koşuları düzeltmelerden önceki `583e1401…` sürümündedir.
+
+## DD-08 · Bağımsız kontrol ve düzeltmeler · 23 Aralık 2026
+
+**Antigravity raporu** · `583e1401…` sürümü başta ve sonda aynı. Critical/High yok.
+
+| Kontrol | Antigravity sonucu |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, e2e 67/67, OpenAPI 42 yol, 7/7 migration. |
+| Canlı HTTP | Teslim, düzeltme ve yeniden teslim, veli gizliliği, eşzamanlı teslim (201 + 409), kaldırılan çocuk bağlantısı, saat önerisi onayı geçti. |
+| Mobil | `flutter analyze` temiz, `flutter test` 200/200. |
+| Cihaz | iOS 27.0 ve Android API 37'de veli, öğrenci ve DD-07 regresyonu, 6/6. |
+
+**Bulgular ve düzeltmeler (Claude Code)**
+
+- **M1 · Medium · Düzeltildi** · Uygulamaya dönüşteki yenileme, açık teslim veya plan taslağını ve yanıtı bekleyen kaydın anahtarını silebiliyordu. Form açıkken veya kayıt yanıt beklerken yenileme artık ertelenir, formdan çıkınca yapılır.
+- **L1 · Low · Düzeltildi** · Yanıtı kaybolan plan maddesi düzenlenip yeniden kaydedilince iki madde oluşabiliyordu. DD-07'deki gibi önce kayıtlı plan yenilenip gösterilir, taslak korunur, ikinci kayıt öğrencinin onayıyla gider.
+
+**Düzeltilen sürüm** · 45 dosya, SHA-256 `88e66daec0fa76f3b93a30492736c42c1052aee19f10a4f3ce3e6fc4d6b53423`. Rapordan sonra yalnız `learning_bloc.dart`, `learning_page.dart` ve `learning_test.dart` değişti. `flutter analyze` temiz, `flutter test` 204/204. Dört yeni test düzeltme kapatıldığında başarısız oluyor. Sunucu değişmediği için sunucu testleri, ayrıca cihaz koşuları yinelenmedi.
+
+**Açık kalanlar** · Canlı Figma karşılaştırması (iki araçta da erişim engeli). Gerçek galeri seçimi. Cihazda elle ödev teslimi, çalışma planı ve Android geri tuşu.
+
+## DD-08 · Claude Code geliştirmesi · 23 Aralık 2026
+
+**Sürüm** · `main` / `968e33aff579a1e2680d00ff731c1f8f29a37439`, temiz başlangıç. 45 uygulama dosyası, SHA-256 `583e1401af2824954082b8314dad699c9b02e8501f65a2cf07f597734a660b3f`. Özet komutu DD-07 ile aynı:
+
+```sh
+git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+**Değişiklik** · Yeni `learning` sunucu modülü, `202612230002_dd08` migration ve mobil `learning` özelliği. Öğretmenin ödev kontrolü, takvimdeki talep onayı, oturum yönlendirmesi, alt menü ve cihaz testi güncellendi. [Teknik plan ve uygulama yorumları](DD-08-TEKNIK-PLAN.md).
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | `npm run typecheck` temiz. `npm test` 17/17. OpenAPI 42 yol. |
+| İzole PostgreSQL 17 | `db:deploy` ve `db:status` temiz, şema farkı yok. E2E 67/67, atlanan yok. Altısı DD-08 için yeni. |
+| Mobil | `flutter analyze` temiz, `flutter test` 200/200. Yeni testler iki temada 390 × 844 ve 320 × 568 iki kat yazıyı kapsar. |
+| Gerçek sunucu | Geçici bir testle mobil istemci yerel NestJS'e karşı atama, görselli teslim, plan ve öğretmen görünümünü tamamladı. Test dosyası silindi. |
+| Cihaz | Geçici iOS 27.0 simülatöründe `DD_TEST_LESSONS=true` ile veli 1/1, öğrenci 1/1. Simülatör ve veritabanı kaldırıldı. |
+
+**Denenmeyenler** · Android cihaz koşusu, gerçek galeri seçimi, simülatörde ödev teslimi ve çalışma planı, iki cihazdan eşzamanlı teslim, canlı Figma karşılaştırması (MCP kotası dolu).
 
 ## DD-07 · Kapanış kaydı · 23 Aralık 2026
 

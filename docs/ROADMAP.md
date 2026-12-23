@@ -88,13 +88,28 @@ Diğer takip maddeleri
 - [ ] İki ayrı cihazdan aynı anda yoklama ve teslim gönder. Tek sonuç oluşmalı, diğer cihaz çakışmayı göstermeli.
 - [ ] D14–D16 ve D29–D34 ekranlarını iki temada [canlı Figma](design/FIGMA.md) ile bağımsız karşılaştır.
 
+## DD-08 · Öğrenci ve veli deneyimi
+
+[Karar 32](DECISIONS.md) ve [teknik plan](DD-08-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da kullanıcı onayıyla [işlevsel olarak kapatıldı](STATUS.md#dd-08--kapanış-kaydı--24-aralık-2026).
+
+- [x] Antigravity bağımsız kod incelemesi.
+- [x] Antigravity e2e, regresyon ve cihaz doğrulaması.
+- [x] Antigravity M1 ve L1 düzeltme incelemesi.
+
+### DD-08 takip maddeleri
+
+Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi önerilir.
+
+- [ ] DD-08 ekranlarını iki temada [canlı Figma](design/FIGMA.md) ile karşılaştır.
+- [ ] İşletim sisteminin galerisinden görsel seçip ödev teslimini iOS ve Android'de dene. Çalışma planını, taslak açıkken arka plana alıp dönmeyi ve Android geri tuşunu da cihazda elle kontrol et.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.
 
 - **Kesin düzeltme** D08 için DD-03 yalnız yönlendirme yapar. Davetin gerçek sahibi DD-05'tir.
-- **Mevcut kapsam** DD-08 daha önce D03, D04 ve D41–D58'i kapsıyordu. D46 ile D48–D52'yi DD-08A'ya ayırmak ve D56'nın finans teslimini DD-09'a taşımak öneridir. Onaylanana kadar bu ekranların mevcut sahibi DD-08'dir. Veli erişim sınırı taşınsa da korunur.
-- **Yeni atama önerileri** Önceden açıkta olan D10 ve D59–D82 aşağıdaki satırlara eklendi. DD-08A ve DD-10 alt görevleri öneridir. Mevcut görevlerdeki ek ekranlar da onaylanmadan kapsamı genişletmez.
+- **Mevcut kapsam** [Karar 32](DECISIONS.md) ile DD-08'in ekranları kesinleşti. D46, D48–D52, D75 ve D76 DD-08A'ya, D56 DD-09'a taşındı. Veli erişim sınırı korunur.
+- **Yeni atama önerileri** Önceden açıkta olan D10 ve D59–D82 aşağıdaki satırlara eklendi. DD-10 alt görevleri öneridir. Mevcut görevlerdeki ek ekranlar da onaylanmadan kapsamı genişletmez.
 
 | Görev | Ekranlar | Asgari kabul |
 |---|---|---|

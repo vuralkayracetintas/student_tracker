@@ -37,6 +37,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 29 | Kesin · 2026-12-23 | DD-07 grup katılımcıları, kişi bazında ücret ve elden teslim, öğretmen kaynakları aşağıda kesinleşti. |
 | 30 | Kesin · 2026-12-23 | Kullanım sınırında veya kesintide aynı görevi ortak ara kayıtla başka bir araca devretme. Tek yazar, bağımsız inceleme ve QA korunur. |
 | 31 | Kesin · 2026-12-23 | Claude Code ana geliştirici ve baş mimar. Antigravity bağımsız QA & Automation Engineer. Codex'in kullanım limiti dolduğu için iki araçlı düzene geçildi. Karar 15'in rol dağılımını, 17 ve 27'nin araç adını, 30'un varsayılan yazarını günceller. |
+| 32 | Kesin · 2026-12-23 | DD-08 ekran kapsamı, uygulamadan ödev teslimi, değerlendirme ve hedefin özel kalması, yalnız öğrenciye görünen çalışma planı aşağıda kesinleşti. DD-08A ve D56 ayrımı onaylandı. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -182,6 +183,15 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Uygulama sonucu** · İki araç kaldığı için aynı değişikliğin incelemesi ve QA'sı aynı araçta toplanabilir. İki aşama yine ayrı yürütülür ve ayrı kaydedilir. Karar 30'daki “ayrı araçlarda kalır” koşulu bu düzende uygulanmaz.
 - Karar 17 ve 27'deki oturum kuralları Claude Code için geçerlidir. Her ana DD görevi yeni bir Claude Code sohbetinde başlar. Eski belgelerde ana geliştirici olarak geçen “Codex” bu rolde Claude Code olarak okunur. Geçmiş Codex katkıları ve sonuçları değişmez.
 - Tek yazar, kritik işlerde zorunlu bağımsız kontrol, Git, ürün ve mimari onay sınırları korunur. Codex'in geri dönüşü yeni bir kullanıcı kararı gerektirir.
+
+## DD-08 · Karar 32 · Öğrenci ve veli deneyimi · 23 Aralık 2026
+
+Ürün sahibi dört seçimi onayladı. Karar 03, 12, 28 ve 29'u tamamlar.
+
+- **Kapsam** · DD-08, D03, D04, D41–D45, D47, D53–D55, D57, D58, D71–D74 ve D79'dur. D46, D48–D52, D75 ve D76 DD-08A'ya, D56 DD-09'a ayrıldı.
+- **Teslim** · Öğrenci isteğe bağlı kısa not ve en fazla 60 KB tek JPEG veya PNG ile teslim eder. Her deneme ayrı saklanır. Harici depolama seçilmediği için görsel PostgreSQL'dedir ve yalnız sentetik veri kullanılır.
+- **Görünürlük** · Ders sonundaki değerlendirme ve sonraki hedef öğretmene özel kalır. Bu alanlar özel oldukları varsayılarak doldurulmuş olabilir. Raporlar katılım, işlenen konular, paylaşılan notlar, ödev durumu, ödev geri bildirimi ve doğru, yanlış, boş sayılarından oluşur.
+- **Çalışma planı** · Öğrenci kendi maddelerini ekler, isterse ödevine bağlar ve tamamlar. Plan yalnız öğrenciye görünür. Öğretmen ve veli göremez.
 
 ## Açık kararlar · 08'in ayrıntıları
 

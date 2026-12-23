@@ -35,7 +35,7 @@ D01 öğretmenin gününde günlük program, öğrenci sayısı, haftalık ders,
 
 [Karar 22](../DECISIONS.md) ile D01'in sağ üstüne D09 Hesabım ekranını açan bir profil simgesi eklenecek. Bu, DD-02'de incelenen D01 tasarımına gelen bir ek. Bildirim simgesini koru. İki simgenin dokunma alanlarını ve erişilebilirlik etiketlerini ayır. Açık ve koyu temada, dar ekranda ve büyük yazıda selamlama metniyle çakışmadıklarını doğrula.
 
-Öğrenci ve veli, D03 ve D04 hazır olana kadar D09'u ilk ekran olarak kullanır. D09 etkin rolü ve alanı gösterir. Kullanıcı buradan rol veya alan değiştirebilir ve çıkış yapabilir.
+DD-08 ile öğrenci D03, veli D04 ile başlar. D09 etkin rolü ve alanı gösterir. Kullanıcı buradan rol veya alan değiştirebilir ve çıkış yapabilir.
 
 ## DD-04 · Liste, kayıt ve profil
 
@@ -65,3 +65,11 @@ Figma araç kotasından önce D17 açık tema (4:2693) okundu. [D18 bağlantıs�
 - D11'de Gruplar ve ödevler, D02'de Öğrenci dosyası bulunur. D14 ve D15 grup üyelerini gösterir. D18 grup seçimini, D23–D24 seçili kişinin not ve ücretini, D16 ders sonunda her öğrenci için ayrı katılımı gösterir.
 - D29 durum süzgeçleri, D30 kişi veya grup seçimi ve D31 işlem geçmişi öğretmen akışıdır. D32 ve D33 üzerinden kaynak veya şablon yeniden kullanılabilir. D34'te yalnız seçilmiş öğrencinin özel kayıtları ve ödevleri listelenir.
 - 390 × 844 ve 320 × 568 boyutlarında açık ve koyu temalar, dar ekranda iki kat metin ölçeği ile widget testine dahildir.
+
+## DD-08 · Öğrenci ve veli
+
+Figma MCP kotası dolu olduğundan canlı çerçeveler okunamadı. Ekranlar D01 ve D09'daki başlık, kapsül menü, organik kart ve satır bileşenlerini kullanır. [Ekran yerleşimi](../DD-08-TEKNIK-PLAN.md#mobil).
+
+- Kapsül menü beş hedef taşır: ana sayfa, program, ödevler, rapor ve hesap. Öğrencide program takvimi, velide ders geçmişini açar.
+- Birden fazla bağlı kayıt varsa seçim başlığın altında durur. Geçişte önceki çocuğun bilgisi ekrandan kalkar.
+- 390 × 844 ile 320 × 568 ve iki kat yazı iki temada widget testine dahildir.

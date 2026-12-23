@@ -1,13 +1,13 @@
 # Aktif görev
 
-## DD-07 · Gruplar, yoklama ve ödevler
+## DD-08 · Öğrenci ve veli deneyimi
 
-- **Son kayıt** · 23 Aralık 2026. Kullanıcı işlevsel kapanışı onayladı. Görev [kapandı](STATUS.md#dd-07--kapanış-kaydı--23-aralık-2026).
-- **Sürüm** · `main`. Taban `ff67928`, backend `a3c12a5`, mobil `6da46b0`. 47 uygulama dosyası, SHA-256 `6252f44a89de5e69e7b03ac70d6e4601b8b55fbb54a6924e93b2b1e87807afaa`.
-- **Kapsam** · D14–D16 ve D29–D34, ders, takvim ve öğrenci bağlantıları. [Teknik plan](DD-07-TEKNIK-PLAN.md) ve [karar 29](DECISIONS.md#dd-07--karar-29--grup-ödev-ve-kaynaklar--23-aralık-2026). DD-08, DD-09 ve harici depolama kapsam dışı.
-- **Katkılar** · Codex: ilk DD-07 uygulaması (40 uygulama dosyası, `88473893…`). Antigravity (Karar 30 geçici tek yazar): Claude Code 24 düzeltmeleri ve regresyon testleri (toplam 45 uygulama dosyası, `94f0a57d…`). [Ayrıntılar ve komutlar](STATUS.md#dd-07--claude-code-24-düzeltmeleri-karar-30--23-aralık-2026). Claude Code: M1, M2, L2, L3, L4, N1 ve N2 düzeltmeleri (toplam 47 dosya, `6252f44a…`).
-- **Tamamlananlar** · Codex ilk uygulaması, Claude Code 24 incelemesi, Antigravity düzeltmeleri ve bunların [bağımsız incelemesi](STATUS.md#dd-07--antigravity-düzeltmelerinin-bağımsız-incelemesi--23-aralık-2026). Birim 17/17, e2e 59/59, mobil 171/171 Claude Code tarafından yeniden çalıştırıldı. Ardından [kalan bulgular düzeltildi](STATUS.md#dd-07--kalan-bulguların-düzeltilmesi-claude-code--23-aralık-2026). Birim 17/17, e2e 61/61, mobil 181/181.
-- **Yarım kalan iş** · Yok. Açık kontroller [takip maddelerinde](ROADMAP.md#dd-07-takip-maddeleri).
-- **Engeller ve kararlar** · M4 bilinen sınır, L5 ertelendi. Denenmeyen dört kontrol kapanışı engellemeyen takip maddesi olarak kabul edildi.
-- **Yetki** · Aktif yazar yok. DD-07 commit ve push onayı kullanıldı. DD-08 izni yok.
-- **Tek sonraki adım** · Kullanıcı isterse DD-08 için yeni bir Claude Code sohbeti açar.
+- **Son kayıt** · 24 Aralık 2026. Kullanıcı işlevsel kapanışı onayladı. Görev [kapandı](STATUS.md#dd-08--kapanış-kaydı--24-aralık-2026).
+- **Sürüm** · `main`. Taban `968e33a`, backend `3b5c9b1`, mobil `9b1e620`. 45 uygulama dosyası, SHA-256 `88e66daec0fa76f3b93a30492736c42c1052aee19f10a4f3ce3e6fc4d6b53423`.
+- **Kapsam** · D03, D04, D41–D45, D47, D53–D55, D57, D58, D71–D74, D79. [Teknik plan](DD-08-TEKNIK-PLAN.md) ve [karar 32](DECISIONS.md#dd-08--karar-32--öğrenci-ve-veli-deneyimi--23-aralık-2026). DD-08A, DD-09 ve harici depolama kapsam dışı.
+- **Katkılar** · Claude Code: planlama, geliştirme, testler, düzeltmeler ve belgeler. Antigravity: bağımsız inceleme, QA ve düzeltme incelemesi.
+- **Tamamlananlar** · [Geliştirme sonuçları](STATUS.md#dd-08--claude-code-geliştirmesi--23-aralık-2026) ve [düzeltme kaydı](STATUS.md#dd-08--bağımsız-kontrol-ve-düzeltmeler--23-aralık-2026).
+- **Yarım kalan iş** · Yok. Açık kontroller [takip maddelerinde](ROADMAP.md#dd-08-takip-maddeleri).
+- **Engeller** · Canlı Figma'ya iki araç da erişemedi.
+- **Yetki** · Aktif yazar yok. Üç yerel commit onayı kullanıldı. Push izni yok.
+- **Tek sonraki adım** · Kullanıcı isterse sonraki görev için yeni bir Claude Code sohbeti açar.

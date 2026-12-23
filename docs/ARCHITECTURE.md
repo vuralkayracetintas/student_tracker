@@ -39,7 +39,7 @@ NestJS modüler monolit. Controller giriş doğrulaması ve HTTP cevabını, ser
 
 Girişten sonra tek etkin rol otomatik seçilir. Birden fazla rol varsa kullanıcı seçer. Seçilen rol birden fazla alanda geçerliyse kullanıcı alanı seçer ve alanlar arasında geçiş yapabilir. Sunucu her geçişte rol ile alanı aynı etkin üyelik üzerinde doğrular. Aynı alandaki birden fazla çocuk için veli bağlantılarını ayrı denetler.
 
-[Karar 22](DECISIONS.md) uyarınca mobil uygulama hedef ekranı doğrulanmış etkin role göre belirler. Üyeliği olmayan kullanıcıya alan oluşturma ve davet seçenekleri sunulur. D01 yalnız öğretmen rolünde açılır. Öğrenci ve veli için geçici hedef D09'dur. Öğrenci veya veli rolündeyken, aynı hesabın öğretmen üyeliği bulunsa bile geri gezinme veya doğrudan bağlantıyla D01'e erişilemez. D09'daki rol veya alan değişiminde yeni üyelik ve rol doğrulandıktan sonra hedef ekran yeniden belirlenir.
+[Karar 22](DECISIONS.md) uyarınca mobil uygulama hedef ekranı doğrulanmış etkin role göre belirler. Üyeliği olmayan kullanıcıya alan oluşturma ve davet seçenekleri sunulur. D01 yalnız öğretmen rolünde açılır. Öğrenci için hedef D03, veli için D04'tür (DD-08). Öğrenci veya veli rolündeyken, aynı hesabın öğretmen üyeliği bulunsa bile geri gezinme veya doğrudan bağlantıyla D01'e erişilemez. D09'daki rol veya alan değişiminde yeni üyelik ve rol doğrulandıktan sonra hedef ekran yeniden belirlenir.
 
 Önce kimlik, üyelik ve alan erişimini doğrula. Hesabı öğretmenin tuttuğu öğrenci kaydından ayır. Rol veya istemciden gelen alan kimliği tek başına yetki sağlamaz. Her işlemde sunucuda üyelik, kayıt ilişkisi ve görünürlük denetlenir. Veli bağlantısı kaldırılınca erişim kesilir. Başka öğretmenin öğrencisine, başka velinin çocuğuna, özel nota veya ekine ve grup arkadaşının ücretine erişimin reddini ayrı ayrı test et. DD-04'te hesapsız öğrenci oluşturma, listeleme ve yeniden açmayı bu sınırlar üzerinden doğrula.
 
@@ -70,6 +70,10 @@ Flutter'da SessionCubit öğretmen alanına geçişi, StudentsCubit o alandaki l
 [Karar 29](DECISIONS.md) için StudyGroup ve GroupMember düzenlenebilir üyeliği tutar. Planlama sırasında kişi başına bir Lesson satırı oluşturulur. Aynı oturumun satırları meetingId paylaşır. primaryRow takvimdeki tek temsilciyi belirler. Öğretmen alanında aynı anda bir temsilcinin aktif olmasına izin veren kısmi benzersiz indeks ve alan kilidi birlikte kullanılır. Tekil dersler önceki davranışı korur.
 
 Assignment her alıcıya ayrı Recipient bağlar. WorkEntry teslim ve kontrol geçmişini tutar. Dersle birlikte oluşturulan ödevler alıcı üzerinden aynı alan, öğrenci ve ders üçlüsüne bağlıdır. Material içindeki kişiye özel kayıtlar grup ödevine aktarılamaz. [API ayrıntıları ve sınırlar](DD-07-TEKNIK-PLAN.md) ile [Prisma şeması](../apps/backend/prisma/schema.prisma) aşağıdaki önerilerden önce gelir.
+
+### DD-08 · Bağlı hesapların okuma sınırı
+
+Öğrenci ve veli verisi yalnız [learning modülünden](../apps/backend/src/learning/learning.service.ts) ve DD-06 ders uçlarından okunur. Öğretmenin classroom uçları bu rollere kapalıdır. WorkEntry öğrencinin gönderdiği içeriği, StudyItem hesaba özel çalışma planını tutar. Teslim ve kontrol geçişi öğretmen ve öğrenci için ortaktır. [Ayrıntılar](DD-08-TEKNIK-PLAN.md).
 
 ### Sonraki özellikler için veri modeli önerisi
 
