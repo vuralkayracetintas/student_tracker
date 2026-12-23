@@ -99,7 +99,6 @@ class _PlanFormState extends State<_PlanForm> {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
     final open = widget.board.openHomework;
-    final linked = open.where((h) => h.id == homeworkId).firstOrNull;
     return BlocListener<LearningBloc, LearningState>(
       listenWhen: (_, next) => next.saved == LearningAction.addPlan,
       listener: (_, _) => setState(() {
@@ -136,23 +135,10 @@ class _PlanFormState extends State<_PlanForm> {
             label: Text(_planDay(day)),
           ),
           if (open.isNotEmpty)
-            ExpansionTile(
-              key: ValueKey(linked?.id),
-              tilePadding: EdgeInsets.zero,
-              title: Text(linked?.title ?? s.learnPlanLink),
-              children: [
-                for (final h in open)
-                  ListTile(
-                    title: Text(h.title),
-                    subtitle: Text(workDate(h.due)),
-                    trailing: h.id == linked?.id
-                        ? const Icon(Icons.check_rounded)
-                        : null,
-                    onTap: () => setState(
-                      () => homeworkId = h.id == homeworkId ? null : h.id,
-                    ),
-                  ),
-              ],
+            _HomeworkLink(
+              open,
+              homeworkId,
+              (id) => setState(() => homeworkId = id),
             ),
           FilledButton(
             onPressed: title.text.trim().isEmpty ? null : save,

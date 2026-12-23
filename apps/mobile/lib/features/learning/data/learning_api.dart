@@ -68,6 +68,65 @@ class LearningApi implements LearningRepository {
             homeworkId: row['recipientId'] as String?,
           ),
       ],
+      practice: _practice(data['practice']),
+    );
+  }
+
+  static Practice _practice(_Json? data) {
+    if (data == null) return const Practice();
+    final plan = data['focusPlan'] as _Json;
+    final open = data['openFocus'] as _Json?;
+    return Practice(
+      plan: (
+        minutes: plan['minutes'] as int,
+        breakMinutes: plan['breakMinutes'] as int,
+        goal: plan['goal'] as int,
+      ),
+      open: open == null
+          ? null
+          : (
+              id: open['id'] as String,
+              minutes: open['minutes'] as int,
+              spent: Duration(seconds: open['seconds'] as int),
+              running: open['running'] as bool,
+              // Count from arrival, so the device clock need not be right.
+              at: DateTime.now(),
+              homeworkId: open['recipientId'] as String?,
+            ),
+      focus: [
+        for (final row in _rows(data['focus']))
+          (
+            id: row['id'] as String,
+            start: _local(row['startedAt']),
+            seconds: row['seconds'] as int,
+            completed: row['completed'] as bool,
+            homeworkId: row['recipientId'] as String?,
+          ),
+      ],
+      mistakes: [
+        for (final row in _rows(data['mistakes']))
+          (
+            id: row['id'] as String,
+            title: row['title'] as String,
+            text: row['text'] as String,
+            solved: row['solved'] as bool,
+            hasImage: row['hasImage'] as bool,
+            date: _local(row['createdAt']),
+            homeworkId: row['recipientId'] as String?,
+          ),
+      ],
+      exams: [
+        for (final row in _rows(data['exams']))
+          (
+            id: row['id'] as String,
+            title: row['title'] as String,
+            day: DateTime.parse(row['day'] as String),
+            correct: row['correct'] as int,
+            wrong: row['wrong'] as int,
+            blank: row['blank'] as int,
+            penalty: row['penalty'] as int,
+          ),
+      ],
     );
   }
 
@@ -96,10 +155,14 @@ class LearningApi implements LearningRepository {
 
   @override
   Future<String> picture(PictureRef ref) async {
-    final work = '$path/homework/${ref.homeworkId}';
-    final data = await api.authenticated(
-      ref.version == null ? '$work/resource' : '$work/image/${ref.version}',
-    );
+    final data = await api.authenticated(switch (ref) {
+      (of: PictureOf.mistake, :final id, version: _) =>
+        '$path/mistakes/$id/image',
+      (of: PictureOf.homework, :final id, version: null) =>
+        '$path/homework/$id/resource',
+      (of: PictureOf.homework, :final id, :final version) =>
+        '$path/homework/$id/image/$version',
+    });
     return data['image'];
   }
 
@@ -115,6 +178,13 @@ class LearningApi implements LearningRepository {
         LearningAction.handIn => '$path/homework/$id',
         LearningAction.addPlan => '$path/plan',
         LearningAction.changePlan => '$path/plan/$id',
+        LearningAction.setFocus => '$path/focus/plan',
+        LearningAction.startFocus => '$path/focus',
+        LearningAction.changeFocus => '$path/focus/$id',
+        LearningAction.addMistake => '$path/mistakes',
+        LearningAction.changeMistake => '$path/mistakes/$id',
+        LearningAction.addExam => '$path/exams',
+        LearningAction.removeExam => '$path/exams/$id',
       },
       body: {...fields, 'key': key},
     );

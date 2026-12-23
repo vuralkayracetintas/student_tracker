@@ -1126,4 +1126,219 @@ class AppLocalizationsTr extends AppLocalizations {
   String learnOpenCount(int count) {
     return '$count ödev bekliyor';
   }
+
+  @override
+  String get focus => 'Odaklan';
+
+  @override
+  String get focusSession => 'Odak oturumu';
+
+  @override
+  String get focusTime => 'Odak süresi';
+
+  @override
+  String get focusFree => 'Serbest çalışma';
+
+  @override
+  String get focusRunning => 'Oturum sürüyor';
+
+  @override
+  String get focusPaused => 'Duraklatıldı';
+
+  @override
+  String get focusOpen => 'Oturumun sürüyor';
+
+  @override
+  String get focusFinish => 'Oturumu bitir';
+
+  @override
+  String get focusFinishInfo =>
+      'Erken bitirirsen çalıştığın süre kaydedilir. Bir dakikadan kısa oturum kaydedilmez.';
+
+  @override
+  String get focusDone => 'Oturum tamamlandı';
+
+  @override
+  String get focusBreak => 'Mola';
+
+  @override
+  String get focusBreakEnd => 'Molayı bitir';
+
+  @override
+  String get focusSetup => 'Çalışma düzeni';
+
+  @override
+  String get focusOther => '50 / 10 veya özel süre seç';
+
+  @override
+  String get focusGoal => 'Günlük hedef';
+
+  @override
+  String get focusStart => 'Oturumu başlat';
+
+  @override
+  String get focusPrivate => 'Odak süreni yalnızca sen görürsün.';
+
+  @override
+  String get focusRecent => 'Son oturumlar';
+
+  @override
+  String get focusEarly => 'Erken bitti';
+
+  @override
+  String get focusCustom => 'Özel süre';
+
+  @override
+  String get focusWorkLength => 'Çalışma (dakika)';
+
+  @override
+  String get focusBreakLength => 'Mola (dakika)';
+
+  @override
+  String get focusGoalLength => 'Günlük hedef (dakika)';
+
+  @override
+  String get mistakes => 'Yanlış defteri';
+
+  @override
+  String get mistakeAdd => 'Soru ekle';
+
+  @override
+  String get mistakePrivate => 'Defterini yalnızca sen görürsün.';
+
+  @override
+  String get mistakeEmpty => 'Henüz soru eklemedin.';
+
+  @override
+  String get mistakeOpen => 'Tekrar çözülecekler';
+
+  @override
+  String get mistakeSolved => 'Çözülenler';
+
+  @override
+  String get mistakeTitle => 'Konu veya soru';
+
+  @override
+  String get mistakeNote => 'Notun (isteğe bağlı)';
+
+  @override
+  String get exams => 'Denemelerim';
+
+  @override
+  String get examAdd => 'Yeni deneme';
+
+  @override
+  String get examPrivate => 'Denemelerini yalnızca sen görürsün.';
+
+  @override
+  String get examEmpty => 'Henüz deneme eklemedin.';
+
+  @override
+  String get examLast => 'Son deneme';
+
+  @override
+  String get examTitle => 'Deneme adı';
+
+  @override
+  String get examRule => 'Yanlışlar neti nasıl etkilesin?';
+
+  @override
+  String get examNoPenalty => 'Yanlış götürmez';
+
+  @override
+  String get badges => 'Rozetler';
+
+  @override
+  String get badgeInfo =>
+      'Rozetler emeğini gösterir. Netlerin rozet kazandırmaz.';
+
+  @override
+  String get badgeEarned => 'Kazandın';
+
+  @override
+  String get badgeFirstFocus => 'İlk odak oturumu';
+
+  @override
+  String get badgeTenFocus => '10 tamamlanan oturum';
+
+  @override
+  String get badgeTenHours => '10 saat çalışma';
+
+  @override
+  String get badgeWeek => '7 gün üst üste';
+
+  @override
+  String get badgeFirstExam => 'İlk deneme';
+
+  @override
+  String get badgeTenSolved => '10 çözülen yanlış';
+
+  @override
+  String get practiceRemove => 'Sil';
+
+  @override
+  String get practiceKeep => 'Vazgeç';
+
+  @override
+  String get practiceRemoveAsk => 'Bu kayıt silinsin mi?';
+
+  @override
+  String focusPair(int work, int rest) {
+    return '$work / $rest dakika';
+  }
+
+  @override
+  String focusRound(int round, int rest) {
+    return '$round. oturum · $rest dk mola';
+  }
+
+  @override
+  String focusToday(int done, int goal) {
+    return 'Bugün $done / $goal dakika';
+  }
+
+  @override
+  String focusMinutes(int count) {
+    return '$count dakika';
+  }
+
+  @override
+  String focusOnWork(int count) {
+    return 'Bu ödevde $count dakika çalıştın';
+  }
+
+  @override
+  String focusRange(int min, int max) {
+    return '$min ile $max arasında';
+  }
+
+  @override
+  String mistakeCount(int count) {
+    return '$count soru tekrar bekliyor';
+  }
+
+  @override
+  String examCount(int count) {
+    return '$count deneme';
+  }
+
+  @override
+  String badgeCount(int earned, int total) {
+    return '$earned / $total rozet';
+  }
+
+  @override
+  String badgeStep(int value, int target) {
+    return '$value / $target';
+  }
+
+  @override
+  String examPenalty(int count) {
+    return '$count yanlış 1 doğruyu götürür';
+  }
+
+  @override
+  String examNet(String net) {
+    return '$net net';
+  }
 }

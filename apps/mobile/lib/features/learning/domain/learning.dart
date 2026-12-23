@@ -1,6 +1,9 @@
 import '../../classroom/domain/classroom.dart';
 import '../../lessons/domain/lessons.dart' show LessonStatus;
 import '../../students/domain/student_repository.dart';
+import 'practice.dart';
+
+export 'practice.dart';
 
 typedef SharedNote = ({String id, String text});
 typedef LearnerLesson = ({
@@ -63,6 +66,7 @@ class LearnerBoard {
     this.homework = const [],
     this.requests = const [],
     this.plan = const [],
+    this.practice = const Practice(),
   });
   final Student student;
   // Oldest first.
@@ -70,6 +74,7 @@ class LearnerBoard {
   final List<Homework> homework;
   final List<OpenRequest> requests;
   final List<StudyItem> plan;
+  final Practice practice;
 
   bool _coming(LearnerLesson l, DateTime now) =>
       (l.status == LessonStatus.planned || l.status == LessonStatus.active) &&
@@ -161,10 +166,26 @@ class LearnerReport {
   final feedback = <FeedbackEntry>[];
 }
 
-enum LearningAction { handIn, addPlan, changePlan }
+enum LearningAction {
+  handIn,
+  addPlan,
+  changePlan,
+  setFocus,
+  startFocus,
+  changeFocus,
+  addMistake,
+  changeMistake,
+  addExam,
+  removeExam;
 
-/// A null version is the resource attached by the teacher.
-typedef PictureRef = ({String homeworkId, int? version});
+  /// Creates a new entry, so an edited repeat could store a second one.
+  bool get adds => this == addPlan || this == addMistake || this == addExam;
+}
+
+enum PictureOf { homework, mistake }
+
+/// Homework without a version is the resource attached by the teacher.
+typedef PictureRef = ({PictureOf of, String id, int? version});
 
 abstract interface class LearningRepository {
   Future<List<Student>> learners();

@@ -24,6 +24,8 @@ import 'test_fonts.dart';
 
 // A Wednesday.
 final now = DateTime(2026, 12, 23, 12);
+// Moved forward by the timer tests.
+DateTime clock = now;
 const ada = Student('a', 'Ada Test', 'Fen'),
     ece = Student('b', 'Ece Test', 'Fen');
 
@@ -163,6 +165,20 @@ class _Learning implements LearningRepository {
   final writes = <(LearningAction, String?, Map<String, Object>, String)>[];
   final waiting = <String, Completer<void>>{};
   Failure? saveError, boardError;
+  void Function(LearningAction)? onSave;
+
+  void practise(Practice practice) {
+    final old = boards['a']!;
+    boards['a'] = LearnerBoard(
+      ada,
+      lessons: old.lessons,
+      homework: old.homework,
+      requests: old.requests,
+      plan: old.plan,
+      practice: practice,
+    );
+  }
+
   int reads = 0;
 
   @override
@@ -185,6 +201,7 @@ class _Learning implements LearningRepository {
   ) async {
     writes.add((action, id, fields, key));
     if (saveError != null) throw saveError!;
+    onSave?.call(action);
     if (action == LearningAction.handIn) {
       final old = boards['a']!;
       boards['a'] = LearnerBoard(
@@ -280,7 +297,7 @@ Future<void> _start(
     DersDefteriApp(
       repository: FakeDashboardRepository(),
       day: now,
-      now: () => now,
+      now: () => clock,
       sessions: FakeSessions(account(role)),
       invitations: FakeInvitations(),
       students: FakeStudents(),
@@ -304,6 +321,7 @@ Finder nav(String label) => find.byWidgetPredicate(
 
 void main() {
   setUpAll(loadAppFonts);
+  setUp(() => clock = now);
 
   test('API reads one child and sends each write to its own path', () async {
     final posts = <String, Map<String, dynamic>>{};
@@ -371,8 +389,11 @@ void main() {
     // A plan date never shifts with the device time zone.
     expect(board.plan.single.day, DateTime(2026, 12, 24));
     expect(board.requests, isEmpty);
-    expect(await api.picture((homeworkId: 'h', version: null)), 'abcd');
-    await api.picture((homeworkId: 'h', version: 3));
+    expect(
+      await api.picture((of: PictureOf.homework, id: 'h', version: null)),
+      'abcd',
+    );
+    await api.picture((of: PictureOf.homework, id: 'h', version: 3));
     expect(gets, [
       '/learning/students/a',
       '/learning/homework/h/resource',
@@ -725,14 +746,445 @@ void main() {
     expect(repo.reads, 1);
   });
 
-  testWidgets('account opens from the capsule and returns home', (
+  testWidgets('a student account opens from the corner and returns home', (
     tester,
   ) async {
     await _start(tester, Role.student, _Learning());
-    await press(tester, nav('Hesabım'));
+    await press(tester, find.byTooltip('Hesabım'));
     expect(find.text('Hesabım'), findsOneWidget);
     await press(tester, find.byTooltip('Geri dön'));
     expect(find.text('Bugün'), findsOneWidget);
+  });
+
+  FocusEntry session(DateTime start, {int minutes = 25, bool done = true}) => (
+    id: 'f$start',
+    start: start,
+    seconds: minutes * 60,
+    completed: done,
+    homeworkId: 'h1',
+  );
+  OpenFocus running({
+    Duration spent = Duration.zero,
+    bool active = true,
+    DateTime? at,
+  }) => (
+    id: 'open',
+    minutes: 25,
+    spent: spent,
+    running: active,
+    at: at ?? clock,
+    homeworkId: 'h1',
+  );
+  Mistake wrong(String id, {bool solved = false}) => (
+    id: id,
+    title: 'Türev sorusu $id',
+    text: 'İşaret hatası',
+    solved: solved,
+    hasImage: true,
+    date: now,
+    homeworkId: 'h1',
+  );
+  PracticeExam exam() => (
+    id: 'e1',
+    title: 'TYT denemesi',
+    day: DateTime(2026, 12, 20),
+    correct: 30,
+    wrong: 6,
+    blank: 4,
+    penalty: 4,
+  );
+
+  test('net follows the rule chosen for each exam', () {
+    expect(netScore(30, 6, 4), 28.5);
+    expect(netScore(30, 6, 3), 28);
+    expect(netScore(30, 6, 0), 30);
+    expect(netScore(0, 2, 4), -0.5);
+  });
+
+  test('badges count effort and an early finish only adds time', () {
+    final days = [
+      for (var i = 0; i < 7; i++) session(DateTime(2026, 10, 22 + i, 23, 50)),
+    ];
+    final practice = Practice(
+      focus: [
+        ...days,
+        // A missed day ends the run but keeps the longest one.
+        session(DateTime(2026, 12, 23, 8), minutes: 10, done: false),
+        session(DateTime(2026, 12, 23, 9)),
+      ],
+      mistakes: [wrong('1', solved: true), wrong('2')],
+      exams: [exam()],
+    );
+    expect(practice.longestStreak, 7);
+    expect(practice.minutesOn(now), 35);
+    expect(practice.minutesFor('h1'), 210);
+    expect(
+      {for (final b in practice.badges) b.kind: b.value},
+      {
+        BadgeKind.firstFocus: 8,
+        BadgeKind.tenFocus: 8,
+        BadgeKind.tenHours: 3,
+        BadgeKind.week: 7,
+        BadgeKind.firstExam: 1,
+        BadgeKind.tenSolved: 1,
+      },
+    );
+    expect(const Practice().badges.any((b) => b.value > 0), isFalse);
+  });
+
+  test(
+    'API reads private practice data and sends it to its own paths',
+    () async {
+      final posts = <String>[], gets = <String>[];
+      final client = MockClient((req) async {
+        (req.method == 'POST' ? posts : gets).add(req.url.path);
+        if (req.method == 'POST') return http.Response('{"id":"x"}', 201);
+        if (req.url.path.endsWith('image')) {
+          return http.Response('{"image":"abcd"}', 200);
+        }
+        return http.Response(
+          jsonEncode({
+            'student': {'id': 'a', 'fullName': 'Ada', 'subject': 'Fen'},
+            'lessons': [],
+            'homework': [],
+            'practice': {
+              'focusPlan': {'minutes': 50, 'breakMinutes': 10, 'goal': 45},
+              'openFocus': {
+                'id': 'o',
+                'minutes': 50,
+                'seconds': 90,
+                'running': true,
+                'recipientId': null,
+              },
+              'focus': [
+                {
+                  'id': 'f',
+                  'startedAt': '2026-12-23T15:00:00.000Z',
+                  'seconds': 420,
+                  'completed': false,
+                  'recipientId': 'h',
+                },
+              ],
+              'mistakes': [
+                {
+                  'id': 'm',
+                  'title': 'T',
+                  'text': '',
+                  'solved': true,
+                  'hasImage': true,
+                  'recipientId': null,
+                  'createdAt': '2026-12-23T15:00:00.000Z',
+                },
+              ],
+              'exams': [
+                {
+                  'id': 'e',
+                  'title': 'T',
+                  'day': '2026-12-24',
+                  'correct': 3,
+                  'wrong': 3,
+                  'blank': 0,
+                  'penalty': 3,
+                },
+              ],
+            },
+          }),
+          200,
+        );
+      });
+      final api = LearningApi(
+        SessionApi(Uri.parse('https://example.test'), client, _Store()),
+      );
+      final practice = (await api.board('a')).practice;
+      expect(practice.plan, (minutes: 50, breakMinutes: 10, goal: 45));
+      expect(practice.open!.spent, const Duration(seconds: 90));
+      expect(practice.focus.single.completed, isFalse);
+      expect(practice.mistakes.single.solved, isTrue);
+      expect(practice.exams.single.day, DateTime(2026, 12, 24));
+      await api.picture((of: PictureOf.mistake, id: 'm', version: null));
+      expect(gets.last, '/learning/mistakes/m/image');
+      for (final (action, id) in [
+        (LearningAction.setFocus, null),
+        (LearningAction.startFocus, null),
+        (LearningAction.changeFocus, 'o'),
+        (LearningAction.addMistake, null),
+        (LearningAction.changeMistake, 'm'),
+        (LearningAction.addExam, null),
+        (LearningAction.removeExam, 'e'),
+      ]) {
+        await api.save(action, id, {}, 'k');
+      }
+      expect(posts, [
+        '/learning/focus/plan',
+        '/learning/focus',
+        '/learning/focus/o',
+        '/learning/mistakes',
+        '/learning/mistakes/m',
+        '/learning/exams',
+        '/learning/exams/e',
+      ]);
+    },
+  );
+
+  testWidgets('a focus session starts from homework, ends once and breaks', (
+    tester,
+  ) async {
+    final repo = _Learning();
+    await _start(tester, Role.student, repo);
+    await press(tester, find.text('Ada alıştırması'));
+    await press(tester, find.text('Odaklan'));
+    expect(find.text('25:00'), findsOneWidget);
+    repo.onSave = (_) => repo.practise(Practice(open: running()));
+    await press(tester, find.text('Oturumu başlat'));
+    expect(repo.writes.single.$1, LearningAction.startFocus);
+    expect(repo.writes.single.$3, {
+      'studentId': 'a',
+      'minutes': 25,
+      'recipientId': 'h1',
+    });
+    expect(find.text('Odak oturumu'), findsOneWidget);
+    clock = now.add(const Duration(minutes: 24, seconds: 30));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('0:30'), findsOneWidget);
+    expect(repo.writes, hasLength(1));
+
+    // The end is sent once, also when the answer is lost.
+    repo.saveError = Failure.offline;
+    clock = now.add(const Duration(minutes: 25));
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    expect(repo.writes, hasLength(2));
+    expect(repo.writes[1].$2, 'open');
+    expect(repo.writes[1].$3, {'action': 'finish'});
+    repo
+      ..saveError = null
+      ..onSave = (_) => repo.practise(
+        Practice(
+          focus: [
+            (
+              id: 'open',
+              start: now,
+              seconds: 1500,
+              completed: true,
+              homeworkId: 'h1',
+            ),
+          ],
+        ),
+      );
+    await press(tester, find.text('Yeniden dene'));
+    expect(repo.writes, hasLength(3));
+    expect(repo.writes[2].$4, repo.writes[1].$4);
+    expect(find.text('Mola'), findsOneWidget);
+    expect(find.text('5:00'), findsOneWidget);
+    clock = clock.add(const Duration(minutes: 5));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text('Mola'), findsNothing);
+    expect(find.text('Bugün 25 / 60 dakika'), findsOneWidget);
+    // The break is never sent.
+    expect(repo.writes, hasLength(3));
+    await press(tester, find.byTooltip('Geri dön'));
+    expect(find.text('Bu ödevde 25 dakika çalıştın'), findsOneWidget);
+  });
+
+  testWidgets('a paused session stands still and an early end has no break', (
+    tester,
+  ) async {
+    final repo = _Learning()
+      ..practise(
+        Practice(
+          open: running(spent: const Duration(minutes: 10), active: false),
+        ),
+      );
+    await _start(tester, Role.student, repo);
+    await press(tester, nav('Odaklan'));
+    clock = now.add(const Duration(hours: 2));
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.text('15:00'), findsOneWidget);
+    expect(repo.writes, isEmpty);
+    await press(tester, find.text('Devam et'));
+    expect(repo.writes.single.$3, {'action': 'resume'});
+    repo.onSave = (_) => repo.practise(
+      Practice(
+        focus: [
+          (
+            id: 'open',
+            start: now,
+            seconds: 600,
+            completed: false,
+            homeworkId: null,
+          ),
+        ],
+      ),
+    );
+    await press(tester, find.text('Oturumu bitir'));
+    expect(repo.writes.last.$3, {'action': 'finish'});
+    expect(find.text('Mola'), findsNothing);
+    expect(find.textContaining('10 dakika · Erken bitti'), findsOneWidget);
+  });
+
+  testWidgets('focus times are validated and saved', (tester) async {
+    final repo = _Learning();
+    await _start(tester, Role.student, repo);
+    await press(tester, nav('Odaklan'));
+    await press(tester, find.text('25 / 5 dakika'));
+    await press(tester, find.text('Özel süre'));
+    // Each field shows its own value after the custom fields appear.
+    expect(
+      tester
+          .widgetList<EditableText>(find.byType(EditableText))
+          .map((w) => w.controller.text),
+      ['25', '5', '60'],
+    );
+    final save = find.widgetWithText(FilledButton, 'Kaydet');
+    await tester.enterText(find.byType(TextFormField).first, '181');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+    await tester.enterText(find.byType(TextFormField).first, '40');
+    await tester.pump();
+    await press(tester, save);
+    expect(repo.writes.single.$3, {
+      'studentId': 'a',
+      'minutes': 40,
+      'breakMinutes': 5,
+      'goal': 60,
+    });
+    expect(find.text('Oturumu başlat'), findsOneWidget);
+  });
+
+  testWidgets('a mistake draft survives a return, is saved, solved, removed', (
+    tester,
+  ) async {
+    final repo = _Learning();
+    await _start(tester, Role.student, repo);
+    await press(tester, nav('Gelişimim'));
+    await press(tester, find.text('Yanlış defteri'));
+    await press(tester, find.text('Soru ekle'));
+    await tester.enterText(find.byType(TextFormField).first, ' Türev ');
+    final reads = repo.reads;
+    await returnToApp(tester);
+    expect(repo.reads, reads);
+    repo.saveError = Failure.offline;
+    final save = find.widgetWithText(FilledButton, 'Kaydet');
+    await press(tester, save);
+    // Edited after a lost answer: the stored list is shown first.
+    repo
+      ..saveError = null
+      ..onSave = (_) => repo.practise(Practice(mistakes: [wrong('1')]));
+    await tester.enterText(find.byType(TextFormField).first, 'Türev 2');
+    await tester.pump();
+    repo.practise(Practice(mistakes: [wrong('1')]));
+    await press(tester, save);
+    expect(repo.writes, hasLength(1));
+    // The form shows what is stored next to the kept draft.
+    expect(find.text('Türev sorusu 1'), findsOneWidget);
+    expect(find.text('Türev 2'), findsOneWidget);
+    await press(tester, save);
+    expect(repo.writes.last.$3, {
+      'studentId': 'a',
+      'title': 'Türev 2',
+      'text': '',
+    });
+    expect(find.text('Tekrar çözülecekler'), findsOneWidget);
+    await press(tester, find.byType(Checkbox));
+    expect(repo.writes.last.$3, {'action': 'mark', 'solved': true});
+    final count = repo.writes.length;
+    await press(tester, find.byTooltip('Sil'));
+    await press(tester, find.text('Vazgeç'));
+    expect(repo.writes, hasLength(count));
+    await press(tester, find.byTooltip('Sil'));
+    await press(tester, find.widgetWithText(TextButton, 'Sil'));
+    expect(repo.writes.last.$3, {'action': 'remove'});
+  });
+
+  testWidgets('an exam shows its net before and after saving', (tester) async {
+    final repo = _Learning();
+    await _start(tester, Role.student, repo);
+    await press(tester, nav('Gelişimim'));
+    await press(tester, find.text('Denemelerim'));
+    await press(tester, find.text('Yeni deneme'));
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.at(0), 'TYT denemesi');
+    await tester.enterText(fields.at(1), '30');
+    await tester.enterText(fields.at(2), '6');
+    await tester.pumpAndSettle();
+    expect(find.text('28,5 net'), findsOneWidget);
+    await press(tester, find.text('3 yanlış 1 doğruyu götürür'));
+    expect(find.text('28 net'), findsOneWidget);
+    await press(tester, find.text('4 yanlış 1 doğruyu götürür'));
+    repo.onSave = (_) => repo.practise(Practice(exams: [exam()]));
+    await press(tester, find.widgetWithText(FilledButton, 'Kaydet'));
+    expect(repo.writes.single.$3, {
+      'studentId': 'a',
+      'title': 'TYT denemesi',
+      'day': '2026-12-23',
+      'correct': 30,
+      'wrong': 6,
+      'blank': 0,
+      'penalty': 4,
+    });
+    expect(find.text('28,5 net'), findsOneWidget);
+    expect(find.textContaining('30 doğru'), findsOneWidget);
+  });
+
+  test('a lost exam does not hold back a different kind of entry', () async {
+    final repo = _Learning()..saveError = Failure.offline;
+    final bloc = LearningBloc(repo);
+    await bloc.stream.firstWhere((s) => s.board != null);
+    Future<LearningState> save(LearningAction action, String title) {
+      bloc.add(SaveLearning(action, {'studentId': 'a', 'title': title}));
+      return bloc.stream.firstWhere((s) => !s.busy);
+    }
+
+    await save(LearningAction.addExam, 'Deneme');
+    repo.saveError = null;
+    final next = await save(LearningAction.addMistake, 'Soru');
+    expect((next.recheck, next.saved), (false, LearningAction.addMistake));
+    expect(repo.writes, hasLength(2));
+    await bloc.close();
+  });
+
+  testWidgets('a break stays with the record that earned it', (tester) async {
+    final repo = _Learning(children: [ada, ece])
+      ..practise(Practice(open: running()));
+    await _start(tester, Role.student, repo);
+    await press(tester, nav('Odaklan'));
+    repo.onSave = (_) => repo.practise(
+      Practice(
+        focus: [
+          (
+            id: 'open',
+            start: now,
+            seconds: 1500,
+            completed: true,
+            homeworkId: null,
+          ),
+        ],
+      ),
+    );
+    await press(tester, find.text('Oturumu bitir'));
+    expect(find.text('Mola'), findsOneWidget);
+    await press(tester, find.widgetWithText(ChoiceChip, 'Ece Test · Fen'));
+    expect(find.text('Mola'), findsNothing);
+    expect(find.text('Oturumu başlat'), findsOneWidget);
+  });
+
+  testWidgets('a guardian sees no focus, mistake, exam or badge entry', (
+    tester,
+  ) async {
+    await _start(tester, Role.guardian, _Learning());
+    for (final page in ['Ana sayfa', 'Ödevler']) {
+      if (page != 'Ana sayfa') await press(tester, nav(page));
+      expect(find.text('Odaklan'), findsNothing);
+    }
+    await press(tester, find.text('Ada alıştırması'));
+    expect(find.text('Odaklan'), findsNothing);
+    await press(tester, nav('Ana sayfa'));
+    await press(tester, find.text('Gelişim raporu'));
+    for (final label in ['Yanlış defteri', 'Denemelerim', 'Rozetler']) {
+      expect(find.text(label), findsNothing);
+    }
   });
 
   for (final brightness in Brightness.values) {
@@ -743,10 +1195,15 @@ void main() {
       testWidgets('all screens fit ${brightness.name} $size x$scale', (
         tester,
       ) async {
+        var practice = Practice(
+          focus: [session(now)],
+          mistakes: [wrong('1'), wrong('2', solved: true)],
+          exams: [exam()],
+        );
         Future<void> open(Role role) => _start(
           tester,
           role,
-          _Learning(children: [ada, ece]),
+          _Learning(children: [ada, ece])..practise(practice),
           size: size,
           scale: scale,
           brightness: brightness,
@@ -758,6 +1215,25 @@ void main() {
         await press(tester, find.text('Konularım'));
         await press(tester, nav('Ana sayfa'));
         await press(tester, find.byIcon(Icons.edit_calendar_outlined));
+        await press(tester, nav('Odaklan'));
+        await press(tester, find.text('25 / 5 dakika'));
+        await press(tester, find.text('Özel süre'));
+        for (final (page, add) in [
+          ('Yanlış defteri', 'Soru ekle'),
+          ('Denemelerim', 'Yeni deneme'),
+        ]) {
+          await press(tester, nav('Gelişimim'));
+          await press(tester, find.text(page));
+          await press(tester, find.text(add));
+          await press(tester, nav('Ana sayfa'));
+        }
+        await press(tester, nav('Gelişimim'));
+        await press(tester, find.text('Rozetler'));
+        await tester.pumpWidget(const SizedBox());
+        practice = Practice(open: running());
+        await open(Role.student);
+        await press(tester, nav('Odaklan'));
+        await press(tester, find.text('Duraklat'));
         await tester.pumpWidget(const SizedBox());
         await open(Role.guardian);
         await press(tester, nav('Ders geçmişi'));

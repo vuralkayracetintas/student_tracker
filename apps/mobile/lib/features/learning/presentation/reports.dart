@@ -116,7 +116,9 @@ extension _ReportViews on _LearningPageState {
           Icons.menu_book_outlined,
           c.mint,
           () => show(_View.topics),
-        )
+        ),
+      if (widget.student)
+        ...practiceTiles(board)
       else if (r.topics.isNotEmpty) ...[
         AccountSection(s.ddTopics),
         ...topicTiles(r),

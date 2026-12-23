@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -15,12 +17,15 @@ import '../../auth/domain/session_repository.dart';
 import '../../auth/presentation/auth_page.dart' show failureText;
 import '../../classroom/domain/classroom.dart';
 import '../../classroom/presentation/work_types.dart';
+import '../../dashboard/presentation/dashboard_art.dart';
 import '../../lessons/domain/lessons.dart' show LessonStatus;
 import '../domain/learning.dart';
 import 'learning_bloc.dart';
 
+part 'focus.dart';
 part 'homework.dart';
 part 'plan.dart';
+part 'practice.dart';
 part 'reports.dart';
 
 enum _View {
@@ -33,6 +38,13 @@ enum _View {
   children,
   history,
   week,
+  focus,
+  focusTime,
+  mistakes,
+  mistakeAdd,
+  exams,
+  examAdd,
+  badges,
 }
 
 class LearningPage extends StatefulWidget {
@@ -60,6 +72,12 @@ class _LearningPageState extends State<LearningPage> {
   _View view = _View.home;
   _View workParent = _View.homework;
   String? workId;
+  _View focusParent = _View.home;
+  String? focusWorkId;
+  DateTime? breakStart;
+  // The open session last shown, and the one whose end was already sent.
+  String? openFocusId, expiredId;
+  String? shownStudent;
   // A reload was skipped to protect a draft or an unanswered save.
   bool stale = false;
   late DateTime week = LearnerReport.weekStart(widget.now());
@@ -82,7 +100,12 @@ class _LearningPageState extends State<LearningPage> {
   bool get drafting {
     final board = bloc.state.board;
     if (!widget.student || board == null) return false;
-    return view == _View.plan ||
+    return const {
+          _View.plan,
+          _View.focusTime,
+          _View.mistakeAdd,
+          _View.examAdd,
+        }.contains(view) ||
         view == _View.work && board.openHomework.any((h) => h.id == workId);
   }
 
@@ -100,19 +123,82 @@ class _LearningPageState extends State<LearningPage> {
     view = _View.work;
   });
 
+  void openFocus(_View parent) {
+    focusParent = parent;
+    show(_View.focus);
+  }
+
+  void focusOn(Homework item) {
+    focusWorkId = item.id;
+    openFocus(_View.work);
+  }
+
+  void linkFocus(String? id) => setState(() => focusWorkId = id);
+  void endBreak() => setState(() => breakStart = null);
+
+  void changeFocus(OpenFocus open, String action) => bloc.add(
+    SaveLearning(LearningAction.changeFocus, {'action': action}, id: open.id),
+  );
+
+  /// Sent once. After a failure the user decides when to try again.
+  void finishExpired(OpenFocus open) {
+    if (bloc.state.busy || !widget.active || expiredId == open.id) return;
+    expiredId = open.id;
+    changeFocus(open, 'finish');
+  }
+
   void back() {
     if (bloc.state.busy && bloc.state.board != null) return;
     switch (view) {
       case _View.work:
         show(workParent);
-      case _View.topics:
+      case _View.topics || _View.mistakes || _View.exams || _View.badges:
         show(_View.progress);
+      case _View.focus:
+        show(focusParent);
+      case _View.focusTime:
+        show(_View.focus);
+      case _View.mistakeAdd:
+        show(_View.mistakes);
+      case _View.examAdd:
+        show(_View.exams);
       default:
         show(_View.home);
     }
   }
 
+  /// Moves on after a stored change and starts the break after a full session.
+  void follow(LearningState state) {
+    final practice = state.board?.practice;
+    if (practice == null) return;
+    final student = state.board!.student.id;
+    if (student != shownStudent) {
+      // A break and a chosen homework belong to one record.
+      shownStudent = student;
+      openFocusId = null;
+      if (breakStart != null) endBreak();
+      focusWorkId = null;
+    }
+    final ended = openFocusId;
+    openFocusId = practice.open?.id;
+    switch (state.saved) {
+      case LearningAction.startFocus:
+        setState(() => breakStart = null);
+      case LearningAction.changeFocus
+          when practice.focus.any((f) => f.id == ended && f.completed):
+        setState(() => breakStart = widget.now());
+      case LearningAction.setFocus when view == _View.focusTime:
+        show(_View.focus);
+      case LearningAction.addMistake when view == _View.mistakeAdd:
+        show(_View.mistakes);
+      case LearningAction.addExam when view == _View.examAdd:
+        show(_View.exams);
+      default:
+    }
+  }
+
   void listen(BuildContext context, LearningState state) {
+    if (!state.busy) follow(state);
     if (state.busy || !widget.active) return;
     if (state.failure == Failure.expired ||
         state.failure == Failure.forbidden) {
@@ -136,6 +222,14 @@ class _LearningPageState extends State<LearningPage> {
     _View.children => s.learnChildren,
     _View.history => s.learnHistory,
     _View.week => s.learnWeek,
+    _View.focus =>
+      bloc.state.board?.practice.open == null ? s.focus : s.focusSession,
+    _View.focusTime => s.focusTime,
+    _View.mistakes => s.mistakes,
+    _View.mistakeAdd => s.mistakeAdd,
+    _View.exams => s.exams,
+    _View.examAdd => s.examAdd,
+    _View.badges => s.badges,
   };
 
   String message(Failure failure) => switch (failure) {
@@ -165,6 +259,14 @@ class _LearningPageState extends State<LearningPage> {
               board?.student.fullName ??
               (widget.student ? s.student : s.guardian),
           onBack: view == _View.home ? null : back,
+          trailing: widget.student
+              ? IconButton(
+                  tooltip: s.account,
+                  onPressed: () => session.open(StepId.account),
+                  style: IconButton.styleFrom(backgroundColor: c.soft),
+                  icon: const Icon(Icons.person_outline),
+                )
+              : null,
           busy: state.busy && board != null,
           bottom: MediaQuery.viewInsetsOf(context).bottom > 0
               ? null
@@ -202,6 +304,19 @@ class _LearningPageState extends State<LearningPage> {
                 _View.history => history(board),
                 _View.week => weekly(board),
                 _View.children => const [],
+                _View.focus => focus(board),
+                _View.focusTime => [_FocusForm(board)],
+                _View.mistakes => mistakes(state, board),
+                _View.mistakeAdd => [
+                  if (state.recheck) ...storedMistakes(board),
+                  _MistakeForm(board, key: const ValueKey('mistake')),
+                ],
+                _View.exams => exams(board),
+                _View.examAdd => [
+                  if (state.recheck) ...storedExams(board),
+                  _ExamForm(board, widget.now(), key: const ValueKey('exam')),
+                ],
+                _View.badges => badges(board),
               },
             const SizedBox(height: 16),
           ],
@@ -213,19 +328,26 @@ class _LearningPageState extends State<LearningPage> {
   Widget navigation() {
     final items = [
       (Icons.home_outlined, s.home, _View.home),
-      if (widget.student)
-        (Icons.calendar_today_outlined, s.learnMyLessons, null)
-      else
+      if (widget.student) ...[
+        (Icons.assignment_outlined, s.learnWork, _View.homework),
+        (Icons.timer_outlined, s.focus, _View.focus),
+        (Icons.calendar_today_outlined, s.learnMyLessons, null),
+        (Icons.insights_outlined, s.learnProgress, _View.progress),
+      ] else ...[
         (Icons.calendar_today_outlined, s.learnHistory, _View.history),
-      (Icons.assignment_outlined, s.learnWork, _View.homework),
-      if (widget.student)
-        (Icons.insights_outlined, s.learnProgress, _View.progress)
-      else
+        (Icons.assignment_outlined, s.learnWork, _View.homework),
         (Icons.insights_outlined, s.learnWeek, _View.week),
+      ],
     ];
     final current = switch (view) {
       _View.work => _View.homework,
-      _View.topics => _View.progress,
+      _View.topics ||
+      _View.mistakes ||
+      _View.mistakeAdd ||
+      _View.exams ||
+      _View.examAdd ||
+      _View.badges => _View.progress,
+      _View.focusTime => _View.focus,
       _ => view,
     };
     return SafeArea(
@@ -242,14 +364,23 @@ class _LearningPageState extends State<LearningPage> {
                 label: item.$2,
                 open: () {
                   if (bloc.state.busy && bloc.state.board != null) return;
-                  item.$3 == null ? session.calendar() : show(item.$3!);
+                  switch (item.$3) {
+                    case null:
+                      session.calendar();
+                    case _View.focus:
+                      openFocus(_View.home);
+                    case final next:
+                      show(next);
+                  }
                 },
               ),
-            (
-              icon: Icons.person_outline,
-              label: s.account,
-              open: () => session.open(StepId.account),
-            ),
+            // A student opens the account from the top corner.
+            if (!widget.student)
+              (
+                icon: Icons.person_outline,
+                label: s.account,
+                open: () => session.open(StepId.account),
+              ),
           ], items.indexWhere((item) => item.$3 == current)),
         ),
       ),
@@ -339,6 +470,18 @@ class _LearningPageState extends State<LearningPage> {
           onPressed: () => show(_View.homework),
           child: Text(s.learnOpenCount(open.length)),
         ),
+      AccountTile(
+        s.focus,
+        board.practice.open == null
+            ? s.focusToday(
+                board.practice.minutesOn(today),
+                board.practice.plan.goal,
+              )
+            : s.focusOpen,
+        Icons.timer_outlined,
+        c.sun,
+        () => openFocus(_View.home),
+      ),
       AccountSection(s.learnPlan),
       if (plan.isEmpty) Text(s.learnPlanEmpty),
       for (final item in plan) planRow(board, item),

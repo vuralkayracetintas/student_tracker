@@ -44,7 +44,7 @@ class LearningState {
   });
   final List<Student> learners;
   final LearnerBoard? board;
-  // recheck: the plan was reloaded because an earlier entry may be stored.
+  // recheck: the board was reloaded because an earlier entry may be stored.
   final bool busy, recheck;
   final Failure? failure;
   final LearningEvent? retry;
@@ -64,7 +64,7 @@ class LearningBloc extends Bloc<LearningEvent, LearningState> {
   bool _saving = false;
   // A slower answer for the previous child must never replace a newer one.
   int _turn = 0;
-  // The server may have stored this plan entry although its answer was lost.
+  // The server may have stored this new entry although its answer was lost.
   SaveLearning? _unconfirmed;
 
   bool _same(SaveLearning a, LearningEvent? b) =>
@@ -122,9 +122,10 @@ class LearningBloc extends Bloc<LearningEvent, LearningState> {
         case SaveLearning(:final action, :final id, :final fields, :final key):
           _saving = true;
           final unconfirmed = _unconfirmed;
-          // Edited content gets a new key. Show the stored plan before adding.
-          if (action == LearningAction.addPlan &&
+          // Edited content gets a new key. Show what is stored before adding.
+          if (action.adds &&
               unconfirmed != null &&
+              unconfirmed.action == action &&
               unconfirmed.key != key &&
               unconfirmed.fields['studentId'] == fields['studentId']) {
             final next = await repository.board(_selected!);
@@ -143,7 +144,7 @@ class LearningBloc extends Bloc<LearningEvent, LearningState> {
           try {
             await repository.save(action, id, fields, key);
           } catch (e) {
-            if (action == LearningAction.addPlan &&
+            if (action.adds &&
                 (e is! Failure ||
                     e == Failure.offline ||
                     e == Failure.unavailable)) {

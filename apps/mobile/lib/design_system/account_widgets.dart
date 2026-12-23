@@ -14,6 +14,7 @@ class AccountLayout extends StatelessWidget {
     this.bottom,
     this.action,
     this.rays,
+    this.trailing,
     this.busy = false,
   });
   final String title;
@@ -21,7 +22,7 @@ class AccountLayout extends StatelessWidget {
   final Widget? bottom;
   final List<Widget> children;
   final VoidCallback? onBack;
-  final Widget? action;
+  final Widget? action, trailing;
   final Color? rays;
   final bool busy;
 
@@ -72,7 +73,7 @@ class AccountLayout extends StatelessWidget {
                                   style: AppType.body(15, 20, c.ink),
                                 ),
                               ),
-                              const SizedBox(width: 48),
+                              SizedBox.square(dimension: 48, child: trailing),
                             ],
                           ),
                           const SizedBox(height: 16),

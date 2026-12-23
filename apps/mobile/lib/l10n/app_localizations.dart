@@ -2208,6 +2208,384 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{count} ödev bekliyor'**
   String learnOpenCount(int count);
+
+  /// No description provided for @focus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odaklan'**
+  String get focus;
+
+  /// No description provided for @focusSession.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak oturumu'**
+  String get focusSession;
+
+  /// No description provided for @focusTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak süresi'**
+  String get focusTime;
+
+  /// No description provided for @focusFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Serbest çalışma'**
+  String get focusFree;
+
+  /// No description provided for @focusRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum sürüyor'**
+  String get focusRunning;
+
+  /// No description provided for @focusPaused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklatıldı'**
+  String get focusPaused;
+
+  /// No description provided for @focusOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumun sürüyor'**
+  String get focusOpen;
+
+  /// No description provided for @focusFinish.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumu bitir'**
+  String get focusFinish;
+
+  /// No description provided for @focusFinishInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken bitirirsen çalıştığın süre kaydedilir. Bir dakikadan kısa oturum kaydedilmez.'**
+  String get focusFinishInfo;
+
+  /// No description provided for @focusDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum tamamlandı'**
+  String get focusDone;
+
+  /// No description provided for @focusBreak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola'**
+  String get focusBreak;
+
+  /// No description provided for @focusBreakEnd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Molayı bitir'**
+  String get focusBreakEnd;
+
+  /// No description provided for @focusSetup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma düzeni'**
+  String get focusSetup;
+
+  /// No description provided for @focusOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'50 / 10 veya özel süre seç'**
+  String get focusOther;
+
+  /// No description provided for @focusGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük hedef'**
+  String get focusGoal;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumu başlat'**
+  String get focusStart;
+
+  /// No description provided for @focusPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odak süreni yalnızca sen görürsün.'**
+  String get focusPrivate;
+
+  /// No description provided for @focusRecent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son oturumlar'**
+  String get focusRecent;
+
+  /// No description provided for @focusEarly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Erken bitti'**
+  String get focusEarly;
+
+  /// No description provided for @focusCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel süre'**
+  String get focusCustom;
+
+  /// No description provided for @focusWorkLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma (dakika)'**
+  String get focusWorkLength;
+
+  /// No description provided for @focusBreakLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mola (dakika)'**
+  String get focusBreakLength;
+
+  /// No description provided for @focusGoalLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük hedef (dakika)'**
+  String get focusGoalLength;
+
+  /// No description provided for @mistakes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış defteri'**
+  String get mistakes;
+
+  /// No description provided for @mistakeAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Soru ekle'**
+  String get mistakeAdd;
+
+  /// No description provided for @mistakePrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Defterini yalnızca sen görürsün.'**
+  String get mistakePrivate;
+
+  /// No description provided for @mistakeEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz soru eklemedin.'**
+  String get mistakeEmpty;
+
+  /// No description provided for @mistakeOpen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar çözülecekler'**
+  String get mistakeOpen;
+
+  /// No description provided for @mistakeSolved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çözülenler'**
+  String get mistakeSolved;
+
+  /// No description provided for @mistakeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konu veya soru'**
+  String get mistakeTitle;
+
+  /// No description provided for @mistakeNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Notun (isteğe bağlı)'**
+  String get mistakeNote;
+
+  /// No description provided for @exams.
+  ///
+  /// In tr, this message translates to:
+  /// **'Denemelerim'**
+  String get exams;
+
+  /// No description provided for @examAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni deneme'**
+  String get examAdd;
+
+  /// No description provided for @examPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Denemelerini yalnızca sen görürsün.'**
+  String get examPrivate;
+
+  /// No description provided for @examEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz deneme eklemedin.'**
+  String get examEmpty;
+
+  /// No description provided for @examLast.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son deneme'**
+  String get examLast;
+
+  /// No description provided for @examTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Deneme adı'**
+  String get examTitle;
+
+  /// No description provided for @examRule.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlışlar neti nasıl etkilesin?'**
+  String get examRule;
+
+  /// No description provided for @examNoPenalty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış götürmez'**
+  String get examNoPenalty;
+
+  /// No description provided for @badges.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler'**
+  String get badges;
+
+  /// No description provided for @badgeInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rozetler emeğini gösterir. Netlerin rozet kazandırmaz.'**
+  String get badgeInfo;
+
+  /// No description provided for @badgeEarned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kazandın'**
+  String get badgeEarned;
+
+  /// No description provided for @badgeFirstFocus.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk odak oturumu'**
+  String get badgeFirstFocus;
+
+  /// No description provided for @badgeTenFocus.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 tamamlanan oturum'**
+  String get badgeTenFocus;
+
+  /// No description provided for @badgeTenHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 saat çalışma'**
+  String get badgeTenHours;
+
+  /// No description provided for @badgeWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'7 gün üst üste'**
+  String get badgeWeek;
+
+  /// No description provided for @badgeFirstExam.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk deneme'**
+  String get badgeFirstExam;
+
+  /// No description provided for @badgeTenSolved.
+  ///
+  /// In tr, this message translates to:
+  /// **'10 çözülen yanlış'**
+  String get badgeTenSolved;
+
+  /// No description provided for @practiceRemove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get practiceRemove;
+
+  /// No description provided for @practiceKeep.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get practiceKeep;
+
+  /// No description provided for @practiceRemoveAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu kayıt silinsin mi?'**
+  String get practiceRemoveAsk;
+
+  /// No description provided for @focusPair.
+  ///
+  /// In tr, this message translates to:
+  /// **'{work} / {rest} dakika'**
+  String focusPair(int work, int rest);
+
+  /// No description provided for @focusRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'{round}. oturum · {rest} dk mola'**
+  String focusRound(int round, int rest);
+
+  /// No description provided for @focusToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün {done} / {goal} dakika'**
+  String focusToday(int done, int goal);
+
+  /// No description provided for @focusMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dakika'**
+  String focusMinutes(int count);
+
+  /// No description provided for @focusOnWork.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ödevde {count} dakika çalıştın'**
+  String focusOnWork(int count);
+
+  /// No description provided for @focusRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'{min} ile {max} arasında'**
+  String focusRange(int min, int max);
+
+  /// No description provided for @mistakeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soru tekrar bekliyor'**
+  String mistakeCount(int count);
+
+  /// No description provided for @examCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} deneme'**
+  String examCount(int count);
+
+  /// No description provided for @badgeCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{earned} / {total} rozet'**
+  String badgeCount(int earned, int total);
+
+  /// No description provided for @badgeStep.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} / {target}'**
+  String badgeStep(int value, int target);
+
+  /// No description provided for @examPenalty.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} yanlış 1 doğruyu götürür'**
+  String examPenalty(int count);
+
+  /// No description provided for @examNet.
+  ///
+  /// In tr, this message translates to:
+  /// **'{net} net'**
+  String examNet(String net);
 }
 
 class _AppLocalizationsDelegate
