@@ -1,0 +1,37 @@
+import { Role } from '@prisma/client';
+import { Database } from '../auth/database';
+import { Principal, digest } from '../auth/session';
+import { access, Area, missing, Tx } from './access';
+import { conflict } from './rules';
+
+// Recheck authorization before replay. Keep the receipt and notification intent atomic.
+export function writeCommand(
+  db: Database,
+  actor: Principal,
+  event: string,
+  input: { key: string },
+  fn: (tx: Tx, area: Area) => Promise<{ id: string }>,
+  roles: Role[] = ['teacher'],
+) {
+  return db.$transaction(
+    async (tx) => {
+      const area = await access(tx, actor, roles, true);
+      const identity = { workspaceId: area.workspaceId, userId: actor.userId, key: input.key };
+      const fingerprint = digest(JSON.stringify([area.role, event, input]));
+      const receipt = await tx.lessonCommand.findUnique({ where: { workspaceId_userId_key: identity } });
+      if (receipt) {
+        if (receipt.fingerprint !== fingerprint) conflict('REQUEST_CONFLICT');
+        if (!area.teacher) {
+          const where = { id: receipt.resultId, student: area.student };
+          if (!(await tx.lessonRequest.findFirst({ where })) && !(await tx.lesson.findFirst({ where })))
+            missing();
+        }
+        return { id: receipt.resultId };
+      }
+      const result = await fn(tx, area);
+      await tx.lessonCommand.create({ data: { ...identity, event, fingerprint, resultId: result.id } });
+      return result;
+    },
+    { timeout: 15000 },
+  );
+}

@@ -51,6 +51,9 @@ model Workspace {
   students     Student[]
   availability Availability?
   commands     LessonCommand[]
+  groups       StudyGroup[]
+  materials    Material[]
+  assignments  Assignment[]
 }
 
 model Student {
@@ -67,6 +70,9 @@ model Student {
 
   invitations    Invitation[]
   lessons        Lesson[]
+  groups         GroupMember[]
+  materials      Material[]
+  homework       Recipient[]
   requests       LessonRequest[]
   packageCredits Int             @default(0)
 
@@ -149,6 +155,10 @@ model Lesson {
   workspaceId  String           @db.Uuid
   studentId    String           @db.Uuid
   student      Student          @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  meetingId    String?          @db.Uuid
+  groupSubject String?
+  groupName    String?
+  primaryRow   Boolean          @default(true)
   seriesId     String?          @db.Uuid
   originalId   String?          @unique @db.Uuid
   original     Lesson?          @relation("Makeup", fields: [originalId], references: [id])
@@ -167,6 +177,10 @@ model Lesson {
   notes        LessonNote[]
   revisions    LessonRevision[]
 
+  homework Recipient[]
+
+  @@unique([workspaceId, studentId, id])
+  @@unique([meetingId, studentId])
   @@index([workspaceId, startsAt])
   @@index([studentId, startsAt])
   @@index([workspaceId, seriesId])
@@ -249,4 +263,108 @@ model LessonRequest {
   status      RequestStatus @default(pending)
 
   @@index([workspaceId, status])
+}
+
+model StudyGroup {
+  id          String        @id @default(uuid()) @db.Uuid
+  workspaceId String        @db.Uuid
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id])
+  name        String
+  subject     String
+  version     Int           @default(0)
+  members     GroupMember[]
+
+  @@unique([workspaceId, id])
+}
+
+model GroupMember {
+  workspaceId String     @db.Uuid
+  groupId     String     @db.Uuid
+  group       StudyGroup @relation(fields: [workspaceId, groupId], references: [workspaceId, id])
+  studentId   String     @db.Uuid
+  student     Student    @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+
+  @@id([groupId, studentId])
+}
+
+enum MaterialKind {
+  resource
+  template
+  file
+}
+
+model Material {
+  id          String       @id @default(uuid()) @db.Uuid
+  workspaceId String       @db.Uuid
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id])
+  studentId   String?      @db.Uuid
+  student     Student?     @relation(fields: [workspaceId, studentId], references: [workspaceId, id], onDelete: Restrict)
+  kind        MaterialKind
+  title       String
+  text        String
+  url         String
+  image       String?
+  type        String
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  assignments Assignment[]
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, studentId, kind])
+}
+
+model Assignment {
+  id          String      @id @default(uuid()) @db.Uuid
+  workspaceId String      @db.Uuid
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id])
+  title       String
+  text        String
+  type        String
+  materialId  String?     @db.Uuid
+  material    Material?   @relation(fields: [workspaceId, materialId], references: [workspaceId, id], onDelete: Restrict)
+  dueAt       DateTime    @db.Timestamptz(3)
+  groupName   String?
+  recipients  Recipient[]
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, dueAt])
+}
+
+enum WorkStatus {
+  assigned
+  submitted
+  revise
+  completed
+}
+
+model Recipient {
+  id           String      @id @default(uuid()) @db.Uuid
+  workspaceId  String      @db.Uuid
+  assignmentId String      @db.Uuid
+  assignment   Assignment  @relation(fields: [workspaceId, assignmentId], references: [workspaceId, id])
+  studentId    String      @db.Uuid
+  student      Student     @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  version      Int         @default(0)
+  status       WorkStatus  @default(assigned)
+  submittedAt  DateTime?   @db.Timestamptz(3)
+  history      WorkEntry[]
+  lessonId     String?     @db.Uuid
+  lesson       Lesson?     @relation(fields: [workspaceId, studentId, lessonId], references: [workspaceId, studentId, id], onDelete: Restrict)
+
+  @@unique([assignmentId, studentId])
+  @@index([lessonId])
+  @@index([workspaceId, studentId])
+}
+
+model WorkEntry {
+  recipientId String     @db.Uuid
+  recipient   Recipient  @relation(fields: [recipientId], references: [id])
+  version     Int
+  status      WorkStatus
+  feedback    String
+  correct     Int?
+  wrong       Int?
+  blank       Int?
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@id([recipientId, version])
 }

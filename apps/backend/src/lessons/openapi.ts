@@ -18,6 +18,7 @@ const summary = student.extend({
   pending: bool,
 });
 const calendar = z.strictObject({
+  groups: z.array(z.strictObject({ id, name: str, subject: str, version: int })).optional(),
   items: z.array(summary),
   pending: z.array(summary),
   studentCount: int,
@@ -44,6 +45,12 @@ const calendar = z.strictObject({
     .nullable(),
 });
 const detail = summary.extend({
+  groupName: str.optional(),
+  homework: z.array(str).optional(),
+  checks: z.array(str).optional(),
+  participants: z
+    .array(z.strictObject({ id, version: int, pricing: str, fullName: str, attended: bool.optional() }))
+    .optional(),
   notes: z.array(
     z.strictObject({
       id,
@@ -73,7 +80,7 @@ const detail = summary.extend({
 const content = (schema: z.ZodType) => ({
   'application/json': { schema: z.toJSONSchema(schema, { io: 'input' }) },
 });
-function operation(
+export function operation(
   operationId: string,
   params: string[],
   body?: z.ZodType,
@@ -85,6 +92,7 @@ function operation(
     403: ['CONTEXT_FORBIDDEN'],
     404: ['LESSON_NOT_FOUND'],
     409: ['LESSON_CONFLICT', 'REQUEST_CONFLICT', 'UNAVAILABLE', 'PACKAGE_EMPTY', 'DURATION_REQUIRED'],
+    413: ['PAYLOAD_TOO_LARGE'],
     429: ['RATE_LIMITED'],
     500: ['REQUEST_FAILED'],
     503: ['DATABASE_UNAVAILABLE'],
@@ -106,7 +114,11 @@ function operation(
           code,
           {
             description: values.join(', '),
-            content: content(z.strictObject({ code: z.enum(values) })),
+            content: content(
+              code === '409'
+                ? z.strictObject({ code: z.enum(values), lessonIds: z.array(id).optional() })
+                : z.strictObject({ code: z.enum(values) }),
+            ),
           },
         ]),
       ),
@@ -128,5 +140,6 @@ export const lessonPaths = {
     get: operation('attachment', ['id', 'noteId'], undefined, z.strictObject({ attachment: str })),
   },
   '/lessons/{id}/complete': { post: operation('completeLesson', ['id'], c.complete) },
+  '/lessons/{id}/attendance': { post: operation('groupAttendance', ['id'], c.attendance) },
   '/lessons/{id}/correct': { post: operation('correctLesson', ['id'], c.correct) },
 };

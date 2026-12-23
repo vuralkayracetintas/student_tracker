@@ -3,11 +3,11 @@ import { Tx } from './access';
 import { maxSeconds, Result } from './contracts';
 import { effect, elapsed, conflict } from './rules';
 
-export async function finish(tx: Tx, lesson: Lesson, input: Result) {
+export async function finish(tx: Tx, lesson: Lesson, input: Result, now = new Date()) {
   const { id, studentId, version } = lesson;
   const reason = 'reason' in input && typeof input.reason === 'string' ? input.reason : null;
   const correcting = reason !== null;
-  const now = new Date();
+
   const overdue = lesson.status === 'planned' && lesson.endsAt <= now;
   if (correcting ? lesson.status !== 'completed' : !overdue && lesson.status !== 'active') conflict();
   const measured = Math.floor(elapsed(lesson, now) / 1000);

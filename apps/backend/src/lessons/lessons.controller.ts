@@ -57,6 +57,11 @@ export class LessonsController {
     return this.service.mutate(req.principal, parse(c.id, id), parse(c.note, body));
   }
 
+  @Post(':id/attendance')
+  attendance(@Req() req: AuthRequest, @Param('id') id: string, @Body() body: unknown) {
+    return this.service.attendance(req.principal, parse(c.id, id), parse(c.attendance, body));
+  }
+
   @Post(':id/complete')
   complete(@Req() req: AuthRequest, @Param('id') id: string, @Body() body: unknown) {
     return this.service.mutate(req.principal, parse(c.id, id), parse(c.complete, body));

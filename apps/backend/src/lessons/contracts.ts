@@ -1,3 +1,4 @@
+import { lessonWork, groupTarget } from '../classroom/contracts';
 import { z } from 'zod';
 
 export const id = z.uuid();
@@ -27,16 +28,20 @@ const price = {
 function validPrice(v: { pricing: string; rate: number }) {
   return (v.pricing === 'fixed' || v.pricing === 'hourly') === v.rate > 0;
 }
+const priceRule =
+  'rate must be positive for "hourly" or "fixed" pricing and 0 for "free" or "package".';
+const individual = z.strictObject({
+  key,
+  studentId: id,
+  ...slot,
+  count: z.int().min(1).max(52),
+  intervalWeeks: z.int().min(1).max(4),
+  ...price,
+});
 export const plan = z
-  .strictObject({
-    key,
-    studentId: id,
-    ...slot,
-    count: z.int().min(1).max(52),
-    intervalWeeks: z.int().min(1).max(4),
-    ...price,
-  })
-  .refine(validPrice);
+  .union([individual, individual.omit({ studentId: true }).extend(groupTarget)])
+  .refine(validPrice)
+  .describe(priceRule);
 export const availability = z
   .strictObject({
     key,
@@ -47,7 +52,8 @@ export const availability = z
     start: z.int().min(0).max(1439),
     end: z.int().min(1).max(1440),
   })
-  .refine((v) => v.start < v.end);
+  .refine((v) => v.start < v.end)
+  .describe('start must be earlier than end, in minutes after local midnight.');
 export const request = z.strictObject({ key, studentId: id, ...time });
 export const answer = z.discriminatedUnion('action', [
   z.strictObject({ key, action: z.literal('propose'), ...time }),
@@ -58,7 +64,7 @@ const visibility = z.enum(['private', 'student', 'guardian', 'both']);
 export const transition = z.discriminatedUnion('action', [
   z.strictObject({ ...change, action: z.literal('undoStart'), confirmed: z.literal(true) }),
   z.strictObject({ ...change, action: z.literal('noteVisibility'), noteId: id, visibility }),
-  z.strictObject({ ...change, action: z.literal('price'), ...price }).refine(validPrice),
+  z.strictObject({ ...change, action: z.literal('price'), ...price }).refine(validPrice).describe(priceRule),
   z.strictObject({ ...change, action: z.enum(['start', 'pause', 'resume']) }),
   z.strictObject({ ...change, action: z.enum(['cancel', 'postpone']), scope }),
   z.strictObject({ ...change, action: z.literal('makeup'), ...slot }),
@@ -80,8 +86,31 @@ const result = {
 };
 export const maxSeconds = 86400;
 const seconds = z.int().min(0).max(maxSeconds);
-export const complete = z.strictObject({ ...result, seconds: seconds.optional() });
+export const complete = z.strictObject({
+  ...result,
+  homework: lessonWork.optional(),
+  seconds: seconds.optional(),
+});
 export const correct = z.strictObject({ ...result, reason: text.min(1), seconds });
+export const attendance = z.strictObject({
+  key,
+  topic: text,
+  homework: lessonWork.extend({ lessonIds: z.array(id).min(1).max(100) }).optional(),
+  seconds: seconds.optional(),
+  participants: z
+    .array(
+      z.strictObject({
+        id,
+        version,
+        attended: z.boolean(),
+        chargeAbsent: z.boolean().default(false),
+        evaluation: text,
+        goal: text,
+      }),
+    )
+    .min(1)
+    .max(100),
+});
 export const range = z.strictObject({ from: startsAt, until: startsAt.optional() }).refine((v) => {
   if (!v.until) return true;
   const hours = (Date.parse(v.until) - Date.parse(v.from)) / 3600000;

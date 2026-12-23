@@ -1,3 +1,4 @@
+import { resolveTarget } from '../classroom/groups';
 import { randomUUID } from 'node:crypto';
 import { Lesson } from '@prisma/client';
 import { z } from 'zod';
@@ -22,39 +23,66 @@ async function available(tx: Tx, workspaceId: string, when: ReturnType<typeof sl
   if (clash) conflict('UNAVAILABLE');
 }
 
-async function create(
+type Member = Pick<Lesson, 'studentId' | 'pricing' | 'rate' | 'originalId'>;
+async function createMeeting(
   tx: Tx,
-  data: Pick<Lesson, 'workspaceId' | 'studentId' | 'pricing' | 'rate'>,
+  workspaceId: string,
+  members: Member[],
+  groupName: string | null,
+  groupSubject: string | null,
   input: Slot,
-  extra: { seriesId?: string; originalId?: string } = {},
+  seriesId?: string,
   offset = 0,
 ) {
   const when = slot(input, offset);
-  const { workspaceId, studentId, pricing, rate } = data;
   await available(tx, workspaceId, when);
-  return tx.lesson.create({
-    data: { workspaceId, studentId, pricing, rate, ...when, ...extra },
-    select: { id: true },
+  const id = randomUUID();
+  await tx.lesson.createMany({
+    data: members.map(({ studentId, pricing, rate, originalId }, index) => ({
+      id: index === 0 ? id : randomUUID(),
+      workspaceId,
+      studentId,
+      pricing,
+      rate,
+      originalId,
+      seriesId,
+      ...when,
+      meetingId: groupName ? id : null,
+      groupName,
+      groupSubject,
+      primaryRow: index === 0,
+    })),
   });
+  return { id };
 }
 
 export async function planLessons(tx: Tx, area: Area, input: Plan) {
-  if (
-    !(await tx.student.findFirst({ where: { ...area.student, id: input.studentId }, select: { id: true } }))
-  )
-    missing();
+  const { students, groupName, groupSubject } = await resolveTarget(tx, area.workspaceId, input);
+  const members = students.map((studentId) => ({
+    studentId,
+    pricing: input.pricing,
+    rate: input.rate,
+    originalId: null,
+  }));
   const seriesId = input.count > 1 ? randomUUID() : undefined;
-  const first = await create(tx, { ...input, workspaceId: area.workspaceId }, input, { seriesId });
-  for (let i = 1; i < input.count; i++) {
-    await create(
+  const occurrence = (i: number) =>
+    createMeeting(
       tx,
-      { ...input, workspaceId: area.workspaceId },
+      area.workspaceId,
+      members,
+      groupName,
+      groupSubject,
       input,
-      { seriesId },
+      seriesId,
       i * input.intervalWeeks * 604800000,
     );
-  }
+  const first = await occurrence(0);
+  for (let i = 1; i < input.count; i++) await occurrence(i);
   return first;
+}
+
+function occurrence(row: Lesson) {
+  return row.meetingId ? { workspaceId: row.workspaceId, meetingId: row.meetingId } : { id: row.id };
 }
 
 export async function changeLesson(tx: Tx, lesson: Lesson, input: z.infer<typeof transition>) {
@@ -63,8 +91,8 @@ export async function changeLesson(tx: Tx, lesson: Lesson, input: z.infer<typeof
   const now = new Date();
   if (input.action === 'undoStart') {
     if (status !== 'active') conflict();
-    await tx.lesson.update({
-      where: { id },
+    await tx.lesson.updateMany({
+      where: occurrence(lesson),
       data: { status: 'planned', runningSince: null, elapsedMs: 0, version: { increment: 1 } },
     });
     return { id };
@@ -98,7 +126,18 @@ export async function changeLesson(tx: Tx, lesson: Lesson, input: z.infer<typeof
       (await tx.lesson.findUnique({ where: { originalId: id } }))
     )
       conflict();
-    return create(tx, lesson, input, { originalId: id });
+    const originals = await tx.lesson.findMany({
+      where: occurrence(lesson),
+      orderBy: { primaryRow: 'desc' },
+    });
+    return createMeeting(
+      tx,
+      workspaceId,
+      originals.map((row) => ({ ...row, originalId: row.id })),
+      lesson.groupName,
+      lesson.groupSubject,
+      input,
+    );
   }
   if ('scope' in input) {
     if (status !== 'planned') conflict();
@@ -110,24 +149,31 @@ export async function changeLesson(tx: Tx, lesson: Lesson, input: z.infer<typeof
             seriesId: group,
             status: 'planned',
             // Earlier unrecorded lessons require an explicit individual decision.
-            OR: [{ id }, { startsAt: { gte: now } }],
+            OR: [occurrence(lesson), { startsAt: { gte: now } }],
             ...(input.scope === 'following' && { startsAt: { gte: lesson.startsAt } }),
           },
           orderBy: { startsAt: 'asc' },
         })
-      : [lesson];
+      : await tx.lesson.findMany({ where: occurrence(lesson) });
     const ids = targets.map((item) => item.id);
+    const meetings = new Map<string, string[]>();
+    for (const row of targets) {
+      const key = row.meetingId ?? row.id;
+      if (!meetings.has(key)) meetings.set(key, []);
+      meetings.get(key)!.push(row.id);
+    }
     if (input.action === 'reschedule') {
       // All moved occurrences share one new series, independent of earlier lessons.
       const targetSeries = input.scope === 'following' && seriesId ? randomUUID() : group || null;
-      for (const row of targets) {
+      for (const row of targets.filter((item) => item.primaryRow)) {
+        const selected = meetings.get(row.id)!;
         const when = slot(input, localDiff(row.startsAt, lesson.startsAt, lesson.zone));
         await available(tx, workspaceId, when, ids);
-        await tx.lesson.update({
-          where: { id: row.id },
+        await tx.lesson.updateMany({
+          where: { id: { in: selected } },
           data: { ...when, version: { increment: 1 }, seriesId: targetSeries },
         });
-        ids.splice(ids.indexOf(row.id), 1);
+        for (const moved of selected) ids.splice(ids.indexOf(moved), 1);
       }
     } else {
       await tx.lesson.updateMany({
@@ -144,8 +190,8 @@ export async function changeLesson(tx: Tx, lesson: Lesson, input: z.infer<typeof
     if (status !== 'planned' || (await tx.lesson.findFirst({ where: { workspaceId, status: 'active' } })))
       conflict();
   } else if (status !== 'active' || !!lesson.runningSince !== (action === 'pause')) conflict();
-  await tx.lesson.update({
-    where: { id },
+  await tx.lesson.updateMany({
+    where: occurrence(lesson),
     data: {
       version: { increment: 1 },
       status: 'active',
@@ -175,9 +221,12 @@ export async function respond(tx: Tx, area: Area, userId: string, id: string, in
   const accept = input.action === 'accept';
   await tx.lessonRequest.update({ where: { id }, data: { status: accept ? 'accepted' : 'rejected' } });
   if (!accept) return { id };
-  return create(
+  return createMeeting(
     tx,
-    { ...row, pricing: 'free', rate: 0 },
+    area.workspaceId,
+    [{ studentId: row.studentId, pricing: 'free', rate: 0, originalId: null }],
+    null,
+    null,
     { ...row, startsAt: row.startsAt.toISOString(), online: false, location: '' },
   );
 }

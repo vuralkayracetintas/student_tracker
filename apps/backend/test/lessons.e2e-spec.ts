@@ -645,3 +645,427 @@ test('concurrent audiences cannot both acquire the same private attachment', opt
     await request(actor.token, allowed ? 200 : 404, file);
   }
 });
+
+const classroom = '/classroom';
+const groups = classroom + '/groups';
+const assignments = classroom + '/assignments';
+const groupInput = (...students: string[]) => ({
+  key: randomUUID(),
+  name: 'Deneme grubu',
+  subject: 'Fizik',
+  students,
+});
+const work = { title: 'Hareket', text: 'Sayfa 8', type: 'pages', dueAt: '2025-01-01T10:00:00Z' };
+test(
+  'DD07 group snapshots, private notes, joint attendance, individual price and correction',
+  opts,
+  async () => {
+    const { token } = await teacher(),
+      other = await teacher();
+    const a = await child(token, 'Ada'),
+      b = await child(token, 'Ece'),
+      foreign = await child(other.token);
+    const student = await user(),
+      guardian = await user();
+    await link(student, a, 'student');
+    await link(guardian, b, 'guardian');
+    await request(token, 404, groups, groupInput(a.id, foreign.id));
+    await request(token, 400, groups, groupInput(a.id, a.id));
+    const { id: groupId } = await request(token, 201, groups, groupInput(a.id, b.id));
+    const { studentId, ...fields } = plan(a.id);
+    const data = { ...fields, groupId, groupVersion: 0, pricing: 'fixed', rate: 5000, count: 2 };
+    const { id } = await request(token, 201, '/lessons', data);
+    await request(token, 409, '/lessons', plan(a.id));
+    await request(token, 201, groups + '/' + groupId, { ...groupInput(b.id), version: 0 });
+    await request(token, 409, groups + '/' + groupId, { ...groupInput(a.id), version: 0 });
+    await request(token, 409, '/lessons', { ...data, key: randomUUID(), startsAt: '2027-02-04T10:00:00Z' });
+    equal((await request(token, 200, list)).items.length, 1);
+    const path = '/lessons/' + id;
+    const detail = await request(token, 200, path);
+    equal(detail.participants.length, 2);
+    const aa = '/lessons/' + (await request(student.token, 200, list)).items[0].id;
+    const bb = '/lessons/' + (await request(guardian.token, 200, list)).items[0].id;
+    await request(guardian.token, 404, aa);
+    await request(student.token, 404, bb);
+    await request(token, 201, aa + '/notes', { key: randomUUID(), text: 'Kişisel', visibility: 'both' });
+    equal((await request(guardian.token, 200, bb)).notes.length, 0);
+    equal((await request(student.token, 200, aa)).participants, undefined);
+    await request(token, 201, aa + '/transition', {
+      key: randomUUID(),
+      action: 'price',
+      version: 0,
+      pricing: 'package',
+      rate: 0,
+    });
+    await request(token, 201, bb + '/transition', { key: randomUUID(), action: 'start', version: 0 });
+    const active = await request(token, 200, path);
+    equal((await request(token, 200, aa)).status, 'active');
+    const participants = active.participants.map((p: any) => ({
+      id: p.id,
+      version: p.version,
+      attended: p.fullName === 'Ada',
+      evaluation: '',
+      goal: '',
+    }));
+    const body = {
+      key: randomUUID(),
+      topic: 'Kuvvet',
+      participants,
+      homework: { ...work, lessonIds: participants.map((p: any) => p.id) },
+    };
+    await request(token, 409, path + '/attendance', { ...body, participants: participants.slice(1) });
+    await request(token, 409, bb + '/complete', { ...result, key: randomUUID() });
+    await request(token, 409, path + '/attendance', body);
+    equal((await request(token, 200, bb)).status, 'active');
+    equal((await request(token, 200, classroom)).assignments.length, 0);
+    await db.student.update({ where: { id: a.id }, data: { packageCredits: 1 } });
+    deepStrictEqual(
+      await Promise.all([body, body].map((x) => request(token, null, path + '/attendance', x))),
+      [201, 201],
+    );
+    const first = await request(token, 200, aa);
+    equal(first.credits, 1);
+    deepStrictEqual(first.homework, [work.title]);
+    const created = await request(token, 200, classroom);
+    equal(created.assignments.length, 1);
+    equal(created.assignments[0].recipients.length, 2);
+    const recipient = created.assignments[0].recipients.find((r: any) => r.studentId === a.id);
+    await request(token, 201, classroom + '/recipients/' + recipient.id, {
+      key: randomUUID(),
+      status: 'submitted',
+      version: 0,
+    });
+    const absent = await request(token, 200, bb);
+    equal(absent.attended, false);
+    equal(absent.amount, 0);
+    await request(token, 201, bb + '/correct', {
+      ...result,
+      key: randomUUID(),
+      version: absent.version,
+      seconds: 3600,
+      reason: 'Yoklama düzeltmesi',
+    });
+    equal((await request(token, 200, bb)).amount, 5000);
+    const unaffected = await request(token, 200, aa);
+    equal(unaffected.version, first.version);
+    equal(unaffected.credits, 1);
+    deepStrictEqual(unaffected.checks, [work.title]);
+    equal((await request(token, 200, bb)).checks.length, 0);
+    equal((await db.student.findUniqueOrThrow({ where: { id: a.id } })).packageCredits, 0);
+    equal((await request(guardian.token, 200, bb)).amount, undefined);
+  },
+);
+
+test('DD07 independent hand-ins, history, private files and teacher-only materials', opts, async () => {
+  const { token } = await teacher(),
+    other = await teacher();
+  const a = await child(token),
+    b = await child(token),
+    student = await user();
+  await link(student, a, 'student');
+  const { id: groupId } = await request(token, 201, groups, groupInput(a.id, b.id));
+  const target = { groupId, groupVersion: 0 };
+  await request(other.token, 404, assignments, { ...work, ...target, key: randomUUID() });
+  const materials = classroom + '/materials';
+  const item = {
+    key: randomUUID(),
+    title: 'Kaynak',
+    text: 'Test',
+    type: 'photo',
+    kind: 'file',
+    studentId: a.id,
+    url: 'https://example.test',
+    image: 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+  };
+  const { id: file } = await request(token, 201, materials, item);
+  const image = materials + '/' + file + '/image';
+  await request(other.token, 404, image);
+  await request(student.token, 403, image);
+  await request(student.token, 403, classroom);
+  equal((await request(token, 200, image)).image, item.image);
+  await request(token, 404, assignments, { ...work, ...target, key: randomUUID(), materialId: file });
+  const { studentId, ...template } = item;
+  const { id: materialId } = await request(token, 201, materials, {
+    ...template,
+    key: randomUUID(),
+    kind: 'template',
+  });
+  const payload = { ...work, ...target, key: randomUUID(), materialId };
+  await Promise.all([payload, payload].map((x) => request(token, 201, assignments, x)));
+  await request(token, 201, groups + '/' + groupId, { ...groupInput(b.id), version: 0 });
+  const board = () => request(token, 200, classroom);
+  const data = await board();
+  equal(data.assignments.length, 1);
+  equal(data.materials[0].image, undefined);
+  const [one, two] = data.assignments[0].recipients;
+  const path = classroom + '/recipients/' + one.id;
+  const handIn = { status: 'submitted', key: randomUUID(), version: 0 };
+  await request(other.token, 404, path, handIn);
+  await request(student.token, 403, path, handIn);
+  await request(token, 201, path, handIn);
+  await request(token, 201, classroom + '/recipients/' + two.id, { ...handIn, key: randomUUID() });
+  await request(token, 409, path, { ...handIn, key: randomUUID() });
+  const grade = { correct: 5, wrong: 1, blank: 0, feedback: 'Yeniden çöz', status: 'revise' };
+  await request(token, 201, path, { ...grade, key: randomUUID(), version: 1 });
+  await request(token, 201, path, { ...handIn, key: randomUUID(), version: 2 });
+  await request(token, 201, path, { ...grade, status: 'completed', key: randomUUID(), version: 3 });
+  const rows = (await board()).assignments[0].recipients;
+  const done = rows.find((r: any) => r.id === one.id),
+    untouched = rows.find((r: any) => r.id === two.id);
+  equal(done.status, 'completed');
+  equal(done.late, true);
+  equal(done.history.length, 4);
+  equal(untouched.status, 'submitted');
+  equal(untouched.version, 1);
+});
+
+test('DD07 a non-primary member controls the whole series, group makeup and timer', opts, async () => {
+  const { token } = await teacher();
+  const a = await child(token),
+    b = await child(token);
+  const { id: groupId } = await request(token, 201, groups, groupInput(a.id, b.id));
+  const { studentId, ...fields } = plan(a.id);
+  const { id } = await request(token, 201, '/lessons', {
+    ...fields,
+    groupId,
+    groupVersion: 0,
+    startsAt: '2090-01-03T08:00:00Z',
+    count: 2,
+  });
+  const { participants } = await request(token, 200, '/lessons/' + id);
+  const secondary = participants.find((p: any) => p.id !== id);
+  const path = '/lessons/' + secondary.id + '/transition';
+  const act = (action: string, version: number, extra: object = {}) =>
+    request(token, 201, path, { action, version, key: randomUUID(), ...extra });
+  await act('reschedule', 0, { ...slot, startsAt: '2090-01-04T08:00:00Z', scope: 'series' });
+  const moved = await db.lesson.findMany({
+    where: { workspaceId: (await db.lesson.findUniqueOrThrow({ where: { id } })).workspaceId },
+  });
+  equal(moved.length, 4);
+  equal(moved.filter((r) => r.startsAt.toISOString() === '2090-01-04T08:00:00.000Z').length, 2);
+  equal(moved.filter((r) => r.startsAt.toISOString() === '2090-01-11T08:00:00.000Z').length, 2);
+  await act('start', 1);
+  await act('pause', 2);
+  equal((await request(token, 200, '/lessons/' + id)).running, false);
+  await act('resume', 3);
+  await act('undoStart', 4, { confirmed: true });
+  equal((await request(token, 200, '/lessons/' + id)).status, 'planned');
+  await act('postpone', 5, { scope: 'one' });
+  const makeup = await act('makeup', 6, { ...slot, startsAt: '2090-01-05T08:00:00Z' });
+  equal((await request(token, 200, '/lessons/' + makeup.id)).participants.length, 2);
+  await request(token, 409, '/lessons/' + id + '/transition', {
+    action: 'makeup',
+    version: 6,
+    key: randomUUID(),
+    ...slot,
+  });
+});
+
+test(
+  'DD07 personal assignment on completion is atomic and never repeated by a correction',
+  opts,
+  async () => {
+    const { token } = await teacher();
+    const a = await child(token);
+    const { id } = await request(token, 201, '/lessons', plan(a.id));
+    const path = '/lessons/' + id;
+    const body = { ...result, key: randomUUID(), version: 0, seconds: 720, homework: work };
+    await request(token, 201, path + '/complete', body);
+    await request(token, 201, path + '/complete', body);
+    await request(token, 201, path + '/correct', {
+      ...result,
+      key: randomUUID(),
+      seconds: 600,
+      reason: 'Süre',
+    });
+    const data = await request(token, 200, classroom);
+    equal(data.assignments.length, 1);
+    equal(data.assignments[0].recipients[0].studentId, a.id);
+  },
+);
+
+test(
+  'DD07 M2 package empty returns all failing lessonIds, pricing per participant, and rolls back',
+  opts,
+  async () => {
+    const { token } = await teacher();
+    const a = await child(token),
+      b = await child(token),
+      c = await child(token);
+    await db.student.update({ where: { id: b.id }, data: { packageCredits: 1 } });
+    const { id: groupId } = await request(token, 201, groups, groupInput(a.id, b.id, c.id));
+    const { studentId, ...fields } = plan(a.id);
+    const { id } = await request(token, 201, '/lessons', {
+      ...fields,
+      groupId,
+      groupVersion: 0,
+      pricing: 'package',
+      rate: 0,
+    });
+    const detail = await request(token, 200, '/lessons/' + id);
+    equal(detail.participants.length, 3);
+    for (const p of detail.participants) equal(p.pricing, 'package');
+    const body = {
+      key: randomUUID(),
+      topic: 'Paket testi',
+      seconds: 900,
+      participants: detail.participants.map((p: any) => ({
+        id: p.id,
+        version: p.version,
+        attended: true,
+        chargeAbsent: false,
+        evaluation: '',
+        goal: '',
+      })),
+    };
+    const err = await request(token, 409, '/lessons/' + id + '/attendance', body);
+    equal(err.code, 'PACKAGE_EMPTY');
+    equal(err.lessonIds.length, 2);
+    const bRow = await db.student.findUniqueOrThrow({ where: { id: b.id } });
+    equal(bRow.packageCredits, 1);
+    const revs = await db.lessonRevision.count({
+      where: { lessonId: { in: detail.participants.map((p: any) => p.id) } },
+    });
+    equal(revs, 0);
+  },
+);
+
+test('DD07 M3 large valid UTF-8 attendance payload exceeds 100KB default and succeeds', opts, async () => {
+  const { token } = await teacher();
+  const kids: { id: string }[] = [];
+  for (let i = 0; i < 30; i++) kids.push(await child(token));
+  const { id: groupId } = await request(token, 201, groups, groupInput(...kids.map((k) => k.id)));
+  const { studentId, ...fields } = plan(kids[0].id);
+  const { id } = await request(token, 201, '/lessons', { ...fields, groupId, groupVersion: 0 });
+  const detail = await request(token, 200, '/lessons/' + id);
+  const longTr = 'ş'.repeat(1000);
+  const payload = {
+    key: randomUUID(),
+    topic: 'Büyük yoklama',
+    seconds: 1200,
+    participants: detail.participants.map((p: any) => ({
+      id: p.id,
+      version: p.version,
+      attended: true,
+      chargeAbsent: false,
+      evaluation: longTr,
+      goal: longTr,
+    })),
+  };
+  equal(Buffer.byteLength(JSON.stringify(payload), 'utf8') > 120000, true);
+  const res = await request(token, 201, '/lessons/' + id + '/attendance', payload);
+  equal(res.id, id);
+});
+
+test(
+  'DD07 L1 stable recipient order, guardian classroom 403, and concurrent attendance/review races',
+  opts,
+  async () => {
+    const { token } = await teacher();
+    const a = await child(token),
+      b = await child(token);
+    const guardian = await user();
+    const inv = await a.issue(guardian.email, 'guardian');
+    await request(guardian.token, 204, accept, { code: inv.code });
+    await select(guardian.token, 'guardian');
+    const png =
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    const mat = await request(token, 201, classroom + '/materials', {
+      key: randomUUID(),
+      title: 'Kaynak',
+      text: 'Not',
+      type: 'photo',
+      kind: 'resource',
+      url: '',
+      image: png,
+    });
+    // Guardian cannot access /classroom or material image
+    await request(guardian.token, 403, classroom);
+    await request(guardian.token, 403, classroom + '/materials/' + mat.id + '/image');
+
+    const { id: groupId } = await request(token, 201, groups, groupInput(a.id, b.id));
+    await request(token, 201, classroom + '/assignments', {
+      key: randomUUID(),
+      groupId,
+      groupVersion: 0,
+      ...work,
+    });
+    const before = (await request(token, 200, classroom)).assignments[0].recipients.map((r: any) => r.id);
+    // Concurrent review with distinct keys -> one 201, one 409
+    const recPath = classroom + '/recipients/' + before[1];
+    const [r1, r2] = await Promise.all([
+      request(token, null, recPath, { key: randomUUID(), version: 0, status: 'submitted' }),
+      request(token, null, recPath, { key: randomUUID(), version: 0, status: 'submitted' }),
+    ]);
+    deepStrictEqual([r1, r2].sort(), [201, 409]);
+    const after = (await request(token, 200, classroom)).assignments[0].recipients.map((r: any) => r.id);
+    deepStrictEqual(after, before);
+
+    // Concurrent group attendance with distinct keys -> one 201, one 409
+    const { studentId, ...fields } = plan(a.id);
+    const { id } = await request(token, 201, '/lessons', { ...fields, groupId, groupVersion: 0 });
+    const detail = await request(token, 200, '/lessons/' + id);
+    const mkBody = () => ({
+      key: randomUUID(),
+      topic: 'Yarış',
+      seconds: 600,
+      participants: detail.participants.map((p: any) => ({
+        id: p.id,
+        version: p.version,
+        attended: true,
+        chargeAbsent: false,
+        evaluation: '',
+        goal: '',
+      })),
+    });
+    const [a1, a2] = await Promise.all([
+      request(token, null, '/lessons/' + id + '/attendance', mkBody()),
+      request(token, null, '/lessons/' + id + '/attendance', mkBody()),
+    ]);
+    deepStrictEqual([a1, a2].sort(), [201, 409]);
+  },
+);
+
+test('DD07 a second roll call after the last credit is a conflict, not an empty package', opts, async () => {
+  const { token } = await teacher();
+  const a = await child(token),
+    b = await child(token);
+  const students = { id: { in: [a.id, b.id] } };
+  await db.student.updateMany({ where: students, data: { packageCredits: 1 } });
+  const { id: groupId } = await request(token, 201, groups, groupInput(a.id, b.id));
+  const { studentId, ...fields } = plan(a.id);
+  const { id } = await request(token, 201, '/lessons', {
+    ...fields,
+    groupId,
+    groupVersion: 0,
+    pricing: 'package',
+    rate: 0,
+  });
+  const detail = await request(token, 200, '/lessons/' + id);
+  const body = () => ({
+    key: randomUUID(),
+    topic: 'Son hak',
+    seconds: 600,
+    participants: detail.participants.map((p: any) => ({
+      id: p.id,
+      version: p.version,
+      attended: true,
+      evaluation: '',
+      goal: '',
+    })),
+  });
+  await request(token, 201, '/lessons/' + id + '/attendance', body());
+  const error = await request(token, 409, '/lessons/' + id + '/attendance', body());
+  deepStrictEqual(error, { code: 'LESSON_CONFLICT' });
+  const balances = await db.student.findMany({ where: students, select: { packageCredits: true } });
+  deepStrictEqual(balances.map((s) => s.packageCredits), [0, 0]);
+});
+
+test('DD07 oversized bodies return the documented 413 on both limits', opts, async () => {
+  const { token } = await teacher();
+  for (const [path, size] of [
+    [groups, 200_000],
+    ['/lessons/' + randomUUID() + '/attendance', 1_100_000],
+  ] as const)
+    deepStrictEqual(await request(token, 413, path, { x: 'a'.repeat(size) }), { code: 'PAYLOAD_TOO_LARGE' });
+});

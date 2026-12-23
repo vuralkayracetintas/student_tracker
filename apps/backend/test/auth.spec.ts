@@ -103,11 +103,35 @@ test('reject extra authority, empty names and non-product roles', () => {
 });
 
 test('API v1 contract includes public authentication and protected context', () => {
-  equal(Object.keys(openapi.paths).length, 26);
+  equal(Object.keys(openapi.paths).length, 34);
+  for (const [path, methods] of Object.entries(openapi.paths)) {
+    if (path.startsWith('/classroom') || path.endsWith('/attendance')) {
+      for (const op of Object.values(methods)) deepStrictEqual(op.security, [{ bearer: [] }]);
+    }
+  }
   deepStrictEqual(openapi.paths['/me/context'].put.security, [{ bearer: [] }]);
   deepStrictEqual(openapi.paths['/auth/register'].post.security, []);
   equal(openapi.servers[0].url, '/api/v1');
   const schema = openapi.paths['/auth/verify-email'].post.requestBody!.content['application/json'];
   deepStrictEqual(schema.schema.required, ['code', 'password']);
   deepStrictEqual(parse(verification, schema.example), schema.example);
+  const attendanceOp = openapi.paths['/lessons/{id}/attendance'].post as any;
+  equal(attendanceOp.responses[413].description, 'PAYLOAD_TOO_LARGE');
+  equal('lessonIds' in attendanceOp.responses[409].content['application/json'].schema.properties, true);
+  const materialSchema = (openapi.paths['/classroom/materials'].post as any).requestBody.content[
+    'application/json'
+  ].schema;
+  equal(typeof materialSchema.description, 'string');
+  equal(typeof materialSchema.properties.image.description, 'string');
+  const groupSchema = (openapi.paths['/classroom/groups'].post as any).requestBody.content[
+    'application/json'
+  ].schema;
+  equal(typeof groupSchema.properties.students.description, 'string');
+  const body = (path: string) => (openapi.paths as any)[path].post.requestBody.content['application/json'].schema;
+  const priceSchema = body('/lessons/{id}/transition').oneOf.find(
+    (option: any) => option.properties.action.const === 'price',
+  );
+  equal(priceSchema.description.includes('rate must be positive'), true);
+  equal(body('/lessons').description, priceSchema.description);
+  equal(typeof body('/lessons/hours').description, 'string');
 });

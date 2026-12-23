@@ -2,8 +2,8 @@ import { ConflictException } from '@nestjs/common';
 import { Availability, Lesson } from '@prisma/client';
 import { Slot } from './contracts';
 
-export function conflict(code = 'LESSON_CONFLICT'): never {
-  throw new ConflictException({ code });
+export function conflict(code = 'LESSON_CONFLICT', extra?: { lessonIds?: string[] }): never {
+  throw new ConflictException(extra?.lessonIds?.length ? { code, lessonIds: extra.lessonIds } : { code });
 }
 
 export function elapsed(lesson: Pick<Lesson, 'runningSince' | 'elapsedMs'>, now: Date) {
