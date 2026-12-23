@@ -75,6 +75,19 @@ Diğer takip maddeleri
 - [ ] Android'de arama sonrası öğrenci profiline geçişte “Üçgenler” hedefinin bulunamadığı tekil sonucu izle. Arama, klavye ve profil geçişlerini ayrı gözlemle.
 - [ ] Geçmiş saatli talepleri ve bekleyen talep sayısı sınırını ürün sahibiyle netleştir. Bekleyenlerin sayfalanmasını ve seri çakışmasının tarihini göstermeyi değerlendir.
 
+## DD-07 · Gruplar, yoklama ve ödevler
+
+[Karar 29](DECISIONS.md) ve [teknik plan](DD-07-TEKNIK-PLAN.md) doğrultusunda D14–D16 ve D29–D34 öğretmen akışı geliştirildi. Üye değişikliği önceki kayıtları etkilemez. Ders sonu ödevi seçilen katılımcılara atanabilir. 23 Aralık 2026'da kullanıcı onayıyla [işlevsel olarak kapatıldı](STATUS.md#dd-07--kapanış-kaydı--23-aralık-2026).
+
+### DD-07 takip maddeleri
+
+[Antigravity 26](STATUS.md#dd-07--antigravity-26-bağımsız-inceleme-ve-qa--23-aralık-2026) sırasında denenemeyen kontroller. İlk olarak galeri seçimi önerilir.
+
+- [ ] İşletim sisteminin galerisinden görsel seçip DD-07 görsel ekleme akışını iOS ve Android'de doğrula.
+- [ ] Android'de çevrim dışıyken sistem geri tuşunun yoklama ve ödev taslağına etkisini sına.
+- [ ] İki ayrı cihazdan aynı anda yoklama ve teslim gönder. Tek sonuç oluşmalı, diğer cihaz çakışmayı göstermeli.
+- [ ] D14–D16 ve D29–D34 ekranlarını iki temada [canlı Figma](design/FIGMA.md) ile bağımsız karşılaştır.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

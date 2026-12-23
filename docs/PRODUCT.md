@@ -60,3 +60,7 @@ Giderler yalnız öğretmenin cihazında kalır. Ders bedeli, paket ve tahsilatl
 [Karar 26](DECISIONS.md) uyarınca öğretmen 24 saatlik tek kullanımlık kodu kopyalayıp kendisi iletir. Yalnız davet edilen adresi doğrulamış hesap katılabilir. Öğretmen kodu iptal edebilir veya yenileyebilir. Yeni kod eskisini geçersiz kılar.
 
 Bir kayda en fazla bir öğrenci hesabı ve birden çok veli bağlanabilir. Aynı hesap aynı kayıtta iki rol alamaz. Öğretmen bağlantıyı kaldırabilir. [Teknik plan](DD-05-TEKNIK-PLAN.md) erişim ve iptal akışını açıklar.
+
+## DD-07 · Gruplar ve teslimler
+
+[Karar 29](DECISIONS.md) ile gruba sonradan katılan ya da gruptan ayrılan öğrenci için önceki planlar ve ödevler değişmez. Ortak ders fiyatı kişi bazında değiştirilebilir. Öğretmen elden teslimi kaydeder, kontrol eder ve gerektiğinde ilgili öğrenciden düzeltme ister. Kaynaklar, öğrenci dosyası ve şablonlar öğretmen alanındadır. İlk kapsam metin, bağlantı ve küçük görselle sınırlıdır.

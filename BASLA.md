@@ -6,9 +6,22 @@ Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/)
 
 Her ana DD görevi için Codex'te aynı `student_tracker/` projesinde yeni bir sohbet aç. Örneğin **DD-06’ya başlayalım** yazman yeterli. Codex [ortak talimatı](AGENTS.md) ve [kısa devir özetini](docs/STATUS.md) okur, Git durumunu doğrular ve [iş akışı](docs/AI_WORKFLOW.md), [kararlar](docs/DECISIONS.md) ile [yol haritasının](docs/ROADMAP.md) ilgili bölümlerini inceler.
 
-Görevin sonuna kadar aynı sohbette kal. Bağımsız kontroller için Codex [istemleri](docs/PROMPTS.md) hazırlar. Claude Code ve Antigravity raporlarını o sohbete ilet. Codex bulguları değerlendirir, kapsam içindeki hataları düzeltir, tekrar test eder ve devri günceller. Hesap anahtarı, `.env` veya gerçek öğrenci verisi paylaşma. Stage, commit ve push için açık yetki gerekir.
+Normal akışta aynı sohbette kal. Bağımsız kontroller için Codex [istemleri](docs/PROMPTS.md) hazırlar. İnceleme ve QA raporlarını görevdeki yazara ilet. Yazar bulguları değerlendirir, kapsam içindeki hataları düzeltir, tekrar test eder ve devri günceller. Hesap anahtarı, `.env` veya gerçek öğrenci verisi paylaşma. Stage, commit ve push için açık yetki gerekir.
 
 Yarıda kalan görev için yeni sohbet gerekirse görev koduyla “DD-06’ya devam edelim” gibi kısa bir mesaj yaz. Eski konuşmayı ve kaydedilmiş raporları tekrar göndermen gerekmez.
+
+## Limit dolduğunda
+
+Aynı `student_tracker/` klasörünü kullan. [Aktif görev](docs/ACTIVE_TASK.md) ne yapıldığını, [devir kaydı](docs/HANDOFF.md) kimin yazabileceğini gösterir.
+
+| Durum | Ne yazmalısın? |
+|---|---|
+| Limit yaklaşıyor | Mevcut araca **Claude'a devret** veya **Antigravity'ye devret** yaz. Yazmayı bıraktığında diğer araçta **Devral** yaz. |
+| Limit aniden doldu | Önceki araç durduğunda diğer araçta **Aktif görevi devral ve devam et** yaz. |
+| Sadece kayıt istiyorsun | Mevcut araca **Durum kaydet** yaz. |
+| Codex'e dönüyorsun | Geçici yazara **Normal düzene dön** yaz. Yazmayı bıraktığında Codex'te **Devral** yaz. |
+
+İnceleme ve QA sırasında araç yalnız o kontrolü sürdürür. Aynı anda iki araca geliştirme yaptırma. Bu düzen kota ölçmez ve başka uygulama başlatmaz. [Karar 30 ve devir akışı](docs/AI_WORKFLOW.md#araçlar-arası-devir).
 
 ## Yerel çalışma
 
@@ -114,6 +127,8 @@ kill -INT "$api_pid"
 DD-05 cihaz testi veli davetini, bağlantı kaldırmayı ve eski kodun reddini doğrular. Öğrenci daveti için yeni bir fixture ile Flutter komutuna `--dart-define=DD_STUDENT_INVITE=true` ekle. DD-03/DD-04 temel akışını tek başına çalıştırmak için `unset DD_TEST_INVITATIONS` kullan.
 
 **DD-06 cihaz kontrolü** · Yukarıdaki davetli test için her koşuda yeni hesaplar ve geçici cihaz kullan. Flutter komutuna `--dart-define=DD_TEST_LESSONS=true` ekle. Öğrenciyle kontrol için ayrıca `--dart-define=DD_STUDENT_INVITE=true` ekle. Öğretmen takvimden ders planlar, başlatır, duraklatır, özel not kaydeder, devam eder ve işlenen konuyla tamamlar. Bağlı hesap ders özetini ve konuyu görür. Öğretmenin özel notu görünmez. [Ders uçları ve teknik sınırlar](docs/DD-06-TEKNIK-PLAN.md).
+
+**DD-07 cihaz kontrolü** · Yeni bir sentetik öğretmen ve boş test cihazıyla yukarıdaki komuta `--dart-define=DD_TEST_CLASSROOM=true` ekle. Bu koşuda DD_TEST_LESSONS kapalı kalsın. İki senaryo aynı saati kullanır. Öğretmen iki kişilik grup açar, dersi başlatır, bir öğrenciyi devamsız kaydeder ve dersle birlikte ödev verir. Bir teslim alınca diğer öğrencinin teslimi beklemede kalır. [DD-07 teknik planı](docs/DD-07-TEKNIK-PLAN.md).
 
 İş bitince başlattığın sunucuyu durdur. Aynı kabukta yalnız bu geçici proje için `docker compose down` çalıştır. Test posta dizinini ve geçici cihaz ayarlarını güvenli şekilde kaldır. Yerel test dosyalarıyla oluşturulan uygulamayı dağıtma.
 

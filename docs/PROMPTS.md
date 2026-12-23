@@ -367,3 +367,52 @@ apps/backend içinde npm run typecheck, npm run build, npm test, npm run --silen
 
 D01, D09, D17–D28 akışlarında iki tema, 390 × 844, dar ekran ve büyük yazı, klavye, tarih ve saat seçimi, bağlantı hatası ve geri dönüşleri incele. Müsaitlik, tekrar, çakışma, talep ve öneri kabulü, başlat/duraklat/devam/bitir, geçmişte bekleyenler, iptal, telafi, ücretsiz devamsızlık ve öğretmen istisnası, ücret ve paket düzeltmesi, aynı ve farklı anahtarla yarışan talepleri doğrula. Bağlı öğrenci dersini görmeli. Özel not ve eki öğretmen dışına çıkmamalı. İkinci çocuk bağlantısı sürerken ilk bağlantının kaldırılması erişimi kesmeli. Öğrenci saat önerisini değiştirmeye kalktığında 403, ardından kabulde yalnız öğretmenin saati beklenir. Başka bir aktif ders sırasında geçmişte bekleyeni doğrudan sonuçlandır. 24 saati aşan sayacın net süre istemesini ve paket hatası mesajını dene. Seri iptali başka geçmiş kayıtları değiştirmemeli. “Bu ve sonrası” ile taşınan dersler ayrı seri olmalı. Eski ve yeni seriyi sırayla düzenleyip diğerindeki gün ve saatin korunduğunu doğrula. D27 geçmişinde son düzeltilmiş konu görünüp özel bilgiler gizli kalmalı. Bölüm 22C sonrası B1–B3 için üç rolde çevrim dışı takvim ve ders detayı, taslakla yeniden deneme, program yükleme hatasından sonra elle gün seçimi ve paylaşımı geri alınan ekin gecikmiş yanıtını dene. Y1–Y4 için öne dönüşte bağlantı kaybı ve yeniden deneme, formdan yeni güne dönüş, yenileme anında not paylaşımını geri alma, öğrenci taslağı ve işlem anahtarını doğrula. D01 401 ve 403, yeni güne dönüş, aktif sayaç, not taslağı, art arda “+”, gün sonu 1440, ücret türü ve paket düzeltmesini dene. Yanlış başlatmayı onayla geri al, katılım ve ücret oluşmadığını doğrula. Notu ve ekini geri alıp başka alıcıya tekrar paylaş. Eski alıcı ek bağlantısını açamamalı. D25 galeri seçimini ayrıca kontrol et. Figma kotası sürerse docs/design/FIGMA.md D18 bağlantısından iki temayı tarayıcıda incele. Sürüm, komut, platform, gerçek sonuçlar, açık riskler, yeniden üretim adımları ve ortam engellerini Türkçe raporla. Düzeltme yapma.
 ```
+
+## 24 · Claude Code · DD-07 bağımsız kod incelemesi
+
+```text
+Ders Defteri DD-07 için yalnız bağımsız, salt okunur kod incelemesi yap. Dosya yazma, test veya derleme çalıştırma, kurulum, otomatik düzeltme, Git yazımı ve harici servis çağrısı yapma. AGENTS.md, CLAUDE.md, docs/STATUS.md başındaki DD-07 kaydı, docs/DD-07-TEKNIK-PLAN.md, karar 28–29 ve ilgili ROADMAP, PRODUCT, ARCHITECTURE, DESIGN ve AI_WORKFLOW bölümlerini kullan.
+
+Başlangıç main / ff6792887fa30df039d72dac2d81b46e6533f446. git status --short --branch -uall, git diff, git diff --cached ve git ls-files --others --exclude-standard ile doğrula. STATUS'taki uygulama dosyası sayısını ve SHA-256 özetini yeniden hesapla. Prisma şeması ve yeni 202612230001_dd07 migration, NestJS classroom ve lessons, komut kaydı, OpenAPI ve testler, Flutter classroom, lessons, students, oturum ve uygulama bağlantıları, Türkçe metinler, widget ve entegrasyon testleri dahil izlenmeyenleri de incele.
+
+Öncelik D14–D16 ve D29–D34. Grup sürümü değişse de önceki katılımcılar ve alıcılar korunuyor mu? Ortak saat, öğrenci bazında ücret ve paket, özel not ve ek, telafi, devamsızlık, gerekçeli düzeltme ve elden teslim geçmişi doğru kişiye mi yansıyor? Eksik veya yinelenen yoklama, eşzamanlı yazma, tekrar anahtarı, paket yetersizliği, ders sonu ödevi ve transaction geri alımını incele. Başka alan, öğrenci ve veliyle erişimi, doğrudan görseli ve özel kaydın ödeve taşınmasını denetle. Sorgu maliyetini, mobil BLoC akışını, bağlantı kesilmesini ve yanlış kişiye veri gösterme riskini değerlendir. Öğrenci teslim ekranı, finans yönetimi ve dış depolama kapsam dışı.
+
+Türkçe raporda sürümü, kapsam ve boşlukları, her bulgu için önem, dosya, satır, tetikleyici, beklenen ve gerçek sonuç, etki ve önerilen testi belirt. Varsayımı kanıttan ayır. Düzeltme yapma. Antigravity aşamasını açık bırak.
+```
+
+## 25 · Antigravity · DD-07 bağımsız QA
+
+```text
+Yalnız Claude Code incelemesinden geçmiş DD-07 sürümünde bağımsız QA yap. AGENTS.md, docs/STATUS.md başındaki DD-07 kaydı, docs/DD-07-TEKNIK-PLAN.md, karar 28–29, BASLA.md ve ilgili AI_WORKFLOW bölümlerini kullan. main / ff6792887fa30df039d72dac2d81b46e6533f446 tabanını, git status --short --branch -uall, git diff, git diff --cached ve izlenmeyen dosyaları doğrula. STATUS'taki sayı ve SHA-256 ile eşleşmeyen sonuçları taşıma. Prisma şeması ve migration, classroom ve lessons modülleri, OpenAPI, Flutter classroom, takvim, öğrenci, oturum, Türkçe metinler ve testler kapsamda. Kaynak, belge, ayar, kilit ve bağımlılık yazma. Kurulum, otomatik düzeltme, Git yazımı ve gerçek veri yok. Yalnız dışlanan geçici ve derleme çıktıları üret.
+
+apps/backend içinde npm run typecheck, npm run build, npm test ve npm run --silent openapi çalıştır. BASLA.md ile geçici PostgreSQL 17'de npm run db:deploy ve npm run db:status, DD_TEST_DATABASE_URL tanımlıyken npm run test:e2e çalıştır. apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub çalıştır. Geçici iOS ve Android cihazlarında her koşuda ayrı sentetik öğretmenle BASLA.md DD-07 cihaz kontrolünü --dart-define=DD_TEST_CLASSROOM=true ile uygula. Yalnız kendi test kaynaklarını kapat.
+
+D14–D16 ve D29–D34'ü açık/koyu, 390 × 844 ve 320 × 568 büyük yazıda dene. İki öğrenciyle ortak ders, bir devamsız, farklı ücret ve paket, kişi bazında düzeltme, elden teslim, düzeltme isteği, tekrar teslim ve diğerinin değişmeyen kaydını doğrula. Üyelik değişikliği, çakışan yazmalar, bağlantı kaybından dönüş, özel dosya ve görsel erişimi, başka öğretmen ve bağlı hesap reddi, kaynak ve şablonun yeniden kullanımını incele. Canlı Figma karşılaştırması, cihaz ve ortam engellerini ayrı raporla. DD-08 öğrenci teslimi, DD-09 finans yönetimi ve dış depolama kapsam dışı. Türkçe raporda sürüm, komutlar, test sayıları, gözlenen ve beklenen sonuçlar, bulgular ve boşluklar yer alsın.
+```
+
+## 26 · Antigravity · DD-07 bağımsız inceleme ve QA
+
+Bölüm 25'in yerine geçer. Claude Code kalan bulguları düzeltip STATUS'a yeni sürümü yazdıktan sonra kullan.
+
+```text
+Ders Defteri DD-07 için bağımsız QA & Automation Engineer olarak çalış. AGENTS.md, docs/ACTIVE_TASK.md, docs/HANDOFF.md, docs/STATUS.md başındaki DD-07 kaydı, docs/DD-07-TEKNIK-PLAN.md, karar 28–31, BASLA.md ve ilgili AI_WORKFLOW bölümlerini oku.
+
+main / ff6792887fa30df039d72dac2d81b46e6533f446 tabanını, çalışma ağacını, uygulama dosyası sayısını ve SHA-256 özetini STATUS'taki güncel sürümle karşılaştır. Eşleşmezse dur ve bildir. Kaynak, test, belge, ayar, kilit veya bağımlılık dosyasını değiştirme. Kurulum, otomatik düzeltme, stage, commit, push ve gerçek veri yok. Yalnız dışlanan geçici ve derleme çıktıları üret, yalnız kendi başlattığın süreçleri kapat.
+
+Rol ayrımı: Codex'in ilk uygulamasında bağımsız QA yap. 94f0a57d… sonrasında Claude Code'un yazdığı farkı önce bağımsız incele, sonra test et. İki sonucu ayrı yaz. 88473893… ile 94f0a57d… arasındaki M1–M3, L1–L4 ve L6 düzeltmelerini sen yazdın. Bunlarda aldığın sonucu bağımsız kontrol sayma, "geliştirici regresyonu" olarak ayır.
+
+1. apps/backend: npm run typecheck, npm run build, npm test, npm run --silent openapi. BASLA.md ile izole PostgreSQL 17 üzerinde npm run db:deploy, npm run db:status ve npm run test:e2e.
+2. apps/mobile: flutter analyze --no-pub ve flutter test --no-pub.
+3. iOS ve Android: her koşuda yeni sentetik öğretmen ve geçici cihazla BASLA.md DD-07 cihaz kontrolü (--dart-define=DD_TEST_CLASSROOM=true). Aynı dizinde cihaz koşularını sırayla çalıştır.
+4. Claude Code farkının beklenen davranışları:
+   - M1: ödev kaydının yanıtı kaybolur, geri dönüşteki yenileme de çevrim dışı kalır. Bağlantı gelince liste yenilenmeden yeni ödev atanamaz. Aynı ödev iki kez oluşmaz.
+   - M2: paketi biten öğrencide yoklama reddedilir. Ders detayında ücret değiştirilip yoklamaya dönülünce taslak durur.
+   - L2 ve L3: başka cihazda değişen grup veya katılımcı sürümünden sonra form taslağı korunur ve güncel sürümle kaydedilebilir.
+   - L4: ücret türü ile tutar kuralı OpenAPI'de açıklanır.
+   - N1: tamamlanmış yoklamayı ikinci cihaz gönderince paket hatası değil çakışma görünür.
+   - N2: express bağımlılığı paket dosyasında açıkça yer alır ve kilit dosyası tutarlıdır.
+5. Genel QA: iki öğrencide farklı katılım, ücret, elden teslim, düzeltme isteği, tekrar teslim ve gerekçeli düzeltme. Üyelik değişince eski ders ve ödevler korunur. Başka öğretmen, öğrenci ve veli ders, ödev, özel dosya ve görsele izinsiz erişemez. İki cihazdan eşzamanlı yoklama ve teslim, çevrim dışı dönüş, Android geri tuşu ve gerçek galeri seçimi.
+6. Görsel: D14–D16 ve D29–D34, açık ve koyu tema, 390 × 844 ve 320 × 568 büyük yazı. Canlı Figma ile karşılaştır, erişim yoksa engel olarak yaz.
+
+DD-08 öğrenci teslimi, DD-09 finans yönetimi, M4 sayfalama ve L5 ortak ödev işlevi kapsam dışı. Türkçe raporda sürüm, komutlar, test sayıları, beklenen ve gözlenen sonuçlar, Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. İnceleme, bağımsız QA ve geliştirici regresyonunu üç ayrı başlıkta ver.
+```

@@ -34,8 +34,11 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 26 | Kesin · 2026-12-22 | DD-05 davetleri yalnız hedef e-postayı doğrulamış hesaba, tek rol ve tek öğrenci kaydı için açılır. Öğretmen 24 saatlik kodu kendisi iletir. Karar 20, 21 ve 24'ü tamamlar. |
 | 27 | Kesin · 2026-12-22 | DD-06'dan itibaren her ana DD görevi yeni bir Codex sohbetinde başlar. Önceki görevlerin bağlamını gereksiz yere taşımamak için Codex kısa devri STATUS başında tutar. Görev koduyla başlama talebi yeterlidir. Karar 17'yi tamamlar. |
 | 28 | Kesin · 2026-12-22 | DD-06 için iptal, telafi, devamsızlık, süre, düzeltme, finans sınırı ve ekran kapsamı aşağıda kesinleşti. |
+| 29 | Kesin · 2026-12-23 | DD-07 grup katılımcıları, kişi bazında ücret ve elden teslim, öğretmen kaynakları aşağıda kesinleşti. |
+| 30 | Kesin · 2026-12-23 | Kullanım sınırında veya kesintide aynı görevi ortak ara kayıtla başka bir araca devretme. Tek yazar, bağımsız inceleme ve QA korunur. |
+| 31 | Kesin · 2026-12-23 | Claude Code ana geliştirici ve baş mimar. Antigravity bağımsız QA & Automation Engineer. Codex'in kullanım limiti dolduğu için iki araçlı düzene geçildi. Karar 15'in rol dağılımını, 17 ve 27'nin araç adını, 30'un varsayılan yazarını günceller. |
 
-10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 15, Codex çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
+10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
 ## DD-01 · Uygulama kaydı
 
@@ -150,6 +153,35 @@ DD-06 bağımsız incelemesinin ardından ürün sahibi şu seçimleri yaptı.
 - Öğretmen yanlış başlattığı dersi onay vererek planlandı durumuna döndürebilir. Durmuş veya çalışan sayaç sıfırlanır. Notlar korunur. Gerçekte yapılmamış bir ders için katılım, ücret ya da paket hareketi oluşmaz.
 - Yanlış paylaşılan not ve varsa eki birlikte özel yapılabilir. Öğretmen alıcıları yeniden seçip aynı notu tekrar paylaşabilir. Uygulama bundan sonraki erişimi denetler. Daha önce alınmış kopyalar silinmez.
 - Talep yönetimi bu aşamada aynı kalır. Reddedilenler açık listeden çıkar. Öğretmen gönderdiği saat önerisini geri çekemez. Yeni talep durumu veya geçmiş ekranı bu düzeltmeye dahil edilmez.
+
+## DD-07 · Karar 29 · Grup, ödev ve kaynaklar · 23 Aralık 2026
+
+Ürün sahibi dört seçimi onayladı. Karar 03, 12 ve 28'i tamamlar.
+
+- Üyelik değişiklikleri yalnız yeni ders ve ödevlere yansır. Önceden planlanmış tekrarlar dahil mevcut katılımcılar ve alıcılar korunur.
+- Ortak fiyat veya paket seçimi başlangıç değeridir. Öğretmen kişi bazında değiştirebilir. Devamsızlıkta karar 28 geçerlidir.
+- Öğretmen elden teslimi ve sonucu kişi bazında kaydeder, düzeltme isteyebilir. Böylece DD-08 öğrenci ekranları öncesinde de teslim takibi yapılabilir.
+- Kütüphanede metin, bağlantı ve küçük görsel, yeniden kullanılabilir ödev şablonları ve öğrenciye özel kayıtlar desteklenir. Saklama kararı açık olduğu için yalnız yerel ortamda sentetik veri kullanılır.
+
+## Karar 30 · Araçlar arası görev devri · 23 Aralık 2026
+
+Kullanıcı, kullanım limiti dolduğunda beklemeyi ve bağlam kaybını azaltmak için ilk aşamayı onayladı. Karar 15, 17 ve 27'yi tamamlar. DD-07 ve sonraki görevlerde geçerlidir.
+
+- Codex varsayılan geliştiricidir. Kullanıcının devir talebiyle Claude Code veya Antigravity aynı görevin kalan onaylı geliştirmesini üstlenebilir. Aynı anda tek araç yazar. Yeni ana görev yine yeni Codex sohbetinde başlar.
+- Yazar [aktif görevi](ACTIVE_TASK.md) iş ilerledikçe günceller. [Devir kaydı](HANDOFF.md) planlı geçişi ve son kayıttan sonra oluşan değişikliklerin kontrolünü destekler. Commit gerekmez. Git, ürün ve mimari kararları için önceki yetki sınırları korunur.
+- Bağımsız kontrolü ilgili değişikliği yazmamış araç yapar. Zorunlu kontrolü yapabilecek araç yoksa kontrol bekler. [İş akışı](AI_WORKFLOW.md#araçlar-arası-devir) görev paylaşımını ve dönüşü açıklar.
+- Geçişi kullanıcı başlatır. Kota takibi, diğer aracı kendiliğinden çalıştırma ve otomatik görev dağıtımı bu onayın dışındadır.
+
+## Karar 31 · İki araçlı çalışma düzeni · 23 Aralık 2026
+
+Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için yeni düzeni onayladı. DD-07'nin kalan işinden itibaren geçerlidir.
+
+- **Claude Code** ana geliştirici ve baş mimardır. Teknik planlama, geliştirme, otomatik testler, hata düzeltme, dokümantasyon ve görev yönetimini üstlenir. Başka araç katkı yaptığında o katkıyı bağımsız inceler.
+- **Antigravity** bağımsız QA & Automation Engineer rolünü sürdürür. Entegrasyon, e2e, regresyon, cihaz ve görsel doğrulama yapar. Gerektiğinde Karar 30 ile geçici geliştirme üstlenebilir.
+- Claude Code'un yazdığı işin bağımsız inceleme ve QA doğrulamasını Antigravity yapar. Antigravity'nin Karar 30 ile yazdığı düzeltmeleri Claude Code bağımsız inceler. Hiçbir araç kendi değişikliğini bağımsız kontrol sayamaz.
+- **Uygulama sonucu** · İki araç kaldığı için aynı değişikliğin incelemesi ve QA'sı aynı araçta toplanabilir. İki aşama yine ayrı yürütülür ve ayrı kaydedilir. Karar 30'daki “ayrı araçlarda kalır” koşulu bu düzende uygulanmaz.
+- Karar 17 ve 27'deki oturum kuralları Claude Code için geçerlidir. Her ana DD görevi yeni bir Claude Code sohbetinde başlar. Eski belgelerde ana geliştirici olarak geçen “Codex” bu rolde Claude Code olarak okunur. Geçmiş Codex katkıları ve sonuçları değişmez.
+- Tek yazar, kritik işlerde zorunlu bağımsız kontrol, Git, ürün ve mimari onay sınırları korunur. Codex'in geri dönüşü yeni bir kullanıcı kararı gerektirir.
 
 ## Açık kararlar · 08'in ayrıntıları
 

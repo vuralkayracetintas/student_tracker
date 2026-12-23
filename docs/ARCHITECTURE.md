@@ -65,6 +65,12 @@ Flutter oturum bilgisini cihazın güvenli depolama alanında tutar. Uygulama ye
 
 Flutter'da SessionCubit öğretmen alanına geçişi, StudentsCubit o alandaki listeyi, formu ve profili yönetir. [DD-04 planı](DD-04-TEKNIK-PLAN.md) kayıt tekrarı, hata ve veri sınırlarını açıklar.
 
+### DD-07 · Grup katılımcıları ve ödevler
+
+[Karar 29](DECISIONS.md) için StudyGroup ve GroupMember düzenlenebilir üyeliği tutar. Planlama sırasında kişi başına bir Lesson satırı oluşturulur. Aynı oturumun satırları meetingId paylaşır. primaryRow takvimdeki tek temsilciyi belirler. Öğretmen alanında aynı anda bir temsilcinin aktif olmasına izin veren kısmi benzersiz indeks ve alan kilidi birlikte kullanılır. Tekil dersler önceki davranışı korur.
+
+Assignment her alıcıya ayrı Recipient bağlar. WorkEntry teslim ve kontrol geçmişini tutar. Dersle birlikte oluşturulan ödevler alıcı üzerinden aynı alan, öğrenci ve ders üçlüsüne bağlıdır. Material içindeki kişiye özel kayıtlar grup ödevine aktarılamaz. [API ayrıntıları ve sınırlar](DD-07-TEKNIK-PLAN.md) ile [Prisma şeması](../apps/backend/prisma/schema.prisma) aşağıdaki önerilerden önce gelir.
+
 ### Sonraki özellikler için veri modeli önerisi
 
 Öğretmen başına tek özel alan ve öğretmene özel öğrenci profili kesinleşti. Aşağıdaki diyagramda mevcut şemanın dışındaki bağlantılar ve kısıtlar öneridir.

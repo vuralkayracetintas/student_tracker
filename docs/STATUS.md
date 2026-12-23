@@ -1,8 +1,137 @@
 # İş devri
 
-- **DD-06 · 23 Aralık 2026 · İşlevsel kapsam kapandı** · Kullanıcı takvim ve ders akışını [takip maddeleri](ROADMAP.md#dd-06-takip-maddeleri) açık kalacak şekilde kabul etti. Claude Code 22C, B1–B3 düzeltmelerini doğruladı. Antigravity 23’te backend 17/17 birim ve 52/52 e2e, mobil 158/158 ve cihaz entegrasyonu 4/4 geçti.
-- **Sürüm** · `main` üzerinde `97366dc` tabanından backend `3881ad1` ve mobil `ef13bc0` commit’leri alındı. 49 uygulama dosyasının SHA-256 özeti `6b04a675…a668`. Kullanıcı DD-06 commit’lerini ve `origin/main` dalına gönderimi ayrıca onayladı.
-- **Sıradaki adım** · DD-07 için yeni bir Codex sohbeti açılması önerilir. DD-07 henüz başlamadı.
+- **DD-07 · 23 Aralık 2026 · İşlevsel kapsam kapandı** · Kullanıcı grup, yoklama ve ödev akışını [takip maddeleri](ROADMAP.md#dd-07-takip-maddeleri) açık kalacak şekilde kabul etti. Bağımsız inceleme ve QA'da yeni bulgu yok.
+- **Sürüm** · `main` üzerinde `ff67928` tabanından backend `a3c12a5` ve mobil `6da46b0` commit'leri alındı. 47 uygulama dosyasının SHA-256 özeti QA sürümüyle aynı, `6252f44a89de5e69e7b03ac70d6e4601b8b55fbb54a6924e93b2b1e87807afaa`. Kullanıcı commit'leri ve `origin/main` dalına gönderimi onayladı.
+- **Karar 31** · Claude Code ana geliştirici, Antigravity bağımsız QA & Automation Engineer. [Aktif yazar yok](HANDOFF.md).
+- **Sıradaki adım** · DD-08 için yeni bir Claude Code sohbeti açılması önerilir. DD-08 başlamadı.
+
+## DD-07 · Kapanış kaydı · 23 Aralık 2026
+
+Kullanıcı D14–D16 ve D29–D34 kapsamının işlevsel kapanışını onayladı. Gerçek galeri seçimi, Android geri tuşuyla çevrim dışı taslak, iki cihazdan eşzamanlı işlem ve canlı Figma karşılaştırması [takip maddesi](ROADMAP.md#dd-07-takip-maddeleri) olarak açık. M4 bilinen sınır, L5 ertelendi.
+
+Claude Code kapanışta HEAD'i, boş staging alanını ve 47 dosyanın QA sürümüyle aynı özeti verdiğini doğruladı. Kapanışta yalnız belgeler güncellendi. Uygulama değişmediği için testler tekrarlanmadı.
+
+**Git işlemleri** · Kapanıştan sonra kullanıcı üç commit ve push için talimat verdi. Backend `a3c12a5`, mobil `6da46b0`. Belgeler ayrı commit'te.
+
+## DD-07 · Antigravity 26 bağımsız inceleme ve QA · 23 Aralık 2026
+
+Sonuçlar Antigravity'nin raporundan alındı. Claude Code rapor sonrasında dalı, HEAD'i, 47 dosyanın özetini ve boş staging alanını doğruladı, testleri yeniden çalıştırmadı.
+
+| Kapsam | Bildirilen sonuç |
+|---|---|
+| Kod incelemesi (`94f0a57d…` → `6252f44a…`) | M1, M2, L2, L3, L4, N1 ve N2 kapandı. Critical, High, Medium veya Low yeni bulgu yok. |
+| Backend | Tip denetimi, derleme, kilit dosyası ve OpenAPI (34 yol) temiz. Migration 6/6, birim 17/17, e2e 61/61, atlanan yok. |
+| Mobil | Analiz temiz, 181/181. |
+| Cihaz | iOS 27.0 simülatörü 1/1 ve Android API 37 emülatörü 1/1, `DD_TEST_CLASSROOM=true`. |
+| Geliştirici regresyonu | Antigravity'nin yazdığı M3, L1, L6 ile M2 ve L4'ün ilk bölümleri geçti. Bağımsız kontrol sayılmadı. Bağımsız incelemeleri Claude Code'a ait. |
+
+**Değerlendirme** · [Kabul ölçütleri](ROADMAP.md#dd-07--gruplar-yoklama-ve-ödevler) için bağımsız kanıt var. Kabulü engelleyen bulgu yok. Çakışma, kayıp yanıt ve taslak koruma davranışları otomatik testlerle doğrulandı, cihaz senaryosunda ayrıca denenmedi.
+
+**Açık kontroller** · Canlı Figma karşılaştırması (tarayıcı bağlantısı kurulamadı), gerçek galeri seçimi, Android geri tuşuyla çevrim dışı taslak, iki cihazdan eşzamanlı yoklama ve teslim. M4 bilinen sınır, L5 ertelendi.
+
+## DD-07 · Kalan bulguların düzeltilmesi (Claude Code) · 23 Aralık 2026
+
+**Yazar** · Claude Code. Başlangıç sürümü `94f0a57d…`, sonuç `6252f44a…`. Bu bölümdeki testler geliştirici testidir, bağımsız kontrol sayılmaz.
+
+| Bulgu | Düzeltme |
+|---|---|
+| M1 | Yanıtı kaybolan kayıt, liste başarıyla okunana kadar unutulmuyor. Aynı içerik aynı anahtarla gönderiliyor. İçerik değiştiyse kayıttan önce güncel liste gösteriliyor. `classroom_bloc.dart` |
+| M2 | Yoklama taslağı ders detayına gidip dönünce ve ücret değişince korunuyor. Takvime dönünce, ders tamamlanınca veya başlangıç geri alınınca siliniyor. `lesson_page.dart`, `record.dart` |
+| L2, L3 | Planlama, yoklama ve ders sonu çakışmasında güncel kayıt okunuyor, form korunuyor. Yeniden Kaydet güncel sürümü gönderiyor. Ders başka yerde tamamlandıysa özet açılıyor. Yenilemede gruptan eksilen öğrenci ödev alıcılarından da çıkıyor. `lesson_bloc.dart`, `schedule.dart` |
+| L4 | Ücret türü ile tutar kuralı OpenAPI'de açıklanıyor. `lessons/contracts.ts` |
+| N1 | Sürüm denetimi paket denetiminden önce yapılıyor. `lessons.service.ts` |
+| N2 | `express` `^5.2.1` doğrudan bağımlılık. Kurulu sürüm 5.2.1 değişmedi, kilit dosyasına yalnız kök kaydı eklendi. |
+
+**Yeni testler** · Mobilde 10, e2e'de 2. OpenAPI açıklamaları mevcut birim testine eklendi. 413 yanıtı da artık e2e'de sınanıyor.
+
+**Çalıştırılan kontroller**
+
+- Backend · `npm run typecheck`, derleme (`tsconfig.build.json`, geçici çıktı dizini) ve `npm ci --dry-run` temiz. `npm test` 17/17. `npm run -s openapi` 34 yol. İzole PostgreSQL 17 üzerinde `db:deploy`, `db:status` ve `test:e2e` 61/61, atlanan yok. Geçici veritabanı kaldırıldı.
+- Mobil · `flutter analyze --no-pub` temiz, `flutter test --no-pub` 181/181.
+
+**Açık** · Antigravity'nin bağımsız incelemesi ve QA'sı, iOS ve Android koşuları, canlı Figma karşılaştırması, gerçek galeri seçimi. M4 bilinen sınır, L5 ertelendi.
+
+## DD-07 · Antigravity düzeltmelerinin bağımsız incelemesi · 23 Aralık 2026
+
+**İnceleyen** · Claude Code. Düzeltmeleri Antigravity Karar 30 ile yazdı. Kapsam `88473893…` → `94f0a57d…` arasındaki M1–M3, L1–L4, L6 ve testleri. Dal, HEAD, 45 dosya ve SHA-256 başta ve sonda doğrulandı.
+
+| Bulgu | Sonuç | Kanıt |
+|---|---|---|
+| M1 | Kısmen · Medium | Geri dönüşte liste yenileniyor. Yenileme de çevrim dışı kalırsa sonraki form açılışı hatayı siliyor, listeyi yenilemiyor. Yeniden atama yeni anahtar üretiyor. `classroom_bloc.dart:61-71` |
+| M2 | Kısmen · Medium | Eksik paketli dersler, adları ve ücret türleri gösteriliyor. Mesajın önerdiği ders detayına dönüş yoklama taslağını siliyor. `lesson_page.dart` `back`, `record.dart` |
+| M3 | Kapandı | 100 kişilik, 610.089 baytlık geçerli yoklama 201 aldı. Sınırı aşan istekler 413 `PAYLOAD_TOO_LARGE` döndü. |
+| L1 | Kapandı | Ödev ve alıcı sırası sabit. |
+| L2 | Etkisiz · Low | Çakışma sonrası hafta yeniden okunmuyor. Yeniden deneme ve Kaydet eski grup sürümünü gönderiyor. `schedule.dart:284-287` |
+| L3 | Kısmen · Low | Yalnız uygulamaya dönüşteki yenilemede güncel sürüm kullanılıyor. 409 sonrası iki düğme de eski sürümü gönderiyor. `record.dart:421` |
+| L4 | Kısmen · Low | Sınıf kuralları açıklandı. Ders sözleşmesindeki ücret türü ile tutar kuralı OpenAPI'de yok. `lessons/contracts.ts` `validPrice` |
+| L6 | Kapandı | Kullanılmayan metin kaldırıldı. |
+| N1 | Yeni · Low | Paket denetimi sürüm denetiminden önce. Tamamlanmış yoklamayı ikinci cihaz gönderirse son hakkı biten öğrenciler için 409 `LESSON_CONFLICT` yerine `PACKAGE_EMPTY` dönüyor. `lessons.service.ts` `attendance` |
+| N2 | Yeni · Low | `express` doğrudan kullanılıyor ama `package.json` içinde yok. Yalnız dolaylı bağımlılıkla çözülüyor. `create-app.ts:8-11` |
+
+M4 bilinen sınır, L5 ertelenmiş olarak kaldı. M1 testi yalnız ilk yenilemenin başarılı olduğu yolu, M2 testi yalnız hata anındaki taslağı sınıyor. L2 ve L3 için yeni test yok.
+
+**Çalıştırılan kontroller** · Çalışma ağacının geçici kopyasında. `npm run typecheck` temiz, `npm test` 17/17, izole PostgreSQL 17 üzerinde 6 migration ve e2e 59/59, atlanan yok. `flutter analyze --no-pub` temiz, `flutter test --no-pub` 171/171. M1, M2, M3, L2, L3 ve N1 sonuçları ayrıca geçici deneme testleriyle gözlendi. Geçici veritabanı kaldırıldı. `npm run build`, OpenAPI komutu, iOS, Android, Figma ve galeri kontrolü bu incelemede çalıştırılmadı.
+
+**Açık** · Kalan bulgular, güncel sürümde Antigravity QA, iOS ve Android koşuları, canlı Figma karşılaştırması, gerçek galeri seçimi.
+
+## DD-07 · Claude Code 24 düzeltmeleri (Karar 30) · 23 Aralık 2026
+
+**Claude Code 24 incelemesi** · `main` / `ff67928` üzerindeki 40 dosyalı `8847389300453f0ba4bf452f5ddcac056b76b697603f30dbad777dcb84a73565` sürümünde Critical/High veya kabul engeli bildirmedi; 4 Medium (M1–M4), 6 Low (L1–L6) ve test eksikleri raporladı.
+
+**Antigravity (geçici tek yazar) değerlendirme ve düzeltmeleri** · Başlangıçta `88473893…` sürümü doğrulandı, mevcut Codex değişiklikleri ve Karar 29 korundu.
+
+- **M1 (Düzeltildi)** · `apps/mobile/lib/features/classroom/presentation/classroom_bloc.dart` içinde sonucu belirsiz (`Failure.offline` / `Failure.unavailable`) kayıt sonrası `DismissResult` listeyi `LoadClassroom()` ile yeniliyor; böylece sunucuda oluşan ödev/grup/kaynak görünür hale gelip çift kayıt riski önleniyor.
+- **M2 (Düzeltildi)** · `apps/backend/src/lessons/{lessons.service,rules,openapi}.ts` ve `src/create-app.ts` içinde grup yoklamasında paketi yetersiz tüm derslerin `lessonIds` listesi `409 PACKAGE_EMPTY` ile döndürülüyor ve `GET /lessons/:id` katılımcılarına `pricing` eklendi. Mobilde `session_repository.dart`, `session_api.dart`, `lessons.dart`, `lesson_api.dart`, `lesson_bloc.dart`, `lesson_page.dart` ve `record.dart` satır bazında ücret türünü, hata mesajında sorunlu öğrenci adlarını gösteriyor ve yoklama taslağını koruyor.
+- **M3 (Düzeltildi)** · `apps/backend/src/create-app.ts` içinde `/api/v1/lessons/:id/attendance` için `1mb`, diğer JSON uçları için `128kb` gövde sınırı ve `413 PAYLOAD_TOO_LARGE` eşlemesi eklendi; `src/lessons/openapi.ts` 413 yanıtıyla güncellendi.
+- **M4 (Kapsam sınırı olarak korundu)** · [Teknik planda](DD-07-TEKNIK-PLAN.md) belgelenmiş sayfalama sınırı yeni API/ürün kararı gerektirdiğinden bu turda değiştirilmedi.
+- **L1 (Düzeltildi)** · `apps/backend/src/classroom/classroom.service.ts` içinde `assignments` (`dueAt`, `id`) ve `recipients` (`studentId`, `id`) sabit sıralandı.
+- **L2 ve L3 (Düzeltildi)** · `schedule.dart` planlamada güncel `week.groups` sürümünü kullanıyor; `record.dart` `Lesson get l => widget.lesson` ile yoklama taslağını koruyarak güncel katılımcı sürümlerini okuyor.
+- **L4 (Düzeltildi)** · `apps/backend/src/classroom/contracts.ts` içinde `refine` kurallarına `.describe(...)` açıklamaları eklenerek OpenAPI JSON şemasına yansıtıldı.
+- **L5 (Ertelendi)** · Üç yerdeki ödev oluşturma mantığı ek refactoring riski yaratmamak için mevcut çalışan halinde korundu.
+- **L6 (Düzeltildi)** · `apps/mobile/lib/l10n/app_tr.arb` içindeki kullanılmayan `classOnly` kaldırıldı ve `flutter gen-l10n` yenilendi.
+- **Regresyon testleri** · `apps/backend/test/{auth.spec,lessons.e2e-spec}.ts` içine M2 (3 kişilik paketli grupta 2 eksik paket `lessonIds` + rollback), M3 (30 katılımcılı >120 KB UTF-8 yoklama), L1 (sabit alıcı sırası), L4 (OpenAPI açıklamaları + 413), veli `/classroom` ve görsel `403` ve eşzamanlı iki yoklama/teslim yarışları eklendi. `apps/mobile/test/{classroom_test,lessons_test}.dart` içine M1, M2 ve `ClassroomBloc` (409/401/kayıt sonrası yenileme hatası) testleri eklendi.
+
+**Güncel sürüm** · `main` / `ff6792887fa30df039d72dac2d81b46e6533f446`, 45 uygulama dosyası, SHA-256 `94f0a57d8ade26749dcfbd31a712431e8216f1f68d3adfa94323c029deaaa3a1`. `git diff --check` temiz, staging alanı boş.
+
+**Antigravity geliştirici testleri (bağımsız QA sayılmaz)**
+- Backend (`apps/backend`, izole PostgreSQL 17 `dd07_fix_*`, iş bitiminde `docker compose down -v` ile kaldırıldı): `npm run db:generate`, `npm run db:deploy` (6 migration), `npm run db:status`, `npm run typecheck`, `npm run build`, `npm run --silent openapi` (`3.1.0`, `34` yol), `npm test` **17/17**, `npm run test:e2e` **59/59** (0 atlanan).
+- Mobil (`apps/mobile`): `flutter gen-l10n`, `dart format`, `flutter analyze --no-pub` temiz, `flutter test --no-pub -r expanded` **171/171**.
+
+**Bekleyen bağımsız kontroller** · Antigravity düzeltmelerinin bağımsız incelemesi (Codex), güncel sürümde bağımsız QA (Karar 30 kuralına göre kendi değişikliğini yazmayan araç), iOS/Android cihaz testleri, canlı Figma karşılaştırması ve gerçek galeri seçimi açık.
+
+## Karar 30 · Devir düzeni · 23 Aralık 2026
+
+Kullanıcı limit veya kesinti halinde aynı görevin ortak kayıtlarla sürdürülmesini onayladı. `main` / `ff6792887fa30df039d72dac2d81b46e6533f446`. DD-07'nin mevcut farkları korundu. Codex, `AGENTS.md`, `CLAUDE.md`, `BASLA.md`, `docs/{DECISIONS,AI_WORKFLOW,STATUS}.md` belgelerini güncelledi ve `docs/{ACTIVE_TASK,HANDOFF}.md` kayıtlarını ekledi. [Kullanım](../BASLA.md#limit-dolduğunda).
+
+Codex doğrulaması · `git diff --check` temiz. `git diff --cached --stat` boş. Python ile sekiz belgenin yerel bağlantıları, devir başlıkları ve DD-07'nin 40 uygulama dosyasının değişmeyen SHA-256 özeti doğrulandı.
+
+Bu değişiklik yalnız çalışma talimatlarını ve devir belgelerini etkiliyor. Bu nedenle uygulama testleri tekrarlanmadı, karar 30 için ayrı bağımsız kontrol istenmedi. DD-07 incelemesi ve QA zorunluluğu sürüyor. Başka araç başlatılmadı.
+
+## DD-07 · Uygulama ve doğrulama · 23 Aralık 2026
+
+**Kapsam** · D14–D16 ve D29–D34, D11 ve D02 bağlantıları, D18 grup seçimi, D23–D28 kişi seçimi, ders sonu ödevi ve yoklama. [Karar 29](DECISIONS.md) onaylandı. [Plan ve sınırlar](DD-07-TEKNIK-PLAN.md). DD-06 [takip maddeleri](ROADMAP.md#dd-06-takip-maddeleri) açık kaldı.
+
+**Sürüm** · `git status --short --branch -uall`, `git log -1 --oneline` ve `git rev-parse HEAD` ile temiz başlangıç doğrulandı. `main` / `ff6792887fa30df039d72dac2d81b46e6533f446`. 40 uygulama dosyası, SHA-256 `8847389300453f0ba4bf452f5ddcac056b76b697603f30dbad777dcb84a73565`. Stage, commit ve push yapılmadı.
+
+```sh
+git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256
+```
+
+| Dizin | Değişen ve yeni dosyalar |
+|---|---|
+| apps/backend | prisma/schema.prisma, prisma/migrations/202612230001_dd07/migration.sql, src/app.module.ts, src/auth/openapi.ts, src/classroom/{classroom.controller,classroom.module,classroom.service,contracts,groups,openapi}.ts, src/lessons/{command,completion,contracts,lessons.controller,lessons.service,openapi,scheduling}.ts, test/{auth.spec,lessons.e2e-spec}.ts |
+| apps/mobile | lib/main.dart, lib/app/{app,session_cubit}.dart, lib/l10n/{app_tr.arb,app_localizations.dart,app_localizations_tr.dart}, lib/features/classroom/{data/classroom_api,domain/classroom,presentation/{classroom_bloc,classroom_page,forms,work_types}}.dart, lib/features/lessons/{data/lesson_api,domain/lessons,presentation/{lesson_page,record,schedule}}.dart, lib/features/students/presentation/students_page.dart, test/{classroom,lessons}_test.dart, integration_test/session_test.dart |
+| Belgeler | BASLA.md, docs/{ARCHITECTURE,DD-07-TEKNIK-PLAN,DECISIONS,PRODUCT,PROMPTS,ROADMAP,STATUS}.md, docs/design/DESIGN.md |
+
+**Codex** · Yalnız yerel sentetik veriler. Docker soketi ve Flutter SDK önbelleği için sandbox dışında izinli koşu gerekti.
+
+- Backend · `prisma format`, `npm run db:generate`, `npm run typecheck`, `npm run build`, `npm run --silent openapi` geçti. API yol sayısı testindeki eski 26 beklentisi 34'e güncellendi ve yeni yolların oturum gerektirdiği sınandı. `npm test` 17/17 geçti.
+- PostgreSQL 17 · İzole Compose ve tmpfs. `npm run db:deploy` 6 migration uyguladı. `npm run db:status` güncel. `DD_TEST_DATABASE_URL` ile `npm run test:e2e` 56/56 geçti, atlanan yok. Grup üyeliği, seri, ücret, not erişimi, paket geri alımı, tekrar, yoklama ve ödev, elden teslim, kişi düzeltmesi ve özel dosya erişimi dahil. Geçici test ortamı kapatıldı.
+- Flutter · `flutter gen-l10n`, `dart format`, `flutter analyze --no-pub` temiz. `flutter test --no-pub -r expanded` 168/168 geçti. Dar ekran testinin kaydırması ve seçim bileşeni hedefi düzeltildi. Son koşuda dokunma uyarısı yok. 390 × 844 ve 320 × 568, ikinci boyutta iki kat yazı, iki tema.
+- iOS · İlk cihaz tipi iOS 27.1 ile uyumsuzdu. Geçici iPhone 16, iOS 27.0, yerel NestJS ve izole PostgreSQL 17 ile `flutter test integration_test/session_test.dart --no-pub -d "$device" --dart-define-from-file="$fixture" --dart-define=DD_TEST_CLASSROOM=true -r expanded` 1/1 geçti. İki öğrenci, grup planı, yoklama, ders sonu ödevi, elden teslim ve diğerinin beklemede kalması doğrulandı. Yalnız bu koşunun simülatörü, sunucusu ve veritabanı kapatıldı.
+- Görsel kontrol · D14–D16 ve D29–D34 bağlantıları bulundu. Figma MCP kotası ve tarayıcı zaman aşımı nedeniyle canlı karşılaştırma bekliyor. Yerel tasarım rehberi ve mevcut bileşenler kullanıldı. Android cihazı ve gerçek galeri seçimi doğrulanmadı.
+
+**Bağımsız kontrol** · [Claude Code 24](PROMPTS.md#24--claude-code--dd-07-bağımsız-kod-incelemesi) bekliyor. Sonrasında [Antigravity 25](PROMPTS.md#25--antigravity--dd-07-bağımsız-qa) bekliyor. İstemler hazır. Rapor yok. Kritik kapsam açık.
 
 ## DD-06 · Kapanış kaydı · 23 Aralık 2026
 
