@@ -19,16 +19,20 @@ enum Purpose {
 
 // Only verified accounts exist here. Pending registrations have no privileges.
 model User {
-  id                  String       @id @default(uuid()) @db.Uuid
-  email               String       @unique
+  id                  String         @id @default(uuid()) @db.Uuid
+  email               String         @unique
   passwordHash        String
-  verifiedAt          DateTime     @default(now())
-  active              Boolean      @default(true)
+  verifiedAt          DateTime       @default(now())
+  active              Boolean        @default(true)
   memberships         Membership[]
   workspace           Workspace?
   sessions            Session[]
   acceptedInvitations Invitation[]
   studyItems          StudyItem[]
+  focusPlans          FocusPlan[]
+  focusSessions       FocusSession[]
+  mistakes            Mistake[]
+  practiceExams       PracticeExam[]
 }
 
 model Challenge {
@@ -76,6 +80,10 @@ model Student {
   homework       Recipient[]
   requests       LessonRequest[]
   studyItems     StudyItem[]
+  focusPlans     FocusPlan[]
+  focusSessions  FocusSession[]
+  mistakes       Mistake[]
+  practiceExams  PracticeExam[]
   packageCredits Int             @default(0)
 
   @@unique([workspaceId, id])
@@ -352,7 +360,9 @@ model Recipient {
   lessonId     String?     @db.Uuid
   lesson       Lesson?     @relation(fields: [workspaceId, studentId, lessonId], references: [workspaceId, studentId, id], onDelete: Restrict)
 
-  studyItems StudyItem[]
+  studyItems    StudyItem[]
+  focusSessions FocusSession[]
+  mistakes      Mistake[]
 
   @@unique([assignmentId, studentId])
   @@unique([workspaceId, studentId, id])
@@ -391,6 +401,75 @@ model StudyItem {
   done        Boolean    @default(false)
   recipientId String?    @db.Uuid
   recipient   Recipient? @relation(fields: [workspaceId, studentId, recipientId], references: [workspaceId, studentId, id], onDelete: Restrict)
+
+  @@index([studentId, userId, day])
+}
+
+// The models below are private to the student account that wrote them, like StudyItem.
+model FocusPlan {
+  workspaceId  String  @db.Uuid
+  studentId    String  @db.Uuid
+  student      Student @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  userId       String  @db.Uuid
+  user         User    @relation(fields: [userId], references: [id])
+  minutes      Int
+  breakMinutes Int
+  goal         Int
+
+  @@id([studentId, userId])
+}
+
+// The server measures the time. An open session has no endedAt.
+model FocusSession {
+  id           String     @id @default(uuid()) @db.Uuid
+  workspaceId  String     @db.Uuid
+  studentId    String     @db.Uuid
+  student      Student    @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  userId       String     @db.Uuid
+  user         User       @relation(fields: [userId], references: [id])
+  recipientId  String?    @db.Uuid
+  recipient    Recipient? @relation(fields: [workspaceId, studentId, recipientId], references: [workspaceId, studentId, id], onDelete: Restrict)
+  minutes      Int
+  startedAt    DateTime   @db.Timestamptz(3)
+  runningSince DateTime?  @db.Timestamptz(3)
+  elapsedMs    Int        @default(0)
+  endedAt      DateTime?  @db.Timestamptz(3)
+
+  @@index([studentId, userId, startedAt])
+}
+
+model Mistake {
+  id          String     @id @default(uuid()) @db.Uuid
+  workspaceId String     @db.Uuid
+  studentId   String     @db.Uuid
+  student     Student    @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  userId      String     @db.Uuid
+  user        User       @relation(fields: [userId], references: [id])
+  recipientId String?    @db.Uuid
+  recipient   Recipient? @relation(fields: [workspaceId, studentId, recipientId], references: [workspaceId, studentId, id], onDelete: Restrict)
+  title       String     @db.VarChar(120)
+  text        String
+  image       String?
+  solved      Boolean    @default(false)
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@index([studentId, userId, createdAt])
+}
+
+// penalty: how many wrong answers cancel one correct answer. Zero means none.
+model PracticeExam {
+  id          String   @id @default(uuid()) @db.Uuid
+  workspaceId String   @db.Uuid
+  studentId   String   @db.Uuid
+  student     Student  @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  userId      String   @db.Uuid
+  user        User     @relation(fields: [userId], references: [id])
+  title       String   @db.VarChar(120)
+  day         DateTime @db.Date
+  correct     Int
+  wrong       Int
+  blank       Int
+  penalty     Int
 
   @@index([studentId, userId, day])
 }

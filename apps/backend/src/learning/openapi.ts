@@ -49,6 +49,41 @@ export const view = z.strictObject({
   plan: z
     .array(z.strictObject({ id, title: str, day: z.iso.date(), done: bool, recipientId: id.nullable() }))
     .optional(),
+  practice: z
+    .strictObject({
+      focusPlan: c.focusPlan.omit({ key: true, studentId: true }),
+      openFocus: z
+        .strictObject({
+          id,
+          minutes: z.int(),
+          seconds: z.int().describe('Time worked so far, measured by the server.'),
+          running: bool,
+          recipientId: id.nullable(),
+        })
+        .nullable(),
+      focus: z.array(
+        z.strictObject({
+          id,
+          startedAt: str,
+          seconds: z.int(),
+          completed: bool,
+          recipientId: id.nullable(),
+        }),
+      ),
+      mistakes: z.array(
+        z.strictObject({
+          id,
+          title: str,
+          text: str,
+          solved: bool,
+          hasImage: bool,
+          recipientId: id.nullable(),
+          createdAt: str,
+        }),
+      ),
+      exams: z.array(c.examResult.extend({ id })),
+    })
+    .optional(),
 });
 
 export const learningPaths = {
@@ -61,4 +96,12 @@ export const learningPaths = {
   },
   '/learning/plan': { post: operation('addStudyItem', [], c.planItem) },
   '/learning/plan/{id}': { post: operation('changeStudyItem', ['id'], c.planChange) },
+  '/learning/focus': { post: operation('startFocus', [], c.focusStart) },
+  '/learning/focus/plan': { post: operation('setFocusPlan', [], c.focusPlan) },
+  '/learning/focus/{id}': { post: operation('changeFocus', ['id'], c.focusChange) },
+  '/learning/mistakes': { post: operation('addMistake', [], c.mistake) },
+  '/learning/mistakes/{id}': { post: operation('changeMistake', ['id'], c.mistakeChange) },
+  '/learning/mistakes/{id}/image': { get: operation('mistakeImage', ['id'], undefined, image) },
+  '/learning/exams': { post: operation('addExam', [], c.exam) },
+  '/learning/exams/{id}': { post: operation('removeExam', ['id'], c.examRemoval) },
 };

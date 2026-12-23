@@ -7,6 +7,7 @@ import { advance, history, isLate, pictured } from '../classroom/work';
 import { access, Area, missing, Tx } from '../lessons/access';
 import { writeCommand } from '../lessons/command';
 import * as c from './contracts';
+import { ownTarget, readPractice } from './practice';
 
 const learners: Role[] = ['student', 'guardian'];
 const identity = { id: true, fullName: true, subject: true } as const;
@@ -128,6 +129,7 @@ export class LearningService {
               orderBy: [{ day: 'asc' }, { id: 'asc' }],
             })
           ).map((item) => ({ ...item, day: item.day.toISOString().slice(0, 10) })),
+          practice: await readPractice(tx, { ...where, userId: actor.userId }, now),
         }),
       };
     });
@@ -181,16 +183,7 @@ export class LearningService {
       input,
       async (tx, area) => {
         const { studentId, recipientId, title, day } = input;
-        const student = await tx.student.findFirst({
-          where: { ...area.student, id: studentId },
-          select: { id: true },
-        });
-        if (!student) missing();
-        if (
-          recipientId &&
-          !(await tx.recipient.findFirst({ where: { id: recipientId, studentId }, select: { id: true } }))
-        )
-          missing();
+        await ownTarget(tx, area, studentId, recipientId);
         return tx.studyItem.create({
           data: {
             workspaceId: area.workspaceId,

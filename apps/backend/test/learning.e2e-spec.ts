@@ -371,3 +371,154 @@ test('DD08 offered times reach only the requesting student', opts, async () => {
   equal(after.lessons[0].startsAt, '2099-01-05T11:00:00.000Z');
   deepStrictEqual(after.requests, []);
 });
+
+const minute = 60000;
+/** Moves the clock of an open session back instead of waiting. */
+const rewind = (id: string, ms: number) =>
+  db.focusSession.update({ where: { id }, data: { runningSince: new Date(Date.now() - ms) } });
+
+test('DD08A a focus session linked to homework is measured by the server and recorded once', opts, async () => {
+  const { t, a, b, student, guardian } = await classroom();
+  await write(t.token, 201, '/classroom/assignments', { ...work, studentId: a.id });
+  await write(t.token, 201, '/classroom/assignments', { ...work, studentId: b.id });
+  const foreign = await db.recipient.findFirstOrThrow({ where: { studentId: b.id } });
+  const [item] = (await see(student, a.id)).homework;
+  const practice = async () => (await see(student, a.id)).practice;
+  deepStrictEqual((await practice()).focusPlan, { minutes: 25, breakMinutes: 5, goal: 60 });
+
+  const start = { studentId: a.id, minutes: 25, recipientId: item.id };
+  await write(student.token, 404, '/learning/focus', { ...start, recipientId: foreign.id });
+  await write(student.token, 404, '/learning/focus', { ...start, studentId: b.id });
+  await write(student.token, 400, '/learning/focus', { ...start, minutes: 0 });
+  await write(student.token, 400, '/learning/focus', { ...start, minutes: 181 });
+  await write(guardian.token, 403, '/learning/focus', start);
+  await write(t.token, 403, '/learning/focus', start);
+  const body = { key: randomUUID(), ...start };
+  const [{ id }, again] = await Promise.all([body, body].map((x) => call(student.token, 201, '/learning/focus', x)));
+  equal(again.id, id);
+  await write(student.token, 409, '/learning/focus', start);
+  equal(await db.focusSession.count({ where: { studentId: a.id } }), 1);
+
+  const path = '/learning/focus/' + id;
+  await write(guardian.token, 403, path, { action: 'finish' });
+  await write(student.token, 409, path, { action: 'resume' });
+  await rewind(id, 10 * minute);
+  await write(student.token, 201, path, { action: 'pause' });
+  await write(student.token, 409, path, { action: 'pause' });
+  let open = (await practice()).openFocus;
+  deepStrictEqual([open.running, open.seconds, open.recipientId], [false, 600, item.id]);
+  await write(student.token, 201, path, { action: 'resume' });
+  // An app left closed overnight never adds more than the planned time.
+  await rewind(id, 600 * minute);
+  const finish = { key: randomUUID(), action: 'finish' };
+  await Promise.all([
+    call(student.token, 201, path, finish),
+    call(student.token, 201, path, finish),
+    write(student.token, 201, path, { action: 'finish' }),
+  ]);
+  await write(student.token, 201, path, { action: 'finish' });
+  await write(student.token, 409, path, { action: 'resume' });
+  const done = await practice();
+  equal(done.openFocus, null);
+  deepStrictEqual(
+    done.focus.map((f: any) => [f.id, f.seconds, f.completed, f.recipientId]),
+    [[id, 1500, true, item.id]],
+  );
+});
+
+test('DD08A an early finish keeps the worked time and under a minute leaves nothing', opts, async () => {
+  const { a, student } = await classroom();
+  const start = async () =>
+    (await write(student.token, 201, '/learning/focus', { studentId: a.id, minutes: 25 })).id as string;
+  const early = await start();
+  // The allowance for a late phone applies only to finishing.
+  await rewind(early, 25 * minute - 4000);
+  const near = (await see(student, a.id)).practice.openFocus.seconds;
+  ok(near >= 1496 && near < 1500);
+  await write(student.token, 201, '/learning/focus/' + early, { action: 'pause' });
+  ok((await db.focusSession.findUniqueOrThrow({ where: { id: early } })).elapsedMs < 25 * minute);
+  await db.focusSession.update({ where: { id: early }, data: { elapsedMs: 0 } });
+  await write(student.token, 201, '/learning/focus/' + early, { action: 'resume' });
+  await rewind(early, 7 * minute);
+  await write(student.token, 201, '/learning/focus/' + early, { action: 'finish' });
+  const short = await start();
+  const cancel = { key: randomUUID(), action: 'finish' };
+  await call(student.token, 201, '/learning/focus/' + short, cancel);
+  await call(student.token, 201, '/learning/focus/' + short, cancel);
+  const { focus, openFocus } = (await see(student, a.id)).practice;
+  equal(openFocus, null);
+  deepStrictEqual(
+    focus.map((f: any) => [f.seconds, f.completed]),
+    [[420, false]],
+  );
+  const plan = { studentId: a.id, minutes: 50, breakMinutes: 10, goal: 45 };
+  await write(student.token, 201, '/learning/focus/plan', { ...plan, goal: 60 });
+  await write(student.token, 201, '/learning/focus/plan', plan);
+  await write(student.token, 400, '/learning/focus/plan', { ...plan, goal: 0 });
+  const { studentId: _, ...stored } = plan;
+  deepStrictEqual((await see(student, a.id)).practice.focusPlan, stored);
+});
+
+test('DD08A mistakes, exams and focus stay with the account that wrote them', opts, async () => {
+  const { t, a, b, student, guardian } = await classroom();
+  const mistake = { studentId: a.id, title: 'Gizli soru', text: 'İşaret hatası', image: png };
+  const exam = {
+    studentId: a.id, title: 'Gizli deneme', day: '2026-12-24', correct: 30, wrong: 6, blank: 4, penalty: 3,
+  };
+  for (const [path, body] of [
+    ['/learning/mistakes', mistake],
+    ['/learning/exams', exam],
+    ['/learning/focus/plan', { studentId: a.id, minutes: 25, breakMinutes: 5, goal: 60 }],
+  ] as const) {
+    await write(guardian.token, 403, path, body);
+    await write(t.token, 403, path, body);
+    await write(student.token, 404, path, { ...body, studentId: b.id });
+  }
+  await write(student.token, 400, '/learning/mistakes', { ...mistake, image: 'YWJjZGVm' });
+  await write(student.token, 400, '/learning/exams', { ...exam, penalty: 2 });
+  await write(student.token, 400, '/learning/exams', { ...exam, correct: 0, wrong: 0, blank: 0 });
+  const once = { key: randomUUID(), ...mistake };
+  const [{ id }] = await Promise.all([once, once].map((x) => call(student.token, 201, '/learning/mistakes', x)));
+  const { id: examId } = await write(student.token, 201, '/learning/exams', exam);
+  await write(student.token, 201, '/learning/focus', { studentId: a.id, minutes: 25 });
+  const own = async () => (await see(student, a.id)).practice;
+  const first = await own();
+  equal(first.mistakes.length, 1);
+  deepStrictEqual([first.mistakes[0].title, first.mistakes[0].hasImage, first.mistakes[0].solved], ['Gizli soru', true, false]);
+  const { studentId: _, ...result } = exam;
+  deepStrictEqual(first.exams, [{ id: examId, ...result }]);
+
+  const path = '/learning/mistakes/' + id;
+  equal((await call(student.token, 200, path + '/image')).image, png);
+  await call(guardian.token, 403, path + '/image');
+  await call(t.token, 403, path + '/image');
+  equal((await see(guardian, a.id)).practice, undefined);
+  for (const route of ['/classroom', '/students/' + a.id]) {
+    ok(!/Gizli (soru|deneme)|focus|practice/.test(JSON.stringify(await call(t.token, 200, route))));
+  }
+  await write(student.token, 201, path, { action: 'mark', solved: true });
+  equal((await own()).mistakes[0].solved, true);
+
+  // A later account linked to the same record inherits nothing.
+  await db.invitation.updateMany({ where: { studentId: a.id, role: 'student' }, data: { revokedAt: new Date() } });
+  await write(student.token, 404, path, { action: 'remove' });
+  await call(student.token, 404, path + '/image');
+  await call(student.token, 404, '/learning/mistakes', once);
+  const next = await account();
+  await link(next, a, 'student');
+  const theirs = (await see(next, a.id)).practice;
+  deepStrictEqual([theirs.mistakes, theirs.exams, theirs.focus, theirs.openFocus], [[], [], [], null]);
+  await write(next.token, 404, path, { action: 'remove' });
+  await call(next.token, 404, path + '/image');
+  await write(next.token, 404, '/learning/exams/' + examId, { action: 'remove' });
+  await db.invitation.updateMany({ where: { acceptedById: next.userId }, data: { revokedAt: new Date() } });
+  await link(student, a, 'student');
+
+  for (const target of [path, '/learning/exams/' + examId]) {
+    const removal = { key: randomUUID(), action: 'remove' };
+    await call(student.token, 201, target, removal);
+    await call(student.token, 201, target, removal);
+  }
+  const last = await own();
+  deepStrictEqual([last.mistakes, last.exams], [[], []]);
+});

@@ -6,7 +6,7 @@ export function conflict(code = 'LESSON_CONFLICT', extra?: { lessonIds?: string[
   throw new ConflictException(extra?.lessonIds?.length ? { code, lessonIds: extra.lessonIds } : { code });
 }
 
-export function elapsed(lesson: Pick<Lesson, 'runningSince' | 'elapsedMs'>, now: Date) {
+export function elapsed(lesson: Pick<Lesson, 'runningSince'> & { elapsedMs: bigint | number }, now: Date) {
   const delta = lesson.runningSince ? Math.max(0, +now - +lesson.runningSince) : 0;
   return Number(lesson.elapsedMs) + delta;
 }
