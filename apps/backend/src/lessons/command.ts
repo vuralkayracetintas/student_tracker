@@ -12,16 +12,19 @@ export function writeCommand(
   input: { key: string },
   fn: (tx: Tx, area: Area) => Promise<{ id: string }>,
   roles: Role[] = ['teacher'],
+  /** Decides alone who may write or replay, in place of the check of the stored result. */
+  authorize?: (tx: Tx, area: Area) => Promise<void>,
 ) {
   return db.$transaction(
     async (tx) => {
       const area = await access(tx, actor, roles, true);
+      await authorize?.(tx, area);
       const identity = { workspaceId: area.workspaceId, userId: actor.userId, key: input.key };
       const fingerprint = digest(JSON.stringify([area.role, event, input]));
       const receipt = await tx.lessonCommand.findUnique({ where: { workspaceId_userId_key: identity } });
       if (receipt) {
         if (receipt.fingerprint !== fingerprint) conflict('REQUEST_CONFLICT');
-        if (!area.teacher) {
+        if (!authorize && !area.teacher) {
           const { resultId: id } = receipt;
           const where = { id, student: area.student };
           const own = { where: { ...where, userId: actor.userId }, select: { id: true } };

@@ -2,6 +2,7 @@ import { Prisma } from '@prisma/client';
 import { areaZone, openDues, readLines } from '../finance/statement';
 import { Area, Tx } from '../lessons/access';
 import { dayStart, localDay } from '../lessons/rules';
+import { links, unread } from '../messages/links';
 import { Settings } from './contracts';
 
 const minute = 60000;
@@ -22,18 +23,19 @@ export type Kind =
   | 'assigned'
   | 'handedIn'
   | 'reviewed'
-  | 'overdue';
+  | 'overdue'
+  | 'message';
 type Item = {
   key: string;
   kind: Kind;
   at: Date;
   person: string;
   title: string;
-  /** The lesson or due time, when there is one. */
+  /** The lesson, due or message time, when there is one. */
   when: Date | null;
   /** Full days since a debt became overdue, on the calendar of the workspace. */
   late?: number;
-  /** A lesson for lesson news, otherwise the student. */
+  /** A lesson or a conversation for their own news, otherwise the student. */
   target: string;
 };
 
@@ -218,6 +220,33 @@ async function overdueNews(tx: Tx, area: Area, now: Date, after: Date): Promise<
   });
 }
 
+/** One item per conversation, without the text. It goes away once the messages are seen. */
+async function messageNews(tx: Tx, area: Area, userId: string, after: Date): Promise<Item[]> {
+  const waiting = await unread(tx, area, userId);
+  const rows = await tx.invitation.findMany({
+    where: { ...links(area, userId), id: { in: [...waiting.keys()] } },
+    select: {
+      id: true,
+      role: true,
+      email: true,
+      student: { select: { fullName: true, workspace: { select: { name: true } } } },
+    },
+  });
+  return rows.flatMap(({ id, role, email, student }) => {
+    const at = waiting.get(id)!.latest;
+    if (at <= after) return [];
+    return {
+      key: 'message/' + id,
+      kind: 'message' as const,
+      at,
+      person: student.fullName,
+      title: area.teacher ? (role === 'guardian' ? email : '') : student.workspace.name,
+      when: at,
+      target: id,
+    };
+  });
+}
+
 /**
  * News of the last week, read from the records with the current permissions.
  * Nothing is copied, so a removed link or a cancelled lesson leaves no trace.
@@ -225,7 +254,7 @@ async function overdueNews(tx: Tx, area: Area, now: Date, after: Date): Promise<
 export async function news(tx: Tx, area: Area, userId: string, settings: Settings, now: Date) {
   const after = new Date(+now - historyDays * day);
   const { lessonLead, homeworkLead } = settings;
-  const items: Item[] = [];
+  const items = await messageNews(tx, area, userId, after);
   if (lessonLead !== null) items.push(...(await lessonAlerts(tx, area, lessonLead, now, after, now)));
   if (homeworkLead !== null) {
     items.push(...(await dueAlerts(tx, area, homeworkLead, now, after, now)));

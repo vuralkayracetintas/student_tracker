@@ -106,8 +106,8 @@ export function operation(
     security: [{ bearer: [] }],
     parameters: params.map((name) => ({
       name,
-      in: ['from', 'until'].includes(name) ? 'query' : 'path',
-      required: name !== 'until',
+      in: ['from', 'until', 'before'].includes(name) ? 'query' : 'path',
+      required: name !== 'until' && name !== 'before',
       schema: z.toJSONSchema(
         ['from', 'until'].includes(name) ? c.range.shape.from : name === 'version' ? z.int().positive() : id,
       ),

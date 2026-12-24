@@ -2,6 +2,7 @@ import {classroomPaths} from '../classroom/openapi';
 import { financePaths } from '../finance/openapi';
 import { reportPaths } from '../reports/openapi';
 import { subscriptionPaths } from '../subscription/openapi';
+import { messagePaths } from '../messages/openapi';
 import { summaryPaths } from '../summaries/openapi';
 import { notificationPaths } from '../notifications/openapi';
 import { price } from '../lessons/contracts';
@@ -174,6 +175,7 @@ export const openapi = {
     ...subscriptionPaths,
     ...notificationPaths,
     ...summaryPaths,
+    ...messagePaths,
     '/students/{id}/invitations': {
       ...endpoint('get', 'listInvitations', 200, true, undefined, invites.page),
       ...endpoint('post', 'issueInvitation', 201, true, invites.issue, invites.issued),

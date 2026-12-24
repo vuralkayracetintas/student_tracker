@@ -2,6 +2,7 @@ import { ClassroomModule } from './classroom/classroom.module';
 import { FinanceModule } from './finance/finance.module';
 import { LearningModule } from './learning/learning.module';
 import { LessonsModule } from './lessons/lessons.module';
+import { MessagesModule } from './messages/messages.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { ReportsModule } from './reports/reports.module';
 import { Module } from '@nestjs/common';
@@ -22,6 +23,7 @@ import { HealthController } from './health/health.controller';
     LearningModule,
     FinanceModule,
     NotificationsModule,
+    MessagesModule,
     ReportsModule,
     SubscriptionModule,
     SummariesModule,

@@ -149,8 +149,31 @@ model Invitation {
   acceptedBy   User?     @relation(fields: [acceptedById], references: [id], onDelete: Restrict)
   revokedAt    DateTime?
 
+  // The conversation of this link. A new link never inherits an old one.
+  messages    Message[]
+  // The last message of the other side that each side has seen.
+  teacherSeen Int       @default(0)
+  memberSeen  Int       @default(0)
+
   @@index([studentId, revokedAt, createdAt])
   @@index([acceptedById, role, revokedAt])
+}
+
+// Between the teacher and the account of one link. Taking a message back
+// erases its text and image.
+model Message {
+  id           String     @id @default(uuid()) @db.Uuid
+  // Writes hold the area lock, so this order is also the order of arrival.
+  seq          Int        @unique @default(autoincrement())
+  invitationId String     @db.Uuid
+  invitation   Invitation @relation(fields: [invitationId], references: [id])
+  fromTeacher  Boolean
+  text         String
+  image        String?
+  createdAt    DateTime   @default(now()) @db.Timestamptz(3)
+  withdrawnAt  DateTime?  @db.Timestamptz(3)
+
+  @@index([invitationId, seq])
 }
 
 enum LessonStatus {
