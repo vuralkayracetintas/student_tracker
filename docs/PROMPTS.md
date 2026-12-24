@@ -638,3 +638,28 @@ main, taban f2e0fec, 40 uygulama dosyası, SHA-256 5b9b566d3ea3ed74a20f3b5adba7b
 
 Türkçe raporla: sürüm, L1-L3 sonucu, yeni bulgular, testler, elle tur, denenmeyenler. Yapamadığını geçti yazma.
 ```
+
+## 38 · Antigravity · DD-10B inceleme ve QA
+
+```text
+DD-10B'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10B-TEKNIK-PLAN.md, docs/DECISIONS.md karar 38, docs/ROADMAP.md DD-10B satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Paket kurma, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban a03cac8, commit edilmemiş 22 uygulama dosyası, SHA-256 2c42ff74273c27a9c31df44117f8a4522ef06f240724e20e469d16c8e9835258. Özeti depo kökünde STATUS'taki DD-10B komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- GET /subscription yalnız öğretmen rolü seçili alan sahibine mi açık? Yalnız kendi üyeliğini mi döndürüyor?
+- İstemcinin üyelik oluşturabileceği veya değiştirebileceği bir yol var mı?
+- Üyelik ile ders borcu, tahsilat ve paket arasında bir etki var mı?
+- Yenilemesi kapatılmış, bitmiş ve hiç olmayan üyelik doğru ayrılıyor mu? Migration ile şema aynı mı?
+- SessionCubit'te yeni adım: geri dönüş, uygulamaya dönüş, oturum ve yetki kaybı, rol değişimi.
+- D10 fiyat, açık satın alma veya ücretsiz özellikleri Plus'a dahil gösteren bir metin içeriyor mu?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ortamıyla: typecheck, build, birim (beklenen 17/17), e2e (91/91). apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (281/281).
+- Yerel sunucu ve sentetik hesaplarla elle tur: öğretmen, Hesabım, Ders Defteri Plus, geri. Öğrenci ve velide satır görünmemeli. Yalnız kendi test veritabanında Subscription satırı ekleyerek etkin, yenilenmeyen ve bitmiş durumları gör.
+- D10 iki temada, 390 × 844, dar ekran ve büyük yazıda. docs/design/FIGMA.md bağlantılarıyla karşılaştır. Bilinçli farklar docs/design/DESIGN.md DD-10B bölümünde.
+Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

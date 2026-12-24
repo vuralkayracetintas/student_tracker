@@ -1,10 +1,44 @@
 # İş devri
 
-- **DD-10C · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Öğretmen gelişim raporu, PDF, Excel dökümü ve veli PDF'i [karar 37](DECISIONS.md) ile geliştirildi. [Plan](DD-10C-TEKNIK-PLAN.md) · [Kapanış](#dd-10c--kapanış-kaydı--24-aralık-2026) · [Kontrol ve düzeltmeler](#dd-10c--bağımsız-kontrol-ve-düzeltmeler--24-aralık-2026).
-- **Sürüm** · `main`, taban `f2e0fec`, backend `66a5c90`, mobil `bc29ad3`, belgeler ayrı commit'te. 40 uygulama dosyası, SHA-256 `5b9b566d3ea3ed74a20f3b5adba7be879c797d24a58275ead7b3f4738c2e39db`.
-- **Sonuçlar** · Birim 17/17, e2e 87/87, mobil 271/271, analiz temiz. Antigravity iki turda inceledi: iki Low düzeltildi, biri bilinen sınır, açık bulgu yok. iOS'ta dosya kaydetme denenemedi. e2e düzeltmeden önceki sürümde koştu, sunucu kaynağı değişmedi.
+- **DD-10B · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Öğretmenin üyelik kaydı, durumu ve D10 [karar 38](DECISIONS.md) ile mağaza bağlantısı olmadan geliştirildi. [Plan](DD-10B-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10b--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
+- **Sürüm** · `main`, taban `a03cac8`, backend `7bc77ff`, mobil `f3e35f1`, belgeler ayrı commit'te. 22 uygulama dosyası, SHA-256 `72da2ec748f9613f7db227dfa1667dfce804fa83b202e395ddd9f8fbfafbe469`.
+- **Sonuçlar** · Birim 17/17, e2e 91/91, mobil 281/281, analiz temiz. Antigravity inceledi, tek Low bulgu düzeltildi. iOS simülatöründe yerel sunucuya bağlı tur geçti.
 - **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10c-takip-maddeleri) açık.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10b-takip-maddeleri) açık.
+
+## DD-10B · Bağımsız kontrol ve düzeltme · 24 Aralık 2026
+
+**Antigravity raporu** · `2c42ff74…`, 22 dosya, başta ve sonda aynı. Critical, High ve Medium bulgu yok. Birim 17/17, izole PostgreSQL 17'de e2e 91/91, mobil 281/281, analiz temiz, migration farkı yok. Canlı sunucuda üyelik durumları ve öğrenci ile veli reddi doğrulandı. Android 37 emülatörü yanıt vermediği için cihaz turu, erişim olmadığı için Figma karşılaştırması yapılamadı.
+
+| Bulgu | Karar |
+|---|---|
+| L1 · Sözleşme testi `/subscription` yolunun güvenlik tanımını denetlemiyordu | Düzeltildi. DD-10C'de `/reports` için de çıkmıştı. Test artık açıkça listelenen herkese açık altı yol dışında her yolda oturum şartı arar. |
+
+**Düzeltilen sürüm** · 22 dosya, SHA-256 `72da2ec748f9613f7db227dfa1667dfce804fa83b202e395ddd9f8fbfafbe469`. Yalnız `apps/backend/test/auth.spec.ts` değişti. Birim 17/17, tip denetimi temiz. Uygulama kaynağı değişmediği için e2e ve mobil testler yinelenmedi. Yalnız test dosyasını sıkılaştırdığı için düzeltme yeniden bağımsız incelemeye verilmedi.
+
+**iOS turu, Claude Code** · Geçici iPhone 18 Pro simülatörü (iOS 27.0), yerel sunucu ve altı sentetik hesapla, geçici bir otomatik testle yapıldı. Üyeliği olmayan, etkin, yenilenmeyen ve bitmiş öğretmende D10 doğru durumu gösterdi. Öğrenci ve velinin Hesabım ekranında satır yok. İlk deneme test betiğindeki yanlış aramadan durdu, uygulama değişmeden ikinci deneme geçti. Bu tur bağımsız kontrol sayılmaz.
+
+**Denenmeyen** · Android'de cihaz turu, gerçek telefon, ekran okuyucu.
+
+**Git işlemleri** · Backend `7bc77ff`, mobil `f3e35f1`. Belgeler ayrı commit'te. Push kullanıcı onayıyla `origin/main` dalına.
+
+## DD-10B · Geliştirme kaydı · 24 Aralık 2026
+
+**Sürüm** · `main` / `a03cac8`, temiz başlangıç. 22 uygulama dosyası, SHA-256 `2c42ff74273c27a9c31df44117f8a4522ef06f240724e20e469d16c8e9835258`. Yazar Claude Code. Migration `202612240004_dd10b`. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only a03cac8 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, izole PostgreSQL 17 üzerinde e2e 91/91 (4 yeni test). Migration ile şema arasında fark yok. |
+| Mobil | `flutter test` 281/281 (10 yeni test), üç parçada. `dart analyze lib test integration_test` temiz. |
+| Tasarım | D10'un iki çerçevesi Figma bağlantısından görüldü. Çizilen ekranlar iki temada üretildi, üçü gözle karşılaştırıldı. Sonraki satır yüksekliği düzeltmesi yalnız otomatik testle doğrulandı. |
+
+- **Kabul** · Test, üyelik başlayıp bitince öğrenci bakiyesinin ve finans özetinin değişmediğini, tahsilatın da üyelik başlatmadığını doğrular.
+- **Değişen eski test** · Sözleşmedeki uç sayısı 59 yerine 60.
+- **Denenmeyen** · Simülatör, emülatör ve gerçek telefon, gerçek sunucuya bağlı elle tur, ekran okuyucu.
 
 ## DD-10C · Kapanış kaydı · 24 Aralık 2026
 

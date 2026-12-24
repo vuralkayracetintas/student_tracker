@@ -146,6 +146,10 @@ Haberler ayrı bir tabloda tutulmaz, her okumada mevcut kayıtlardan güncel yet
 
 Rapor velinin okuduğu kaydı, öğretmene özel değerlendirmeleri ve odak toplamlarını ayrı bölümlerde döndürür. PDF ve Excel telefonda üretilir, sunucuda dosya saklanmaz. PDF üreticisi yalnız veli bölümünü alır. Ayrıntılar [teknik planda](DD-10C-TEKNIK-PLAN.md).
 
+### DD-10B · Uygulama üyeliği
+
+Üyelik kaydı öğretmenin hesabına bağlıdır, finans tablolarıyla ilişkisi yoktur. İstemci yalnız okur. Mağaza bağlantısında kaydı sunucunun doğruladığı satın alma yazacaktır. Ayrıntılar [teknik planda](DD-10B-TEKNIK-PLAN.md).
+
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.

@@ -82,3 +82,7 @@ Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşı
 ## DD-10C · Gelişim raporu ve dosyalar
 
 [Karar 37](DECISIONS.md) ile öğretmen, öğrencinin aylık raporunu görür ve PDF ya da kendisine özel Excel ödeme dökümü kaydeder. Veli bağlı çocuğun haftalık özetini PDF olarak kaydeder. İki PDF de yalnız velinin uygulamada görebildiği bilgileri içerir. Ödeme, gider, özel not, değerlendirme ve odak süresi girmez. [Teknik plan](DD-10C-TEKNIK-PLAN.md).
+
+## DD-10B · Ders Defteri Plus üyeliği
+
+[Karar 38](DECISIONS.md) ile üyelik yalnız öğretmenin hesabına bağlıdır ve ders ödemelerinden bağımsızdır. Bugünkü bütün özellikler ücretsizdir. Satın alma henüz kapalıdır, fiyat gösterilmez. Yenilemesi kapatılan üyelik dönem sonuna kadar sürer. [Teknik plan](DD-10B-TEKNIK-PLAN.md).

@@ -43,6 +43,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 35 | Kesin · 2026-12-24 | DD-09 paket borcu, elle yazılan dönem ücreti, 7 günlük gecikme ve velinin ödeme görünümü aşağıda kesinleşti. |
 | 36 | Kesin · 2026-12-24 | DD-10A uygulama içi liste ve telefonun kurduğu hatırlatmalar, yalnız öğretmene ödeme uyarısı ve sessiz saatler aşağıda kesinleşti. |
 | 37 | Kesin · 2026-12-24 | DD-10C'de öğretmen haftalık toplam odak süresini görür. PDF velinin gördükleriyle sınırlıdır, Excel ödeme dökümü yalnız öğretmenindir. Karar 33'ün görünürlük maddesini ve karar 35'in Excel ile PDF ertelemesini günceller. |
+| 38 | Kesin · 2026-12-24 | DD-10B mağaza bağlantısı olmadan üyelik kaydını ve D10'u kurar. Hiçbir özellik kilitlenmez, üyelik yalnız öğretmenindir. Fiyat ve mağaza seçimi açık kalır. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -233,6 +234,14 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Öğretmen PDF'i** · Ders sonu değerlendirmesi ve sonraki hedef dosyaya girmez, öğretmen bunları yalnız ekranda görür.
 - **Excel** · Seçilen öğrencinin borç ve tahsilat dökümü yalnız öğretmene verilir. Giderler girmez.
 - **Veli PDF'i** · Ödeme durumu yer almaz.
+
+## DD-10B · Karar 38 · Ders Defteri Plus üyeliği · 24 Aralık 2026
+
+Ürün sahibi 10B'yi başlattı ve üç seçimi onayladı. Karar 05'i tamamlar, karar 08'in fiyat ve yayın kimliği maddeleri açık kalır.
+
+- **Mağazasız temel** · Üyelik kaydı, durumu ve D10 yapılır. Satın alma “yakında” olarak kapalıdır, fiyat gösterilmez. Mağaza bağlantısı ayrı görevdir. Gerekçe, uygulama kimliği, mağaza ürünleri ve fiyatların henüz olmamasıdır.
+- **Kilit yok** · DD-10C raporları dahil mevcut özellikler ücretsiz kalır. Akıllı özet (DD-10J) geldiğinde Plus özelliği olur.
+- **Yalnız öğretmen** · Üyelik öğretmenin hesabına bağlıdır. Öğrenci ve veliden ücret istenmez, Plus ekranı gösterilmez.
 
 ## Açık kararlar · 08'in ayrıntıları
 

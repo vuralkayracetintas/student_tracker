@@ -164,6 +164,20 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] Dosya kaydetmeyi gerçek telefonda, dökümü Microsoft Excel'de dene.
 - [ ] Gerekirse PDF'e Yunan ve diğer alfabeler için ek yazı tipi ekle.
 
+## DD-10B · Ders Defteri Plus üyeliği
+
+[Karar 38](DECISIONS.md) ve [teknik plan](DD-10B-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10b--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
+
+- [x] Sunucu, mobil ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi, e2e ve regresyon testleri.
+- [x] iOS simülatöründe sunucuya bağlı tur.
+
+### DD-10B takip maddeleri
+
+- [ ] Mağaza kimlikleri, ürünler, fiyatlar ve servis seçiminden sonra satın alma ve geri yüklemeyi ayrı görevde bağla.
+- [ ] D10 turunu Android'de ve gerçek telefonda dene.
+- [ ] DD-10J'de akıllı özeti Plus üyeliğine bağla.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

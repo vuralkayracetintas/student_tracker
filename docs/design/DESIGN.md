@@ -80,3 +80,10 @@ Altı çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Üç nok
 
 - D70'te başlık “Gelişim raporu”dur, öğrencinin adı üstte yazar. Ay seçimi, D40'ın hafta grafiği ve akademik özet kullanılır.
 - D78'de PDF veya Excel seçilir, “Dosyalarıma kaydet” seçileni saklar. D80'de dosya adı ve boyutu gerçektir, alt menü korunur.
+
+## DD-10B · D10
+
+İki çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Başlık, sarı kart, dört satır ve alt düğme tasarımı izler. Ürün kuralı gereği farklar:
+
+- “Plan seç” yerine üyeliğin gerçek durumu yazar. Düğme “Satın alma yakında” olarak kapalıdır.
+- “Üyeliğe dahil” raporları saymaz, çünkü raporlar ücretsizdir. Üç nokta menüsü yer almaz.
