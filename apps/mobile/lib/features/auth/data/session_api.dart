@@ -79,7 +79,7 @@ class SessionApi implements SessionRepository {
 
   Future<Map<String, dynamic>> _send(
     String path, {
-    Map<String, Object>? body,
+    Map<String, Object?>? body,
     Map<String, String>? query,
     String? token,
     String method = 'POST',
@@ -160,17 +160,26 @@ class SessionApi implements SessionRepository {
   Future<String> _token() async =>
       await _storage<String?>(store.read) ?? (throw Failure.expired);
 
+  final _changes = StreamController<String>.broadcast();
+
+  /// The path of each write that the server accepted.
+  Stream<String> get changes => _changes.stream;
+
   Future<Map<String, dynamic>> authenticated(
     String path, {
     Map<String, String>? query,
-    Map<String, Object>? body,
-  }) async => _send(
-    path,
-    method: body == null ? 'GET' : 'POST',
-    query: query,
-    body: body,
-    token: await _token(),
-  );
+    Map<String, Object?>? body,
+  }) async {
+    final result = await _send(
+      path,
+      method: body == null ? 'GET' : 'POST',
+      query: query,
+      body: body,
+      token: await _token(),
+    );
+    if (body != null) _changes.add(path);
+    return result;
+  }
 
   @override
   Future<Account?> restore() async {

@@ -15,6 +15,7 @@ class AccountLayout extends StatelessWidget {
     this.action,
     this.rays,
     this.trailing,
+    this.leading,
     this.busy = false,
   });
   final String title;
@@ -22,6 +23,9 @@ class AccountLayout extends StatelessWidget {
   final Widget? bottom;
   final List<Widget> children;
   final VoidCallback? onBack;
+
+  /// Fills the place of the back button on a first screen.
+  final Widget? leading;
   final Widget? action, trailing;
   final Color? rays;
   final bool busy;
@@ -54,7 +58,7 @@ class AccountLayout extends StatelessWidget {
                               SizedBox.square(
                                 dimension: 48,
                                 child: onBack == null
-                                    ? null
+                                    ? leading
                                     : IconButton(
                                         tooltip: s.goBack,
                                         onPressed: onBack,

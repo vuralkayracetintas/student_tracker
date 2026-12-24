@@ -20,6 +20,7 @@ enum StepId {
   lessons,
   learning,
   finance,
+  notifications,
   invite,
 }
 
@@ -47,11 +48,16 @@ class SessionCubit extends Cubit<SessionState> {
     this.hasClassroom = false,
     this.hasLearning = false,
     this.hasFinance = false,
+    this.hasNotifications = false,
   }) : super(const SessionState(StepId.checking));
   final SessionRepository _repo;
   bool _joinAfterLogin = false;
   bool _acceptedDuringResume = false;
-  final bool hasCalendar, hasClassroom, hasLearning, hasFinance;
+  final bool hasCalendar,
+      hasClassroom,
+      hasLearning,
+      hasFinance,
+      hasNotifications;
   // Students and guardians had no home screen before D03 and D04.
   bool get hasHome {
     final role = state.account?.current?.role;
@@ -78,6 +84,13 @@ class SessionCubit extends Cubit<SessionState> {
     }
     financeStudent = studentId;
     _show(StepId.finance, account: state.account);
+  }
+
+  void notifications() {
+    if (!hasNotifications || state.busy || state.account?.current == null) {
+      return;
+    }
+    _show(StepId.notifications, account: state.account);
   }
 
   /// The teacher's first screen, from any main tab.
@@ -121,6 +134,7 @@ class SessionCubit extends Cubit<SessionState> {
               previous.step == StepId.classroom ||
               previous.step == StepId.learning ||
               previous.step == StepId.finance ||
+              previous.step == StepId.notifications ||
               previous.step == StepId.invite) &&
           state.step != previous.step) {
         return;
@@ -205,6 +219,7 @@ class SessionCubit extends Cubit<SessionState> {
         state.step != StepId.classroom &&
         state.step != StepId.learning &&
         state.step != StepId.finance &&
+        state.step != StepId.notifications &&
         state.step != StepId.invite) {
       return;
     }
@@ -311,7 +326,7 @@ class SessionCubit extends Cubit<SessionState> {
         open(_beforeInvite);
       case StepId.create:
         open(StepId.choose);
-      case StepId.lessons:
+      case StepId.lessons || StepId.notifications:
         if (a != null) _home(a);
       case StepId.classroom:
         _show(StepId.students, account: a);

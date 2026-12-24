@@ -30,6 +30,10 @@ import '../features/learning/presentation/learning_page.dart';
 import '../features/lessons/domain/lessons.dart';
 import '../features/lessons/presentation/lesson_bloc.dart';
 import '../features/lessons/presentation/lesson_page.dart';
+import '../features/notifications/domain/notifications.dart';
+import '../features/notifications/presentation/notification_text.dart';
+import '../features/notifications/presentation/notifications_cubit.dart';
+import '../features/notifications/presentation/notifications_page.dart';
 
 class DersDefteriApp extends StatelessWidget {
   const DersDefteriApp({
@@ -44,6 +48,8 @@ class DersDefteriApp extends StatelessWidget {
     this.learning,
     this.finance,
     this.expenses,
+    this.notifications,
+    this.reminders,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -53,6 +59,8 @@ class DersDefteriApp extends StatelessWidget {
   final LearningRepository? learning;
   final FinanceRepository? finance;
   final ExpenseStore? expenses;
+  final NotificationRepository? notifications;
+  final ReminderDevice? reminders;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -72,8 +80,24 @@ class DersDefteriApp extends StatelessWidget {
               hasClassroom: classroom != null,
               hasLearning: learning != null,
               hasFinance: finance != null && expenses != null,
+              hasNotifications: notifications != null && reminders != null,
             )..start(),
           ),
+          if ((notifications, reminders) case (final repo?, final device?))
+            BlocProvider(
+              // Reminders are kept in step from the first screen on.
+              lazy: false,
+              create: (context) => NotificationsCubit(
+                repo,
+                device,
+                context.read<SessionCubit>(),
+                now: now,
+                describe: (item) => deviceNote(
+                  lookupAppLocalizations(const Locale('tr')),
+                  item,
+                ),
+              ),
+            ),
         ],
         child: BlocBuilder<ThemeCubit, ThemeMode>(
           builder: (context, mode) => MaterialApp(
@@ -268,6 +292,23 @@ class _SessionRootState extends State<_SessionRoot> {
                 studentId: session.financeStudent,
               ),
               child: FinancePage(studentId: session.financeStudent),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.notifications && session.hasNotifications) {
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: NotificationsPage(
+              key: ValueKey((state.account!.email, state.account!.current)),
+              now: widget.now,
             ),
           ),
           if (checking) const _SessionRetry(),

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../design_system/theme.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../notifications/presentation/notification_bell.dart';
 import 'dashboard_art.dart';
 
 class DashboardHeader extends StatelessWidget {
@@ -52,33 +53,7 @@ class DashboardHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              Semantics(
-                label: strings.notifications,
-                button: true,
-                enabled: false,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    Icon(
-                      Icons.notifications_none_rounded,
-                      color: colors.ink,
-                      size: 24,
-                    ),
-                    Positioned(
-                      right: -3,
-                      top: -3,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: colors.pink,
-                        ),
-                        child: const SizedBox.square(dimension: 10),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
+              const NotificationBell(),
               IconButton(
                 tooltip: strings.account,
                 icon: const Icon(Icons.account_circle_outlined),

@@ -1646,4 +1646,146 @@ class AppLocalizationsTr extends AppLocalizations {
   String finWeek(int number) {
     return '$number. hafta';
   }
+
+  @override
+  String get alertToday => 'Bugün';
+
+  @override
+  String get alertWeek => 'Bu hafta';
+
+  @override
+  String get alertNews => 'Son haberler';
+
+  @override
+  String get alertEmpty => 'Yeni haber yok.';
+
+  @override
+  String get alertUnread => 'Bildirimler, okunmamış var';
+
+  @override
+  String get alertPreferences => 'Bildirim tercihleri';
+
+  @override
+  String get alertReminders => 'Hatırlatmalar';
+
+  @override
+  String get alertWhen => 'Ne zaman haber verelim?';
+
+  @override
+  String get alertInfo => 'Dersler, ödevler ve hatırlatmalar';
+
+  @override
+  String get alertLesson => 'Ders başlangıcı';
+
+  @override
+  String get alertHomework => 'Ödev teslimi';
+
+  @override
+  String get alertHomeworkHint =>
+      'Kapatırsan yeni ödev, teslim ve değerlendirme haberleri de gelmez.';
+
+  @override
+  String get alertPayments => 'Ödeme takibi';
+
+  @override
+  String get alertRequests => 'Ders talepleri';
+
+  @override
+  String get alertQuiet => 'Sessiz saatler';
+
+  @override
+  String get alertQuietHint =>
+      'Bu saatlerde telefonda hatırlatma çıkmaz. Haberler listede görünür.';
+
+  @override
+  String get alertQuietStart => 'Başlangıç';
+
+  @override
+  String get alertQuietEnd => 'Bitiş';
+
+  @override
+  String get alertOff => 'Kapalı';
+
+  @override
+  String get alertOnDue => 'Vade gününde';
+
+  @override
+  String get alertInstant => 'Hemen';
+
+  @override
+  String alertBefore(String span) {
+    return '$span önce';
+  }
+
+  @override
+  String alertMinutes(int count) {
+    return '$count dakika';
+  }
+
+  @override
+  String alertHours(int count) {
+    return '$count saat';
+  }
+
+  @override
+  String alertDays(int count) {
+    return '$count gün';
+  }
+
+  @override
+  String get alertDone => 'Tamam';
+
+  @override
+  String get alertSaved => 'Tercihlerin kaydedildi.';
+
+  @override
+  String get alertBlocked => 'Telefon hatırlatmaları kapalı';
+
+  @override
+  String get alertBlockedInfo =>
+      'İzin vermek için dokun. Daha önce reddettiysen telefonunun ayarlarından açabilirsin.';
+
+  @override
+  String get alertPhoneInfo =>
+      'Ders ve ödev hatırlatmaları telefonda çıkar. Diğer haberleri uygulamayı açınca görürsün.';
+
+  @override
+  String alertLessonLeft(String span) {
+    return 'Derse $span kaldı';
+  }
+
+  @override
+  String alertDueLeft(String span) {
+    return 'Ödev teslimine $span kaldı';
+  }
+
+  @override
+  String get alertLessonNow => 'Ders saati geldi';
+
+  @override
+  String get alertDueNow => 'Ödev teslim zamanı geldi';
+
+  @override
+  String get alertRequest => 'Yeni ders talebi';
+
+  @override
+  String get alertOffer => 'Yeni saat önerisi';
+
+  @override
+  String get alertAccepted => 'Ders saati onaylandı';
+
+  @override
+  String get alertRejected => 'Ders saati kabul edilmedi';
+
+  @override
+  String get alertAssigned => 'Yeni ödev';
+
+  @override
+  String get alertHandedIn => 'Ödev teslim edildi';
+
+  @override
+  String get alertReviewed => 'Ödev değerlendirildi';
+
+  @override
+  String get alertOverdue => 'Ödeme hatırlatması';
 }

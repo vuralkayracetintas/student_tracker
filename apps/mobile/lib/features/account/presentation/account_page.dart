@@ -77,6 +77,14 @@ class AccountPage extends StatelessWidget {
             c.mint,
             () => flow.open(StepId.choose),
           ),
+          if (flow.hasNotifications && current != null)
+            AccountTile(
+              s.notifications,
+              s.alertInfo,
+              Icons.notifications_none_rounded,
+              c.sun,
+              flow.notifications,
+            ),
           if (account.links.isNotEmpty) ...[
             AccountTile(
               s.calendar,

@@ -1,6 +1,7 @@
 import 'features/classroom/data/classroom_api.dart';
 
 import 'package:flutter/foundation.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
@@ -9,6 +10,9 @@ import 'features/finance/data/secure_expense_store.dart';
 import 'features/learning/data/learning_api.dart';
 import 'features/lessons/data/lesson_api.dart';
 import 'features/invitations/data/invitation_api.dart';
+import 'features/notifications/data/local_reminders.dart';
+import 'features/notifications/data/notification_api.dart';
+import 'l10n/app_localizations.dart';
 import 'features/auth/data/session_api.dart';
 import 'features/students/data/student_api.dart';
 import 'features/dashboard/data/fake_dashboard_repository.dart';
@@ -21,7 +25,10 @@ DashboardScenario resolveDashboardScenario(String name, {required bool debug}) {
   );
 }
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // Reminder texts can be written before the first screen loads its locale.
+  await initializeDateFormatting('tr');
   final scenario = resolveDashboardScenario(
     const String.fromEnvironment('DD_SCENARIO'),
     debug: kDebugMode,
@@ -39,6 +46,10 @@ void main() {
       learning: LearningApi(sessions),
       finance: FinanceApi(sessions),
       expenses: const SecureExpenseStore(),
+      notifications: NotificationApi(sessions),
+      reminders: LocalReminders(
+        channel: lookupAppLocalizations(const Locale('tr')).alertReminders,
+      ),
       repository:
           kDebugMode && const String.fromEnvironment('DD_SCENARIO').isNotEmpty
           ? FakeDashboardRepository(scenario: scenario)

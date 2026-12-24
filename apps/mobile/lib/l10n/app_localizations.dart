@@ -3108,6 +3108,258 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{number}. hafta'**
   String finWeek(int number);
+
+  /// No description provided for @alertToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bugün'**
+  String get alertToday;
+
+  /// No description provided for @alertWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu hafta'**
+  String get alertWeek;
+
+  /// No description provided for @alertNews.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son haberler'**
+  String get alertNews;
+
+  /// No description provided for @alertEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni haber yok.'**
+  String get alertEmpty;
+
+  /// No description provided for @alertUnread.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirimler, okunmamış var'**
+  String get alertUnread;
+
+  /// No description provided for @alertPreferences.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirim tercihleri'**
+  String get alertPreferences;
+
+  /// No description provided for @alertReminders.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hatırlatmalar'**
+  String get alertReminders;
+
+  /// No description provided for @alertWhen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ne zaman haber verelim?'**
+  String get alertWhen;
+
+  /// No description provided for @alertInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersler, ödevler ve hatırlatmalar'**
+  String get alertInfo;
+
+  /// No description provided for @alertLesson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders başlangıcı'**
+  String get alertLesson;
+
+  /// No description provided for @alertHomework.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev teslimi'**
+  String get alertHomework;
+
+  /// No description provided for @alertHomeworkHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapatırsan yeni ödev, teslim ve değerlendirme haberleri de gelmez.'**
+  String get alertHomeworkHint;
+
+  /// No description provided for @alertPayments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme takibi'**
+  String get alertPayments;
+
+  /// No description provided for @alertRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders talepleri'**
+  String get alertRequests;
+
+  /// No description provided for @alertQuiet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sessiz saatler'**
+  String get alertQuiet;
+
+  /// No description provided for @alertQuietHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu saatlerde telefonda hatırlatma çıkmaz. Haberler listede görünür.'**
+  String get alertQuietHint;
+
+  /// No description provided for @alertQuietStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlangıç'**
+  String get alertQuietStart;
+
+  /// No description provided for @alertQuietEnd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitiş'**
+  String get alertQuietEnd;
+
+  /// No description provided for @alertOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get alertOff;
+
+  /// No description provided for @alertOnDue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vade gününde'**
+  String get alertOnDue;
+
+  /// No description provided for @alertInstant.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hemen'**
+  String get alertInstant;
+
+  /// No description provided for @alertBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'{span} önce'**
+  String alertBefore(String span);
+
+  /// No description provided for @alertMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dakika'**
+  String alertMinutes(int count);
+
+  /// No description provided for @alertHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} saat'**
+  String alertHours(int count);
+
+  /// No description provided for @alertDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} gün'**
+  String alertDays(int count);
+
+  /// No description provided for @alertDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get alertDone;
+
+  /// No description provided for @alertSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercihlerin kaydedildi.'**
+  String get alertSaved;
+
+  /// No description provided for @alertBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon hatırlatmaları kapalı'**
+  String get alertBlocked;
+
+  /// No description provided for @alertBlockedInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin vermek için dokun. Daha önce reddettiysen telefonunun ayarlarından açabilirsin.'**
+  String get alertBlockedInfo;
+
+  /// No description provided for @alertPhoneInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders ve ödev hatırlatmaları telefonda çıkar. Diğer haberleri uygulamayı açınca görürsün.'**
+  String get alertPhoneInfo;
+
+  /// No description provided for @alertLessonLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Derse {span} kaldı'**
+  String alertLessonLeft(String span);
+
+  /// No description provided for @alertDueLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev teslimine {span} kaldı'**
+  String alertDueLeft(String span);
+
+  /// No description provided for @alertLessonNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders saati geldi'**
+  String get alertLessonNow;
+
+  /// No description provided for @alertDueNow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev teslim zamanı geldi'**
+  String get alertDueNow;
+
+  /// No description provided for @alertRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ders talebi'**
+  String get alertRequest;
+
+  /// No description provided for @alertOffer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni saat önerisi'**
+  String get alertOffer;
+
+  /// No description provided for @alertAccepted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders saati onaylandı'**
+  String get alertAccepted;
+
+  /// No description provided for @alertRejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders saati kabul edilmedi'**
+  String get alertRejected;
+
+  /// No description provided for @alertAssigned.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni ödev'**
+  String get alertAssigned;
+
+  /// No description provided for @alertHandedIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev teslim edildi'**
+  String get alertHandedIn;
+
+  /// No description provided for @alertReviewed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödev değerlendirildi'**
+  String get alertReviewed;
+
+  /// No description provided for @alertOverdue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme hatırlatması'**
+  String get alertOverdue;
 }
 
 class _AppLocalizationsDelegate

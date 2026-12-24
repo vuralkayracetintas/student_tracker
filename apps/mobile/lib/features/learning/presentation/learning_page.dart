@@ -19,6 +19,7 @@ import '../../classroom/domain/classroom.dart';
 import '../../classroom/presentation/work_types.dart';
 import '../../dashboard/presentation/dashboard_art.dart';
 import '../../lessons/domain/lessons.dart' show LessonStatus;
+import '../../notifications/presentation/notification_bell.dart';
 import '../domain/learning.dart';
 import 'learning_bloc.dart';
 
@@ -265,6 +266,7 @@ class _LearningPageState extends State<LearningPage> {
               board?.student.fullName ??
               (widget.student ? s.student : s.guardian),
           onBack: view == _View.home ? null : back,
+          leading: session.hasNotifications ? const NotificationBell() : null,
           trailing: IconButton(
             tooltip: s.account,
             onPressed: () => session.open(StepId.account),
