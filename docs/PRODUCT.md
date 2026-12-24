@@ -45,7 +45,7 @@ Her cihazdaki oturum, son kullanımından itibaren 30 gün kullanılmazsa sona e
 - Konu geçmişi gerçekleşen derslerden oluşur. Öğretmen müfredat editörü yok. Toplam konu hedefi tanımlı değilse yüzde gösterme. Ödev, katılım, sınav başarısı ve bireysel çalışma süresini ayrı ölç.
 - Öğretmen dışarıda aldığı ödemeyi elle kaydeder. Desteklenebilecek modeller ders başı, saatlik, paket, aylık, haftalık, deneme ve öğrenciye özel fiyatlardır. Kısmi tahsilat, gecikmiş bakiye, gider ve raporlar. Dersin ödeme durumuyla abonelik erişimini karıştırma.
 - Öğrenciye ödeve bağlı Pomodoro, odak süresi, yanlış defteri, hedefler, deneme, kişisel rozetler ve çalışma planı. Veliye bağlı çocuk için paylaşılan ödevler, ilerleme ve haftalık değerlendirme.
-- İlerleyen aşamalarda mesaj, bildirim, şablonlar, arşiv, PDF/Excel dışa aktarma, takvim entegrasyonu, çevrim dışı taslaklar, widget, sesli not ve yapay zekâ destekli taslaklar. Öğretmen onaylamadan yapay zekâ değerlendirmesi paylaşılmaz.
+- İlerleyen aşamalarda bildirim, şablonlar, arşiv, PDF/Excel dışa aktarma, takvim entegrasyonu, çevrim dışı taslaklar, widget, sesli not ve yapay zekâ destekli taslaklar. Öğretmen onaylamadan yapay zekâ değerlendirmesi paylaşılmaz.
 
 ## DD-06 · Ders ve finans sınırı
 
@@ -90,3 +90,7 @@ Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşı
 ## DD-10J · Akıllı özet
 
 [Karar 39](DECISIONS.md) ile öğretmen tamamlanan her ders için bir özet hazırlar, alıcıyı seçer ve onaylar. Onaydan önce öğrenci ve veli taslağı görmez. Paylaşım geri alınabilir. Plus özelliğidir. Yapay zekâ henüz bağlı değildir. [Teknik plan](DD-10J-TEKNIK-PLAN.md).
+
+## DD-10H · Mesajlar
+
+[Karar 40](DECISIONS.md) ile öğretmen bağlı öğrenci ve veliyle bire bir yazışır, mesaja bir fotoğraf ekleyebilir. Sohbeti yalnız iki tarafı okur, veli çocuğunun yazışmasını göremez. Gönderen mesajını geri çekebilir. Bağlantı kaldırılınca sohbet kapanır. [Teknik plan](DD-10H-TEKNIK-PLAN.md).

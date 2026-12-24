@@ -1,7 +1,5 @@
 # Aktif görev
 
-Aktif görev yok.
+**Yok.** Yeni görev kullanıcı talebiyle, yeni sohbette başlar.
 
-**Son kapanan** · DD-10J · Akıllı özet · 24 Aralık 2026. Backend `e3ab670`, mobil `7cd0ba9`. [Kapanış kaydı](STATUS.md#dd-10j--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
-
-**Tek sonraki adım** · Kullanıcı sıradaki görevi seçerse yeni sohbette başlar.
+**Son kapanan** · DD-10H · Mesajlar · 24 Aralık 2026. Backend `8cf4516`, mobil `f9d3726`. [Kapanış kaydı](STATUS.md#dd-10h--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).

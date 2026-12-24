@@ -154,6 +154,10 @@ Rapor velinin okuduğu kaydı, öğretmene özel değerlendirmeleri ve odak topl
 
 Özet ders kaydına bağlıdır ve taslakla paylaşımı tek görünürlük alanı ayırır. Alıcı rolünü sunucu ders okumasında denetler. Metin üreten bir hizmet yoktur. Ayrıntılar [teknik planda](DD-10J-TEKNIK-PLAN.md).
 
+### DD-10H · Mesajlar
+
+Sohbet, öğretmen ile kabul edilmiş davetin hesabı arasındadır ve erişimi davetin geçerliliğine bağlıdır. Canlı bağlantı veya anlık gönderim servisi yoktur, açık ekran aralıklarla okur. Görsel mesaj satırında saklanır. Ayrıntılar [teknik planda](DD-10H-TEKNIK-PLAN.md).
+
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.

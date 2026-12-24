@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | DD-10J kapandı · 24 Aralık 2026 |
-| Durum | Kapalı. |
-| Tek yazar | Yok. |
+| Görev | Yok. Son kapanan DD-10H · Mesajlar |
+| Durum | Kapalı. Yeni görev için kullanıcı talebi beklenir. |
+| Tek yazar | Yok |
 | Kaynak ve hedef | Devir yok. |
-| Sıradaki rol | Yeni görev için kullanıcı talebi beklenir. |
+| Sıradaki rol | Kullanıcının görev seçimi. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `7cd0ba9` · 29 dosya · `fbab9f04…` |
+| Son doğrulama | `main` · `f9d3726` · 39 dosya · `2b9ba60a…` |
 | Kesinti | Yok. |
 
 ## Kullanım

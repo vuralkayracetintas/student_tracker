@@ -251,6 +251,15 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Yapay zekâ sonra** · Özellik şimdi yazılır, yapay zekâ isteği eklenmez. Ürün sahibi daha düşük maliyetli modelleri araştırıp hizmeti ayrıca seçecek. O zamana kadar taslak, öğretmenin ders sonu değerlendirmesi ve hedefiyle dolu gelir. Ders verisi dışarı gönderilmez.
 - **Ses kaydı** · D77'deki ses satırı bu teslimde yoktur. Ürün sahibi ses kaydını yapay zekâ görevine bıraktı. Gerekçe, konuşmayı değerlendirme ve önerilen çalışma olarak ayıracak olanın yapay zekâ olmasıdır.
 
+## DD-10H · Karar 40 · Mesajlar · 24 Aralık 2026
+
+Ürün sahibi 10H'yi başlattı ve dört seçimi onayladı.
+
+- **Yalnız iki kişi** · Sohbeti yalnız öğretmen ve bağlı hesap okur. Veli, çocuğunun öğretmenle yazışmasını göremez, kendi sohbetinden yazar.
+- **Bire bir** · Öğretmen ile öğrenci ve öğretmen ile veli yazışır. Öğrenciler ve veliler birbirine yazamaz. D61'deki grup sohbeti ertelendi.
+- **Fotoğraf** · Bir mesaja tek fotoğraf eklenir. Mevcut küçük görsel yöntemi kullanılır, yeni depolama hizmeti eklenmez.
+- **Geri çekme** · Gönderen mesajını geri çekebilir. Metin ve fotoğraf sunucudan silinir, iki tarafta “Mesaj geri çekildi” yazar.
+
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |

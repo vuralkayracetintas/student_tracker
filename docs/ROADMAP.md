@@ -192,6 +192,22 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] Ürün sahibi yapay zekâ hizmetini ve modelini seçince taslak üretimini ve ses kaydını aynı ayrı görevde yap. Mikrofon izni, ses saklama kuralı ve metne dönüştürme hizmeti o görevde kararlaştırılır.
 - [ ] Paylaşılan özet için bildirim gerekip gerekmediğine karar ver.
 
+## DD-10H · Mesajlar
+
+[Karar 40](DECISIONS.md) ve [teknik plan](DD-10H-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10h--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
+
+- [x] Sunucu, mobil ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi, e2e ve regresyon testleri.
+- [x] iOS simülatöründe sunucuya bağlı tur.
+- [x] Düzeltmelerin bağımsız kontrolü.
+
+### DD-10H takip maddeleri
+
+- [ ] Grup sohbeti ayrı görevdir. Öğrencilerin birbirinin adını ve mesajını görmesi ayrı ürün kararı gerektirir.
+- [ ] Anlık bildirim servisi seçilince yeni mesajı ve ayar seçeneğini ekle.
+- [ ] Kaldırılan bağlantıların mesajları için saklama süresini gerçek veriden önce belirle.
+- [ ] D61 ve D62 turunu Android'de ve gerçek telefonda, galeriden seçilen fotoğrafla dene.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

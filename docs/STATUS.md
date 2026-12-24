@@ -1,10 +1,54 @@
 # İş devri
 
-- **DD-10J · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Akıllı özet [karar 39](DECISIONS.md) ile yapay zekâ isteği ve ses kaydı olmadan yazıldı. [Plan](DD-10J-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10j--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
-- **Sürüm** · `main`, taban `69883ec`, backend `e3ab670`, mobil `7cd0ba9`, belgeler ayrı commit'te. 29 uygulama dosyası, SHA-256 `fbab9f040b9edc7e3515391ab75aeb9ff82c16495897d676ac0c3753794d9892`.
-- **Sonuçlar** · Birim 17/17, e2e 100/100, mobil 297/297, analiz temiz. Antigravity inceledi, tek Low bulgu düzeltildi. iOS simülatöründe yerel sunucuya bağlı tur geçti.
+- **DD-10H · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Öğretmen ile öğrenci ve veli arasında bire bir mesajlaşma. [Plan](DD-10H-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10h--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
+- **Sürüm** · `main`, taban `639b568`, backend `8cf4516`, mobil `f9d3726`, belgeler ayrı commit'te. 39 uygulama dosyası, SHA-256 `2b9ba60acab058c76437503934acad6b45c9b490fd3fb6573aaf18c9a39169e6`.
+- **Sonuçlar** · Birim 17/17, e2e 108/108, mobil 316/316, analiz temiz. Antigravity bir Medium ve bir Low bulgu verdi, ikisi de düzeltildi ve bağımsız kontrolde kapandı. iOS simülatöründe yerel sunucuya bağlı tur geçti.
 - **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10j-takip-maddeleri) açık.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10h-takip-maddeleri) açık.
+
+## DD-10H · Bağımsız kontrol ve düzeltme · 24 Aralık 2026
+
+**Antigravity raporu** · `7d29126d…`, 39 dosya, başta ve sonda aynı. Critical ve High bulgu yok. Birim 17/17, izole PostgreSQL 17'de e2e 108/108, mobil 312/312, analiz temiz, migration farkı yok. Canlı sunucuda HTTP ile üç rolün akışı doğrulandı. Cihaz turu ve Figma karşılaştırması ortam engeli nedeniyle yapılamadı.
+
+| Bulgu | Karar |
+|---|---|
+| M1 · Bağlantı kaldırıldıktan sonra öğretmen aynı anahtarla tekrar gönderince 404 yerine 201 alıyordu | Düzeltildi. `writeCommand` isteğe bağlı bir yetki denetimi alır ve onu tekrar yanıtından önce çalıştırır. Mesaj gönderimi iki tarafı da burada denetler. e2e testi eklendi. |
+| L1 · Karşı tarafın geri çektiği açılmış görsel bellekte kalıyordu | Düzeltildi. Yenileme, geri çekilen mesajların görselini siler. Test eklendi. |
+
+**Düzeltme sırasında bulunan ve düzeltilen** · Üçünün de testi var.
+
+- Yeni geri çekilmiş bir görsele dokunmak sohbeti kapanmış gösteriyordu. Artık yalnız o mesaj geri çekilmiş görünür.
+- Yazma alanı her istekte kilitleniyordu. Kilit kaldırıldı, gönderim sürerken yazılan metin korunur.
+- Eski mesajlardayken gönderince liste yeni mesaja iniyor.
+
+**Düzeltilen sürüm** · 39 dosya, SHA-256 `2b9ba60acab058c76437503934acad6b45c9b490fd3fb6573aaf18c9a39169e6`. Birim 17/17, e2e 108/108, mobil 316/316 (4 yeni test), analiz temiz.
+
+**Antigravity düzeltme kontrolü** · Aynı özet, başta ve sonda. M1 ve L1 kapandı, yeni bulgu yok. Bütün test sonuçları aynı. Canlı sunucuda kapanan sohbete tekrar isteği üç rolde de reddedildi: 404, alandaki son bağlantısı kalkan öğrenci ve velide 403.
+
+**Tasarım** · D61 ve D62'nin koyu çerçeveleri de Figma bağlantısından görüldü ve çizilen ekranlarla gözle karşılaştırıldı.
+
+**iOS turu, Claude Code** · Geçici iPhone 18 Pro simülatörü (iOS 27.0), yerel sunucu ve üç sentetik hesapla, geçici bir otomatik testle yapıldı. Bildirimden sohbet açma, fotoğraf görüntüleme, önceki sayfa, gönderme, geri çekme, velinin ayrı sohbeti, açık sohbete kendiliğinden gelen mesaj ve bağlantı kaldırılınca kapanma çalıştı. Bu tur bağımsız kontrol sayılmaz.
+
+**Denenmeyen** · Galeriden gerçek fotoğraf seçip gönderme, Android'de cihaz turu, gerçek telefon, ekran okuyucu.
+
+## DD-10H · Geliştirme kaydı · 24 Aralık 2026
+
+**Sürüm** · `main` / `639b568`, temiz başlangıç. 39 uygulama dosyası, SHA-256 `7d29126df02a434a6d8f038488f624e79210c4b9a21e59234e417d141c81851d`. Yazar Claude Code. Migration `202612240006_dd10h`. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only 639b568 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, izole PostgreSQL 17 üzerinde e2e 108/108 (8 yeni test). Migration ile şema arasında fark yok. |
+| Mobil | `flutter test` 312/312 (15 yeni test). `dart analyze` temiz. |
+| Tasarım | D61 ve D62'nin açık çerçeveleri Figma bağlantısından görüldü. Ekranlar iki temada çizilip gözle kontrol edildi. |
+
+- **Kabul** · Testler iki tarafın yazışabildiğini, üçüncü hesabın okuyamadığını ve yazamadığını doğrular.
+- **Bulunan ve düzeltilen** · Kısa sohbet ekranın altına yapışıyordu, üstten başlatıldı. 320 × 640 ve 2 kat yazıda klavye açıkken yazma alanı görünmüyordu, düzeltildi.
+- **Değişen eski test** · Sözleşmedeki yol sayısı 61 yerine 66.
+- **Denenmeyen** · Koyu Figma çerçeveleriyle karşılaştırma, simülatör, emülatör ve gerçek telefon, gerçek sunucuya bağlı elle tur, galeriden gerçek fotoğraf seçimi, ekran okuyucu.
 
 ## DD-10J · Bağımsız kontrol ve düzeltme · 24 Aralık 2026
 

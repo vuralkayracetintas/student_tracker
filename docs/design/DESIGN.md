@@ -95,3 +95,11 @@ Altı çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Üç nok
 - Ses kaydı satırı ve üç nokta menüsü yoktur ([karar 39](../DECISIONS.md)).
 - Üstte “Öğretmen” yerine öğrencinin adı yazar. Alıcı önceden seçili gelmez.
 - Paylaşılan özet için yeşil “Paylaşıldı” kartı ve “Paylaşımı geri al” düğmesi eklendi. Üyelik yoksa Plus satırı görünür.
+
+## DD-10H · D61, D62
+
+İki temanın çerçeveleri [bağlantılarından](FIGMA.md) tarayıcıda görüldü. Liste, etiketler, mesaj kartları, mor yazma alanı ve alt düğme tasarımı izler. Farklar:
+
+- Grup sohbeti, “Elif'e mesaj yaz” düğmesi ve üç nokta menüsü yoktur ([karar 40](../DECISIONS.md)). Sohbet satırdan açılır.
+- D62'deki ders kartı ve “Ders sohbeti” başlığı yerine ders adı ve yazışmayı kimin gördüğü yazar. Başlık en eski mesajla birlikte kayar, ad üst çubukta kalır.
+- Gönderen “Sen” olarak yazar. Gün ayırıcıları, geri çekme simgesi ve “Görsel ekle” düğmesi eklendi.

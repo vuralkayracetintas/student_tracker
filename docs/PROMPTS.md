@@ -689,3 +689,46 @@ Yalnız kendi başlattığın süreçleri kapat.
 
 Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
 ```
+
+## 40 · Antigravity · DD-10H inceleme ve QA
+
+```text
+DD-10H'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10H-TEKNIK-PLAN.md, docs/DECISIONS.md karar 40, docs/ROADMAP.md DD-10H satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Paket kurma, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban 639b568, commit edilmemiş 39 uygulama dosyası, SHA-256 7d29126df02a434a6d8f038488f624e79210c4b9a21e59234e417d141c81851d. Özeti depo kökünde STATUS'taki DD-10H komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- Üçüncü hesap (başka öğretmen, başka veli, aynı çocuğun diğer velisi, çocuğunun sohbetini deneyen veli) herhangi bir uçtan mesajı, görseli veya bildirimi görebilir mi, yazabilir mi?
+- Bağlantı kaldırılınca okuma, yazma, görsel, geri çekme ve bildirim kapanıyor mu? Aynı işlem anahtarının tekrarı kapanmış sohbete erişim veriyor mu? Yeni davet eski yazışmayı açıyor mu?
+- Geri çekme yalnız gönderene mi açık? Metin ve görsel veritabanından gerçekten siliniyor mu?
+- Okundu işareti geri gidebilir mi, başka sohbetin mesajıyla ilerletilebilir mi? Eş zamanlı gönderimde sıra ve sayfalama mesaj atlar mı?
+- Mobilde yoklama, eski sayfa yükleme, gönderme ve geri çekme çakışınca mesaj kaybolur, iki kez gider veya geri çekilen içerik geri gelir mi? Zamanlayıcı sayfa kapanınca ve arka planda duruyor mu?
+- SessionCubit'te yeni adım: geri dönüş, bildirimden açılış, uygulamaya dönüşte yazılan metin, oturum ve yetki kaybı, rol değişimi.
+- Ortak bileşene taşınan görsel seçici ödev ve yanlış defterinde aynı mı çalışıyor? Migration ile şema aynı mı?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ortamıyla: typecheck, build, birim (beklenen 17/17), e2e (108/108). apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (312/312).
+- Yerel sunucu ve sentetik hesaplarla elle tur: öğretmen, öğrenci ve veli. İki yönde metin ve fotoğraf gönder, okunmamış sayısını ve bildirimi izle, bildirimden sohbeti aç, mesaj geri çek, 50'den fazla mesajda öncekileri yükle, bağlantıyı kesip yeniden gönder. Sohbet açıkken bağlantıyı kaldır ve kapandığını gör.
+- D61 ve D62 iki temada, 390 × 844, dar ekran, büyük yazı ve açık klavye. docs/design/FIGMA.md bağlantılarıyla karşılaştır, koyu çerçeveler henüz karşılaştırılmadı. Bilinçli farklar docs/design/DESIGN.md DD-10H bölümünde.
+Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```
+
+## 41 · Antigravity · DD-10H düzeltme kontrolü
+
+```text
+DD-10H düzeltmelerini bağımsız kontrol et. AGENTS.md ve docs/STATUS.md içindeki "DD-10H · Bağımsız kontrol ve düzeltme" bölümünü oku. Düzeltmeleri Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Paket kurma ve Git yazımı yapma.
+
+Sürüm: main, taban 639b568, commit edilmemiş 39 uygulama dosyası, SHA-256 2b9ba60acab058c76437503934acad6b45c9b490fd3fb6573aaf18c9a39169e6. Özeti STATUS'taki DD-10H komutuyla başta ve sonda doğrula. Uyuşmazlık varsa dur ve bildir.
+
+İnceleme, yalnız değişen alanlar:
+- M1: apps/backend/src/lessons/command.ts ve messages.service.ts. Kapanan sohbette aynı anahtarın tekrarı öğretmen, öğrenci ve velide 404 mü? authorize verilmeyen diğer writeCommand çağrılarının (ders, ödev, finans, özet, öğrenme) tekrar davranışı aynı kaldı mı?
+- L1: chat_cubit.dart. Karşı tarafın geri çektiği görsel bellekten siliniyor mu? Yeni geri çekilmiş görseli açmak yalnız o mesajı mı etkiliyor, gerçekten kapanmış sohbet yine kapanıyor mu?
+- chat_view.dart: gönderim sürerken metin veya görsel değişirse yeni içerik kayboluyor, eskisi iki kez gidiyor mu? Gönderince liste sona iniyor mu?
+
+QA: izole PostgreSQL ile typecheck, build, birim (17/17), e2e (108/108). apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (316/316). Yerel sunucuda M1 tekrar isteğini üç rolle dene. Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), M1 ve L1 kapandı mı, yeni bulgular (Critical, High, Medium, Low; dosya, satır, etki, önerilen test), komut sonuçları, denenmeyenler. Yapamadığını geçti yazma.
+```
