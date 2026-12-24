@@ -3678,6 +3678,126 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Toplam'**
   String get repTotal;
+
+  /// No description provided for @plusTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Defteri Plus'**
+  String get plusTitle;
+
+  /// No description provided for @plusExplore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üyeliği incele'**
+  String get plusExplore;
+
+  /// No description provided for @plusMembership.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama üyeliği'**
+  String get plusMembership;
+
+  /// No description provided for @plusNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakında'**
+  String get plusNone;
+
+  /// No description provided for @plusEnded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresi doldu'**
+  String get plusEnded;
+
+  /// No description provided for @plusMine.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üyeliğin'**
+  String get plusMine;
+
+  /// No description provided for @plusRenewsOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day} tarihinde yenilenir'**
+  String plusRenewsOn(DateTime day);
+
+  /// No description provided for @plusEndsOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day} tarihinde sona erer, yenilenmez'**
+  String plusEndsOn(DateTime day);
+
+  /// No description provided for @plusEndedOn.
+  ///
+  /// In tr, this message translates to:
+  /// **'{day} tarihinde sona erdi'**
+  String plusEndedOn(DateTime day);
+
+  /// No description provided for @plusOptions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Abonelik seçenekleri'**
+  String get plusOptions;
+
+  /// No description provided for @plusMonthly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylık plan'**
+  String get plusMonthly;
+
+  /// No description provided for @plusMonthlyInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her ay yenilenir'**
+  String get plusMonthlyInfo;
+
+  /// No description provided for @plusYearly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yıllık plan'**
+  String get plusYearly;
+
+  /// No description provided for @plusYearlyInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her yıl yenilenir'**
+  String get plusYearlyInfo;
+
+  /// No description provided for @plusIncluded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Üyeliğe dahil'**
+  String get plusIncluded;
+
+  /// No description provided for @plusIncludedInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı özetler hazırlanıyor'**
+  String get plusIncludedInfo;
+
+  /// No description provided for @plusRestore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alımları geri yükle'**
+  String get plusRestore;
+
+  /// No description provided for @plusRestoreInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alma açıldığında kullanılabilir'**
+  String get plusRestoreInfo;
+
+  /// No description provided for @plusSoon.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satın alma yakında'**
+  String get plusSoon;
+
+  /// No description provided for @plusFree.
+  ///
+  /// In tr, this message translates to:
+  /// **'Raporlar dahil bugünkü bütün özellikler ücretsiz. Üyelik, öğrencilerinden aldığın ders ücretlerinden ayrıdır.'**
+  String get plusFree;
 }
 
 class _AppLocalizationsDelegate

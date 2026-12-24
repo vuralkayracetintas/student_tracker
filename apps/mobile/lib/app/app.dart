@@ -37,6 +37,9 @@ import '../features/notifications/presentation/notifications_page.dart';
 import '../features/reports/domain/report.dart';
 import '../features/reports/presentation/report_cubit.dart';
 import '../features/reports/presentation/report_page.dart';
+import '../features/subscription/domain/subscription.dart';
+import '../features/subscription/presentation/subscription_cubit.dart';
+import '../features/subscription/presentation/subscription_page.dart';
 
 class DersDefteriApp extends StatelessWidget {
   const DersDefteriApp({
@@ -55,6 +58,7 @@ class DersDefteriApp extends StatelessWidget {
     this.reminders,
     this.reports,
     this.files,
+    this.subscription,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -68,6 +72,7 @@ class DersDefteriApp extends StatelessWidget {
   final ReminderDevice? reminders;
   final ReportRepository? reports;
   final FileSaver? files;
+  final SubscriptionRepository? subscription;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -89,6 +94,7 @@ class DersDefteriApp extends StatelessWidget {
               hasFinance: finance != null && expenses != null,
               hasReports: reports != null && files != null,
               hasNotifications: notifications != null && reminders != null,
+              hasSubscription: subscription != null,
             )..start(),
           ),
           if ((notifications, reminders) case (final repo?, final device?))
@@ -130,6 +136,7 @@ class DersDefteriApp extends StatelessWidget {
               expenses,
               reports,
               files,
+              subscription,
             ),
           ),
         ),
@@ -151,7 +158,9 @@ class _SessionRoot extends StatefulWidget {
     this.expenses,
     this.reports,
     this.files,
+    this.subscription,
   );
+  final SubscriptionRepository? subscription;
   final ReportRepository? reports;
   final FileSaver? files;
   final DateTime Function() now;
@@ -392,6 +401,14 @@ class _SessionRootState extends State<_SessionRoot> {
             },
             child: const DashboardPage(),
           ),
+        ),
+        StepId.subscription when state.error != null || state.busy =>
+          const _SessionRetry(),
+        // Read again after returning to the app.
+        StepId.subscription => BlocProvider(
+          key: ValueKey((state.account!.current, session.resumeRevision)),
+          create: (_) => SubscriptionCubit(widget.subscription!),
+          child: const SubscriptionPage(),
         ),
         StepId.account || StepId.choose => const AccountPage(),
         _ => AuthPage(key: ValueKey(state.step)),

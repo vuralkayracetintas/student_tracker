@@ -1972,4 +1972,89 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get repTotal => 'Toplam';
+
+  @override
+  String get plusTitle => 'Ders Defteri Plus';
+
+  @override
+  String get plusExplore => 'Üyeliği incele';
+
+  @override
+  String get plusMembership => 'Uygulama üyeliği';
+
+  @override
+  String get plusNone => 'Yakında';
+
+  @override
+  String get plusEnded => 'Süresi doldu';
+
+  @override
+  String get plusMine => 'Üyeliğin';
+
+  @override
+  String plusRenewsOn(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat(
+      'd MMMM y',
+      localeName,
+    );
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString tarihinde yenilenir';
+  }
+
+  @override
+  String plusEndsOn(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat(
+      'd MMMM y',
+      localeName,
+    );
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString tarihinde sona erer, yenilenmez';
+  }
+
+  @override
+  String plusEndedOn(DateTime day) {
+    final intl.DateFormat dayDateFormat = intl.DateFormat(
+      'd MMMM y',
+      localeName,
+    );
+    final String dayString = dayDateFormat.format(day);
+
+    return '$dayString tarihinde sona erdi';
+  }
+
+  @override
+  String get plusOptions => 'Abonelik seçenekleri';
+
+  @override
+  String get plusMonthly => 'Aylık plan';
+
+  @override
+  String get plusMonthlyInfo => 'Her ay yenilenir';
+
+  @override
+  String get plusYearly => 'Yıllık plan';
+
+  @override
+  String get plusYearlyInfo => 'Her yıl yenilenir';
+
+  @override
+  String get plusIncluded => 'Üyeliğe dahil';
+
+  @override
+  String get plusIncludedInfo => 'Akıllı özetler hazırlanıyor';
+
+  @override
+  String get plusRestore => 'Satın alımları geri yükle';
+
+  @override
+  String get plusRestoreInfo => 'Satın alma açıldığında kullanılabilir';
+
+  @override
+  String get plusSoon => 'Satın alma yakında';
+
+  @override
+  String get plusFree =>
+      'Raporlar dahil bugünkü bütün özellikler ücretsiz. Üyelik, öğrencilerinden aldığın ders ücretlerinden ayrıdır.';
 }

@@ -85,6 +85,14 @@ class AccountPage extends StatelessWidget {
               c.sun,
               flow.notifications,
             ),
+          if (flow.hasSubscription && current?.role == Role.teacher)
+            AccountTile(
+              s.plusTitle,
+              s.plusExplore,
+              Icons.star_outline_rounded,
+              c.lavender,
+              flow.subscription,
+            ),
           if (account.links.isNotEmpty) ...[
             AccountTile(
               s.calendar,
