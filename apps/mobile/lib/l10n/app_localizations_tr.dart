@@ -1177,7 +1177,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get focusStart => 'Oturumu başlat';
 
   @override
-  String get focusPrivate => 'Odak süreni yalnızca sen görürsün.';
+  String get focusPrivate =>
+      'Haftalık toplam süreni öğretmenin de görür. Oturumlarını, molalarını ve hedefini yalnızca sen görürsün.';
 
   @override
   String get focusRecent => 'Son oturumlar';
@@ -1788,4 +1789,187 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get alertOverdue => 'Ödeme hatırlatması';
+
+  @override
+  String get repProfileInfo => 'Aylık özet, PDF ve Excel';
+
+  @override
+  String get repFocus => 'Haftalık çalışma';
+
+  @override
+  String get repFocusInfo =>
+      'Öğrencinin odak oturumlarının haftalık toplamı. PDF\'e eklenmez.';
+
+  @override
+  String get repNoAccount =>
+      'Çalışma süresi, öğrenci kendi hesabıyla bağlandığında görünür.';
+
+  @override
+  String repHours(int count) {
+    return '$count sa';
+  }
+
+  @override
+  String repMinutes(int count) {
+    return '$count dk';
+  }
+
+  @override
+  String get repAcademic => 'Akademik özet';
+
+  @override
+  String repLessonCount(int lessons, int topics) {
+    return '$lessons ders · $topics konu';
+  }
+
+  @override
+  String repGoal(String goal) {
+    return 'Sonraki hedef: $goal';
+  }
+
+  @override
+  String repWorkRate(int rate) {
+    return '%$rate ödev tamamlama';
+  }
+
+  @override
+  String repWorkDone(int done, int total) {
+    return '$done / $total ödev';
+  }
+
+  @override
+  String get repNoWorkDue => 'Teslim tarihi gelen ödev yok';
+
+  @override
+  String repBefore(int rate) {
+    return 'Geçen ay %$rate';
+  }
+
+  @override
+  String get repNoBefore => 'Geçen ay kayıt yok';
+
+  @override
+  String repAnswers(int count, int rate) {
+    return '$count soru · %$rate doğru';
+  }
+
+  @override
+  String get repGuardian => 'Veli raporu';
+
+  @override
+  String get repGuardianCheck => 'Paylaşmadan önce incele';
+
+  @override
+  String get repGuardianInfo =>
+      'PDF yalnızca bu bilgileri içerir. Özel notların, değerlendirmelerin, çalışma süresi ve ödemeler eklenmez.';
+
+  @override
+  String get repLessons => 'Dersler ve konular';
+
+  @override
+  String get repRemarks => 'Değerlendirmelerin';
+
+  @override
+  String get repRemarksInfo => 'Yalnızca sana görünür. PDF\'e eklenmez.';
+
+  @override
+  String get repPrepare => 'PDF hazırla';
+
+  @override
+  String get repBack => 'Rapora dön';
+
+  @override
+  String get repReady => 'Rapor hazır';
+
+  @override
+  String get repLessonSummary => 'Ders özeti';
+
+  @override
+  String get repOptions => 'Dosya seçenekleri';
+
+  @override
+  String get repPdf => 'PDF belgesi';
+
+  @override
+  String get repPdfInfo => 'Ders ve gelişim özeti';
+
+  @override
+  String get repExcel => 'Excel çalışma kitabı';
+
+  @override
+  String get repExcelInfo => 'Tüm ödeme dökümü · Yalnızca sana özel';
+
+  @override
+  String get repSave => 'Dosyalarıma kaydet';
+
+  @override
+  String get repSaveInfo => 'Cihazda sakla';
+
+  @override
+  String get repSaved => 'Dosya kaydedildi.';
+
+  @override
+  String get repNotSaved => 'Dosya kaydedilemedi. Yeniden dene.';
+
+  @override
+  String get repNotPrepared => 'Dosya hazırlanamadı.';
+
+  @override
+  String get repPreparing => 'Hazırlanıyor';
+
+  @override
+  String repPages(int count) {
+    return '$count sayfa';
+  }
+
+  @override
+  String repSize(int count) {
+    return '$count KB';
+  }
+
+  @override
+  String get repWeekly => 'Haftalık özet';
+
+  @override
+  String get repPreview => 'Rapor önizlemesi';
+
+  @override
+  String get repContents => 'Raporda yer alanlar';
+
+  @override
+  String get repContentsInfo =>
+      'Katılım, konular, ödevler, paylaşılan notlar ve geri bildirim';
+
+  @override
+  String get repLedger => 'Ödeme dökümü';
+
+  @override
+  String get repDate => 'Tarih';
+
+  @override
+  String get repKind => 'Tür';
+
+  @override
+  String get repDetail => 'Açıklama';
+
+  @override
+  String get repDebt => 'Borç (TL)';
+
+  @override
+  String get repPaid => 'Tahsilat (TL)';
+
+  @override
+  String get repCredits => 'Ders hakkı';
+
+  @override
+  String get repMethod => 'Yöntem';
+
+  @override
+  String get repNote => 'Not';
+
+  @override
+  String get repLesson => 'Ders';
+
+  @override
+  String get repTotal => 'Toplam';
 }

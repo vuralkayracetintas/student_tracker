@@ -218,7 +218,11 @@ class AccountTile extends StatelessWidget {
     super.key,
     this.compact = false,
     this.leading,
+    this.selected,
   });
+
+  /// Set when the row is one of several choices.
+  final bool? selected;
 
   /// Replaces the icon, for example with a student's initials.
   final Widget? leading;
@@ -268,7 +272,18 @@ class AccountTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (onTap != null)
+                if (selected case final selected?)
+                  Semantics(
+                    selected: selected,
+                    child: Icon(
+                      selected
+                          ? Icons.radio_button_checked_rounded
+                          : Icons.radio_button_off_rounded,
+                      size: 22,
+                      color: selected ? c.accent : c.muted,
+                    ),
+                  )
+                else if (onTap != null)
                   Icon(Icons.chevron_right_rounded, size: 18, color: c.muted),
               ],
             ),

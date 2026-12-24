@@ -25,7 +25,10 @@ class LearningApi implements LearningRepository {
 
   @override
   Future<LearnerBoard> board(String studentId) async {
-    final data = await api.authenticated('$path/students/$studentId');
+    return readBoard(await api.authenticated('$path/students/$studentId'));
+  }
+
+  static LearnerBoard readBoard(Map<String, dynamic> data) {
     return LearnerBoard(
       _student(data['student']),
       lessons: [

@@ -47,68 +47,10 @@ extension _ReportViews on _LearningPageState {
     ];
   }
 
-  String score(Score v) => s.learnScore(v.correct, v.wrong, v.blank);
-
-  List<Widget> summary(LearnerReport r) => [
-    AccountTile(
-      s.learnAttendance,
-      s.learnAttended(r.attended, r.missed),
-      Icons.event_available_outlined,
-      c.mint,
-      null,
-    ),
-    AccountTile(
-      s.learnWork,
-      s.learnWorkCounts(r.assigned, r.completed, r.waiting, r.late),
-      Icons.assignment_outlined,
-      c.sun,
-      null,
-    ),
-    if (r.exercises case final v?)
-      AccountTile(
-        s.learnExercises,
-        score(v),
-        Icons.edit_note_rounded,
-        c.lavender,
-        null,
-      ),
-    if (r.exams case final v?)
-      AccountTile(
-        s.learnExams,
-        score(v),
-        Icons.fact_check_outlined,
-        c.pink,
-        null,
-      ),
-  ];
-
-  List<Widget> entries(String title, List<FeedbackEntry> items) => [
-    if (items.isNotEmpty) AccountSection(title),
-    for (final e in items)
-      AccountTile(
-        e.title,
-        '${workDate(e.date)} · ${e.text}',
-        Icons.chat_bubble_outline_rounded,
-        c.lavender,
-        null,
-      ),
-  ];
-
-  List<Widget> topicTiles(LearnerReport r) => [
-    for (final t in r.topics)
-      AccountTile(
-        t.topic,
-        '${t.subject} · ${workDate(t.date)}',
-        Icons.check_rounded,
-        c.mint,
-        null,
-      ),
-  ];
-
   List<Widget> progress(LearnerBoard board) {
     final r = LearnerReport(board);
     return [
-      ...summary(r),
+      ...summaryTiles(context, r),
       if (widget.student)
         AccountTile(
           s.learnTopics,
@@ -121,61 +63,78 @@ extension _ReportViews on _LearningPageState {
         ...practiceTiles(board)
       else if (r.topics.isNotEmpty) ...[
         AccountSection(s.ddTopics),
-        ...topicTiles(r),
+        ...topicTiles(context, r),
       ],
-      ...entries(s.learnFeedback, r.feedback),
+      ...feedbackTiles(context, s.learnFeedback, r.feedback),
     ];
   }
 
   List<Widget> topics(LearnerBoard board) {
     final r = LearnerReport(board);
-    return [if (r.topics.isEmpty) Text(s.learnNoTopics), ...topicTiles(r)];
+    return [
+      if (r.topics.isEmpty) Text(s.learnNoTopics),
+      ...topicTiles(context, r),
+    ];
   }
 
   List<Widget> weekly(LearnerBoard board) {
     final r = LearnerReport.week(board, week);
-    final last = DateTime(week.year, week.month, week.day + 6);
-    String day(DateTime d) => DateFormat('d MMM', 'tr').format(d);
     void move(int days) =>
         jump(DateTime(week.year, week.month, week.day + days));
     return [
-      Row(
-        children: [
-          IconButton(
-            tooltip: s.ddPrev,
-            onPressed: () => move(-7),
-            icon: const Icon(Icons.chevron_left),
-          ),
-          Expanded(
-            child: Text(
-              '${day(week)} – ${day(last)} ${last.year}',
-              textAlign: TextAlign.center,
-              style: AppType.body(16, 22, c.ink),
-            ),
-          ),
-          IconButton(
-            tooltip: s.ddNext,
-            onPressed: () => move(7),
-            icon: const Icon(Icons.chevron_right),
-          ),
-        ],
-      ),
+      PeriodBar(weekText(week), (by) => move(7 * by)),
       const SizedBox(height: 10),
-      if (r.attended + r.missed + r.assigned == 0 &&
-          r.notes.isEmpty &&
-          r.feedback.isEmpty &&
-          r.exercises == null &&
-          r.exams == null)
-        Text(s.learnNoRecords)
-      else ...[
-        ...summary(r),
-        if (r.topics.isNotEmpty) ...[
-          AccountSection(s.ddTopics),
-          ...topicTiles(r),
-        ],
-        ...entries(s.learnShared, r.notes),
-        ...entries(s.learnFeedback, r.feedback),
-      ],
+      ...periodReport(context, r),
+      if (widget.files != null && !r.isEmpty)
+        AccountTile(
+          s.repPrepare,
+          s.repPdfInfo,
+          Icons.picture_as_pdf_outlined,
+          c.mint,
+          () => show(_View.export),
+        ),
     ];
   }
+
+  String weekText(DateTime monday) {
+    final last = DateTime(monday.year, monday.month, monday.day + 6);
+    final first = DateFormat(
+      monday.month == last.month ? 'd' : 'd MMM',
+      'tr',
+    ).format(monday);
+    return '$first – ${DateFormat('d MMM yyyy', 'tr').format(last)}';
+  }
+
+  /// D80. The file holds the week that was on screen, for this child only.
+  List<Widget> export(LearnerBoard board) => [
+    AccountBanner(
+      board.student.fullName,
+      weekText(week),
+      compact: true,
+      color: c.mint,
+    ),
+    AccountSection(s.repPreview),
+    ExportPanel(
+      files: widget.files!,
+      source: board,
+      choices: [
+        (
+          title: s.repPdf,
+          subtitle: s.repPdfInfo,
+          icon: Icons.picture_as_pdf_outlined,
+          build: () => reportPdf(
+            s,
+            student: board.student,
+            report: LearnerReport.week(board, week),
+            period: weekText(week),
+            stem:
+                '${fileStem(board.student.fullName)}-'
+                '${DateFormat('yyyy-MM-dd').format(week)}',
+            created: widget.now(),
+          ),
+        ),
+      ],
+      contents: s.repContentsInfo,
+    ),
+  ];
 }

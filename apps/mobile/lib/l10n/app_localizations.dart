@@ -2308,7 +2308,7 @@ abstract class AppLocalizations {
   /// No description provided for @focusPrivate.
   ///
   /// In tr, this message translates to:
-  /// **'Odak süreni yalnızca sen görürsün.'**
+  /// **'Haftalık toplam süreni öğretmenin de görür. Oturumlarını, molalarını ve hedefini yalnızca sen görürsün.'**
   String get focusPrivate;
 
   /// No description provided for @focusRecent.
@@ -3360,6 +3360,324 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Ödeme hatırlatması'**
   String get alertOverdue;
+
+  /// No description provided for @repProfileInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylık özet, PDF ve Excel'**
+  String get repProfileInfo;
+
+  /// No description provided for @repFocus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık çalışma'**
+  String get repFocus;
+
+  /// No description provided for @repFocusInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrencinin odak oturumlarının haftalık toplamı. PDF\'e eklenmez.'**
+  String get repFocusInfo;
+
+  /// No description provided for @repNoAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma süresi, öğrenci kendi hesabıyla bağlandığında görünür.'**
+  String get repNoAccount;
+
+  /// No description provided for @repHours.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sa'**
+  String repHours(int count);
+
+  /// No description provided for @repMinutes.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} dk'**
+  String repMinutes(int count);
+
+  /// No description provided for @repAcademic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akademik özet'**
+  String get repAcademic;
+
+  /// No description provided for @repLessonCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{lessons} ders · {topics} konu'**
+  String repLessonCount(int lessons, int topics);
+
+  /// No description provided for @repGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki hedef: {goal}'**
+  String repGoal(String goal);
+
+  /// No description provided for @repWorkRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'%{rate} ödev tamamlama'**
+  String repWorkRate(int rate);
+
+  /// No description provided for @repWorkDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} ödev'**
+  String repWorkDone(int done, int total);
+
+  /// No description provided for @repNoWorkDue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teslim tarihi gelen ödev yok'**
+  String get repNoWorkDue;
+
+  /// No description provided for @repBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen ay %{rate}'**
+  String repBefore(int rate);
+
+  /// No description provided for @repNoBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçen ay kayıt yok'**
+  String get repNoBefore;
+
+  /// No description provided for @repAnswers.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} soru · %{rate} doğru'**
+  String repAnswers(int count, int rate);
+
+  /// No description provided for @repGuardian.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veli raporu'**
+  String get repGuardian;
+
+  /// No description provided for @repGuardianCheck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşmadan önce incele'**
+  String get repGuardianCheck;
+
+  /// No description provided for @repGuardianInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'PDF yalnızca bu bilgileri içerir. Özel notların, değerlendirmelerin, çalışma süresi ve ödemeler eklenmez.'**
+  String get repGuardianInfo;
+
+  /// No description provided for @repLessons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dersler ve konular'**
+  String get repLessons;
+
+  /// No description provided for @repRemarks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmelerin'**
+  String get repRemarks;
+
+  /// No description provided for @repRemarksInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca sana görünür. PDF\'e eklenmez.'**
+  String get repRemarksInfo;
+
+  /// No description provided for @repPrepare.
+  ///
+  /// In tr, this message translates to:
+  /// **'PDF hazırla'**
+  String get repPrepare;
+
+  /// No description provided for @repBack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rapora dön'**
+  String get repBack;
+
+  /// No description provided for @repReady.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rapor hazır'**
+  String get repReady;
+
+  /// No description provided for @repLessonSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders özeti'**
+  String get repLessonSummary;
+
+  /// No description provided for @repOptions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya seçenekleri'**
+  String get repOptions;
+
+  /// No description provided for @repPdf.
+  ///
+  /// In tr, this message translates to:
+  /// **'PDF belgesi'**
+  String get repPdf;
+
+  /// No description provided for @repPdfInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders ve gelişim özeti'**
+  String get repPdfInfo;
+
+  /// No description provided for @repExcel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Excel çalışma kitabı'**
+  String get repExcel;
+
+  /// No description provided for @repExcelInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tüm ödeme dökümü · Yalnızca sana özel'**
+  String get repExcelInfo;
+
+  /// No description provided for @repSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosyalarıma kaydet'**
+  String get repSave;
+
+  /// No description provided for @repSaveInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cihazda sakla'**
+  String get repSaveInfo;
+
+  /// No description provided for @repSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya kaydedildi.'**
+  String get repSaved;
+
+  /// No description provided for @repNotSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya kaydedilemedi. Yeniden dene.'**
+  String get repNotSaved;
+
+  /// No description provided for @repNotPrepared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya hazırlanamadı.'**
+  String get repNotPrepared;
+
+  /// No description provided for @repPreparing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazırlanıyor'**
+  String get repPreparing;
+
+  /// No description provided for @repPages.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sayfa'**
+  String repPages(int count);
+
+  /// No description provided for @repSize.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} KB'**
+  String repSize(int count);
+
+  /// No description provided for @repWeekly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık özet'**
+  String get repWeekly;
+
+  /// No description provided for @repPreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rapor önizlemesi'**
+  String get repPreview;
+
+  /// No description provided for @repContents.
+  ///
+  /// In tr, this message translates to:
+  /// **'Raporda yer alanlar'**
+  String get repContents;
+
+  /// No description provided for @repContentsInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katılım, konular, ödevler, paylaşılan notlar ve geri bildirim'**
+  String get repContentsInfo;
+
+  /// No description provided for @repLedger.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme dökümü'**
+  String get repLedger;
+
+  /// No description provided for @repDate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tarih'**
+  String get repDate;
+
+  /// No description provided for @repKind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tür'**
+  String get repKind;
+
+  /// No description provided for @repDetail.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama'**
+  String get repDetail;
+
+  /// No description provided for @repDebt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Borç (TL)'**
+  String get repDebt;
+
+  /// No description provided for @repPaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahsilat (TL)'**
+  String get repPaid;
+
+  /// No description provided for @repCredits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders hakkı'**
+  String get repCredits;
+
+  /// No description provided for @repMethod.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yöntem'**
+  String get repMethod;
+
+  /// No description provided for @repNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not'**
+  String get repNote;
+
+  /// No description provided for @repLesson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders'**
+  String get repLesson;
+
+  /// No description provided for @repTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam'**
+  String get repTotal;
 }
 
 class _AppLocalizationsDelegate

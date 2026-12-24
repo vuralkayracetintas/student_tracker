@@ -34,6 +34,9 @@ import '../features/notifications/domain/notifications.dart';
 import '../features/notifications/presentation/notification_text.dart';
 import '../features/notifications/presentation/notifications_cubit.dart';
 import '../features/notifications/presentation/notifications_page.dart';
+import '../features/reports/domain/report.dart';
+import '../features/reports/presentation/report_cubit.dart';
+import '../features/reports/presentation/report_page.dart';
 
 class DersDefteriApp extends StatelessWidget {
   const DersDefteriApp({
@@ -50,6 +53,8 @@ class DersDefteriApp extends StatelessWidget {
     this.expenses,
     this.notifications,
     this.reminders,
+    this.reports,
+    this.files,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -61,6 +66,8 @@ class DersDefteriApp extends StatelessWidget {
   final ExpenseStore? expenses;
   final NotificationRepository? notifications;
   final ReminderDevice? reminders;
+  final ReportRepository? reports;
+  final FileSaver? files;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -80,6 +87,7 @@ class DersDefteriApp extends StatelessWidget {
               hasClassroom: classroom != null,
               hasLearning: learning != null,
               hasFinance: finance != null && expenses != null,
+              hasReports: reports != null && files != null,
               hasNotifications: notifications != null && reminders != null,
             )..start(),
           ),
@@ -120,6 +128,8 @@ class DersDefteriApp extends StatelessWidget {
               learning,
               finance,
               expenses,
+              reports,
+              files,
             ),
           ),
         ),
@@ -139,7 +149,11 @@ class _SessionRoot extends StatefulWidget {
     this.learning,
     this.finance,
     this.expenses,
+    this.reports,
+    this.files,
   );
+  final ReportRepository? reports;
+  final FileSaver? files;
   final DateTime Function() now;
   final LessonRepository? lessons;
   final ClassroomRepository? classroom;
@@ -226,6 +240,7 @@ class _SessionRootState extends State<_SessionRoot> {
                   active: !onLessons,
                   resumeRevision: session.resumeRevision,
                   now: widget.now,
+                  files: widget.files,
                   payments: switch (widget.finance) {
                     final repository? => (id) => ChildPayments(
                       repository,
@@ -292,6 +307,34 @@ class _SessionRootState extends State<_SessionRoot> {
                 studentId: session.financeStudent,
               ),
               child: FinancePage(studentId: session.financeStudent),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.reports && session.hasReports) {
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          // Kept while the save dialog of the device covers the app.
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: BlocProvider(
+              key: ValueKey((
+                state.account!.email,
+                state.account!.current,
+                session.reportStudent,
+              )),
+              create: (_) =>
+                  ReportCubit(widget.reports!, session.reportStudent!),
+              child: ReportPage(
+                files: widget.files!,
+                finance: widget.finance,
+                now: widget.now,
+              ),
             ),
           ),
           if (checking) const _SessionRetry(),

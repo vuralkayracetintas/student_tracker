@@ -347,6 +347,14 @@ class _Profile extends StatelessWidget {
               c.sun,
               () => context.read<SessionCubit>().classroom(student.id),
             ),
+          if (context.read<SessionCubit>().hasReports)
+            AccountTile(
+              s.learnGrowth,
+              s.repProfileInfo,
+              Icons.insights_outlined,
+              c.pink,
+              () => context.read<SessionCubit>().report(student.id),
+            ),
           if (context.read<SessionCubit>().hasFinance)
             AccountTile(
               s.finStudent,

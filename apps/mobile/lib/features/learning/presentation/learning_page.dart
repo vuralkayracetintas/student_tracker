@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/session_cubit.dart';
 import '../../../design_system/account_widgets.dart';
+import '../../../design_system/period_widgets.dart';
 import '../../../design_system/student_avatar.dart';
 import '../../../design_system/teacher_navigation.dart' show CapsuleNavigation;
 import '../../../design_system/theme.dart';
@@ -20,8 +21,12 @@ import '../../classroom/presentation/work_types.dart';
 import '../../dashboard/presentation/dashboard_art.dart';
 import '../../lessons/domain/lessons.dart' show LessonStatus;
 import '../../notifications/presentation/notification_bell.dart';
+import '../../reports/domain/report.dart' show FileSaver, fileStem;
+import '../../reports/presentation/export_panel.dart';
+import '../../reports/presentation/report_pdf.dart';
 import '../domain/learning.dart';
 import 'learning_bloc.dart';
+import 'report_tiles.dart';
 
 part 'focus.dart';
 part 'homework.dart';
@@ -39,6 +44,7 @@ enum _View {
   children,
   history,
   week,
+  export,
   focus,
   focusTime,
   mistakes,
@@ -57,7 +63,11 @@ class LearningPage extends StatefulWidget {
     required this.resumeRevision,
     required this.now,
     this.payments,
+    this.files,
   });
+
+  /// Offers the weekly PDF. Used only for a guardian.
+  final FileSaver? files;
 
   /// Builds the payments of one child. Used only for a guardian.
   final Widget Function(String studentId)? payments;
@@ -160,6 +170,8 @@ class _LearningPageState extends State<LearningPage> {
         show(workParent);
       case _View.topics || _View.mistakes || _View.exams || _View.badges:
         show(_View.progress);
+      case _View.export:
+        show(_View.week);
       case _View.focus:
         show(focusParent);
       case _View.focusTime:
@@ -228,6 +240,7 @@ class _LearningPageState extends State<LearningPage> {
     _View.children => s.learnChildren,
     _View.history => s.learnHistory,
     _View.week => s.learnWeek,
+    _View.export => s.repWeekly,
     _View.focus =>
       bloc.state.board?.practice.open == null ? s.focus : s.focusSession,
     _View.focusTime => s.focusTime,
@@ -309,6 +322,7 @@ class _LearningPageState extends State<LearningPage> {
                 _View.plan => [_PlanForm(board, widget.now()), ...plan(board)],
                 _View.history => history(board),
                 _View.week => weekly(board),
+                _View.export => export(board),
                 _View.children => const [],
                 _View.focus => focus(board),
                 _View.focusTime => [_FocusForm(board)],
@@ -361,6 +375,7 @@ class _LearningPageState extends State<LearningPage> {
       _View.examAdd ||
       _View.badges => _View.progress,
       _View.focusTime => _View.focus,
+      _View.export => _View.week,
       _ => view,
     };
     return SafeArea(

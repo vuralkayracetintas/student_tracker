@@ -5,9 +5,11 @@ import 'package:uuid/uuid.dart';
 
 import '../../../app/session_cubit.dart';
 import '../../../design_system/account_widgets.dart';
+import '../../../design_system/period_widgets.dart';
 import '../../../design_system/student_avatar.dart';
 import '../../../design_system/teacher_navigation.dart';
 import '../../../design_system/theme.dart';
+import '../../../design_system/trend_art.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/domain/session_repository.dart';
 import '../../auth/presentation/auth_page.dart' show failureText;
@@ -246,7 +248,16 @@ class _FinancePageState extends State<FinancePage> {
     final total = board.month(board.today);
     final spent = expensesIn(state.expenses ?? const [], board.today);
     return [
-      _WeekCard(total, board.today),
+      WeekCard(
+        title: s.finWeekly,
+        total: money(total.collected),
+        month: board.today,
+        values: total.weeks,
+        color: c.mint,
+        short: (v) => NumberFormat.compact(locale: 'tr').format(v / 100),
+        full: money,
+        highlight: (board.today.day - 1) ~/ 7,
+      ),
       AccountSection(
         s.finSummary(DateFormat('MMMM', 'tr').format(board.today)),
       ),
@@ -548,27 +559,7 @@ class _FinancePageState extends State<FinancePage> {
     void move(int by) =>
         setState(() => month = DateTime(current.year, current.month + by));
     return [
-      Row(
-        children: [
-          IconButton(
-            tooltip: s.ddPrev,
-            onPressed: () => move(-1),
-            icon: const Icon(Icons.chevron_left),
-          ),
-          Expanded(
-            child: Text(
-              DateFormat('MMMM yyyy', 'tr').format(current),
-              textAlign: TextAlign.center,
-              style: AppType.body(17, 23, c.ink),
-            ),
-          ),
-          IconButton(
-            tooltip: s.ddNext,
-            onPressed: () => move(1),
-            icon: const Icon(Icons.chevron_right),
-          ),
-        ],
-      ),
+      PeriodBar(monthText(current), move),
       const SizedBox(height: 10),
       AccountBanner(
         s.finNet,
@@ -611,109 +602,5 @@ class _FinancePageState extends State<FinancePage> {
           ),
       Text(s.finNetInfo),
     ];
-  }
-}
-
-/// What was collected in each week of this month.
-class _WeekCard extends StatelessWidget {
-  const _WeekCard(this.total, this.today);
-  final MonthTotal total;
-  final DateTime today;
-  @override
-  Widget build(BuildContext context) {
-    final s = AppLocalizations.of(context);
-    final c = AppColors.of(context);
-    final days = DateTime(today.year, today.month + 1, 0).day;
-    final weeks = total.weeks.take(days > 28 ? 5 : 4).toList();
-    final top = weeks.fold(1, (max, v) => v > max ? v : max);
-    final current = (today.day - 1) ~/ 7;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: c.surface,
-        border: Border.all(color: c.edge),
-        borderRadius: BorderRadius.circular(24),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 8,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(s.finWeekly, style: AppType.body(15, 20, c.ink)),
-                  Text(
-                    money(total.collected),
-                    style: AppType.display(30, 36, c.ink),
-                  ),
-                ],
-              ),
-              DecoratedBox(
-                decoration: ShapeDecoration(
-                  color: c.mint,
-                  shape: const StadiumBorder(),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 7,
-                  ),
-                  child: Text(
-                    DateFormat('MMMM yyyy', 'tr').format(today),
-                    style: AppType.body(14, 18, c.cardInk),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (final (i, value) in weeks.indexed) ...[
-                if (i > 0) const SizedBox(width: 8),
-                Expanded(
-                  child: Semantics(
-                    label: '${s.finWeek(i + 1)}: ${money(value)}',
-                    excludeSemantics: true,
-                    child: Column(
-                      children: [
-                        FittedBox(
-                          child: Text(
-                            NumberFormat.compact(locale: 'tr')
-                                .format(value / 100),
-                            style: AppType.body(13, 18, c.ink),
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Container(
-                          height: 6 + 40 * value / top,
-                          decoration: BoxDecoration(
-                            color: i == current ? c.mint : c.soft,
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        FittedBox(
-                          child: Text(
-                            s.finWeek(i + 1),
-                            style: AppType.body(13, 18, c.muted, bold: false),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ],
-          ),
-        ],
-      ),
-    );
   }
 }

@@ -158,6 +158,13 @@ class LearnerReport {
     blank: (sum?.blank ?? 0) + (e.blank ?? 0),
   );
 
+  bool get isEmpty =>
+      attended + missed + assigned == 0 &&
+      notes.isEmpty &&
+      feedback.isEmpty &&
+      exercises == null &&
+      exams == null;
+
   int attended = 0, missed = 0;
   int assigned = 0, completed = 0, waiting = 0, late = 0;
   Score? exercises, exams;
