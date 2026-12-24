@@ -1234,7 +1234,7 @@ abstract class AppLocalizations {
   /// No description provided for @ddRate.
   ///
   /// In tr, this message translates to:
-  /// **'Ücret (kuruş)'**
+  /// **'Ücret (TL)'**
   String get ddRate;
 
   /// No description provided for @ddSave.
@@ -2586,6 +2586,528 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'{net} net'**
   String examNet(String net);
+
+  /// No description provided for @finHome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelir ve gider'**
+  String get finHome;
+
+  /// No description provided for @finTracking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme takibi'**
+  String get finTracking;
+
+  /// No description provided for @finStudent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödeme durumu'**
+  String get finStudent;
+
+  /// No description provided for @finStudentInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Borç, tahsilat ve paketler'**
+  String get finStudentInfo;
+
+  /// No description provided for @finAddPayment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahsilat kaydı'**
+  String get finAddPayment;
+
+  /// No description provided for @finAddPaymentInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışarıda aldığın ödemeyi yaz'**
+  String get finAddPaymentInfo;
+
+  /// No description provided for @finPackage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders paketi'**
+  String get finPackage;
+
+  /// No description provided for @finPackageInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket tutarı hemen borç yazılır, ders hakkı eklenir.'**
+  String get finPackageInfo;
+
+  /// No description provided for @finAddPeriod.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem ücreti'**
+  String get finAddPeriod;
+
+  /// No description provided for @finPeriodInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylık veya haftalık ücreti elle yaz. O dönemin derslerini ücretsiz planla.'**
+  String get finPeriodInfo;
+
+  /// No description provided for @finPeriodTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönem (örneğin Aralık)'**
+  String get finPeriodTitle;
+
+  /// No description provided for @finPricing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ücretlendirme'**
+  String get finPricing;
+
+  /// No description provided for @finPricingInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu öğrenciye yeni ders planlarken önerilir. Planlanmış dersler değişmez.'**
+  String get finPricingInfo;
+
+  /// No description provided for @finExpenses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giderler'**
+  String get finExpenses;
+
+  /// No description provided for @finAddExpense.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gider ekle'**
+  String get finAddExpense;
+
+  /// No description provided for @finExpenseTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıklama (isteğe bağlı)'**
+  String get finExpenseTitle;
+
+  /// No description provided for @finNoExpenses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz gider eklemedin.'**
+  String get finNoExpenses;
+
+  /// No description provided for @finDeviceOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Giderlerin yalnızca bu cihazda saklanır. Başka cihazda görünmez.'**
+  String get finDeviceOnly;
+
+  /// No description provided for @finStorage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu cihazdaki giderler okunamadı veya kaydedilemedi.'**
+  String get finStorage;
+
+  /// No description provided for @finReports.
+  ///
+  /// In tr, this message translates to:
+  /// **'Raporlar'**
+  String get finReports;
+
+  /// No description provided for @finNet.
+  ///
+  /// In tr, this message translates to:
+  /// **'Net nakit'**
+  String get finNet;
+
+  /// No description provided for @finNetInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Net nakit, tahsilattan giderlerin çıkarılmasıyla bulunur.'**
+  String get finNetInfo;
+
+  /// No description provided for @finIncome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahsilat'**
+  String get finIncome;
+
+  /// No description provided for @finCharged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazılan borç'**
+  String get finCharged;
+
+  /// No description provided for @finByKind.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gider türleri'**
+  String get finByKind;
+
+  /// No description provided for @finOutside.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders ücreti uygulama içinden alınmaz. Burada yalnız dışarıda yapılan ödemeler kaydedilir.'**
+  String get finOutside;
+
+  /// No description provided for @finLateRule.
+  ///
+  /// In tr, this message translates to:
+  /// **'7 gün içinde ödenmeyen borç gecikmiş sayılır. Tahsilat en eski borçtan düşülür.'**
+  String get finLateRule;
+
+  /// No description provided for @finBalance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan borç'**
+  String get finBalance;
+
+  /// No description provided for @finAdvance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Peşin ödenen'**
+  String get finAdvance;
+
+  /// No description provided for @finOverdue.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikmiş ödeme'**
+  String get finOverdue;
+
+  /// No description provided for @finMoves.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareketler'**
+  String get finMoves;
+
+  /// No description provided for @finNoMoves.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz hareket yok.'**
+  String get finNoMoves;
+
+  /// No description provided for @finNoDebt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Borç yok'**
+  String get finNoDebt;
+
+  /// No description provided for @finPayment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahsilat'**
+  String get finPayment;
+
+  /// No description provided for @finFromPackage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paketten düşüldü'**
+  String get finFromPackage;
+
+  /// No description provided for @finPayments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödemeler'**
+  String get finPayments;
+
+  /// No description provided for @finPaymentsInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan borç ve hareketler'**
+  String get finPaymentsInfo;
+
+  /// No description provided for @finVoid.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal et'**
+  String get finVoid;
+
+  /// No description provided for @finVoidAsk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt iptal edilsin mi?'**
+  String get finVoidAsk;
+
+  /// No description provided for @finVoidReason.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerekçe'**
+  String get finVoidReason;
+
+  /// No description provided for @finVoidInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış kaydı üzerine dokunarak gerekçeyle iptal edebilirsin. Geçmişte görünmeye devam eder.'**
+  String get finVoidInfo;
+
+  /// No description provided for @finAmount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tutar'**
+  String get finAmount;
+
+  /// No description provided for @finAmountHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örneğin 1.250,50'**
+  String get finAmountHint;
+
+  /// No description provided for @finNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Not (yalnızca sen görürsün)'**
+  String get finNote;
+
+  /// No description provided for @finPackageCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders sayısı'**
+  String get finPackageCount;
+
+  /// No description provided for @finRent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kira'**
+  String get finRent;
+
+  /// No description provided for @finMaterial.
+  ///
+  /// In tr, this message translates to:
+  /// **'Materyal'**
+  String get finMaterial;
+
+  /// No description provided for @finTravel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ulaşım'**
+  String get finTravel;
+
+  /// No description provided for @finOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get finOther;
+
+  /// No description provided for @finConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu işlem şu an yapılamıyor. Kullanılmış paket veya daha önce iptal edilmiş kayıt olabilir. Listeyi yenile.'**
+  String get finConflict;
+
+  /// No description provided for @finOverdueInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount} gecikti'**
+  String finOverdueInfo(String amount);
+
+  /// No description provided for @finPackageOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} derslik paket'**
+  String finPackageOf(int count);
+
+  /// No description provided for @finMove.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ders'**
+  String finMove(String count);
+
+  /// No description provided for @finPaid.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount} alındı'**
+  String finPaid(String amount);
+
+  /// No description provided for @finDebt.
+  ///
+  /// In tr, this message translates to:
+  /// **'{amount} borç'**
+  String finDebt(String amount);
+
+  /// No description provided for @finVoided.
+  ///
+  /// In tr, this message translates to:
+  /// **'İptal edildi: {reason}'**
+  String finVoided(String reason);
+
+  /// No description provided for @finCash.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nakit'**
+  String get finCash;
+
+  /// No description provided for @finTransfer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Banka havalesi'**
+  String get finTransfer;
+
+  /// No description provided for @finCard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kart'**
+  String get finCard;
+
+  /// No description provided for @finLateToday.
+  ///
+  /// In tr, this message translates to:
+  /// **'bugün gecikti'**
+  String get finLateToday;
+
+  /// No description provided for @finSettled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ödendi'**
+  String get finSettled;
+
+  /// No description provided for @finOpenBalance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık bakiye'**
+  String get finOpenBalance;
+
+  /// No description provided for @finAfter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahsilattan sonra'**
+  String get finAfter;
+
+  /// No description provided for @finLessonMoves.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders hareketleri'**
+  String get finLessonMoves;
+
+  /// No description provided for @finNewPackage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni paket tanımla'**
+  String get finNewPackage;
+
+  /// No description provided for @finPackageUse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paket kullanımı'**
+  String get finPackageUse;
+
+  /// No description provided for @finUsedInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamamlanan derslerde düşülür'**
+  String get finUsedInfo;
+
+  /// No description provided for @finLastPackage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son paket'**
+  String get finLastPackage;
+
+  /// No description provided for @finPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen'**
+  String get finPending;
+
+  /// No description provided for @finPendingTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen toplam'**
+  String get finPendingTotal;
+
+  /// No description provided for @finAccounts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci hesapları'**
+  String get finAccounts;
+
+  /// No description provided for @finExpense.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gider'**
+  String get finExpense;
+
+  /// No description provided for @finExpenseInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca bu cihazda'**
+  String get finExpenseInfo;
+
+  /// No description provided for @finOpenReport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aylık raporu aç'**
+  String get finOpenReport;
+
+  /// No description provided for @finAddPaymentTile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahsilat kaydı ekle'**
+  String get finAddPaymentTile;
+
+  /// No description provided for @finWeekly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Haftalık tahsilat'**
+  String get finWeekly;
+
+  /// No description provided for @finDue.
+  ///
+  /// In tr, this message translates to:
+  /// **'son gün {day}'**
+  String finDue(String day);
+
+  /// No description provided for @finLate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün gecikti'**
+  String finLate(int days);
+
+  /// No description provided for @finLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan {count}'**
+  String finLeft(int count);
+
+  /// No description provided for @finCreditsLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalan hak · {count} ders'**
+  String finCreditsLeft(int count);
+
+  /// No description provided for @finUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ders kullanıldı'**
+  String finUsed(int count);
+
+  /// No description provided for @finUsedOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{used} / {total} ders kullanıldı'**
+  String finUsedOf(int used, int total);
+
+  /// No description provided for @finLessonsLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} ders kaldı'**
+  String finLessonsLeft(int count);
+
+  /// No description provided for @finPackageOfSubject.
+  ///
+  /// In tr, this message translates to:
+  /// **'{subject} paketi'**
+  String finPackageOfSubject(String subject);
+
+  /// No description provided for @finSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{month} özeti'**
+  String finSummary(String month);
+
+  /// No description provided for @finChargedTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ay yazılan borç {amount}'**
+  String finChargedTotal(String amount);
+
+  /// No description provided for @finWeek.
+  ///
+  /// In tr, this message translates to:
+  /// **'{number}. hafta'**
+  String finWeek(int number);
 }
 
 class _AppLocalizationsDelegate

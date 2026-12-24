@@ -11,6 +11,8 @@ class StudentApi implements StudentRepository {
     data['subject'] as String,
     grade: data['grade'] as String?,
     goal: data['goal'] as String?,
+    pricing: data['pricing'] as String? ?? 'free',
+    rate: data['rate'] as int? ?? 0,
   );
 
   @override

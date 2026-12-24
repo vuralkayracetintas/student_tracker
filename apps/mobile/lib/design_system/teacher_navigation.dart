@@ -10,9 +10,10 @@ class TeacherNavigation extends StatelessWidget {
     super.key,
     this.students = false,
     this.calendar = false,
+    this.wallet = false,
     this.onAdd,
   });
-  final bool students, calendar;
+  final bool students, calendar, wallet;
   final VoidCallback? onAdd;
 
   @override
@@ -26,7 +27,9 @@ class TeacherNavigation extends StatelessWidget {
       (Icons.account_balance_wallet_outlined, strings.wallet),
     ];
 
-    final selected = calendar
+    final selected = wallet
+        ? 4
+        : calendar
         ? 3
         : students
         ? 1
@@ -35,7 +38,7 @@ class TeacherNavigation extends StatelessWidget {
     void change(int index) {
       switch (index) {
         case 0:
-          session.back();
+          session.home();
         case 1:
           session.open(StepId.students);
         case 2:
@@ -46,16 +49,22 @@ class TeacherNavigation extends StatelessWidget {
           }
         case 3:
           session.calendar();
+        case 4:
+          session.finance();
       }
     }
 
-    final available = session.hasCalendar ? 4 : 2;
+    bool available(int index) => switch (index) {
+      2 || 3 => session.hasCalendar,
+      4 => session.hasFinance,
+      _ => true,
+    };
     return CapsuleNavigation([
       for (final (index, item) in items.indexed)
         (
           icon: item.$1,
           label: item.$2,
-          open: index < available ? () => change(index) : null,
+          open: available(index) ? () => change(index) : null,
         ),
     ], selected);
   }

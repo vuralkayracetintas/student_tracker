@@ -347,6 +347,14 @@ class _Profile extends StatelessWidget {
               c.sun,
               () => context.read<SessionCubit>().classroom(student.id),
             ),
+          if (context.read<SessionCubit>().hasFinance)
+            AccountTile(
+              s.finStudent,
+              s.finStudentInfo,
+              Icons.account_balance_wallet_outlined,
+              c.lavender,
+              () => context.read<SessionCubit>().finance(student.id),
+            ),
           if (student.goal case final goal?) ...[
             AccountSection(s.goal),
             CustomPaint(

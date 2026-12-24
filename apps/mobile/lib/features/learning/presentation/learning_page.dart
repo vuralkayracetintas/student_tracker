@@ -45,6 +45,7 @@ enum _View {
   exams,
   examAdd,
   badges,
+  payments,
 }
 
 class LearningPage extends StatefulWidget {
@@ -54,7 +55,11 @@ class LearningPage extends StatefulWidget {
     required this.active,
     required this.resumeRevision,
     required this.now,
+    this.payments,
   });
+
+  /// Builds the payments of one child. Used only for a guardian.
+  final Widget Function(String studentId)? payments;
 
   /// False for a guardian, whose screens never write.
   final bool student;
@@ -230,6 +235,7 @@ class _LearningPageState extends State<LearningPage> {
     _View.exams => s.exams,
     _View.examAdd => s.examAdd,
     _View.badges => s.badges,
+    _View.payments => s.finPayments,
   };
 
   String message(Failure failure) => switch (failure) {
@@ -259,14 +265,12 @@ class _LearningPageState extends State<LearningPage> {
               board?.student.fullName ??
               (widget.student ? s.student : s.guardian),
           onBack: view == _View.home ? null : back,
-          trailing: widget.student
-              ? IconButton(
-                  tooltip: s.account,
-                  onPressed: () => session.open(StepId.account),
-                  style: IconButton.styleFrom(backgroundColor: c.soft),
-                  icon: const Icon(Icons.person_outline),
-                )
-              : null,
+          trailing: IconButton(
+            tooltip: s.account,
+            onPressed: () => session.open(StepId.account),
+            style: IconButton.styleFrom(backgroundColor: c.soft),
+            icon: const Icon(Icons.person_outline),
+          ),
           busy: state.busy && board != null,
           bottom: MediaQuery.viewInsetsOf(context).bottom > 0
               ? null
@@ -317,6 +321,7 @@ class _LearningPageState extends State<LearningPage> {
                   _ExamForm(board, widget.now(), key: const ValueKey('exam')),
                 ],
                 _View.badges => badges(board),
+                _View.payments => [widget.payments!(board.student.id)],
               },
             const SizedBox(height: 16),
           ],
@@ -336,6 +341,12 @@ class _LearningPageState extends State<LearningPage> {
       ] else ...[
         (Icons.calendar_today_outlined, s.learnHistory, _View.history),
         (Icons.assignment_outlined, s.learnWork, _View.homework),
+        if (widget.payments != null)
+          (
+            Icons.account_balance_wallet_outlined,
+            s.finPayments,
+            _View.payments,
+          ),
         (Icons.insights_outlined, s.learnWeek, _View.week),
       ],
     ];
@@ -373,13 +384,6 @@ class _LearningPageState extends State<LearningPage> {
                       show(next);
                   }
                 },
-              ),
-            // A student opens the account from the top corner.
-            if (!widget.student)
-              (
-                icon: Icons.person_outline,
-                label: s.account,
-                open: () => session.open(StepId.account),
               ),
           ], items.indexWhere((item) => item.$3 == current)),
         ),
@@ -545,6 +549,14 @@ class _LearningPageState extends State<LearningPage> {
         c.sun,
         () => show(_View.homework),
       ),
+      if (widget.payments != null)
+        AccountTile(
+          s.finPayments,
+          s.finPaymentsInfo,
+          Icons.account_balance_wallet_outlined,
+          c.mint,
+          () => show(_View.payments),
+        ),
       AccountTile(
         s.learnHistory,
         s.learnAttendance,

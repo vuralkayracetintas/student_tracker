@@ -318,7 +318,7 @@ class _PlanFormState extends State<_PlanForm> {
         'intervalWeeks': int.tryParse(interval) ?? 0,
         'pricing': pricing,
         'rate': pricing == 'hourly' || pricing == 'fixed'
-            ? int.tryParse(rate) ?? 0
+            ? parseMoney(rate) ?? 0
             : 0,
       }),
     );
@@ -345,7 +345,12 @@ class _PlanFormState extends State<_PlanForm> {
             title: Text(student.fullName),
             subtitle: Text(student.subject),
             trailing: const Icon(Icons.edit_outlined),
-            onTap: () => setState(() => selected = null),
+            onTap: () => setState(() {
+              selected = null;
+              // The suggested price belongs to that student only.
+              pricing = 'free';
+              rate = '';
+            }),
           )
         else ...[
           if (bloc.teaching) ...[
@@ -380,7 +385,11 @@ class _PlanFormState extends State<_PlanForm> {
                 student.fullName,
                 AppColors.of(context).mint,
               ),
-              onTap: () => setState(() => selected = student),
+              onTap: () => setState(() {
+                selected = student;
+                pricing = student.pricing;
+                rate = student.rate > 0 ? moneyText(student.rate) : '';
+              }),
             ),
           if (page case final p?)
             Wrap(
@@ -449,7 +458,11 @@ class _PlanFormState extends State<_PlanForm> {
             (v) => setState(() => pricing = v),
           ),
           if (pricing == 'hourly' || pricing == 'fixed')
-            _field(s.ddRate, rate, (v) => rate = v, number: true),
+            KeyedSubtree(
+              // A new selection brings its own suggested rate.
+              key: ValueKey(('rate', selected?.id)),
+              child: _field(s.ddRate, rate, (v) => rate = v),
+            ),
         ],
         if (lesson?.series == true && widget.view == _View.reschedule)
           _choices(_scope(s), scope, (v) => setState(() => scope = v)),

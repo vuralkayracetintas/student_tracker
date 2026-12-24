@@ -618,7 +618,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ddHourly => 'Saatlik';
 
   @override
-  String get ddRate => 'Ücret (kuruş)';
+  String get ddRate => 'Ücret (TL)';
 
   @override
   String get ddSave => 'Kaydet';
@@ -1340,5 +1340,310 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String examNet(String net) {
     return '$net net';
+  }
+
+  @override
+  String get finHome => 'Gelir ve gider';
+
+  @override
+  String get finTracking => 'Ödeme takibi';
+
+  @override
+  String get finStudent => 'Ödeme durumu';
+
+  @override
+  String get finStudentInfo => 'Borç, tahsilat ve paketler';
+
+  @override
+  String get finAddPayment => 'Tahsilat kaydı';
+
+  @override
+  String get finAddPaymentInfo => 'Dışarıda aldığın ödemeyi yaz';
+
+  @override
+  String get finPackage => 'Ders paketi';
+
+  @override
+  String get finPackageInfo =>
+      'Paket tutarı hemen borç yazılır, ders hakkı eklenir.';
+
+  @override
+  String get finAddPeriod => 'Dönem ücreti';
+
+  @override
+  String get finPeriodInfo =>
+      'Aylık veya haftalık ücreti elle yaz. O dönemin derslerini ücretsiz planla.';
+
+  @override
+  String get finPeriodTitle => 'Dönem (örneğin Aralık)';
+
+  @override
+  String get finPricing => 'Ücretlendirme';
+
+  @override
+  String get finPricingInfo =>
+      'Bu öğrenciye yeni ders planlarken önerilir. Planlanmış dersler değişmez.';
+
+  @override
+  String get finExpenses => 'Giderler';
+
+  @override
+  String get finAddExpense => 'Gider ekle';
+
+  @override
+  String get finExpenseTitle => 'Açıklama (isteğe bağlı)';
+
+  @override
+  String get finNoExpenses => 'Henüz gider eklemedin.';
+
+  @override
+  String get finDeviceOnly =>
+      'Giderlerin yalnızca bu cihazda saklanır. Başka cihazda görünmez.';
+
+  @override
+  String get finStorage =>
+      'Bu cihazdaki giderler okunamadı veya kaydedilemedi.';
+
+  @override
+  String get finReports => 'Raporlar';
+
+  @override
+  String get finNet => 'Net nakit';
+
+  @override
+  String get finNetInfo =>
+      'Net nakit, tahsilattan giderlerin çıkarılmasıyla bulunur.';
+
+  @override
+  String get finIncome => 'Tahsilat';
+
+  @override
+  String get finCharged => 'Yazılan borç';
+
+  @override
+  String get finByKind => 'Gider türleri';
+
+  @override
+  String get finOutside =>
+      'Ders ücreti uygulama içinden alınmaz. Burada yalnız dışarıda yapılan ödemeler kaydedilir.';
+
+  @override
+  String get finLateRule =>
+      '7 gün içinde ödenmeyen borç gecikmiş sayılır. Tahsilat en eski borçtan düşülür.';
+
+  @override
+  String get finBalance => 'Kalan borç';
+
+  @override
+  String get finAdvance => 'Peşin ödenen';
+
+  @override
+  String get finOverdue => 'Gecikmiş ödeme';
+
+  @override
+  String get finMoves => 'Hareketler';
+
+  @override
+  String get finNoMoves => 'Henüz hareket yok.';
+
+  @override
+  String get finNoDebt => 'Borç yok';
+
+  @override
+  String get finPayment => 'Tahsilat';
+
+  @override
+  String get finFromPackage => 'Paketten düşüldü';
+
+  @override
+  String get finPayments => 'Ödemeler';
+
+  @override
+  String get finPaymentsInfo => 'Kalan borç ve hareketler';
+
+  @override
+  String get finVoid => 'İptal et';
+
+  @override
+  String get finVoidAsk => 'Kayıt iptal edilsin mi?';
+
+  @override
+  String get finVoidReason => 'Gerekçe';
+
+  @override
+  String get finVoidInfo =>
+      'Yanlış kaydı üzerine dokunarak gerekçeyle iptal edebilirsin. Geçmişte görünmeye devam eder.';
+
+  @override
+  String get finAmount => 'Tutar';
+
+  @override
+  String get finAmountHint => 'Örneğin 1.250,50';
+
+  @override
+  String get finNote => 'Not (yalnızca sen görürsün)';
+
+  @override
+  String get finPackageCount => 'Ders sayısı';
+
+  @override
+  String get finRent => 'Kira';
+
+  @override
+  String get finMaterial => 'Materyal';
+
+  @override
+  String get finTravel => 'Ulaşım';
+
+  @override
+  String get finOther => 'Diğer';
+
+  @override
+  String get finConflict =>
+      'Bu işlem şu an yapılamıyor. Kullanılmış paket veya daha önce iptal edilmiş kayıt olabilir. Listeyi yenile.';
+
+  @override
+  String finOverdueInfo(String amount) {
+    return '$amount gecikti';
+  }
+
+  @override
+  String finPackageOf(int count) {
+    return '$count derslik paket';
+  }
+
+  @override
+  String finMove(String count) {
+    return '$count ders';
+  }
+
+  @override
+  String finPaid(String amount) {
+    return '$amount alındı';
+  }
+
+  @override
+  String finDebt(String amount) {
+    return '$amount borç';
+  }
+
+  @override
+  String finVoided(String reason) {
+    return 'İptal edildi: $reason';
+  }
+
+  @override
+  String get finCash => 'Nakit';
+
+  @override
+  String get finTransfer => 'Banka havalesi';
+
+  @override
+  String get finCard => 'Kart';
+
+  @override
+  String get finLateToday => 'bugün gecikti';
+
+  @override
+  String get finSettled => 'Ödendi';
+
+  @override
+  String get finOpenBalance => 'Açık bakiye';
+
+  @override
+  String get finAfter => 'Tahsilattan sonra';
+
+  @override
+  String get finLessonMoves => 'Ders hareketleri';
+
+  @override
+  String get finNewPackage => 'Yeni paket tanımla';
+
+  @override
+  String get finPackageUse => 'Paket kullanımı';
+
+  @override
+  String get finUsedInfo => 'Tamamlanan derslerde düşülür';
+
+  @override
+  String get finLastPackage => 'Son paket';
+
+  @override
+  String get finPending => 'Bekleyen';
+
+  @override
+  String get finPendingTotal => 'Bekleyen toplam';
+
+  @override
+  String get finAccounts => 'Öğrenci hesapları';
+
+  @override
+  String get finExpense => 'Gider';
+
+  @override
+  String get finExpenseInfo => 'Yalnızca bu cihazda';
+
+  @override
+  String get finOpenReport => 'Aylık raporu aç';
+
+  @override
+  String get finAddPaymentTile => 'Tahsilat kaydı ekle';
+
+  @override
+  String get finWeekly => 'Haftalık tahsilat';
+
+  @override
+  String finDue(String day) {
+    return 'son gün $day';
+  }
+
+  @override
+  String finLate(int days) {
+    return '$days gün gecikti';
+  }
+
+  @override
+  String finLeft(int count) {
+    return 'Kalan $count';
+  }
+
+  @override
+  String finCreditsLeft(int count) {
+    return 'Kalan hak · $count ders';
+  }
+
+  @override
+  String finUsed(int count) {
+    return '$count ders kullanıldı';
+  }
+
+  @override
+  String finUsedOf(int used, int total) {
+    return '$used / $total ders kullanıldı';
+  }
+
+  @override
+  String finLessonsLeft(int count) {
+    return '$count ders kaldı';
+  }
+
+  @override
+  String finPackageOfSubject(String subject) {
+    return '$subject paketi';
+  }
+
+  @override
+  String finSummary(String month) {
+    return '$month özeti';
+  }
+
+  @override
+  String finChargedTotal(String amount) {
+    return 'Bu ay yazılan borç $amount';
+  }
+
+  @override
+  String finWeek(int number) {
+    return '$number. hafta';
   }
 }

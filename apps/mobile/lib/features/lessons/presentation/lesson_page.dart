@@ -16,6 +16,8 @@ import '../../auth/presentation/auth_page.dart' show failureText;
 import '../../dashboard/presentation/dashboard_art.dart';
 import '../../classroom/domain/classroom.dart';
 import '../../classroom/presentation/work_types.dart';
+import '../../finance/domain/finance.dart';
+import '../../finance/presentation/statement_view.dart' show money;
 import '../../students/domain/student_repository.dart';
 import '../../students/presentation/students_cubit.dart';
 import '../domain/lessons.dart';

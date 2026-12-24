@@ -6,9 +6,21 @@ typedef StudentDraft = ({
 });
 
 class Student {
-  const Student(this.id, this.fullName, this.subject, {this.grade, this.goal});
+  const Student(
+    this.id,
+    this.fullName,
+    this.subject, {
+    this.grade,
+    this.goal,
+    this.pricing = 'free',
+    this.rate = 0,
+  });
   final String id, fullName, subject;
   final String? grade, goal;
+
+  /// Suggested price for a new lesson, in kuruş. Only the teacher receives it.
+  final String pricing;
+  final int rate;
 }
 
 class StudentPage {

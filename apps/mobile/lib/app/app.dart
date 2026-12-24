@@ -20,6 +20,10 @@ import '../features/invitations/domain/invitation_repository.dart';
 import '../features/invitations/presentation/join_page.dart';
 import 'session_cubit.dart';
 import 'theme_cubit.dart';
+import '../features/finance/domain/finance.dart';
+import '../features/finance/presentation/finance_bloc.dart';
+import '../features/finance/presentation/finance_page.dart';
+import '../features/finance/presentation/statement_view.dart';
 import '../features/learning/domain/learning.dart';
 import '../features/learning/presentation/learning_bloc.dart';
 import '../features/learning/presentation/learning_page.dart';
@@ -38,6 +42,8 @@ class DersDefteriApp extends StatelessWidget {
     this.lessons,
     this.classroom,
     this.learning,
+    this.finance,
+    this.expenses,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -45,6 +51,8 @@ class DersDefteriApp extends StatelessWidget {
   final LessonRepository? lessons;
   final ClassroomRepository? classroom;
   final LearningRepository? learning;
+  final FinanceRepository? finance;
+  final ExpenseStore? expenses;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -63,6 +71,7 @@ class DersDefteriApp extends StatelessWidget {
               hasCalendar: lessons != null,
               hasClassroom: classroom != null,
               hasLearning: learning != null,
+              hasFinance: finance != null && expenses != null,
             )..start(),
           ),
         ],
@@ -85,6 +94,8 @@ class DersDefteriApp extends StatelessWidget {
               now,
               classroom,
               learning,
+              finance,
+              expenses,
             ),
           ),
         ),
@@ -102,11 +113,15 @@ class _SessionRoot extends StatefulWidget {
     this.now,
     this.classroom,
     this.learning,
+    this.finance,
+    this.expenses,
   );
   final DateTime Function() now;
   final LessonRepository? lessons;
   final ClassroomRepository? classroom;
   final LearningRepository? learning;
+  final FinanceRepository? finance;
+  final ExpenseStore? expenses;
   final StudentRepository students;
   final DashboardRepository repository;
   final DateTime day;
@@ -187,6 +202,14 @@ class _SessionRootState extends State<_SessionRoot> {
                   active: !onLessons,
                   resumeRevision: session.resumeRevision,
                   now: widget.now,
+                  payments: switch (widget.finance) {
+                    final repository? => (id) => ChildPayments(
+                      repository,
+                      id,
+                      key: ValueKey((id, session.resumeRevision)),
+                    ),
+                    null => null,
+                  },
                 ),
               ),
             ),
@@ -217,6 +240,34 @@ class _SessionRootState extends State<_SessionRoot> {
               )),
               create: (_) => ClassroomBloc(widget.classroom!),
               child: ClassroomPage(studentId: session.fileStudent),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.finance && session.hasFinance) {
+      final checking = state.busy || state.error != null;
+      final current = state.account!.current!;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: BlocProvider(
+              key: ValueKey((
+                state.account!.email,
+                current,
+                session.financeStudent,
+              )),
+              create: (_) => FinanceBloc(
+                widget.finance!,
+                widget.expenses!,
+                current.membershipId,
+                studentId: session.financeStudent,
+              ),
+              child: FinancePage(studentId: session.financeStudent),
             ),
           ),
           if (checking) const _SessionRetry(),

@@ -792,7 +792,9 @@ class _Pricing extends StatefulWidget {
 
 class _PricingState extends State<_Pricing> {
   late String pricing = widget.lesson.pricing;
-  late String rate = widget.lesson.rate.toString();
+  late String rate = widget.lesson.rate > 0
+      ? moneyText(widget.lesson.rate)
+      : '';
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context);
@@ -801,24 +803,17 @@ class _PricingState extends State<_Pricing> {
     final paid = pricing == 'fixed' || pricing == 'hourly';
     return ExpansionTile(
       title: Text(labels[lesson.pricing]!),
-      subtitle: lesson.rate > 0
-          ? Text(
-              NumberFormat.currency(
-                locale: 'tr_TR',
-                symbol: '₺',
-              ).format(lesson.rate / 100),
-            )
-          : null,
+      subtitle: lesson.rate > 0 ? Text(money(lesson.rate)) : null,
       children: [
         _choices(labels, pricing, (v) => setState(() => pricing = v)),
-        if (paid) _field(s.ddRate, rate, (v) => rate = v, number: true),
+        if (paid) _field(s.ddRate, rate, (v) => rate = v),
         OutlinedButton(
           onPressed: () => context.read<LessonBloc>().add(
             Submit(Operation.transition, {
               'version': lesson.version,
               'action': 'price',
               'pricing': pricing,
-              'rate': paid ? int.tryParse(rate) ?? 0 : 0,
+              'rate': paid ? parseMoney(rate) ?? 0 : 0,
             }, id: lesson.id),
           ),
           child: Text(s.ddSave),

@@ -132,7 +132,9 @@ class AccountBanner extends StatelessWidget {
     super.key,
     this.trailing,
     this.compact = false,
+    this.color,
   });
+  final Color? color;
   final String label, title;
   final Widget? trailing;
   final bool compact;
@@ -142,7 +144,9 @@ class AccountBanner extends StatelessWidget {
     final size = compact ? 96.0 : 124.0;
     return CustomPaint(
       painter: ProgramBackground(
-        trailing != null
+        color != null
+            ? color!
+            : trailing != null
             ? c.mint
             : compact
             ? c.sun
@@ -209,7 +213,11 @@ class AccountTile extends StatelessWidget {
     this.onTap, {
     super.key,
     this.compact = false,
+    this.leading,
   });
+
+  /// Replaces the icon, for example with a student's initials.
+  final Widget? leading;
   final String title, subtitle;
   final bool compact;
   final IconData icon;
@@ -236,11 +244,12 @@ class AccountTile extends StatelessWidget {
             ),
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: color,
-                  child: Icon(icon, size: 21, color: c.cardInk),
-                ),
+                leading ??
+                    CircleAvatar(
+                      radius: 20,
+                      backgroundColor: color,
+                      child: Icon(icon, size: 21, color: c.cardInk),
+                    ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -269,7 +278,7 @@ class AccountTile extends StatelessWidget {
 class AccountAction extends StatelessWidget {
   const AccountAction(this.label, this.action, {super.key});
   final String label;
-  final VoidCallback action;
+  final VoidCallback? action;
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
@@ -285,7 +294,7 @@ class AccountAction extends StatelessWidget {
         child: Text(
           label,
           textAlign: TextAlign.center,
-          style: AppType.body(17, 22, c.navInk),
+          style: AppType.body(17, 22, action == null ? c.muted : c.navInk),
         ),
       ),
     );
