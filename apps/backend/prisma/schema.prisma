@@ -34,6 +34,7 @@ model User {
   mistakes            Mistake[]
   practiceExams       PracticeExam[]
   alerts              AlertSetting[]
+  subscription        Subscription?
 }
 
 model Challenge {
@@ -539,4 +540,20 @@ model AlertSetting {
   readAt       DateTime? @db.Timestamptz(3)
 
   @@id([workspaceId, userId, role])
+}
+
+enum Plan {
+  monthly
+  yearly
+}
+
+// The app membership of a teacher account. Never related to lesson payments.
+// No endpoint writes it: a store integration has to confirm a purchase first.
+model Subscription {
+  userId   String   @id @db.Uuid
+  user     User     @relation(fields: [userId], references: [id])
+  plan     Plan
+  startsAt DateTime @db.Timestamptz(3)
+  endsAt   DateTime @db.Timestamptz(3)
+  renews   Boolean  @default(true)
 }
