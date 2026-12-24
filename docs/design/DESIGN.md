@@ -73,3 +73,10 @@ Figma MCP kotası dolu olduğundan canlı çerçeveler okunamadı. Ekranlar D01 
 - Kapsül menü beş hedef taşır: ana sayfa, program, ödevler, rapor ve hesap. Öğrencide program takvimi, velide ders geçmişini açar.
 - Birden fazla bağlı kayıt varsa seçim başlığın altında durur. Geçişte önceki çocuğun bilgisi ekrandan kalkar.
 - 390 × 844 ile 320 × 568 ve iki kat yazı iki temada widget testine dahildir.
+
+## DD-10C · D70, D78 ve D80
+
+Altı çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Üç nokta menüsü ve örnek yüzdeler yer almaz.
+
+- D70'te başlık “Gelişim raporu”dur, öğrencinin adı üstte yazar. Ay seçimi, D40'ın hafta grafiği ve akademik özet kullanılır.
+- D78'de PDF veya Excel seçilir, “Dosyalarıma kaydet” seçileni saklar. D80'de dosya adı ve boyutu gerçektir, alt menü korunur.

@@ -1,10 +1,59 @@
 # İş devri
 
-- **DD-10A · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Bildirimler ve hatırlatmalar [karar 36](DECISIONS.md) ile geliştirildi. [Plan](DD-10A-TEKNIK-PLAN.md) · [Kapanış](#dd-10a--kapanış-kaydı--24-aralık-2026) · [Kontrol ve düzeltmeler](#dd-10a--bağımsız-kontrol-ve-düzeltmeler--24-aralık-2026).
-- **Sürüm** · `main`, taban `6a2a4b4`, backend `9bb4ad2`, mobil `daa783f`, belgeler ayrı commit'te. 44 uygulama dosyası, SHA-256 `f8b8250703c24b12bcbc506bc082d05777e8780ae9d2972146c1fd6dd618152f`, son incelenen sürümle aynı.
-- **Bağımsız kontrol** · Antigravity iki turda inceledi. 3 Medium ve 5 Low düzeltildi, açık bulgu yok.
-- **Yetki** · Kullanıcı temiz rapor koşuluyla commit ve push onayı verdi. DD-10'un diğer alt görevleri için onay yok.
-- **Sıradaki adım** · DD-10'un sıradaki alt görevi yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10a-takip-maddeleri) açık.
+- **DD-10C · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Öğretmen gelişim raporu, PDF, Excel dökümü ve veli PDF'i [karar 37](DECISIONS.md) ile geliştirildi. [Plan](DD-10C-TEKNIK-PLAN.md) · [Kapanış](#dd-10c--kapanış-kaydı--24-aralık-2026) · [Kontrol ve düzeltmeler](#dd-10c--bağımsız-kontrol-ve-düzeltmeler--24-aralık-2026).
+- **Sürüm** · `main`, taban `f2e0fec`, backend `66a5c90`, mobil `bc29ad3`, belgeler ayrı commit'te. 40 uygulama dosyası, SHA-256 `5b9b566d3ea3ed74a20f3b5adba7be879c797d24a58275ead7b3f4738c2e39db`.
+- **Sonuçlar** · Birim 17/17, e2e 87/87, mobil 271/271, analiz temiz. Antigravity iki turda inceledi: iki Low düzeltildi, biri bilinen sınır, açık bulgu yok. iOS'ta dosya kaydetme denenemedi. e2e düzeltmeden önceki sürümde koştu, sunucu kaynağı değişmedi.
+- **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10c-takip-maddeleri) açık.
+
+## DD-10C · Kapanış kaydı · 24 Aralık 2026
+
+Antigravity `5b9b566d…` sürümünde L1 ve L2'yi kapattı, L3'ün bilinen sınır sayılmasını uygun buldu. Yeni bulgu yok. Dosya özeti başta ve sonda aynı.
+
+- **Testler** · Tip denetimi ve analiz temiz, birim 17/17, mobil 271/271. e2e 87/87 önceki turda koştu, sunucu kaynağı değişmedi.
+- **Elle tur, Android 37 emülatörü ve yerel sunucu** · Öğretmen aylık raporu açtı, PDF ve Excel kaydetti. Veli haftalık PDF'i kaydetti. L2 düzeltmesi cihazda da doğrulandı.
+- **Dosya içeriği** · İki PDF'te özel not, öğrenci notu, değerlendirme, sonraki hedef, odak süresi, ödeme, gider ve ikinci çocuk yok. Excel toplamları bakiyeyle uyumlu, iptal edilen ödeme yok. PDF'ler görsel olarak, Excel yalnız XML düzeyinde açıldı.
+- **Denenmeyen** · iOS'ta Kaydet ve Vazgeç. Pencere açılıyor, Device Hub dokunmayı engelliyor. Gerçek telefon, ekran okuyucu ve Microsoft Excel de denenmedi.
+
+**Git işlemleri** · Backend `66a5c90`, mobil `bc29ad3`. Belgeler ayrı commit'te. Push kullanıcı onayıyla `origin/main` dalına.
+
+## DD-10C · Bağımsız kontrol ve düzeltmeler · 24 Aralık 2026
+
+**Antigravity raporu** · `072a8d02…`, 40 dosya, başta ve sonda aynı. Critical, High ve Medium bulgu yok. Birim 17/17, izole PostgreSQL 17'de e2e 87/87, mobil 271/271, analiz temiz. Android 37'de kayıt penceresinden vazgeçme 1/1. Android'de Kaydet, aracın düğmeyi bulamaması yüzünden sonuçlanmadı.
+
+| Bulgu | Karar |
+|---|---|
+| L1 · Sözleşme testi `/reports` yolunun güvenlik tanımını denetlemiyordu | Teste eklendi. |
+| L2 · Seçili dosya türüne yeniden dokunmak dosyayı baştan hazırlıyor ve “Dosya kaydedildi” bilgisini siliyordu | Seçili tür yalnız hazırlama başarısızsa yeniden dener. Testi, düzeltme kaldırılınca başarısız oldu. |
+| L3 · Odak alanın, ders ve ödev ayı telefonun saat dilimini kullanıyor | Değiştirilmedi. Uygulamadaki bütün ders tarihleri telefon saatiyle gösterilir. Yalnız raporu ayırmak diğer ekranlarla çelişirdi. Telefon başka saat dilimindeyse ay sınırındaki gece kayıtları farklı aya düşebilir. |
+
+**Düzeltilen sürüm** · 40 dosya, SHA-256 `5b9b566d3ea3ed74a20f3b5adba7be879c797d24a58275ead7b3f4738c2e39db`. Tip denetimi ve analiz temiz, birim 17/17, mobil 271/271. Sunucu kaynağı değişmediği için e2e yinelenmedi.
+
+**Bu aşamada açık olan** · Android turu ve dosya açma sonra [kapanışta](#dd-10c--kapanış-kaydı--24-aralık-2026) yapıldı. iOS'ta Kaydet ve Vazgeç, gerçek sunucuya bağlı uygulamada elle tur, kaydedilen dosyayı açma, gerçek telefon. Antigravity Figma'ya erişemedi. Tasarım karşılaştırmasını yalnız Claude Code yaptı.
+
+## DD-10C · Geliştirme kaydı · 24 Aralık 2026
+
+**Sürüm** · `main` / `f2e0fec`, temiz başlangıç. 40 uygulama dosyası, SHA-256 `072a8d0278d861f792265ee5d7e36351fd9b72e871b5edeaaa84be6235d735b2`. Yazar Claude Code. Migration yok. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only f2e0fec -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi temiz, birim 17/17, izole PostgreSQL 17 üzerinde e2e 87/87 (rapor için iki yeni test). |
+| Mobil | `flutter test` 271/271 (16 yeni test). Analiz temiz, son koşu `dart analyze lib test integration_test` ile. |
+| Dosyalar | PDF ve Excel macOS'un kendi görüntüleyicisiyle açıldı. Türkçe harfler, sayfa geçişi, tutarlar ve tarihler doğru. PDF'ler emoji düzeltmesinden önce gözle görüldü, düzeltme yalnız otomatik testle doğrulandı. |
+| Android 37 | Geçici salt okunur emülatörde kayıt penceresi testi 1/1. Dosya yazıldı, geçici kopya silindi. |
+| iOS 27.0 | Geçici simülatörde uygulama derlendi ve kayıt penceresi dosya adıyla açıldı. Kaydet düğmesi denenemedi. |
+| Tasarım | D70, D78 ve D80'in altı çerçevesi Figma bağlantısından görüldü. İki temada çizilen ekranlardan üçü gözle karşılaştırıldı. |
+
+- **Geliştirmede bulunan hata** · Android'de kayıt penceresinden dönüş veliye ait veriyi tazeliyor ve “Dosya kaydedildi” bilgisini siliyordu. Düzeltildi, testi var.
+- **Android'de ilk deneme** · Bilgisayar aşırı yüklüyken emülatörün belge sağlayıcısı yanıt vermedi ve 0 baytlık dosya kaldı. Kaydet'e ikinci basışta test geçti.
+- **iOS engeli** · Açık olan Device Hub simülatöre dokunmayı engelledi. Kullanıcıya ait olduğu için kapatılmadı.
+- **Değişen eski test** · Sözleşmedeki uç sayısı 58 yerine 59.
+- **Bilinen sınır** · PDF yazı tipinde Yunan, Kiril ve Arap harfleri yok, boş kutu görünür. Kaydedilen dosya bağlantı kaldırılınca geri alınamaz.
+- **Denenmeyen** · Gerçek telefon, ekran okuyucu, iOS'ta kaydetme ve vazgeçme, Android'de vazgeçme, gerçek sunucuya bağlı uygulamada elle tur, dosyaların Microsoft Excel'de açılması.
 
 ## DD-10A · Kapanış kaydı · 24 Aralık 2026
 

@@ -2,6 +2,6 @@
 
 Aktif görev yok.
 
-**Son kapanan** · DD-10A · Bildirimler ve hatırlatmalar · 24 Aralık 2026. Backend `9bb4ad2`, mobil `daa783f`. [Kapanış kaydı](STATUS.md#dd-10a--kapanış-kaydı--24-aralık-2026).
+**Son kapanan** · DD-10C · Öğretmen gelişim raporu ve veli PDF'i · 24 Aralık 2026. Backend `66a5c90`, mobil `bc29ad3`. [Kapanış kaydı](STATUS.md#dd-10c--kapanış-kaydı--24-aralık-2026).
 
-**Tek sonraki adım** · Kullanıcı DD-10'un sıradaki alt görevini seçerse yeni sohbette başlar.
+**Tek sonraki adım** · Kullanıcı sıradaki görevi seçerse yeni sohbette başlar.

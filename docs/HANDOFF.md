@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | DD-10A kapandı · 24 Aralık 2026 |
+| Görev | DD-10C kapandı · 24 Aralık 2026 |
 | Durum | Kapalı. |
 | Tek yazar | Yok. |
 | Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Yeni görev için kullanıcı talebi beklenir. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `daa783f` · 44 dosya · `f8b82507…` |
+| Son doğrulama | `main` · `bc29ad3` · 40 dosya · `5b9b566d…` |
 | Kesinti | Yok. |
 
 ## Kullanım

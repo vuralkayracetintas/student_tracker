@@ -597,3 +597,44 @@ main / 6a2a4b4 tabanını, izlenmeyenler dahil 44 uygulama dosyasını ve f8b825
 
 Bütün komutları ön planda çalıştır, arka plan görevi bırakma. Tek ve eksiksiz Türkçe raporda sürüm, sonuçlar, dosya ve satırıyla yeni bulgular, ortam engelleri ve denenmeyenler yer alsın.
 ```
+
+## 36 · Antigravity · DD-10C inceleme ve QA
+
+```text
+DD-10C'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10C-TEKNIK-PLAN.md, docs/DECISIONS.md karar 32, 33, 35 ve 37, docs/ROADMAP.md DD-10C satırı ve docs/STATUS.md geliştirme kaydını oku. Kaynak, test, ayar, belge ve kilit dosyalarını değiştirme. Paket kurma, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban f2e0fec, commit edilmemiş 40 uygulama dosyası, SHA-256 072a8d0278d861f792265ee5d7e36351fd9b72e871b5edeaaa84be6235d735b2. Özeti depo kökünde STATUS'taki komutla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- GET /reports/students/{id} yalnız alan sahibi öğretmene mi açık? Başka öğretmen, öğrenci, veli ve başka öğrenci kaydı için reddi incele.
+- learning.service.ts'ten record.ts'e taşınan okumada öğrenci ve veli yanıtı değişti mi? Raporun record bölümü velinin gördüğünden fazlasını içeriyor mu?
+- Odak süresinde yalnız şu an bağlı öğrenci hesabının biten oturumlarının haftalık toplamı mı dönüyor? Saat dilimi, ay sınırı ve bağlantı kaldırma durumlarını kontrol et.
+- PDF'e özel not, değerlendirme, sonraki hedef, odak süresi, ödeme, gider veya başka çocuk girebilir mi? Excel'e gider veya iptal edilmiş kayıt girebilir mi, toplamlar bakiyeyle uyuşuyor mu?
+- ExportCubit'te yarış durumları, kayıt sırasında veri tazelenmesi, vazgeçme, hata ve yeniden deneme. Oturum veya yetki kaybında ekranın kapanması.
+- Ortak bileşene taşınan hafta grafiği ve dönem çubuğu D40, D57 ve finans ana ekranını bozdu mu?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ortamıyla: typecheck, build, birim (beklenen 17/17), e2e (87/87). apps/mobile içinde flutter analyze ve flutter test (271/271).
+- Yerel sunucu ve sentetik hesaplarla elle tur: öğretmen, öğrenci profili, Gelişim raporu, ay değiştirme, Veli raporu, PDF ve Excel kaydetme. Veli, Haftalık rapor, PDF hazırlama ve kaydetme. Dosyaları aç, içeriği ekranla karşılaştır. Öğrencinin odak ekranındaki yeni görünürlük metnini kontrol et.
+- iOS ve Android'de integration_test/save_dialog_test.dart. Kaydet'e basınca varsayılan ayarla, vazgeçince --dart-define=DD_SAVE=false ile geçmeli. iOS'ta Kaydet henüz hiç denenmedi. Simülatör dokunmayı kabul etmiyorsa Device Hub açık olabilir, kullanıcıya sor.
+- D70, D78, D80 iki temada, 390 × 844, dar ekran ve büyük yazıda. docs/design/FIGMA.md bağlantılarıyla karşılaştır.
+Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Düzeltmeyi Claude Code'a bırak.
+```
+
+## 37 · Antigravity · DD-10C düzeltme kontrolü
+
+```text
+DD-10C düzeltmelerini bağımsız kontrol et. AGENTS.md ve docs/STATUS.md içindeki "DD-10C · Bağımsız kontrol ve düzeltmeler" bölümünü oku. Düzeltmeleri Claude Code yazdı.
+
+main, taban f2e0fec, 40 uygulama dosyası, SHA-256 5b9b566d3ea3ed74a20f3b5adba7be879c797d24a58275ead7b3f4738c2e39db. Özeti depo kökünde STATUS'taki DD-10C özet komutuyla başta ve sonda doğrula. Uyuşmazsa dur ve bildir. Hiçbir proje dosyasını değiştirme. Kurulum ve Git yazımı yok. Yalnız sentetik veri kullan, yalnız kendi başlattığın süreçleri kapat.
+
+1. İNCELEME: L1 (apps/backend/test/auth.spec.ts) ve L2 (apps/mobile/lib/features/reports/presentation/export_panel.dart, apps/mobile/test/reports_test.dart) kapandı mı? Dosya hazırlanırken, kaydedilirken ve hata sonrasında seçim doğru çalışıyor mu? L3'ün bilinen sınır sayılma gerekçesini değerlendir.
+2. TEST: apps/backend içinde npm run typecheck ve npm test (17/17). apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (271/271). Sunucu kaynağı değişmedi, e2e'yi yineleme.
+3. ELLE TUR: BASLA.md ile yerel sunucuyu ve geçici Android emülatöründe uygulamayı çalıştır. Öğretmen: öğrenci profili, Gelişim raporu, PDF hazırla, PDF ve Excel kaydet. Veli: Haftalık rapor, PDF hazırla, kaydet. Kaydedilen dosyaları aç, ekranla karşılaştır. Veli PDF'inde özel not, ödeme, gider ve başka çocuk olmamalı.
+4. iOS simülatöründe mümkünse integration_test/save_dialog_test.dart: Kaydet, ardından --dart-define=DD_SAVE=false ile Vazgeç.
+
+Türkçe raporla: sürüm, L1-L3 sonucu, yeni bulgular, testler, elle tur, denenmeyenler. Yapamadığını geçti yazma.
+```

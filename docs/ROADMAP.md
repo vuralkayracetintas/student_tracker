@@ -129,7 +129,7 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 ### DD-09 takip maddeleri
 
 - [ ] Gidere fiş veya fatura görseli ekle.
-- [ ] Raporları Excel ve PDF olarak dışa aktar.
+- [ ] Aylık gelir ve gider raporunu (D40) Excel ve PDF olarak dışa aktar. Öğrenci bazında ödeme dökümü DD-10C ile eklendi.
 - [ ] iOS cihazda finans ekranlarını elle dolaş.
 - [ ] Android cihazda finans ekranlarını, gider saklamayı ve sistem geri tuşunu dene.
 
@@ -148,6 +148,21 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] Fiziksel Android cihazda uyku ve yeniden başlatma sonrası hatırlatmayı dene.
 - [ ] Yayından önce Android kesin alarm izninin mağaza beyanını değerlendir.
 - [ ] Anlık gönderim, ders iptali ve saat değişikliği haberleri için ürün kararı al.
+
+## DD-10C · Gelişim raporu ve dosyalar
+
+[Karar 37](DECISIONS.md) ve [teknik plan](DD-10C-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10c--kapanış-kaydı--24-aralık-2026).
+
+- [x] Sunucu, mobil ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi, e2e ve regresyon testleri.
+- [x] L1 ve L2 düzeltmelerinin bağımsız kontrolü.
+- [x] Android'de sunucuya bağlı elle tur ve kaydedilen dosyaların kontrolü.
+
+### DD-10C takip maddeleri
+
+- [ ] iOS'ta dosya kaydetme ve vazgeçmeyi `integration_test/save_dialog_test.dart` ile doğrula. Yayından önce gerekli.
+- [ ] Dosya kaydetmeyi gerçek telefonda, dökümü Microsoft Excel'de dene.
+- [ ] Gerekirse PDF'e Yunan ve diğer alfabeler için ek yazı tipi ekle.
 
 ## Ekran sahipliği ve ölçülebilir kabul
 

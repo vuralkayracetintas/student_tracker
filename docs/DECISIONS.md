@@ -42,6 +42,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 34 | Kesin · 2026-12-24 | DD-08A için Claude Code inceleme ve QA'yı Antigravity'ye kendisi aktarır, raporu kendisi alır. Görev bitince commit ve push, ardından sıradaki görev onaylandı. Roller ve bağımsız kontrol değişmez. |
 | 35 | Kesin · 2026-12-24 | DD-09 paket borcu, elle yazılan dönem ücreti, 7 günlük gecikme ve velinin ödeme görünümü aşağıda kesinleşti. |
 | 36 | Kesin · 2026-12-24 | DD-10A uygulama içi liste ve telefonun kurduğu hatırlatmalar, yalnız öğretmene ödeme uyarısı ve sessiz saatler aşağıda kesinleşti. |
+| 37 | Kesin · 2026-12-24 | DD-10C'de öğretmen haftalık toplam odak süresini görür. PDF velinin gördükleriyle sınırlıdır, Excel ödeme dökümü yalnız öğretmenindir. Karar 33'ün görünürlük maddesini ve karar 35'in Excel ile PDF ertelemesini günceller. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -203,7 +204,7 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 
 - **Net** · Öğrenci her denemede kuralı seçer: 4 yanlış 1 doğruyu, 3 yanlış 1 doğruyu götürür veya yanlış götürmez. Seçim denemeyle saklanır.
 - **Yarım oturum** · En az 1 dakika çalışıldıysa gerçek süre yazılır ve günlük hedefe eklenir. Oturum tamamlanmış sayılmaz, tamamlanan oturum rozetlerine katılmaz. Molalar çalışma süresi değildir.
-- **Görünürlük** · Odak süresi, yanlış defteri, denemeler ve rozetler yalnız öğrenciye görünür. Öğretmen ve veli göremez.
+- **Görünürlük** · Odak süresi, yanlış defteri, denemeler ve rozetler yalnız öğrenciye görünür. Öğretmen ve veli göremez. (Karar 37 ile öğretmen haftalık toplam odak süresini görür.)
 - **Rozetler** · İlk odak oturumu, 10 tamamlanan oturum, toplam 10 saat, 7 gün üst üste çalışma, ilk deneme ve çözülen 10 yanlış soru. Net veya başarı rozet kazandırmaz. Sıralama ve karşılaştırma yoktur.
 
 ## DD-09 · Karar 35 · Gelir, gider, tahsilat ve paketler · 24 Aralık 2026
@@ -223,6 +224,15 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Gönderim** · Haberler uygulama içindeki listede görünür. Ders ve ödev hatırlatmalarını telefon kendisi kurar. Firebase veya başka bir anlık gönderim servisi eklenmez, bu ayrı bir karardır.
 - **Ödeme** · Geciken borcu yalnız öğretmen görür. Veliye kendiliğinden borç hatırlatması gitmez.
 - **Sessiz saatler** · Varsayılan 22.00–08.00. Bu aralığa denk gelen hatırlatma telefonda çıkmaz ve ertelenmez, yalnız listede görünür.
+
+## DD-10C · Karar 37 · Gelişim raporu ve dosyalar · 24 Aralık 2026
+
+Ürün sahibi 10C'yi başlattı ve dört seçimi onayladı. Etkilenen görevler DD-08A, DD-09 ve DD-10C.
+
+- **Odak süresi** · Öğretmen, bağlı öğrencinin haftalık toplam odak süresini görür. Karar 33'ün görünürlük maddesi yalnız bu toplam için değişti. Oturumlar, yanlış defteri, denemeler ve rozetler öğrenciye özel kalır, veli odak süresini görmez. Gerekçe, D70 tasarımındaki haftalık çalışma grafiğidir.
+- **Öğretmen PDF'i** · Ders sonu değerlendirmesi ve sonraki hedef dosyaya girmez, öğretmen bunları yalnız ekranda görür.
+- **Excel** · Seçilen öğrencinin borç ve tahsilat dökümü yalnız öğretmene verilir. Giderler girmez.
+- **Veli PDF'i** · Ödeme durumu yer almaz.
 
 ## Açık kararlar · 08'in ayrıntıları
 

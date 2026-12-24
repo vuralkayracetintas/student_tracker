@@ -142,6 +142,10 @@ Sunucuya ait ders tamamlama sonuçlarında tekrar gönderime karşı işlem anah
 
 Haberler ayrı bir tabloda tutulmaz, her okumada mevcut kayıtlardan güncel yetkiyle üretilir. Ayrı bildirim niyeti saklamak, anlık gönderim eklenirse gerekir. Hatırlatmalar açık hesaba bağlıdır, çıkışta ve rol değişiminde cihazdan silinir. Ayrıntılar [teknik planda](DD-10A-TEKNIK-PLAN.md).
 
+### DD-10C · Raporlar
+
+Rapor velinin okuduğu kaydı, öğretmene özel değerlendirmeleri ve odak toplamlarını ayrı bölümlerde döndürür. PDF ve Excel telefonda üretilir, sunucuda dosya saklanmaz. PDF üreticisi yalnız veli bölümünü alır. Ayrıntılar [teknik planda](DD-10C-TEKNIK-PLAN.md).
+
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.
