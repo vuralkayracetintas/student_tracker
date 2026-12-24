@@ -133,6 +133,22 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] iOS cihazda finans ekranlarını elle dolaş.
 - [ ] Android cihazda finans ekranlarını, gider saklamayı ve sistem geri tuşunu dene.
 
+## DD-10A · Bildirimler ve hatırlatmalar
+
+[Karar 36](DECISIONS.md) ve [teknik plan](DD-10A-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10a--kapanış-kaydı--24-aralık-2026). DD-10'un diğer alt görevleri öneri olarak kalır.
+
+- [x] Sunucu, mobil ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi.
+- [x] Antigravity e2e, regresyon ve cihaz doğrulaması.
+- [x] Antigravity düzeltme incelemesi ve Android'de elle bildirim turu.
+
+### DD-10A takip maddeleri
+
+- [ ] iOS cihazda izin penceresini, arka planda hatırlatmayı ve çıkış sonrasını elle dene.
+- [ ] Fiziksel Android cihazda uyku ve yeniden başlatma sonrası hatırlatmayı dene.
+- [ ] Yayından önce Android kesin alarm izninin mağaza beyanını değerlendir.
+- [ ] Anlık gönderim, ders iptali ve saat değişikliği haberleri için ürün kararı al.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

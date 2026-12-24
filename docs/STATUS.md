@@ -1,10 +1,56 @@
 # İş devri
 
-- **DD-09 · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Gelir, gider, tahsilat ve paketler [karar 35](DECISIONS.md) ile geliştirildi. [Plan](DD-09-TEKNIK-PLAN.md) · [Kapanış](#dd-09--kapanış-kaydı--24-aralık-2026) · [Kontrol, düzeltmeler ve Figma](#dd-09--bağımsız-kontrol-düzeltmeler-ve-figma--24-aralık-2026).
-- **Sürüm** · `main`, taban `15eae53`, backend `d3a5052`, mobil `8593f5f`, belgeler ayrı commit'te. 40 uygulama dosyası, SHA-256 `bf2242712aa2c80a99970cd442902106e2babfbf149ec914c1a8b6d05b1dcec8`, son incelenen sürümle aynı.
-- **Bağımsız kontrol** · Antigravity üç turda inceledi. 3 Medium ve 5 Low düzeltildi, açık bulgu yok. [Kapanış sonrası küçük düzeltme](#dd-09--kapanış-sonrası-düzeltme--24-aralık-2026) incelenmedi.
-- **Yetki** · Kullanıcı temiz rapor koşuluyla commit ve push onayı verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · DD-10 yeni sohbette, kullanıcı talebiyle. [Takip maddeleri](ROADMAP.md#dd-09-takip-maddeleri) açık.
+- **DD-10A · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Bildirimler ve hatırlatmalar [karar 36](DECISIONS.md) ile geliştirildi. [Plan](DD-10A-TEKNIK-PLAN.md) · [Kapanış](#dd-10a--kapanış-kaydı--24-aralık-2026) · [Kontrol ve düzeltmeler](#dd-10a--bağımsız-kontrol-ve-düzeltmeler--24-aralık-2026).
+- **Sürüm** · `main`, taban `6a2a4b4`, backend `9bb4ad2`, mobil `daa783f`, belgeler ayrı commit'te. 44 uygulama dosyası, SHA-256 `f8b8250703c24b12bcbc506bc082d05777e8780ae9d2972146c1fd6dd618152f`, son incelenen sürümle aynı.
+- **Bağımsız kontrol** · Antigravity iki turda inceledi. 3 Medium ve 5 Low düzeltildi, açık bulgu yok.
+- **Yetki** · Kullanıcı temiz rapor koşuluyla commit ve push onayı verdi. DD-10'un diğer alt görevleri için onay yok.
+- **Sıradaki adım** · DD-10'un sıradaki alt görevi yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10a-takip-maddeleri) açık.
+
+## DD-10A · Kapanış kaydı · 24 Aralık 2026
+
+Antigravity `f8b82507…` sürümünde M1–M3 ve L1–L5'i kapattı, yeni bulgu yok. Dosya özeti başta ve sonda aynı.
+
+- **Testler** · Birim 17/17, e2e 85/85, mobil 255/255, analiz ve şema temiz. iOS 27.0 simülatöründe cihaz testi 2/2.
+- **Elle bildirim turu, Android 37 emülatörü** · İzin yalnız tercihler kaydedilirken istendi. 12.00 hatırlatması arka planda 12.00.44'te, öğrenci adı olmadan geldi. Çıkışta kurulu alarm silindi ve bildirim gelmedi. Sessiz saatteki hatırlatma telefonda çıkmadı, listede göründü.
+- **Denenmeyen** · iOS'ta elle tur (simülatör klavyesi engeli), fiziksel cihazda uyku, yeniden başlatma ve kesin alarm izni.
+
+**Git işlemleri** · Backend `9bb4ad2`, mobil `daa783f`. Belgeler ayrı commit'te. Push kullanıcı onayıyla `origin/main` dalına.
+
+## DD-10A · Bağımsız kontrol ve düzeltmeler · 24 Aralık 2026
+
+**Antigravity raporu** · `4a6fafcb…`, 44 dosya, başta ve sonda aynı. Birim 17/17, e2e 85/85, mobil 252/252, analiz ve şema temiz. Android 37 emülatöründe cihaz testi 2/2. iOS 27.0'da ilk soğuk koşu 1/2, sonraki iki koşu 2/2. Araç başarısızlığı simülatörün bildirim servisinin henüz hazır olmamasına bağladı. İlk oturum raporsuz kapandı, rapor aynı oturumun devamında alındı.
+
+| Bulgu | Düzeltme |
+|---|---|
+| M1 · Eski borç, yeni geciken borcun haberini gizliyordu | Kapanmayan her borç kendi gecikme gününde haber olur. |
+| M2 · Yetki reddiyle biten oturum kontrolünde hatırlatmalar cihazda kalıyordu | Ret, hatırlatmaları siler. Bağlantı yokken korunur. |
+| M3 · Tam o anda zamanı geçen hatırlatma diğerlerinin kurulmasını engelliyordu | Yalnız o hatırlatma atlanır. |
+| L1 · Liste okunurken gelen haber okundu sayılabiliyordu | Liste saati okumadan önce alınır. |
+| L2 · Gece yarısı atlanan saat dilimlerinde gün başlangıcı | Gün 01.00'de başlar. |
+| L3 · Batıdaki telefonda gecikme günü kayıyordu | Gün sayısı sunucudan, alanın takvimiyle gelir. |
+| L4 · Sözleşme testi yeni uçları denetlemiyordu | `/notifications` eklendi. |
+| L5 · Grup ödevi anahtarı değişiyordu, talep sorgusu sınırsızdı | Anahtar ödeve bağlandı, 100 kayıt sınırı eklendi. |
+
+**Düzeltilen sürüm** · 44 dosya, SHA-256 `f8b8250703c24b12bcbc506bc082d05777e8780ae9d2972146c1fd6dd618152f`. Tip denetimi, derleme ve analiz temiz, birim 17/17, e2e 85/85, mobil 255/255. Migration değişmedi, cihaz koşusu yinelenmedi. M2 ve M3 testleri düzeltme kaldırılınca başarısız oldu. L1 için ayrı test yok. Okuma başlamadan açılıp okumadan sonra biten bir yazmada kısa bir aralık kalır.
+
+**Bu aşamada denenmeyen** · Elle bildirim turu, sonra [kapanışta](#dd-10a--kapanış-kaydı--24-aralık-2026) Android'de yapıldı: izin penceresi, arka planda gerçek ders hatırlatması, çıkıştan sonra gelmemesi ve sessiz saat. Fiziksel cihazda uyku ve yeniden başlatma.
+
+## DD-10A · Geliştirme kaydı · 24 Aralık 2026
+
+**Sürüm** · `main` / `6a2a4b4`, temiz başlangıç. 44 uygulama dosyası, SHA-256 `4a6fafcbbe8d179b6cc7209476eeae28f0fce2af7fa7c986511a5fe284aa0bf9`. Özet komutu DD-08 ile aynı. Yazar Claude Code.
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi temiz, birim 17/17, izole PostgreSQL 17 üzerinde e2e 85/85. Şema ile migration arasında fark yok. |
+| Mobil | `flutter analyze` temiz, `flutter test` 252/252. |
+| İstemci ve sunucu | Mobil istemci yerel sunucuya karşı geçici testle denendi: varsayılanlar, kapalı tercihler, okundu işareti ve çıkış sonrası ret geçti. |
+| iOS 27.0 | Geçici simülatörde 2/2. 50 hatırlatma kuruldu, yenisiyle değişti, silindi. Zamanı gelen hatırlatma bekleyenlerden düştü. |
+| Android 37 | Geçici emülatörde aynı test 2/2. Hata ayıklama derlemesi geçti. |
+| Tasarım | D60 ve D64 açık tema Figma bağlantısından görüldü, iki temada çizilen ekranlar karşılaştırıldı. |
+
+- **Geliştirmede bulunan hata** · Türkçe tarih verisi yüklenmeden hazırlanan hatırlatma metni hata veriyordu ve hatırlatma sessizce kurulmayabilirdi. Veri artık açılışta yükleniyor.
+- **Değişen eski test** · Sözleşmedeki uç sayısı 55 yerine 58, üç yeni uç eklendi.
+- **Denenmeyen** · Gerçek telefonda uyku, izin penceresi, yeniden başlatma sonrası hatırlatma ve kesin alarm izni.
 
 ## DD-09 · Kapanış sonrası düzeltme · 24 Aralık 2026
 

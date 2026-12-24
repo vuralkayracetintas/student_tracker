@@ -41,6 +41,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 33 | Kesin · 2026-12-24 | DD-08A'da denemeye göre seçilen net kuralı, erken biten odakta gerçek süre, yalnız öğrenciye görünen odak verisi ve yalnız çabaya dayalı rozetler aşağıda kesinleşti. |
 | 34 | Kesin · 2026-12-24 | DD-08A için Claude Code inceleme ve QA'yı Antigravity'ye kendisi aktarır, raporu kendisi alır. Görev bitince commit ve push, ardından sıradaki görev onaylandı. Roller ve bağımsız kontrol değişmez. |
 | 35 | Kesin · 2026-12-24 | DD-09 paket borcu, elle yazılan dönem ücreti, 7 günlük gecikme ve velinin ödeme görünümü aşağıda kesinleşti. |
+| 36 | Kesin · 2026-12-24 | DD-10A uygulama içi liste ve telefonun kurduğu hatırlatmalar, yalnız öğretmene ödeme uyarısı ve sessiz saatler aşağıda kesinleşti. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -214,6 +215,14 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Ödeme yöntemi** · Tahsilatta nakit, banka havalesi, kart veya diğer seçilir (24 Aralık eki). Gidere fiş görseli ile Excel ve PDF rapor sonraya bırakıldı.
 - **Gecikme** · Borç oluştuktan 7 gün sonra hâlâ ödenmemişse gecikmiş görünür. Tahsilatlar en eski borçtan düşülür.
 - **Veli** · Bağlı çocuğun kalan borcunu, ders, paket ve dönem borçlarını, tahsilatlarını ve kalan ders hakkını görür. Öğretmenin tahsilat notu ve giderler kapalıdır. Öğrenci hesabı ödeme bilgisi görmez.
+
+## DD-10A · Karar 36 · Bildirimler ve hatırlatmalar · 24 Aralık 2026
+
+Ürün sahibi DD-10 önerileri içinden 10A'yı başlattı ve dört seçimi onayladı.
+
+- **Gönderim** · Haberler uygulama içindeki listede görünür. Ders ve ödev hatırlatmalarını telefon kendisi kurar. Firebase veya başka bir anlık gönderim servisi eklenmez, bu ayrı bir karardır.
+- **Ödeme** · Geciken borcu yalnız öğretmen görür. Veliye kendiliğinden borç hatırlatması gitmez.
+- **Sessiz saatler** · Varsayılan 22.00–08.00. Bu aralığa denk gelen hatırlatma telefonda çıkmaz ve ertelenmez, yalnız listede görünür.
 
 ## Açık kararlar · 08'in ayrıntıları
 

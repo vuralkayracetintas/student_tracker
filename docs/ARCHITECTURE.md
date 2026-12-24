@@ -138,6 +138,10 @@ Karar 28 uyarınca giderler yalnız öğretmenin cihazında saklanır. Ders bede
 
 Sunucuya ait ders tamamlama sonuçlarında tekrar gönderime karşı işlem anahtarı ve veritabanı kısıtları kullan. Aynı derse eş zamanlı iki istek geldiğinde hem aynı hem farklı işlem anahtarlarıyla tek sonuç ve gerekiyorsa yalnızca bir paket düşümü oluştuğunu test et. Gerekli kayıtları tek transaction içinde yap. Bildirim niyetini aynı transaction içinde sakla, bildirim gönderimini commit sonrasına bırak. Süreleri ve ders serilerini saat dilimiyle modelle. Parayı kayan noktalı sayıda tutma. Saat dilimi ve para hassasiyeti için ayrı testler yaz.
 
+### DD-10A · Bildirimler
+
+Haberler ayrı bir tabloda tutulmaz, her okumada mevcut kayıtlardan güncel yetkiyle üretilir. Ayrı bildirim niyeti saklamak, anlık gönderim eklenirse gerekir. Hatırlatmalar açık hesaba bağlıdır, çıkışta ve rol değişiminde cihazdan silinir. Ayrıntılar [teknik planda](DD-10A-TEKNIK-PLAN.md).
+
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.

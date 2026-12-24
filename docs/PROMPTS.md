@@ -559,3 +559,41 @@ Taban aynı (main / 15eae53), 40 dosya, yeni SHA-256 özeti bf2242712aa2c80a9997
 
 Kısa Türkçe rapor ver: sürüm, her bulgu için kapandı veya açık, varsa yeni bulgular dosya ve satırıyla, gerçek test sayıları, denenmeyenler. Çalıştırmadığın kontrolü geçti yazma.
 ```
+
+## 34 · Antigravity · DD-10A inceleme ve QA
+
+```text
+Ders Defteri DD-10A değişikliğini bağımsız incele ve doğrula. AGENTS.md, docs/STATUS.md başındaki özet, docs/DD-10A-TEKNIK-PLAN.md ve docs/DECISIONS.md içindeki karar 36'yı oku. Kodun tamamını Claude Code yazdı.
+
+main / 6a2a4b4 tabanını, izlenmeyenler dahil 44 uygulama dosyasını ve 4a6fafcbbe8d179b6cc7209476eeae28f0fce2af7fa7c986511a5fe284aa0bf9 SHA-256 özetini doğrula. Komut: git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256. Eşleşmezse dur ve bildir. Kaynak, test, belge, ayar, kilit veya bağımlılık dosyasını değiştirme. Kurulum, otomatik düzeltme, stage, commit, push ve gerçek veri yok. Yalnız dışlanan geçici çıktıları üret, yalnız kendi başlattığın süreçleri ve kapsayıcıları kapat. Başka kapsayıcılara ve açık simülatöre dokunma. Bitince özeti yeniden hesapla.
+
+AŞAMA 1 · Kod incelemesi (önce bitir, ayrı raporla)
+- Erişim ve gizlilik: apps/backend/src/notifications. Başka alanın öğretmeni, bağlantısı kaldırılmış veli veya öğrenci, başka çocuğa ait haber görebiliyor mu? Veli ve öğrenci ödeme haberi, geri bildirim metni veya başkasının ders talebini görebiliyor mu? reminders yanıtında öğrenci adı var mı?
+- Doğruluk: feed.ts içinde 7 günlük sınır, hatırlatma süresi, grup dersi ve grup ödevi tekilliği, ders talebinde kimin haber aldığı, geri alınan değerlendirme, gecikme günü ve saat dilimi.
+- Okundu işareti: eşzamanlı istek, geç gelen yanıt ve gelecek tarih görülmemiş haberi gizleyebilir mi?
+- Migration 202612240003_dd10a: mevcut veriyle güvenli mi, kısıtlar NULL değerlerde doğru mu?
+- Mobil: notifications_cubit.dart. Çıkış, oturum sonu, rol veya alan değişimi ve geç gelen yanıtta önceki hesabın hatırlatması cihazda kalabilir mi? Bağlantı yokken ne oluyor? local_reminders.dart kimlikleri çakışır mı? session_cubit.dart, session_api.dart ve account_widgets.dart değişikliği eski davranışı bozuyor mu?
+- Yerel ayar: AndroidManifest.xml, build.gradle.kts ve AppDelegate.swift.
+
+AŞAMA 2 · QA
+1. apps/backend: npm run typecheck, npm run build, npm test. BASLA.md adımlarıyla kendi izole PostgreSQL 17 kapsayıcında (55482 portu) npm run db:deploy, npm run db:status, npm run test:e2e.
+2. apps/mobile: flutter analyze --no-pub, flutter test --no-pub. Bağımsız olanları aynı anda çalıştır.
+3. Yeni ve geçici bir iOS simülatöründe ve mümkünse geçici bir Android emülatöründe flutter test integration_test/reminders_test.dart --no-pub -d <cihaz>.
+4. Mümkünse elle: bildirim iznini ver, 5 dakikalık hatırlatmayla yakın bir ders planla, uygulamayı arka plana al ve bildirimi gör. Aynı akışta çıkış yap, bildirim gelmemeli. Sessiz saat içindeki hatırlatma telefonda çıkmamalı, listede görünmeli.
+
+Türkçe raporda sürüm, komutlar, test sayıları, dosya ve satırıyla Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. Çalıştırmadığın kontrolü geçti yazma. İnceleme ve QA'yı iki ayrı başlıkta ver.
+```
+
+## 35 · Antigravity · DD-10A düzeltme incelemesi
+
+```text
+Ders Defteri DD-10A düzeltmelerini bağımsız incele. AGENTS.md, docs/STATUS.md içindeki “DD-10A · Bağımsız kontrol ve düzeltmeler” ve docs/DD-10A-TEKNIK-PLAN.md dosyasını oku. Düzeltmeleri Claude Code yazdı.
+
+main / 6a2a4b4 tabanını, izlenmeyenler dahil 44 uygulama dosyasını ve f8b8250703c24b12bcbc506bc082d05777e8780ae9d2972146c1fd6dd618152f SHA-256 özetini doğrula. Komut: git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256. Eşleşmezse dur ve bildir. Hiçbir proje dosyasını değiştirme. Kurulum, stage, commit, push ve gerçek veri yok. Yalnız kendi başlattığın süreçleri ve kapsayıcıları kapat.
+
+1. M1–M3 ve L1–L5 bulgularını tek tek kapandı, açık veya kısmi olarak değerlendir. statement.ts içindeki openDues mevcut finans sonuçlarını değiştiriyor mu? notifications_cubit.dart içinde ret ve çevrim dışı ayrımı doğru mu? local_reminders.dart yalnız zamanı geçen hatırlatmayı mı atlıyor?
+2. apps/backend: npm run typecheck, npm run build, npm test ve kendi izole PostgreSQL 17 kapsayıcında (55482 portu) npm run db:deploy, npm run test:e2e. apps/mobile: flutter analyze --no-pub, flutter test --no-pub.
+3. Geçici bir iOS simülatöründe veya Android emülatöründe integration_test/reminders_test.dart. Mümkünse elle: izin ver, 5 dakikalık hatırlatmayla yakın ders planla, arka planda bildirimi gör, çıkıştan sonra gelmediğini ve sessiz saatte yalnız listede göründüğünü doğrula.
+
+Bütün komutları ön planda çalıştır, arka plan görevi bırakma. Tek ve eksiksiz Türkçe raporda sürüm, sonuçlar, dosya ve satırıyla yeni bulgular, ortam engelleri ve denenmeyenler yer alsın.
+```

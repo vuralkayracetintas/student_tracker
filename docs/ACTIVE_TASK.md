@@ -2,6 +2,6 @@
 
 Aktif görev yok.
 
-**Son kapanan** · DD-09 · Gelir, gider, tahsilat ve paketler · 24 Aralık 2026. Backend `d3a5052`, mobil `8593f5f`. [Kapanış kaydı](STATUS.md#dd-09--kapanış-kaydı--24-aralık-2026).
+**Son kapanan** · DD-10A · Bildirimler ve hatırlatmalar · 24 Aralık 2026. Backend `9bb4ad2`, mobil `daa783f`. [Kapanış kaydı](STATUS.md#dd-10a--kapanış-kaydı--24-aralık-2026).
 
-**Tek sonraki adım** · Kullanıcı isterse yeni sohbette DD-10.
+**Tek sonraki adım** · Kullanıcı DD-10'un sıradaki alt görevini seçerse yeni sohbette başlar.

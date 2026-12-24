@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | DD-09 kapandı · 24 Aralık 2026 |
+| Görev | DD-10A kapandı · 24 Aralık 2026 |
 | Durum | Kapalı. |
 | Tek yazar | Yok. |
 | Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Yeni görev için kullanıcı talebi beklenir. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `8593f5f` · 40 dosya · `bf224271…` |
+| Son doğrulama | `main` · `daa783f` · 44 dosya · `f8b82507…` |
 | Kesinti | Yok. |
 
 ## Kullanım
