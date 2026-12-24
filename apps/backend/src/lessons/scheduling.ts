@@ -212,14 +212,21 @@ export async function respond(tx: Tx, area: Area, userId: string, id: string, in
   });
   if (!row) missing();
   if (row.status !== (area.teacher ? 'pending' : 'proposed')) conflict();
+  const answered = { answeredAt: new Date(), answeredById: userId };
   if (input.action === 'propose') {
     const { zone, minutes, startsAt } = input;
     await available(tx, area.workspaceId, slot({ ...input, location: '', online: false }));
-    await tx.lessonRequest.update({ where: { id }, data: { zone, minutes, startsAt, status: 'proposed' } });
+    await tx.lessonRequest.update({
+      where: { id },
+      data: { zone, minutes, startsAt, status: 'proposed', ...answered },
+    });
     return { id };
   }
   const accept = input.action === 'accept';
-  await tx.lessonRequest.update({ where: { id }, data: { status: accept ? 'accepted' : 'rejected' } });
+  await tx.lessonRequest.update({
+    where: { id },
+    data: { status: accept ? 'accepted' : 'rejected', ...answered },
+  });
   if (!accept) return { id };
   return createMeeting(
     tx,

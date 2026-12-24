@@ -65,6 +65,15 @@ export function localDay(instant: Date, zone: string) {
   return new Date(wall(instant, zone)).toISOString().slice(0, 10);
 }
 
+/** The first instant of a calendar date, given as YYYY-MM-DD, in the zone. */
+export function dayStart(day: string, zone: string) {
+  const target = Date.parse(day);
+  const guess = new Date(2 * target - wall(new Date(target), zone));
+  // The offset can differ around a clock change, which can also skip midnight.
+  const start = new Date(+guess + target - wall(guess, zone));
+  return wall(start, zone) < target ? guess : start;
+}
+
 export function localDiff(a: Date, b: Date, zone: string) {
   return wall(a, zone) - wall(b, zone);
 }

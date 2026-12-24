@@ -103,9 +103,9 @@ test('reject extra authority, empty names and non-product roles', () => {
 });
 
 test('API v1 contract includes public authentication and protected context', () => {
-  equal(Object.keys(openapi.paths).length, 55);
+  equal(Object.keys(openapi.paths).length, 58);
   for (const [path, methods] of Object.entries(openapi.paths)) {
-    if (path.startsWith('/classroom') || path.startsWith('/learning') || path.startsWith('/finance') || path.endsWith('/attendance')) {
+    if (path.startsWith('/classroom') || path.startsWith('/learning') || path.startsWith('/finance') || path.startsWith('/notifications') || path.endsWith('/attendance')) {
       for (const op of Object.values(methods)) deepStrictEqual(op.security, [{ bearer: [] }]);
     }
   }

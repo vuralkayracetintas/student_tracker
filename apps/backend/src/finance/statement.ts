@@ -23,9 +23,13 @@ export type Line = {
 const plus = (day: string, days: number) =>
   new Date(Date.parse(day) + days * 86400000).toISOString().slice(0, 10);
 
-export async function currentDay(tx: Tx, workspaceId: string) {
+export async function areaZone(tx: Tx, workspaceId: string) {
   const hours = await tx.availability.findUnique({ where: { workspaceId }, select: { zone: true } });
-  return localDay(new Date(), hours?.zone ?? defaultZone);
+  return hours?.zone ?? defaultZone;
+}
+
+export async function currentDay(tx: Tx, workspaceId: string) {
+  return localDay(new Date(), await areaZone(tx, workspaceId));
 }
 
 /** Every charge, package movement and payment by student, newest first. */
@@ -113,6 +117,21 @@ export function remaining(lines: Line[], credits: number) {
   return left;
 }
 
+/** When each debt that the payments do not fully cover becomes overdue, oldest first. */
+export function openDues(lines: Line[]) {
+  const active = lines.filter((line) => !line.voided);
+  let left = active.reduce((sum, line) => sum + (line.kind === 'payment' ? line.amount : 0), 0);
+  const debts = active.filter((line) => line.kind !== 'payment' && line.amount);
+  return debts
+    .sort((a, b) => a.day.localeCompare(b.day))
+    .filter((line) => {
+      const covered = left >= line.amount;
+      left = covered ? left - line.amount : 0;
+      return !covered;
+    })
+    .map((line) => plus(line.day, graceDays));
+}
+
 /** Payments settle the oldest debt first. A negative balance is money paid in advance. */
 export function totals(lines: Line[], today: string) {
   let charged = 0;
@@ -127,17 +146,7 @@ export function totals(lines: Line[], today: string) {
     charged += line.amount;
     if (plus(line.day, graceDays) <= today) due += line.amount;
   }
-  // The first debt that the payments do not fully cover.
-  let left = paid;
-  let open: string | null = null;
-  const debts = lines.filter((line) => !line.voided && line.kind !== 'payment' && line.amount);
-  for (const line of debts.sort((a, b) => a.day.localeCompare(b.day))) {
-    if (left < line.amount) {
-      open = plus(line.day, graceDays);
-      break;
-    }
-    left -= line.amount;
-  }
+  const [open = null] = openDues(lines);
   return { balance: charged - paid, overdue: Math.max(0, due - paid), due: open };
 }
 

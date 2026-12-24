@@ -33,6 +33,7 @@ model User {
   focusSessions       FocusSession[]
   mistakes            Mistake[]
   practiceExams       PracticeExam[]
+  alerts              AlertSetting[]
 }
 
 model Challenge {
@@ -59,6 +60,7 @@ model Workspace {
   groups       StudyGroup[]
   materials    Material[]
   assignments  Assignment[]
+  alerts       AlertSetting[]
 }
 
 model Student {
@@ -276,6 +278,10 @@ model LessonRequest {
   minutes     Int
   zone        String
   status      RequestStatus @default(pending)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  // The latest answer. Its account decides who still has to hear about it.
+  answeredAt   DateTime?    @db.Timestamptz(3)
+  answeredById String?      @db.Uuid
 
   @@index([workspaceId, status])
 }
@@ -338,6 +344,7 @@ model Assignment {
   material    Material?   @relation(fields: [workspaceId, materialId], references: [workspaceId, id], onDelete: Restrict)
   dueAt       DateTime    @db.Timestamptz(3)
   groupName   String?
+  createdAt   DateTime    @default(now()) @db.Timestamptz(3)
   recipients  Recipient[]
 
   @@unique([workspaceId, id])
@@ -512,4 +519,24 @@ model LedgerEntry {
   voidReason  String?
 
   @@index([workspaceId, studentId, day])
+}
+
+// Preferences of one account in one role. No row means the defaults. A null lead
+// or quiet hour means off. Leads are in minutes, quiet hours in minutes after
+// midnight on the device. Notifications themselves are derived from the records.
+model AlertSetting {
+  workspaceId  String    @db.Uuid
+  workspace    Workspace @relation(fields: [workspaceId], references: [id])
+  userId       String    @db.Uuid
+  user         User      @relation(fields: [userId], references: [id])
+  role         Role
+  lessonLead   Int?      @default(15)
+  homeworkLead Int?      @default(1440)
+  payments     Boolean   @default(true)
+  requests     Boolean   @default(true)
+  quietStart   Int?      @default(1320)
+  quietEnd     Int?      @default(480)
+  readAt       DateTime? @db.Timestamptz(3)
+
+  @@id([workspaceId, userId, role])
 }
