@@ -339,6 +339,14 @@ class _Profile extends StatelessWidget {
             c.mint,
             context.read<StudentsCubit>().invitations,
           ),
+          if (context.read<SessionCubit>().hasMessages)
+            AccountTile(
+              s.msgTitle,
+              s.msgTeacherInfo,
+              Icons.chat_outlined,
+              c.lavender,
+              context.read<SessionCubit>().messages,
+            ),
           if (context.read<SessionCubit>().hasClassroom)
             AccountTile(
               s.classFile,

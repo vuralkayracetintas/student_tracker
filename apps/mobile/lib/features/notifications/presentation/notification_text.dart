@@ -56,6 +56,7 @@ String alertTitle(AppLocalizations s, Alert item, DateTime now) {
     AlertKind.handedIn => s.alertHandedIn,
     AlertKind.reviewed => s.alertReviewed,
     AlertKind.overdue => s.alertOverdue,
+    AlertKind.message => s.alertMessage,
   };
 }
 

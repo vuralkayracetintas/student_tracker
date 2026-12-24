@@ -9,6 +9,7 @@ enum AlertKind {
   handedIn,
   reviewed,
   overdue,
+  message,
 }
 
 /// All times are in the time zone of the device.

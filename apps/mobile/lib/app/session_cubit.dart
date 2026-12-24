@@ -22,6 +22,7 @@ enum StepId {
   finance,
   reports,
   notifications,
+  messages,
   subscription,
   summary,
   invite,
@@ -55,6 +56,7 @@ class SessionCubit extends Cubit<SessionState> {
     this.hasNotifications = false,
     this.hasSubscription = false,
     this.hasSummaries = false,
+    this.hasMessages = false,
   }) : super(const SessionState(StepId.checking));
   final SessionRepository _repo;
   bool _joinAfterLogin = false;
@@ -66,7 +68,8 @@ class SessionCubit extends Cubit<SessionState> {
       hasReports,
       hasNotifications,
       hasSubscription,
-      hasSummaries;
+      hasSummaries,
+      hasMessages;
   // Students and guardians had no home screen before D03 and D04.
   bool get hasHome {
     final role = state.account?.current?.role;
@@ -111,6 +114,16 @@ class SessionCubit extends Cubit<SessionState> {
       return;
     }
     _show(StepId.notifications, account: state.account);
+  }
+
+  /// A conversation opened directly, without the list before it.
+  String? openThread;
+  StepId _beforeMessages = StepId.account;
+  void messages([String? thread]) {
+    if (!hasMessages || state.busy || state.account?.current == null) return;
+    openThread = thread;
+    _beforeMessages = state.step;
+    _show(StepId.messages, account: state.account);
   }
 
   StepId _beforeSubscription = StepId.account;
@@ -180,6 +193,7 @@ class SessionCubit extends Cubit<SessionState> {
               previous.step == StepId.finance ||
               previous.step == StepId.reports ||
               previous.step == StepId.notifications ||
+              previous.step == StepId.messages ||
               previous.step == StepId.subscription ||
               previous.step == StepId.summary ||
               previous.step == StepId.invite) &&
@@ -268,6 +282,7 @@ class SessionCubit extends Cubit<SessionState> {
         state.step != StepId.finance &&
         state.step != StepId.reports &&
         state.step != StepId.notifications &&
+        state.step != StepId.messages &&
         state.step != StepId.subscription &&
         state.step != StepId.summary &&
         state.step != StepId.invite) {
@@ -378,6 +393,8 @@ class SessionCubit extends Cubit<SessionState> {
         open(StepId.choose);
       case StepId.lessons || StepId.notifications:
         if (a != null) _home(a);
+      case StepId.messages:
+        _show(_beforeMessages, account: a);
       case StepId.subscription:
         _show(_beforeSubscription, account: a);
       case StepId.summary:

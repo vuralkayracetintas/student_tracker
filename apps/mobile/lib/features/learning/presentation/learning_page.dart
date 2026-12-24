@@ -3,13 +3,13 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/session_cubit.dart';
 import '../../../design_system/account_widgets.dart';
 import '../../../design_system/period_widgets.dart';
+import '../../../design_system/picture_field.dart';
 import '../../../design_system/student_avatar.dart';
 import '../../../design_system/teacher_navigation.dart' show CapsuleNavigation;
 import '../../../design_system/theme.dart';
@@ -526,6 +526,14 @@ class _LearningPageState extends State<LearningPage> {
         c.mint,
         () => session.calendar('new'),
       ),
+      if (session.hasMessages)
+        AccountTile(
+          s.msgTitle,
+          s.msgInfo,
+          Icons.chat_outlined,
+          c.pink,
+          session.messages,
+        ),
     ];
   }
 
@@ -588,6 +596,14 @@ class _LearningPageState extends State<LearningPage> {
         c.pink,
         () => show(_View.progress),
       ),
+      if (session.hasMessages)
+        AccountTile(
+          s.msgTitle,
+          s.msgInfo,
+          Icons.chat_outlined,
+          c.sun,
+          session.messages,
+        ),
       AccountTile(
         s.learnChildren,
         s.learnChildrenInfo,

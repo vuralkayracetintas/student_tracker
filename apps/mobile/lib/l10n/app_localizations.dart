@@ -3918,6 +3918,144 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Öğretmenin özeti'**
   String get sumFromTeacher;
+
+  /// No description provided for @alertMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni mesaj'**
+  String get alertMessage;
+
+  /// No description provided for @msgTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesajlar'**
+  String get msgTitle;
+
+  /// No description provided for @msgInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmenle yazış'**
+  String get msgInfo;
+
+  /// No description provided for @msgTeacherInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci ve velilerle yazış'**
+  String get msgTeacherInfo;
+
+  /// No description provided for @msgInbox.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelen kutusu'**
+  String get msgInbox;
+
+  /// No description provided for @msgUnread.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okunmamış'**
+  String get msgUnread;
+
+  /// No description provided for @msgThreads.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sohbetler'**
+  String get msgThreads;
+
+  /// No description provided for @msgNoLink.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı hesap yok. Davet kabul edilince sohbet burada görünür.'**
+  String get msgNoLink;
+
+  /// No description provided for @msgNoUnread.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okunmamış mesajın yok.'**
+  String get msgNoUnread;
+
+  /// No description provided for @msgNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz mesaj yok'**
+  String get msgNone;
+
+  /// No description provided for @msgPhoto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fotoğraf'**
+  String get msgPhoto;
+
+  /// No description provided for @msgWithdrawn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj geri çekildi'**
+  String get msgWithdrawn;
+
+  /// No description provided for @msgGuardianOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{student} velisi'**
+  String msgGuardianOf(String student);
+
+  /// No description provided for @msgCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} yeni'**
+  String msgCount(int count);
+
+  /// No description provided for @msgYou.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sen'**
+  String get msgYou;
+
+  /// No description provided for @msgWrite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj yaz'**
+  String get msgWrite;
+
+  /// No description provided for @msgSend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönder'**
+  String get msgSend;
+
+  /// No description provided for @msgOlder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceki mesajlar'**
+  String get msgOlder;
+
+  /// No description provided for @msgWithdraw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri çek'**
+  String get msgWithdraw;
+
+  /// No description provided for @msgWithdrawTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesaj geri çekilsin mi?'**
+  String get msgWithdrawTitle;
+
+  /// No description provided for @msgWithdrawHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Metin ve fotoğraf iki taraftan da silinir. Karşı taraf mesajı daha önce okumuş olabilir.'**
+  String get msgWithdrawHint;
+
+  /// No description provided for @msgPrivate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu yazışmayı yalnız ikiniz görürsünüz.'**
+  String get msgPrivate;
+
+  /// No description provided for @msgClosed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sohbet artık açık değil. Bağlantı kaldırılmış olabilir.'**
+  String get msgClosed;
 }
 
 class _AppLocalizationsDelegate

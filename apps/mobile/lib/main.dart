@@ -11,6 +11,7 @@ import 'features/learning/data/learning_api.dart';
 import 'features/lessons/data/lesson_api.dart';
 import 'features/invitations/data/invitation_api.dart';
 import 'features/notifications/data/local_reminders.dart';
+import 'features/messages/data/message_api.dart';
 import 'features/notifications/data/notification_api.dart';
 import 'features/reports/data/device_files.dart';
 import 'features/reports/data/report_api.dart';
@@ -54,6 +55,7 @@ Future<void> main() async {
       files: const DeviceFiles(),
       subscription: SubscriptionApi(sessions),
       summaries: SummaryApi(sessions),
+      messages: MessageApi(sessions),
       notifications: NotificationApi(sessions),
       reminders: LocalReminders(
         channel: lookupAppLocalizations(const Locale('tr')).alertReminders,

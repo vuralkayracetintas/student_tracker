@@ -30,6 +30,8 @@ import '../features/learning/presentation/learning_page.dart';
 import '../features/lessons/domain/lessons.dart';
 import '../features/lessons/presentation/lesson_bloc.dart';
 import '../features/lessons/presentation/lesson_page.dart';
+import '../features/messages/domain/messages.dart';
+import '../features/messages/presentation/messages_page.dart';
 import '../features/notifications/domain/notifications.dart';
 import '../features/notifications/presentation/notification_text.dart';
 import '../features/notifications/presentation/notifications_cubit.dart';
@@ -63,6 +65,7 @@ class DersDefteriApp extends StatelessWidget {
     this.files,
     this.subscription,
     this.summaries,
+    this.messages,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -78,6 +81,7 @@ class DersDefteriApp extends StatelessWidget {
   final FileSaver? files;
   final SubscriptionRepository? subscription;
   final SummaryRepository? summaries;
+  final MessageRepository? messages;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -101,6 +105,7 @@ class DersDefteriApp extends StatelessWidget {
               hasNotifications: notifications != null && reminders != null,
               hasSubscription: subscription != null,
               hasSummaries: summaries != null,
+              hasMessages: messages != null,
             )..start(),
           ),
           if ((notifications, reminders) case (final repo?, final device?))
@@ -144,6 +149,7 @@ class DersDefteriApp extends StatelessWidget {
               files,
               subscription,
               summaries,
+              messages,
             ),
           ),
         ),
@@ -167,7 +173,9 @@ class _SessionRoot extends StatefulWidget {
     this.files,
     this.subscription,
     this.summaries,
+    this.messages,
   );
+  final MessageRepository? messages;
   final SummaryRepository? summaries;
   final SubscriptionRepository? subscription;
   final ReportRepository? reports;
@@ -377,6 +385,31 @@ class _SessionRootState extends State<_SessionRoot> {
               create: (_) =>
                   SummaryCubit(widget.summaries!, session.summaryLesson!),
               child: const SummaryPage(),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.messages && session.hasMessages) {
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          // Kept, so an unsent message survives a visit to another app.
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: MessagesPage(
+              widget.messages!,
+              key: ValueKey((
+                state.account!.email,
+                state.account!.current,
+                session.openThread,
+              )),
+              thread: session.openThread,
+              teacher: state.account!.current!.role == Role.teacher,
+              now: widget.now,
             ),
           ),
           if (checking) const _SessionRetry(),

@@ -2121,4 +2121,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get sumFromTeacher => 'Öğretmenin özeti';
+
+  @override
+  String get alertMessage => 'Yeni mesaj';
+
+  @override
+  String get msgTitle => 'Mesajlar';
+
+  @override
+  String get msgInfo => 'Öğretmenle yazış';
+
+  @override
+  String get msgTeacherInfo => 'Öğrenci ve velilerle yazış';
+
+  @override
+  String get msgInbox => 'Gelen kutusu';
+
+  @override
+  String get msgUnread => 'Okunmamış';
+
+  @override
+  String get msgThreads => 'Sohbetler';
+
+  @override
+  String get msgNoLink =>
+      'Bağlı hesap yok. Davet kabul edilince sohbet burada görünür.';
+
+  @override
+  String get msgNoUnread => 'Okunmamış mesajın yok.';
+
+  @override
+  String get msgNone => 'Henüz mesaj yok';
+
+  @override
+  String get msgPhoto => 'Fotoğraf';
+
+  @override
+  String get msgWithdrawn => 'Mesaj geri çekildi';
+
+  @override
+  String msgGuardianOf(String student) {
+    return '$student velisi';
+  }
+
+  @override
+  String msgCount(int count) {
+    return '$count yeni';
+  }
+
+  @override
+  String get msgYou => 'Sen';
+
+  @override
+  String get msgWrite => 'Mesaj yaz';
+
+  @override
+  String get msgSend => 'Gönder';
+
+  @override
+  String get msgOlder => 'Önceki mesajlar';
+
+  @override
+  String get msgWithdraw => 'Geri çek';
+
+  @override
+  String get msgWithdrawTitle => 'Mesaj geri çekilsin mi?';
+
+  @override
+  String get msgWithdrawHint =>
+      'Metin ve fotoğraf iki taraftan da silinir. Karşı taraf mesajı daha önce okumuş olabilir.';
+
+  @override
+  String get msgPrivate => 'Bu yazışmayı yalnız ikiniz görürsünüz.';
+
+  @override
+  String get msgClosed =>
+      'Bu sohbet artık açık değil. Bağlantı kaldırılmış olabilir.';
 }

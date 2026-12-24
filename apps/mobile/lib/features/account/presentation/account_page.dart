@@ -85,6 +85,14 @@ class AccountPage extends StatelessWidget {
               c.sun,
               flow.notifications,
             ),
+          if (flow.hasMessages && current != null)
+            AccountTile(
+              s.msgTitle,
+              current.role == Role.teacher ? s.msgTeacherInfo : s.msgInfo,
+              Icons.chat_outlined,
+              c.lavender,
+              flow.messages,
+            ),
           if (flow.hasSubscription && current?.role == Role.teacher)
             AccountTile(
               s.plusTitle,

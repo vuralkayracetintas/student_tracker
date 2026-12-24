@@ -75,6 +75,8 @@ class _NotificationsPageState extends State<NotificationsPage> {
         session.calendar();
       case AlertKind.overdue:
         session.finance(item.target);
+      case AlertKind.message:
+        session.messages(item.target);
       case AlertKind.due ||
           AlertKind.assigned ||
           AlertKind.handedIn ||
@@ -90,6 +92,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     AlertKind.accepted ||
     AlertKind.rejected => (Icons.schedule_rounded, c.mint),
     AlertKind.overdue => (Icons.account_balance_wallet_outlined, c.pink),
+    AlertKind.message => (Icons.chat_outlined, c.lavender),
     _ => (Icons.assignment_outlined, c.sun),
   };
 

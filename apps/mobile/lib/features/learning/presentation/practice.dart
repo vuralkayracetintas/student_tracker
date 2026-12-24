@@ -246,7 +246,7 @@ class _MistakeFormState extends State<_MistakeForm> {
           maxLength: 1000,
           decoration: InputDecoration(labelText: s.mistakeNote, border: border),
         ),
-        _PictureField((value, busy) {
+        PictureField((value, busy) {
           setState(() {
             image = value;
             picking = busy;
