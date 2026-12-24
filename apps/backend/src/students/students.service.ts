@@ -6,7 +6,7 @@ import { Principal, secret } from '../auth/session';
 import { teacherWorkspace } from './access';
 import { pageSize, searchKey, studentInput, studentQuery } from './contracts';
 
-const summary = { id: true, fullName: true, subject: true, grade: true } as const;
+const summary = { id: true, fullName: true, subject: true, grade: true, pricing: true, rate: true } as const;
 const profile = { ...summary, goal: true } as const;
 
 @Injectable()

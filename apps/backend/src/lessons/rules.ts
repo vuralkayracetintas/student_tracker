@@ -60,6 +60,11 @@ export function slot(input: Slot, offset = 0) {
   return { zone, online, location, startsAt, endsAt: new Date(+startsAt + input.minutes * 60000) };
 }
 
+/** Calendar date of an instant in the given zone, as YYYY-MM-DD. */
+export function localDay(instant: Date, zone: string) {
+  return new Date(wall(instant, zone)).toISOString().slice(0, 10);
+}
+
 export function localDiff(a: Date, b: Date, zone: string) {
   return wall(a, zone) - wall(b, zone);
 }

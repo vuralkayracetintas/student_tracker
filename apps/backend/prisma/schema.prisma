@@ -86,6 +86,11 @@ model Student {
   practiceExams  PracticeExam[]
   packageCredits Int             @default(0)
 
+  // Suggested when a new lesson is planned. Existing lessons keep their own price.
+  pricing String        @default("free")
+  rate    Int           @default(0)
+  ledger  LedgerEntry[]
+
   @@unique([workspaceId, id])
   @@unique([workspaceId, requestId])
   @@index([workspaceId, createdAt, id])
@@ -472,4 +477,39 @@ model PracticeExam {
   penalty     Int
 
   @@index([studentId, userId, day])
+}
+
+enum LedgerKind {
+  package
+  period
+  payment
+}
+
+enum PaymentMethod {
+  cash
+  transfer
+  card
+  other
+}
+
+// Lesson charges live in LessonRevision and are not copied here. An entry is
+// never edited or deleted. A mistake is voided with a reason. Amounts are in kuruş.
+model LedgerEntry {
+  id          String     @id @default(uuid()) @db.Uuid
+  workspaceId String     @db.Uuid
+  studentId   String     @db.Uuid
+  student     Student    @relation(fields: [workspaceId, studentId], references: [workspaceId, id])
+  kind        LedgerKind
+  day         DateTime   @db.Date
+  title       String     @db.VarChar(120)
+  note        String
+  amount      Int
+  credits     Int        @default(0)
+  // Set only for a payment.
+  method      PaymentMethod?
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+  voidedAt    DateTime?  @db.Timestamptz(3)
+  voidReason  String?
+
+  @@index([workspaceId, studentId, day])
 }

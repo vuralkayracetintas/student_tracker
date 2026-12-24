@@ -1,4 +1,6 @@
 import {classroomPaths} from '../classroom/openapi';
+import { financePaths } from '../finance/openapi';
+import { price } from '../lessons/contracts';
 import { learningPaths } from '../learning/openapi';
 import { lessonPaths } from '../lessons/openapi';
 import { z } from 'zod';
@@ -9,6 +11,7 @@ import { pageSize, studentId, studentInput, studentQuery } from '../students/con
 
 const summary = z.strictObject({
   id: studentId, fullName: z.string(), subject: z.string(), grade: z.string().nullable(),
+  ...price,
 });
 const profile = summary.extend({ goal: z.string().nullable() });
 const studentPage = z.strictObject({
@@ -162,6 +165,7 @@ export const openapi = {
     ...lessonPaths,
     ...classroomPaths,
     ...learningPaths,
+    ...financePaths,
     '/students/{id}/invitations': {
       ...endpoint('get', 'listInvitations', 200, true, undefined, invites.page),
       ...endpoint('post', 'issueInvitation', 201, true, invites.issue, invites.issued),

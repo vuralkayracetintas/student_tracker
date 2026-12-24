@@ -60,7 +60,7 @@ test('independent teachers, Turkish search, reopen, duplicate names and retry', 
   const data = { ...input, grade: '11', goal: 'Optik', requestId: secret(16) };
   const [first, retry] = await Promise.all([1, 2].map(() => request(a.token, 201, '', data)));
   deepStrictEqual(first, retry);
-  deepStrictEqual(first, { id: first.id, ...input, grade: '11', goal: 'Optik' });
+  deepStrictEqual(first, { id: first.id, ...input, grade: '11', goal: 'Optik', pricing: 'free', rate: 0 });
   await request(a.token, 409, '', { ...data, goal: 'Farklı' });
   deepStrictEqual(await request(a.token, 200, '/' + first.id), first);
   const hidden = await request(b.token, 404, '/' + first.id);
@@ -74,7 +74,7 @@ test('independent teachers, Turkish search, reopen, duplicate names and retry', 
   notEqual((await request(b.token, 201, '', data)).id, first.id);
   const page = await request(a.token, 200, '?q=' + encodeURIComponent('IŞIK ipek'));
   equal(page.total, 2);
-  deepStrictEqual(Object.keys(page.items[0]).sort(), ['fullName', 'grade', 'id', 'subject']);
+  deepStrictEqual(Object.keys(page.items[0]).sort(), ['fullName', 'grade', 'id', 'pricing', 'rate', 'subject']);
   for (const q of ['%25', '_', 'zzz']) equal((await request(a.token, 200, '?q=' + q)).total, 0);
   await request(a.token, 400, '?page=0');
   await request(a.token, 400, '?workspaceId=' + b.workspaceId);

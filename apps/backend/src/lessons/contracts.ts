@@ -21,14 +21,14 @@ const minutes = z.int().min(1).max(720);
 const time = { startsAt, minutes, zone };
 const slot = { ...time, location: text, online: z.boolean() };
 const scope = z.enum(['one', 'following', 'series']);
-const price = {
+export const price = {
   pricing: z.enum(['free', 'package', 'hourly', 'fixed']),
   rate: z.int().min(0).max(100000000),
 };
-function validPrice(v: { pricing: string; rate: number }) {
+export function validPrice(v: { pricing: string; rate: number }) {
   return (v.pricing === 'fixed' || v.pricing === 'hourly') === v.rate > 0;
 }
-const priceRule =
+export const priceRule =
   'rate must be positive for "hourly" or "fixed" pricing and 0 for "free" or "package".';
 const individual = z.strictObject({
   key,
