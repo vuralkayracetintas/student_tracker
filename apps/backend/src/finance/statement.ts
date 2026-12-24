@@ -150,6 +150,9 @@ export function totals(lines: Line[], today: string) {
   return { balance: charged - paid, overdue: Math.max(0, due - paid), due: open };
 }
 
+/** 0 for days 1-7, up to 4 for days 29-31. */
+export const weekOfMonth = (day: string) => Math.floor((Number(day.slice(8)) - 1) / 7);
+
 type Month = { month: string; charged: number; collected: number; weeks: number[] };
 
 export function months(all: Iterable<Line[]>) {
@@ -161,7 +164,7 @@ export function months(all: Iterable<Line[]>) {
       const row = result.get(month) ?? { month, charged: 0, collected: 0, weeks: [0, 0, 0, 0, 0] };
       if (line.kind === 'payment') {
         row.collected += line.amount;
-        row.weeks[Math.floor((Number(line.day.slice(8)) - 1) / 7)] += line.amount;
+        row.weeks[weekOfMonth(line.day)] += line.amount;
       } else row.charged += line.amount;
       result.set(month, row);
     }

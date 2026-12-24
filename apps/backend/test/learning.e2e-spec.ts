@@ -6,6 +6,7 @@ import { createApp } from '../src/create-app';
 import { Database } from '../src/auth/database';
 import { digest, secret } from '../src/auth/session';
 import { view as contract } from '../src/learning/openapi';
+import { report as reportContract } from '../src/reports/openapi';
 
 const url = process.env.DD_TEST_DATABASE_URL;
 const opts = { skip: !url && 'Set DD_TEST_DATABASE_URL for isolated PostgreSQL tests' };
@@ -521,4 +522,84 @@ test('DD08A mistakes, exams and focus stay with the account that wrote them', op
   }
   const last = await own();
   deepStrictEqual([last.mistakes, last.exams], [[], []]);
+});
+
+test('DD10C the exported record equals the guardian view and private remarks stay apart', opts, async () => {
+  const { t, a, b, groupId, student, guardian } = await classroom();
+  const { id: lessonId } = await write(t.token, 201, '/lessons', {
+    groupId, groupVersion: 0, startsAt: past, zone: 'Europe/Istanbul', minutes: 60, location: 'Sınıf',
+    online: false, count: 1, intervalWeeks: 1, pricing: 'fixed', rate: 98765,
+  });
+  const detail = await call(t.token, 200, '/lessons/' + lessonId);
+  const own = await db.lesson.findFirstOrThrow({ where: { meetingId: lessonId, studentId: a.id } });
+  for (const visibility of ['private', 'student', 'guardian', 'both']) {
+    await write(t.token, 201, '/lessons/' + own.id + '/notes', { text: 'not-' + visibility, visibility });
+  }
+  await write(t.token, 201, '/lessons/' + lessonId + '/attendance', {
+    topic: 'Kuvvet',
+    seconds: 3600,
+    participants: detail.participants.map((p: any) => ({
+      id: p.id,
+      version: p.version,
+      attended: true,
+      evaluation: p.id === own.id ? 'Gizli Ada' : 'Gizli Ece',
+      goal: p.id === own.id ? 'Tekrar' : 'Ece hedefi',
+    })),
+  });
+  await write(t.token, 201, '/classroom/assignments', { ...work, studentId: a.id });
+  const [item] = (await see(student, a.id)).homework;
+  await write(student.token, 201, '/learning/homework/' + item.id, { version: 0, text: 'Teslim metni', image: png });
+
+  const path = '/reports/students/' + a.id;
+  const report = reportContract.parse(await call(t.token, 200, path));
+  // One source: the PDF of either side can only hold what the guardian reads.
+  deepStrictEqual(report.record, await see(guardian, a.id));
+  const text = JSON.stringify(report.record);
+  ok(/not-guardian/.test(text) && /not-both/.test(text));
+  ok(!/Gizli|Tekrar|Ece|98765|not-private|not-student|Teslim metni/.test(text));
+  deepStrictEqual(
+    report.remarks.map((r) => [r.lessonId, r.evaluation, r.goal]),
+    [[own.id, 'Gizli Ada', 'Tekrar']],
+  );
+  ok(!/Ece|98765|rate|amount/.test(JSON.stringify(report)));
+
+  for (const actor of [student, guardian]) await call(actor.token, 403, path);
+  const other = await teacher();
+  await call(other.token, 404, path);
+  await call(t.token, 404, '/reports/students/' + randomUUID());
+  await call(t.token, 400, '/reports/students/x');
+  equal((await call(t.token, 200, '/reports/students/' + b.id)).record.student.fullName, 'Ece');
+});
+
+test('DD10C the teacher reads only weekly focus totals of the account linked now', opts, async () => {
+  const { t, a, b, student } = await classroom();
+  const read = async (id = a.id) =>
+    reportContract.parse(await call(t.token, 200, '/reports/students/' + id));
+  equal((await read(b.id)).focus, null);
+  deepStrictEqual((await read()).focus, []);
+  const session = (startedAt: string, minutes: number, ended = true) =>
+    db.focusSession.create({
+      data: {
+        workspaceId: t.areaId, studentId: a.id, userId: student.userId, minutes: 180,
+        startedAt: new Date(startedAt), elapsedMs: minutes * minute, endedAt: ended ? new Date(startedAt) : null,
+      },
+    });
+  // 21:00 UTC is already the next day in Istanbul.
+  await session('2026-11-30T20:59:00Z', 10);
+  await session('2026-11-30T21:00:00Z', 20);
+  await session('2026-12-07T10:00:00Z', 5);
+  await session('2026-12-07T21:00:00Z', 40);
+  await session('2026-12-08T10:00:00Z', 50, false);
+  await write(student.token, 201, '/learning/mistakes', { studentId: a.id, title: 'Gizli soru', text: '' });
+  const report = await read();
+  deepStrictEqual(report.focus, [
+    { month: '2026-12', weeks: [1500, 2400, 0, 0, 0] },
+    { month: '2026-11', weeks: [0, 0, 0, 0, 600] },
+  ]);
+  ok(!/Gizli|mistake|practice|badge/.test(JSON.stringify(report)));
+  await db.invitation.updateMany({ where: { studentId: a.id, role: 'student' }, data: { revokedAt: new Date() } });
+  equal((await read()).focus, null);
+  const next = await account();
+  await link(next, a, 'student');
+  deepStrictEqual((await read()).focus, []);
 });

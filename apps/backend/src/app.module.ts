@@ -3,6 +3,7 @@ import { FinanceModule } from './finance/finance.module';
 import { LearningModule } from './learning/learning.module';
 import { LessonsModule } from './lessons/lessons.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { ReportsModule } from './reports/reports.module';
 import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
 import { InvitationsModule } from './invitations/invitations.module';
@@ -19,6 +20,7 @@ import { HealthController } from './health/health.controller';
     LearningModule,
     FinanceModule,
     NotificationsModule,
+    ReportsModule,
   ],
   controllers: [HealthController],
 })
