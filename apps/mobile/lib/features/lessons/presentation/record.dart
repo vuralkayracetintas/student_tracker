@@ -234,6 +234,15 @@ extension _Record on _LessonPageState {
             onPressed: () => show(_View.finish),
             child: Text(s.ddCorrect),
           ),
+          if (context.read<SessionCubit>().hasSummaries) ...[
+            const SizedBox(height: 10),
+            tile(
+              s.sumTitle,
+              s.sumEntry,
+              () => context.read<SessionCubit>().summary(l.id),
+              icon: Icons.auto_awesome_outlined,
+            ),
+          ],
         ] else if (!l.hasMakeup)
           FilledButton(
             onPressed: () => show(_View.makeup),
@@ -243,6 +252,19 @@ extension _Record on _LessonPageState {
       if (finished) ...[
         if (l.topic.isNotEmpty) ...[heading(s.ddTopics), Text(l.topic)],
         Text(l.attended ? s.ddAttended : s.ddAbsent),
+      ],
+      if (l.summary case final summary?) ...[
+        heading(s.sumFromTeacher),
+        if (summary.evaluation.isNotEmpty)
+          ListTile(
+            title: Text(s.sumEvaluation),
+            subtitle: Text(summary.evaluation),
+          ),
+        if (summary.practice.isNotEmpty)
+          ListTile(
+            title: Text(s.sumPractice),
+            subtitle: Text(summary.practice),
+          ),
       ],
       if (l.topics.isNotEmpty)
         ExpansionTile(

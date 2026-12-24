@@ -30,6 +30,7 @@ typedef LessonRequest = ({
   int minutes,
   bool proposed,
 });
+typedef SharedSummary = ({String evaluation, String practice});
 typedef Availability = ({
   List<int> weekdays,
   int start,
@@ -78,7 +79,11 @@ class Lesson {
     this.amount = 0,
     this.pricing = 'free',
     this.rate = 0,
+    this.summary,
   });
+
+  /// Approved by the teacher for the signed-in student or guardian.
+  final SharedSummary? summary;
   final String id, name, subject, location, topic, goal, evaluation, pricing;
   final DateTime start, end;
   final LessonStatus status;

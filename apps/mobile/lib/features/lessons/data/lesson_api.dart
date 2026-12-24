@@ -49,6 +49,13 @@ class LessonApi implements LessonRepository, DashboardRepository {
     amount: row['amount'] ?? 0,
     credits: row['credits'] ?? 0,
     pricing: row['pricing'] ?? 'free',
+    summary: switch (row['summary']) {
+      final _Json shared => (
+        evaluation: shared['evaluation'] as String,
+        practice: shared['practice'] as String,
+      ),
+      _ => null,
+    },
     previous: [for (final n in row['previous'] ?? []) n['text'] as String],
     topics: [
       for (final n in row['topics'] ?? [])

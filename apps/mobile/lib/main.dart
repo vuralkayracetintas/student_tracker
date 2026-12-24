@@ -15,6 +15,7 @@ import 'features/notifications/data/notification_api.dart';
 import 'features/reports/data/device_files.dart';
 import 'features/reports/data/report_api.dart';
 import 'features/subscription/data/subscription_api.dart';
+import 'features/summaries/data/summary_api.dart';
 import 'l10n/app_localizations.dart';
 import 'features/auth/data/session_api.dart';
 import 'features/students/data/student_api.dart';
@@ -52,6 +53,7 @@ Future<void> main() async {
       reports: ReportApi(sessions),
       files: const DeviceFiles(),
       subscription: SubscriptionApi(sessions),
+      summaries: SummaryApi(sessions),
       notifications: NotificationApi(sessions),
       reminders: LocalReminders(
         channel: lookupAppLocalizations(const Locale('tr')).alertReminders,

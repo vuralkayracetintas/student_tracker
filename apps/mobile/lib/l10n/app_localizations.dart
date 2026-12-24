@@ -3772,7 +3772,7 @@ abstract class AppLocalizations {
   /// No description provided for @plusIncludedInfo.
   ///
   /// In tr, this message translates to:
-  /// **'Akıllı özetler hazırlanıyor'**
+  /// **'Ders sonunda akıllı özet'**
   String get plusIncludedInfo;
 
   /// No description provided for @plusRestore.
@@ -3796,8 +3796,128 @@ abstract class AppLocalizations {
   /// No description provided for @plusFree.
   ///
   /// In tr, this message translates to:
-  /// **'Raporlar dahil bugünkü bütün özellikler ücretsiz. Üyelik, öğrencilerinden aldığın ders ücretlerinden ayrıdır.'**
+  /// **'Raporlar dahil diğer bütün özellikler ücretsiz. Üyelik, öğrencilerinden aldığın ders ücretlerinden ayrıdır.'**
   String get plusFree;
+
+  /// No description provided for @sumTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı özet'**
+  String get sumTitle;
+
+  /// No description provided for @sumEntry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmeyi öğrenci veya veliyle paylaş'**
+  String get sumEntry;
+
+  /// No description provided for @sumApproval.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmen onayı'**
+  String get sumApproval;
+
+  /// No description provided for @sumDraft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taslak'**
+  String get sumDraft;
+
+  /// No description provided for @sumShared.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşıldı'**
+  String get sumShared;
+
+  /// No description provided for @sumBefore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşmadan önce'**
+  String get sumBefore;
+
+  /// No description provided for @sumContent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşılan özet'**
+  String get sumContent;
+
+  /// No description provided for @sumEvaluation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders değerlendirmesi'**
+  String get sumEvaluation;
+
+  /// No description provided for @sumPractice.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilen çalışma'**
+  String get sumPractice;
+
+  /// No description provided for @sumEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklemek için dokun'**
+  String get sumEmpty;
+
+  /// No description provided for @sumAudience.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimler görebilir?'**
+  String get sumAudience;
+
+  /// No description provided for @sumChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaşmak için seç'**
+  String get sumChoose;
+
+  /// No description provided for @sumDraftInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu metinleri sen onaylayana kadar yalnız sen görürsün.'**
+  String get sumDraftInfo;
+
+  /// No description provided for @sumSharedInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değiştirmek için önce paylaşımı geri al. Daha önce okunan metin geri alınamaz.'**
+  String get sumSharedInfo;
+
+  /// No description provided for @sumShare.
+  ///
+  /// In tr, this message translates to:
+  /// **'Onayla ve paylaş'**
+  String get sumShare;
+
+  /// No description provided for @sumPlus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders Defteri Plus gerekir'**
+  String get sumPlus;
+
+  /// No description provided for @sumPlusInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni özet hazırlamak ve paylaşmak üyeliğe dahildir.'**
+  String get sumPlusInfo;
+
+  /// No description provided for @sumConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özet, ders veya üyelik bu sırada değişti. Yenileyip kontrol et.'**
+  String get sumConflict;
+
+  /// No description provided for @sumMissing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ders artık bulunamıyor.'**
+  String get sumMissing;
+
+  /// No description provided for @sumFromTeacher.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğretmenin özeti'**
+  String get sumFromTeacher;
 }
 
 class _AppLocalizationsDelegate

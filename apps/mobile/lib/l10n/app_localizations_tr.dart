@@ -2043,7 +2043,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get plusIncluded => 'Üyeliğe dahil';
 
   @override
-  String get plusIncludedInfo => 'Akıllı özetler hazırlanıyor';
+  String get plusIncludedInfo => 'Ders sonunda akıllı özet';
 
   @override
   String get plusRestore => 'Satın alımları geri yükle';
@@ -2056,5 +2056,69 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get plusFree =>
-      'Raporlar dahil bugünkü bütün özellikler ücretsiz. Üyelik, öğrencilerinden aldığın ders ücretlerinden ayrıdır.';
+      'Raporlar dahil diğer bütün özellikler ücretsiz. Üyelik, öğrencilerinden aldığın ders ücretlerinden ayrıdır.';
+
+  @override
+  String get sumTitle => 'Akıllı özet';
+
+  @override
+  String get sumEntry => 'Değerlendirmeyi öğrenci veya veliyle paylaş';
+
+  @override
+  String get sumApproval => 'Öğretmen onayı';
+
+  @override
+  String get sumDraft => 'Taslak';
+
+  @override
+  String get sumShared => 'Paylaşıldı';
+
+  @override
+  String get sumBefore => 'Paylaşmadan önce';
+
+  @override
+  String get sumContent => 'Paylaşılan özet';
+
+  @override
+  String get sumEvaluation => 'Ders değerlendirmesi';
+
+  @override
+  String get sumPractice => 'Önerilen çalışma';
+
+  @override
+  String get sumEmpty => 'Eklemek için dokun';
+
+  @override
+  String get sumAudience => 'Kimler görebilir?';
+
+  @override
+  String get sumChoose => 'Paylaşmak için seç';
+
+  @override
+  String get sumDraftInfo =>
+      'Bu metinleri sen onaylayana kadar yalnız sen görürsün.';
+
+  @override
+  String get sumSharedInfo =>
+      'Değiştirmek için önce paylaşımı geri al. Daha önce okunan metin geri alınamaz.';
+
+  @override
+  String get sumShare => 'Onayla ve paylaş';
+
+  @override
+  String get sumPlus => 'Ders Defteri Plus gerekir';
+
+  @override
+  String get sumPlusInfo =>
+      'Yeni özet hazırlamak ve paylaşmak üyeliğe dahildir.';
+
+  @override
+  String get sumConflict =>
+      'Özet, ders veya üyelik bu sırada değişti. Yenileyip kontrol et.';
+
+  @override
+  String get sumMissing => 'Bu ders artık bulunamıyor.';
+
+  @override
+  String get sumFromTeacher => 'Öğretmenin özeti';
 }

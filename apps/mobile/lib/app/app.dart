@@ -40,6 +40,9 @@ import '../features/reports/presentation/report_page.dart';
 import '../features/subscription/domain/subscription.dart';
 import '../features/subscription/presentation/subscription_cubit.dart';
 import '../features/subscription/presentation/subscription_page.dart';
+import '../features/summaries/domain/summary.dart';
+import '../features/summaries/presentation/summary_cubit.dart';
+import '../features/summaries/presentation/summary_page.dart';
 
 class DersDefteriApp extends StatelessWidget {
   const DersDefteriApp({
@@ -59,6 +62,7 @@ class DersDefteriApp extends StatelessWidget {
     this.reports,
     this.files,
     this.subscription,
+    this.summaries,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -73,6 +77,7 @@ class DersDefteriApp extends StatelessWidget {
   final ReportRepository? reports;
   final FileSaver? files;
   final SubscriptionRepository? subscription;
+  final SummaryRepository? summaries;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -95,6 +100,7 @@ class DersDefteriApp extends StatelessWidget {
               hasReports: reports != null && files != null,
               hasNotifications: notifications != null && reminders != null,
               hasSubscription: subscription != null,
+              hasSummaries: summaries != null,
             )..start(),
           ),
           if ((notifications, reminders) case (final repo?, final device?))
@@ -137,6 +143,7 @@ class DersDefteriApp extends StatelessWidget {
               reports,
               files,
               subscription,
+              summaries,
             ),
           ),
         ),
@@ -159,7 +166,9 @@ class _SessionRoot extends StatefulWidget {
     this.reports,
     this.files,
     this.subscription,
+    this.summaries,
   );
+  final SummaryRepository? summaries;
   final SubscriptionRepository? subscription;
   final ReportRepository? reports;
   final FileSaver? files;
@@ -344,6 +353,30 @@ class _SessionRootState extends State<_SessionRoot> {
                 finance: widget.finance,
                 now: widget.now,
               ),
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.summary && session.hasSummaries) {
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          // Kept, so an unsent text survives a visit to another app.
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: BlocProvider(
+              key: ValueKey((
+                state.account!.email,
+                state.account!.current,
+                session.summaryLesson,
+              )),
+              create: (_) =>
+                  SummaryCubit(widget.summaries!, session.summaryLesson!),
+              child: const SummaryPage(),
             ),
           ),
           if (checking) const _SessionRetry(),

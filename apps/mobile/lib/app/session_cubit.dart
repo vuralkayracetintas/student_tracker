@@ -23,6 +23,7 @@ enum StepId {
   reports,
   notifications,
   subscription,
+  summary,
   invite,
 }
 
@@ -53,6 +54,7 @@ class SessionCubit extends Cubit<SessionState> {
     this.hasReports = false,
     this.hasNotifications = false,
     this.hasSubscription = false,
+    this.hasSummaries = false,
   }) : super(const SessionState(StepId.checking));
   final SessionRepository _repo;
   bool _joinAfterLogin = false;
@@ -63,7 +65,8 @@ class SessionCubit extends Cubit<SessionState> {
       hasFinance,
       hasReports,
       hasNotifications,
-      hasSubscription;
+      hasSubscription,
+      hasSummaries;
   // Students and guardians had no home screen before D03 and D04.
   bool get hasHome {
     final role = state.account?.current?.role;
@@ -110,13 +113,28 @@ class SessionCubit extends Cubit<SessionState> {
     _show(StepId.notifications, account: state.account);
   }
 
+  StepId _beforeSubscription = StepId.account;
   void subscription() {
     if (!hasSubscription ||
         state.busy ||
         state.account?.current?.role != Role.teacher) {
       return;
     }
+    _beforeSubscription = state.step == StepId.summary
+        ? StepId.summary
+        : StepId.account;
     _show(StepId.subscription, account: state.account);
+  }
+
+  String? summaryLesson;
+  void summary(String lessonId) {
+    if (!hasSummaries ||
+        state.busy ||
+        state.account?.current?.role != Role.teacher) {
+      return;
+    }
+    summaryLesson = lessonId;
+    _show(StepId.summary, account: state.account);
   }
 
   /// The teacher's first screen, from any main tab.
@@ -163,6 +181,7 @@ class SessionCubit extends Cubit<SessionState> {
               previous.step == StepId.reports ||
               previous.step == StepId.notifications ||
               previous.step == StepId.subscription ||
+              previous.step == StepId.summary ||
               previous.step == StepId.invite) &&
           state.step != previous.step) {
         return;
@@ -250,6 +269,7 @@ class SessionCubit extends Cubit<SessionState> {
         state.step != StepId.reports &&
         state.step != StepId.notifications &&
         state.step != StepId.subscription &&
+        state.step != StepId.summary &&
         state.step != StepId.invite) {
       return;
     }
@@ -359,7 +379,9 @@ class SessionCubit extends Cubit<SessionState> {
       case StepId.lessons || StepId.notifications:
         if (a != null) _home(a);
       case StepId.subscription:
-        open(StepId.account);
+        _show(_beforeSubscription, account: a);
+      case StepId.summary:
+        calendar(summaryLesson);
       case StepId.classroom || StepId.reports:
         _show(StepId.students, account: a);
       case StepId.finance:
