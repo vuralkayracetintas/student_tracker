@@ -16,7 +16,7 @@
 
 - **Ders bedeli** · Deftere kopyalanmaz, dersin son sonucundan okunur. Ders düzeltilince bakiye de değişir.
 - **Bakiye** · Borçların toplamından tahsilatlar çıkar. Eksi bakiye peşin ödemedir. Tahsilat en eski borcu kapatır, 7 günden eski açık kısım gecikmiştir.
-- **Kalan hak** · Her paket hareketinden sonraki hak, ders gününe değil kayıt sırasına göre hesaplanır.
+- **Kalan hak** · Her paket hareketinden sonraki hak, ders gününe değil kayıt sırasına göre hesaplanır. Ders hakkını değiştirmeyen düzeltme dersin sırasını değiştirmez.
 - **Veri modeli** · `202612240002_dd09` öğrenciye `pricing` ve `rate`, ayrıca `LedgerEntry` tablosunu ekler. Tutarlar tam sayı kuruştur. Tür, tutar, ders hakkı ve ödeme yöntemi kuralları veritabanında da denetlenir.
 
 ## Mobil
@@ -55,4 +55,4 @@ MCP kotası dolu olduğundan dokuz ekran [kayıtlı bağlantılarla](design/FIGM
 - Tasarımdaki otomatik devamsızlık düşümü [karar 28](DECISIONS.md) ile çeliştiği için uygulanmadı.
 - Fiş görseli, Excel ve PDF rapor sonraya bırakıldı.
 
-Hareketler tek okumada gelir. Tamamlanmış paket dersinin yalnız konusu düzeltilirse geçmiş satırlardaki kalan hak kayabilir, eksiye düşmez. Güncel hak doğrudur.
+Hareketler tek okumada gelir.

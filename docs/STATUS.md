@@ -2,9 +2,15 @@
 
 - **DD-09 · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Gelir, gider, tahsilat ve paketler [karar 35](DECISIONS.md) ile geliştirildi. [Plan](DD-09-TEKNIK-PLAN.md) · [Kapanış](#dd-09--kapanış-kaydı--24-aralık-2026) · [Kontrol, düzeltmeler ve Figma](#dd-09--bağımsız-kontrol-düzeltmeler-ve-figma--24-aralık-2026).
 - **Sürüm** · `main`, taban `15eae53`, backend `d3a5052`, mobil `8593f5f`, belgeler ayrı commit'te. 40 uygulama dosyası, SHA-256 `bf2242712aa2c80a99970cd442902106e2babfbf149ec914c1a8b6d05b1dcec8`, son incelenen sürümle aynı.
-- **Bağımsız kontrol** · Antigravity üç turda inceledi. 3 Medium ve 5 Low düzeltildi, açık bulgu yok.
+- **Bağımsız kontrol** · Antigravity üç turda inceledi. 3 Medium ve 5 Low düzeltildi, açık bulgu yok. [Kapanış sonrası küçük düzeltme](#dd-09--kapanış-sonrası-düzeltme--24-aralık-2026) incelenmedi.
 - **Yetki** · Kullanıcı temiz rapor koşuluyla commit ve push onayı verdi. Yeni görev için onay yok.
 - **Sıradaki adım** · DD-10 yeni sohbette, kullanıcı talebiyle. [Takip maddeleri](ROADMAP.md#dd-09-takip-maddeleri) açık.
+
+## DD-09 · Kapanış sonrası düzeltme · 24 Aralık 2026
+
+Tamamlanmış paket dersinin yalnız konusu düzeltilince Ders hareketleri'ndeki geçmiş kalan hak kayıyordu. Ders artık paketten son kez düşüldüğü ana göre sıralanır. Güncel hak ve borç etkilenmiyordu. Yalnız `statement.ts` ve testi değişti, test düzeltmeden önce başarısız oldu.
+
+Tip denetimi ve derleme temiz, birim 17/17, e2e 77/77. Mobil değişmedi, testleri yinelenmedi. Kullanıcı testler geçince commit ve push onayı verdi. Antigravity bu küçük değişikliği incelemedi.
 
 ## DD-09 · Kapanış kaydı · 24 Aralık 2026
 
