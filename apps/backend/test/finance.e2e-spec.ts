@@ -313,3 +313,28 @@ test('DD09 lessons left follow the order of recording, not the lesson day', opts
   equal((await see(t)).credits, 0);
   deepStrictEqual(await moves(), [['package', 2], ['lesson', 1], ['lesson', 0]]);
 });
+
+test('DD09 correcting a lesson keeps its place among package movements', opts, async () => {
+  const { t, a, see, add, lesson, complete } = await setup();
+  const left = async (id: string) => (await see(t)).lines.find((l: any) => l.id === id)?.left;
+  await add(201, { kind: 'package', amount: 800, credits: 8 });
+  const first = await lesson(a.id, 2, { pricing: 'package', rate: 0 });
+  const second = await lesson(a.id, 1, { pricing: 'package', rate: 0 });
+  await complete(first);
+  await complete(second);
+  const correct = async (topic: string, attended = true) => {
+    const { version } = await call(t.token, 200, '/lessons/' + first);
+    await write(t.token, 201, '/lessons/' + first + '/correct', {
+      version, seconds: 3600, attended, topic, evaluation: '', goal: '', reason: 'Düzeltme',
+    });
+  };
+  await correct('Hareket');
+  await correct('Enerji');
+  equal((await see(t)).lines.find((l: any) => l.id === first).title, 'Enerji');
+  deepStrictEqual([await left(first), await left(second)], [7, 6]);
+  // Given back and taken again, it now counts from the second time.
+  await correct('Enerji', false);
+  deepStrictEqual([await left(first), await left(second)], [undefined, 7]);
+  await correct('Enerji');
+  deepStrictEqual([await left(first), await left(second), (await see(t)).credits], [6, 7, 6]);
+});

@@ -40,8 +40,7 @@ export async function readLines(tx: Tx, area: Area, studentId?: string) {
       zone: true,
       groupSubject: true,
       student: { select: { subject: true } },
-      // Only the latest result counts. Earlier ones were reversed.
-      revisions: { orderBy: { version: 'desc' }, take: 1, select: { amount: true, credits: true, topic: true, createdAt: true } },
+      revisions: { orderBy: { version: 'desc' }, select: { amount: true, credits: true, topic: true, createdAt: true } },
     },
   });
   const entries = await tx.ledgerEntry.findMany({ where });
@@ -51,8 +50,12 @@ export async function readLines(tx: Tx, area: Area, studentId?: string) {
     if (list) list.push(line);
     else lines.set(student, [line]);
   };
-  for (const { revisions: [result], ...row } of lessons) {
+  for (const { revisions, ...row } of lessons) {
+    // Only the latest result counts. Earlier ones were reversed.
+    const [result] = revisions;
     if (!result || (!result.amount && !result.credits)) continue;
+    // A correction that keeps the credit does not move the lesson in the package.
+    const changed = revisions.findIndex((r) => r.credits !== result.credits);
     add(row.studentId, {
       id: row.id,
       kind: 'lesson',
@@ -64,7 +67,7 @@ export async function readLines(tx: Tx, area: Area, studentId?: string) {
       method: null,
       voided: false,
       reason: '',
-      recordedAt: result.createdAt,
+      recordedAt: revisions[changed < 0 ? revisions.length - 1 : changed - 1].createdAt,
       voidedAt: null,
     });
   }
