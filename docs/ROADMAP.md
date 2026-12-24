@@ -117,6 +117,22 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] İşletim sisteminin galerisinden görsel seçip yanlış defterine soru ekle.
 - [ ] D46, D48–D52, D75 ve D76'yı iki temada [canlı Figma](design/FIGMA.md) ile karşılaştır.
 
+## DD-09 · Gelir, gider, tahsilat ve paketler
+
+[Karar 35](DECISIONS.md) ve [teknik plan](DD-09-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-09--kapanış-kaydı--24-aralık-2026).
+
+- [x] Sunucu, mobil ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi.
+- [x] Antigravity e2e, regresyon ve iOS doğrulaması.
+- [x] Antigravity düzeltme ve Figma uyarlaması incelemesi.
+
+### DD-09 takip maddeleri
+
+- [ ] Gidere fiş veya fatura görseli ekle.
+- [ ] Raporları Excel ve PDF olarak dışa aktar.
+- [ ] iOS cihazda finans ekranlarını elle dolaş.
+- [ ] Android cihazda finans ekranlarını, gider saklamayı ve sistem geri tuşunu dene.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

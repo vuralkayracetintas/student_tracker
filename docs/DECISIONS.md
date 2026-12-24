@@ -40,6 +40,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 32 | Kesin · 2026-12-23 | DD-08 ekran kapsamı, uygulamadan ödev teslimi, değerlendirme ve hedefin özel kalması, yalnız öğrenciye görünen çalışma planı aşağıda kesinleşti. DD-08A ve D56 ayrımı onaylandı. |
 | 33 | Kesin · 2026-12-24 | DD-08A'da denemeye göre seçilen net kuralı, erken biten odakta gerçek süre, yalnız öğrenciye görünen odak verisi ve yalnız çabaya dayalı rozetler aşağıda kesinleşti. |
 | 34 | Kesin · 2026-12-24 | DD-08A için Claude Code inceleme ve QA'yı Antigravity'ye kendisi aktarır, raporu kendisi alır. Görev bitince commit ve push, ardından sıradaki görev onaylandı. Roller ve bağımsız kontrol değişmez. |
+| 35 | Kesin · 2026-12-24 | DD-09 paket borcu, elle yazılan dönem ücreti, 7 günlük gecikme ve velinin ödeme görünümü aşağıda kesinleşti. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -203,6 +204,16 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Yarım oturum** · En az 1 dakika çalışıldıysa gerçek süre yazılır ve günlük hedefe eklenir. Oturum tamamlanmış sayılmaz, tamamlanan oturum rozetlerine katılmaz. Molalar çalışma süresi değildir.
 - **Görünürlük** · Odak süresi, yanlış defteri, denemeler ve rozetler yalnız öğrenciye görünür. Öğretmen ve veli göremez.
 - **Rozetler** · İlk odak oturumu, 10 tamamlanan oturum, toplam 10 saat, 7 gün üst üste çalışma, ilk deneme ve çözülen 10 yanlış soru. Net veya başarı rozet kazandırmaz. Sıralama ve karşılaştırma yoktur.
+
+## DD-09 · Karar 35 · Gelir, gider, tahsilat ve paketler · 24 Aralık 2026
+
+Ürün sahibi dört seçimi onayladı. Karar 05, 28 ve 29'u tamamlar.
+
+- **Paket** · Satışta paketin tamamı borç, ders hakkı bakiye olarak yazılır. Paketten işlenen ders ayrıca borç oluşturmaz. Kısmi ödeme alınabilir.
+- **Dönem ücreti** · Aylık ve haftalık borcu öğretmen açıklama, tutar ve tarihle elle yazar. O dönemin dersleri ücretsiz planlanır. Kendiliğinden borç oluşmaz.
+- **Ödeme yöntemi** · Tahsilatta nakit, banka havalesi, kart veya diğer seçilir (24 Aralık eki). Gidere fiş görseli ile Excel ve PDF rapor sonraya bırakıldı.
+- **Gecikme** · Borç oluştuktan 7 gün sonra hâlâ ödenmemişse gecikmiş görünür. Tahsilatlar en eski borçtan düşülür.
+- **Veli** · Bağlı çocuğun kalan borcunu, ders, paket ve dönem borçlarını, tahsilatlarını ve kalan ders hakkını görür. Öğretmenin tahsilat notu ve giderler kapalıdır. Öğrenci hesabı ödeme bilgisi görmez.
 
 ## Açık kararlar · 08'in ayrıntıları
 

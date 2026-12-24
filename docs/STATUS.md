@@ -1,10 +1,68 @@
 # İş devri
 
-- **DD-08A · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Odak, yanlış defteri, denemeler ve rozetler [karar 33](DECISIONS.md) ile geliştirildi. [Plan](DD-08A-TEKNIK-PLAN.md) · [Kapanış](#dd-08a--kapanış-kaydı--24-aralık-2026) · [Kontrol ve düzeltmeler](#dd-08a--bağımsız-kontrol-ve-düzeltmeler--24-aralık-2026).
-- **Sürüm** · `main`, taban `9b11815`, backend `0a6665d`, mobil `a5db6e7`, belgeler ayrı commit'te. 28 uygulama dosyası, SHA-256 `5fd1d1e832573ce7b0400c26f2132d960bcc148cc27e4a4df053dc9f85fe0ad2`, son incelenen sürümle aynı.
-- **Bağımsız kontrol** · Antigravity inceleme, QA ve düzeltme incelemesini tamamladı. 1 Medium ve 2 Low düzeltildi, açık bulgu yok.
-- **Yetki** · [Karar 34](DECISIONS.md) ile commit, push ve sıradaki göreve geçiş onaylandı.
-- **Sıradaki adım** · DD-09 ürün kararları ve teknik plan. [Takip maddeleri](ROADMAP.md#dd-08a-takip-maddeleri) açık.
+- **DD-09 · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Gelir, gider, tahsilat ve paketler [karar 35](DECISIONS.md) ile geliştirildi. [Plan](DD-09-TEKNIK-PLAN.md) · [Kapanış](#dd-09--kapanış-kaydı--24-aralık-2026) · [Kontrol, düzeltmeler ve Figma](#dd-09--bağımsız-kontrol-düzeltmeler-ve-figma--24-aralık-2026).
+- **Sürüm** · `main`, taban `15eae53`, backend `d3a5052`, mobil `8593f5f`, belgeler ayrı commit'te. 40 uygulama dosyası, SHA-256 `bf2242712aa2c80a99970cd442902106e2babfbf149ec914c1a8b6d05b1dcec8`, son incelenen sürümle aynı.
+- **Bağımsız kontrol** · Antigravity üç turda inceledi. 3 Medium ve 5 Low düzeltildi, açık bulgu yok.
+- **Yetki** · Kullanıcı temiz rapor koşuluyla commit ve push onayı verdi. Yeni görev için onay yok.
+- **Sıradaki adım** · DD-10 yeni sohbette, kullanıcı talebiyle. [Takip maddeleri](ROADMAP.md#dd-09-takip-maddeleri) açık.
+
+## DD-09 · Kapanış kaydı · 24 Aralık 2026
+
+Antigravity son incelemede `bf224271…` sürümünde NM1, NL1 ve NL2'yi kapattı, yeni bulgu yok. Birim 17/17, e2e 76/76, mobil 237/237. iOS koşuları bu üç düzeltmeden önceki `bcecf74d…` sürümündedir.
+
+**Git işlemleri** · Backend `d3a5052`, mobil `8593f5f`. Belgeler ayrı commit'te. Push kullanıcı onayıyla `origin/main` dalına.
+
+## DD-09 · İkinci inceleme ve düzeltmeler · 24 Aralık 2026
+
+**Antigravity raporu** · `bcecf74d…` sürümü başta ve sonda aynı. M1, M2, L1, L2 ve L3 kapandı. Critical/High yok. Birim 17/17, e2e 75/75, şema farkı yok, mobil 236/236. iOS 27.0 simülatöründe veli 1/1, öğrenci 1/1, gider saklama 2/2.
+
+- **NM1 · Medium · Düzeltildi** · Paket satışıyla aynı gün veya daha önce yapılan derste kalan hak eksi görünebiliyordu. Kalan hak artık sunucuda kayıt sırasına göre hesaplanır, iptal edilen paketler de sayılır.
+- **NL1 · Low · Düzeltildi** · Tahsilat formunda öğrenci değişince önceki öğrencinin tutarı ve notu kalıyordu. Taslak temizlenir.
+- **NL2 · Low · Düzeltildi** · Yanıtı kaybolan tahsilat Cüzdan üzerinden yeniden yazılınca yeni işlem anahtarı alıyordu. Aynı içerik aynı anahtarla gider.
+
+Üç bulgunun testleri düzeltmeden önce başarısız oldu.
+
+**Düzeltilen sürüm** · 40 dosya, SHA-256 `bf2242712aa2c80a99970cd442902106e2babfbf149ec914c1a8b6d05b1dcec8`. Tip denetimi ve derleme temiz, birim 17/17, e2e 76/76, mobil 237/237. Migration değişmedi, cihaz koşusu yinelenmedi.
+
+## DD-09 · Bağımsız kontrol, düzeltmeler ve Figma · 24 Aralık 2026
+
+**Antigravity raporu** · `567da488…` sürümü başta ve sonda aynı. Critical/High yok.
+
+| Kontrol | Antigravity sonucu |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, e2e 75/75, 9/9 migration, şema farkı yok, OpenAPI 55 yol. |
+| Canlı HTTP | Eşzamanlı ders tamamlama ve paket iptali, tekrar gönderim, veli gizliliği ve öğrenci 403 geçti. |
+| Mobil | `flutter analyze` temiz, `flutter test` 234/234. |
+| Cihaz | Geçici iOS 27.0 simülatöründe veli 1/1 ve öğrenci 1/1. Elle finans turu klavye engeli nedeniyle yapılamadı. |
+
+**Bulgular ve düzeltmeler (Claude Code)**
+
+- **M1 · Medium · Düzeltildi** · Çok uzun noktalı tutar formu çökertiyor veya taşıp küçük bir tutar olarak kabul ediliyordu. Basamak sayısı sınırlandı.
+- **M2 · Medium · Düzeltildi** · Yarının tarihi günün bir bölümünde kabul ediliyordu. Tarih artık alanın saat dilimindeki güne göre denetlenir.
+- **L1 · Low · Düzeltildi** · Öğrenci seçimi kaldırılınca önerilen ücret kalıyor ve gruba geçebiliyordu. Seçimle birlikte temizlenir.
+- **L2 · Low · Düzeltildi** · Kaybolan yanıttan sonra yalnız en yeni beş hareket gösteriliyordu. Ders dışındaki bütün kayıtlar gösterilir.
+- **L3 · Low · Düzeltildi** · OpenAPI güvenlik testi `/finance` yollarını da kapsar.
+
+M1, M2, L1 ve L2 testleri düzeltmeden önce başarısız oldu.
+
+**Figma ve ek kapsam** · Dokuz ekran iki temada kayıtlı bağlantılarla karşılaştırıldı ve düzenlendi. Kullanıcı ödeme yönteminin eklenmesini, fiş görseli ile Excel ve PDF raporun sonraya kalmasını onayladı. Sunucuya ödeme yöntemi, ilk gecikme günü, haftalık tahsilat ve hareketlerde işlenen konu eklendi. Migration yayımlanmadığı için aynı dosyada güncellendi.
+
+**Düzeltilen sürüm** · 40 dosya, SHA-256 `bcecf74db2459b9166166a3ce610d7a086f306b34e4a203cb1b61f0b24a5f5d0`. Tip denetimi ve derleme temiz, birim 17/17, e2e 75/75, şema farkı yok, mobil 236/236. Geçici iOS 27.0 simülatöründe gider, uygulama yeniden başlatıldıktan sonra güvenli depodan okundu.
+
+**Açık kalanlar** · Android cihaz, cihazda elle finans turu.
+
+## DD-09 · Claude Code geliştirmesi · 24 Aralık 2026
+
+**Sürüm** · `main` / `15eae53`, temiz başlangıç. 38 uygulama dosyası, SHA-256 `567da4882557b917958de43393fd03774f329234d299f0583da1a84d2560ca53`. Özet komutu DD-08 ile aynı.
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, OpenAPI 55 yol. |
+| İzole PostgreSQL 17 | Migration uygulandı, şema farkı yok. E2E 75/75, atlanan yok. Beşi DD-09 için yeni. |
+| Mobil | `flutter analyze` temiz, `flutter test` 234/234. 19'u yeni. |
+| Görsel | On üç ekran görüntüsü iki temada test ortamında incelendi. |
+
+**Denenmeyenler** · Cihaz koşusu, gerçek güvenli depoda gider saklama, canlı Figma karşılaştırması (kota engeli).
 
 ## DD-08A · Kapanış kaydı · 24 Aralık 2026
 

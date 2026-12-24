@@ -72,3 +72,5 @@ Bir kayda en fazla bir öğrenci hesabı ve birden çok veli bağlanabilir. Ayn�
 Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşılan notları, ödev durumunu, geri bildirimi ve sonuçları okur, kayıt değiştirmez. Birden çok çocuk ayrı gösterilir. Öğretmenin ders sonu değerlendirmesi ve sonraki hedefi iki role de kapalıdır. Raporlar katılımı, ödevleri ve deneme sonuçlarını ayrı gösterir. [Teknik plan](DD-08-TEKNIK-PLAN.md).
 
 [Karar 33](DECISIONS.md) ile öğrenci odak süresini, yanlış defterini, denemelerini ve rozetlerini yalnız kendisi görür. Odak süresini sunucu ölçer, mola sayılmaz. Erken biten oturumun gerçek süresi yazılır. Net, denemede seçilen kurala göre hesaplanır. Rozetler yalnız çabaya dayanır. [Teknik plan](DD-08A-TEKNIK-PLAN.md).
+
+[Karar 35](DECISIONS.md) ile paket satışta tamamen borç yazılır, dönem ücretini öğretmen elle ekler. 7 gün ödenmeyen borç gecikmiştir, tahsilat en eski borçtan düşülür. Veli bağlı çocuğun borcunu, hareketlerini ve kalan ders hakkını okur. Tahsilat notu ve giderler veliye, bütün ödeme bilgisi öğrenci hesabına kapalıdır. [Teknik plan](DD-09-TEKNIK-PLAN.md).

@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | [DD-08A](ACTIVE_TASK.md) · 24 Aralık 2026 |
-| Durum | Kapalı. [Kapanış kaydı](STATUS.md#dd-08a--kapanış-kaydı--24-aralık-2026). |
+| Görev | DD-09 kapandı · 24 Aralık 2026 |
+| Durum | Kapalı. |
 | Tek yazar | Yok. |
 | Kaynak ve hedef | Devir yok. |
-| Sıradaki rol | DD-09 için Claude Code planlama. |
+| Sıradaki rol | Yeni görev için kullanıcı talebi beklenir. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `9b11815` · `5fd1d1e8…` · Antigravity düzeltme incelemesi |
+| Son doğrulama | `main` · `8593f5f` · 40 dosya · `bf224271…` |
 | Kesinti | Yok. |
 
 ## Kullanım

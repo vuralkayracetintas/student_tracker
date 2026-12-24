@@ -2,7 +2,7 @@
 
 [Figma dosyası](https://www.figma.com/design/HEhelYN42QVaBDyLn6AS5p) · [İlk konsept](konsept.png)
 
-Bağlantılar önceki tasarım oturumunun kayıtlarından alındı. 20 Aralık 2026'da D01'in iki tema bağlantısı doğrulandı. [D01 ölçüleri](../DD-02-TEKNIK-PLAN.md) bu iki çerçeveye aittir. 21 Aralık'ta D07 açık bağlantısından Giriş ve hesap grubuna ulaşıldı. [D05–D09 iki temada incelendi](../DD-03-TEKNIK-PLAN.md). 22 Aralık'ta D18 açık bağlantısından tarayıcıda D17–D28'in iki teması grup görünümünde incelendi. Diğer bağlantıların canlı hedefleri tek tek doğrulanmadı. Ekran kodları geliştirme referansıdır.
+Bağlantılar önceki tasarım oturumunun kayıtlarından alındı. 20 Aralık 2026'da D01'in iki tema bağlantısı doğrulandı. [D01 ölçüleri](../DD-02-TEKNIK-PLAN.md) bu iki çerçeveye aittir. 21 Aralık'ta D07 açık bağlantısından Giriş ve hesap grubuna ulaşıldı. [D05–D09 iki temada incelendi](../DD-03-TEKNIK-PLAN.md). 22 Aralık'ta D18 açık bağlantısından tarayıcıda D17–D28'in iki teması grup görünümünde incelendi. 24 Aralık'ta D35–D40, D56, D68 ve D69 bağlantıları iki temada tek tek açıldı. Diğer bağlantıların canlı hedefleri tek tek doğrulanmadı. Ekran kodları geliştirme referansıdır.
 
 ## Günlük görünüm
 

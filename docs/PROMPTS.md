@@ -500,3 +500,62 @@ Taban aynı (main / 9b11815), 28 dosya, yeni SHA-256 özeti 5fd1d1e832573ce7b040
 
 Kısa Türkçe rapor ver: sürüm, her bulgu için kapandı veya açık, varsa yeni bulgular dosya ve satırıyla, gerçek test sayıları, denenmeyenler. Çalıştırmadığın kontrolü geçti yazma.
 ```
+
+## 31 · Antigravity · DD-09 inceleme ve QA
+
+```text
+Ders Defteri DD-09 değişikliğini bağımsız incele ve doğrula. AGENTS.md, docs/STATUS.md başındaki özet, docs/DD-09-TEKNIK-PLAN.md ve docs/DECISIONS.md içindeki karar 28 ve 35'i oku. Kodun tamamını Claude Code yazdı.
+
+main / 15eae53 tabanını, izlenmeyenler dahil 38 uygulama dosyasını ve 567da4882557b917958de43393fd03774f329234d299f0583da1a84d2560ca53 SHA-256 özetini doğrula. Komut: git status --short -uall apps | awk '{print $2}' | LC_ALL=C sort | xargs shasum -a 256 | shasum -a 256. Eşleşmezse dur ve bildir. Kaynak, test, belge, ayar, kilit veya bağımlılık dosyasını değiştirme. Kurulum, otomatik düzeltme, stage, commit, push ve gerçek veri yok. Yalnız dışlanan geçici çıktıları üret, yalnız kendi başlattığın süreçleri ve kapsayıcıları kapat. Başka kapsayıcılara ve açık simülatöre dokunma. Bitince özeti yeniden hesapla.
+
+AŞAMA 1 · Kod incelemesi (önce bitir, ayrı raporla)
+- Erişim ve gizlilik: apps/backend/src/finance. Öğrenci, başka alanın öğretmeni, bağlı olmayan veya bağlantısı kaldırılmış veli bakiye ya da harekete ulaşabiliyor mu? Veli yanıtında tahsilat notu, ücretlendirme veya iptal edilen kayıt sızıyor mu? İşlem anahtarı tekrarında erişim yeniden denetleniyor mu?
+- Para: statement.ts içinde bakiye, en eski borçtan düşme, 7 günlük gecikme sınırı, peşin ödeme, aylık toplamlar, saat dilimi ve ders düzeltmesi. Paket dersi iki kez borç oluyor mu?
+- Paket: iptal, tükenen hak ve eşzamanlı ders tamamlama ile paket iptali eksi ders hakkı üretebilir mi?
+- Migration 202612240002_dd09: mevcut veriyle güvenli mi, kısıtlar doğru mu?
+- Mobil: features/finance. Kaybolan yanıtta çift tahsilat, taslak koruma, tutar okuma, giderin sunucuya gitmemesi, okunamayan giderin üzerine yazılmaması. lessons/presentation içindeki ücret alanı kuruştan liraya çevrildi: gönderilen değer hâlâ kuruş mu? session_cubit.dart ve teacher_navigation.dart değişikliği eski gezinmeyi bozuyor mu?
+
+AŞAMA 2 · QA
+1. apps/backend: npm run typecheck, npm run build, npm test. BASLA.md adımlarıyla kendi izole PostgreSQL 17 kapsayıcında (55482 portu) npm run db:deploy, npm run db:status, npm run test:e2e.
+2. apps/mobile: flutter analyze --no-pub, flutter test --no-pub. Bağımsız olanları aynı anda çalıştır.
+3. Mümkünse yeni ve geçici bir iOS simülatöründe BASLA.md davet testi: --dart-define=DD_TEST_LESSONS=true ile veli, ayrıca --dart-define=DD_STUDENT_INVITE=true ile öğrenci. Yapılamazsa engel olarak yaz.
+4. Mümkünse elle: paket sat, kısmi tahsilat yaz, iptal et, gider ekle, uygulamayı kapatıp aç ve giderin durduğunu gör. Velide Ödemeler görünmeli, not ve gider görünmemeli. Öğrencide ödeme bilgisi olmamalı.
+
+Türkçe raporda sürüm, komutlar, test sayıları, dosya ve satırıyla Critical/High/Medium/Low bulgular, ortam engelleri ve denenmeyenler yer alsın. Çalıştırmadığın kontrolü geçti yazma. İnceleme ve QA'yı iki ayrı başlıkta ver.
+```
+
+## 32 · Antigravity · DD-09 düzeltme ve Figma incelemesi
+
+```text
+Raporladığın M1, M2, L1, L2 ve L3 bulgularının düzeltmelerini ve sonradan eklenen bölümleri bağımsız incele. docs/STATUS.md içindeki "DD-09 · Bağımsız kontrol, düzeltmeler ve Figma" kaydını ve docs/DD-09-TEKNIK-PLAN.md dosyasını oku. Kodu Claude Code yazdı.
+
+Taban aynı (main / 15eae53), 40 dosya, yeni SHA-256 özeti bcecf74db2459b9166166a3ce610d7a086f306b34e4a203cb1b61f0b24a5f5d0. Aynı komutla doğrula, eşleşmezse dur. Önceki sınırlar geçerli: hiçbir proje dosyasını değiştirme, kurulum, stage, commit ve push yok, yalnız kendi başlattığın süreçleri kapat.
+
+Önceki sürümden sonra değişenler: apps/backend/src/finance (contracts, finance.service, openapi, statement), schema.prisma ve 202612240002_dd09 (yayımlanmadığı için aynı dosyada), auth.spec.ts, finance.e2e-spec.ts; apps/mobile lib/features/finance, design_system/account_widgets.dart, learning_page.dart (veli menüsü ve hesap köşesi), lessons/presentation, l10n, test/finance_test.dart ve integration_test/expense_store_test.dart.
+
+1. Beş bulgu kapandı mı?
+2. Ödeme yöntemi: yalnız tahsilatta zorunlu mu, veritabanı kısıtı doğru mu, veli yanıtına sızıyor mu?
+3. statement.ts: due (ilk ödenmemiş borcun gecikme günü), weeks (haftalık tahsilat) ve ders konusunun başlık olması doğru mu? Kısmi ödeme, peşin ödeme, iptal ve ayın 29-31. günlerini dene.
+4. Mobil: öğrenci seçilerek açılan tahsilat formunda kaybolan yanıt çift kayda yol açabiliyor mu? Taslak başka öğrenciye yanlışlıkla yazılabiliyor mu? Kullanılan ve kalan ders hesabı, geri gezinme ve veli menüsü doğru mu?
+5. apps/backend: npm run typecheck, npm run build, npm test, kendi izole PostgreSQL 17 kapsayıcında (55482) npm run db:deploy ve npm run test:e2e. apps/mobile: flutter analyze --no-pub, flutter test --no-pub. Bağımsız olanları aynı anda çalıştır.
+6. Geçici iOS simülatöründe BASLA.md davet testini veli ve öğrenci için yinele (veli menüsü değişti). Elle klavye turunu yeniden deneme.
+
+Kısa Türkçe rapor ver: sürüm, her bulgu için kapandı veya açık, yeni bulgular dosya ve satırıyla, gerçek test sayıları, denenmeyenler. Çalıştırmadığın kontrolü geçti yazma.
+```
+
+## 33 · Antigravity · DD-09 son düzeltme incelemesi
+
+```text
+Raporladığın NM1, NL1 ve NL2 bulgularının düzeltmelerini bağımsız incele. docs/STATUS.md içindeki "DD-09 · İkinci inceleme ve düzeltmeler" kaydını oku.
+
+Taban aynı (main / 15eae53), 40 dosya, yeni SHA-256 özeti bf2242712aa2c80a99970cd442902106e2babfbf149ec914c1a8b6d05b1dcec8. Aynı komutla doğrula, eşleşmezse dur. Önceki sınırlar geçerli: hiçbir proje dosyasını değiştirme, kurulum, stage, commit ve push yok, yalnız kendi başlattığın süreçleri kapat.
+
+Önceki sürümden sonra yalnız şunlar değişti: apps/backend/src/finance (statement, finance.service, openapi), test/finance.e2e-spec.ts; apps/mobile lib/features/finance (domain/finance.dart, data/finance_api.dart, presentation/finance_bloc.dart, finance_page.dart) ve test/finance_test.dart.
+
+1. NM1: statement.ts içindeki remaining, aynı gün satış, geçmiş tarihli ders, iptal edilen paket ve ders düzeltmesinde eksi veya yanlış hak üretiyor mu? recordedAt ve voidedAt yanıta sızıyor mu?
+2. NL1: öğrenci değişince taslak temizleniyor, öğrenci seçilmeden yazılan tutar korunuyor mu?
+3. NL2: _unconfirmed ve _seen ile aynı tahsilat aynı anahtarla gidiyor mu? Düzenlenen içerik önce kayıtlı listeyi gösterip sonra yeni anahtar alıyor mu? Kayıp yanıttan sonra ikinci bir kayıp doğru işleniyor mu?
+4. apps/backend: npm run typecheck, npm test, kendi izole PostgreSQL 17 kapsayıcında (55482) npm run db:deploy ve npm run test:e2e. apps/mobile: flutter analyze --no-pub, flutter test --no-pub. Simülatör turu gerekmez.
+
+Kısa Türkçe rapor ver: sürüm, her bulgu için kapandı veya açık, varsa yeni bulgular dosya ve satırıyla, gerçek test sayıları, denenmeyenler. Çalıştırmadığın kontrolü geçti yazma.
+```

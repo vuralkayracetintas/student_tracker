@@ -134,7 +134,7 @@ Hesap, öğrenci, davet ve [ders](../apps/backend/src/lessons/openapi.ts) yollar
 
 ### DD-06–DD-09 · Ders ve finans tutarlılığı
 
-Karar 28 uyarınca giderler yalnız öğretmenin cihazında saklanır. Ders bedeli, paket ve tahsilatlar sunucuda tutulup eşitlenir. Veliye yalnız bağlı çocuğun ödeme durumu açılır. Gerekçeli düzeltmeler eski hareketi ters kayıtla kapatır. İptal ve erteleme ücretsizdir. Bağlı telafi tek sonuç üretir. Devamsızlık öğretmen aksini seçmedikçe ücretsizdir. Saatlik ücret duraklamalar hariç net süreden hesaplanır.
+Karar 28 uyarınca giderler yalnız öğretmenin cihazında saklanır. Ders bedeli, paket ve tahsilatlar sunucuda tutulup eşitlenir. Veliye yalnız bağlı çocuğun ödeme durumu açılır. Gerekçeli düzeltmeler eski hareketi ters kayıtla kapatır. İptal ve erteleme ücretsizdir. Bağlı telafi tek sonuç üretir. Devamsızlık öğretmen aksini seçmedikçe ücretsizdir. Saatlik ücret duraklamalar hariç net süreden hesaplanır. Bakiye ayrı saklanmaz, ders sonuçları ve [defter kayıtlarından](DD-09-TEKNIK-PLAN.md) hesaplanır.
 
 Sunucuya ait ders tamamlama sonuçlarında tekrar gönderime karşı işlem anahtarı ve veritabanı kısıtları kullan. Aynı derse eş zamanlı iki istek geldiğinde hem aynı hem farklı işlem anahtarlarıyla tek sonuç ve gerekiyorsa yalnızca bir paket düşümü oluştuğunu test et. Gerekli kayıtları tek transaction içinde yap. Bildirim niyetini aynı transaction içinde sakla, bildirim gönderimini commit sonrasına bırak. Süreleri ve ders serilerini saat dilimiyle modelle. Parayı kayan noktalı sayıda tutma. Saat dilimi ve para hassasiyeti için ayrı testler yaz.
 

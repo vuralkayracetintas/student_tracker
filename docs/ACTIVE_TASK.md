@@ -1,10 +1,7 @@
 # Aktif görev
 
-## DD-08A · Odak, yanlış defteri, denemeler ve rozetler
+Aktif görev yok.
 
-- **Durum** · 24 Aralık 2026'da [kapandı](STATUS.md#dd-08a--kapanış-kaydı--24-aralık-2026).
-- **Sürüm** · `main`, taban `9b11815`, backend `0a6665d`, mobil `a5db6e7`.
-- **Katkılar** · Claude Code: planlama, geliştirme, testler, düzeltmeler. Antigravity: bağımsız inceleme, QA ve düzeltme incelemesi.
-- **Açık kontroller** · [Takip maddeleri](ROADMAP.md#dd-08a-takip-maddeleri).
-- **Yetki** · Commit ve push onayı kullanıldı. Sıradaki göreve geçiş onaylı (karar 34).
-- **Tek sonraki adım** · DD-09 ürün kararları.
+**Son kapanan** · DD-09 · Gelir, gider, tahsilat ve paketler · 24 Aralık 2026. Backend `d3a5052`, mobil `8593f5f`. [Kapanış kaydı](STATUS.md#dd-09--kapanış-kaydı--24-aralık-2026).
+
+**Tek sonraki adım** · Kullanıcı isterse yeni sohbette DD-10.
