@@ -194,6 +194,7 @@ model Lesson {
   version      Int              @default(0)
   notes        LessonNote[]
   revisions    LessonRevision[]
+  summary      LessonSummary?
 
   homework Recipient[]
 
@@ -214,6 +215,18 @@ model LessonNote {
   createdAt  DateTime         @default(now()) @db.Timestamptz(3)
 
   @@index([lessonId, createdAt])
+}
+
+// The teacher's summary of a completed lesson for the student or the guardian.
+// Private means a draft. Only an approval gives it another visibility, and a
+// shared text has to be taken back before it can change.
+model LessonSummary {
+  lessonId   String           @id @db.Uuid
+  lesson     Lesson           @relation(fields: [lessonId], references: [id])
+  version    Int
+  evaluation String
+  practice   String
+  visibility LessonVisibility @default(private)
 }
 
 // Each revision preserves the new result and the signed reversal of its predecessor.

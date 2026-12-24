@@ -110,6 +110,7 @@ export class LessonsService {
         include: {
           ...roster,
           makeup: { select: { id: true } },
+          summary: { select: { evaluation: true, practice: true, visibility: true } },
           notes: {
             where: area.visible,
             orderBy: { createdAt: 'asc' },
@@ -121,6 +122,9 @@ export class LessonsService {
       if (!row) missing();
       const now = new Date();
       const result = row.revisions[0];
+      const { summary: written } = row;
+      const shared =
+        !area.teacher && written && (written.visibility === area.role || written.visibility === 'both');
       const participants =
         area.teacher && row.meetingId
           ? await tx.lesson.findMany({
@@ -183,6 +187,7 @@ export class LessonsService {
         notes,
         previous,
         ...(result && { topic: result.topic, attended: result.attended }),
+        ...(shared && { summary: { evaluation: written.evaluation, practice: written.practice } }),
         ...(area.teacher && {
           homework: checks.filter((r) => r.lessonId === id).map((r) => r.assignment.title),
           checks: checks.filter((r) => r.status === 'submitted').map((r) => r.assignment.title),

@@ -1,7 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { Database } from '../auth/database';
 import { Principal } from '../auth/session';
-import { access } from '../lessons/access';
+import { access, Tx } from '../lessons/access';
+
+/** Whether the account may use Plus features now. */
+export async function hasPlus(tx: Tx, userId: string) {
+  return !!(await tx.subscription.findFirst({
+    where: { userId, endsAt: { gt: new Date() } },
+    select: { userId: true },
+  }));
+}
 
 @Injectable()
 export class SubscriptionService {

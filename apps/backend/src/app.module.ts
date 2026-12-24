@@ -8,6 +8,7 @@ import { Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
 import { InvitationsModule } from './invitations/invitations.module';
 import { SubscriptionModule } from './subscription/subscription.module';
+import { SummariesModule } from './summaries/summaries.module';
 import { StudentsModule } from './students/students.module';
 import { HealthController } from './health/health.controller';
 
@@ -23,6 +24,7 @@ import { HealthController } from './health/health.controller';
     NotificationsModule,
     ReportsModule,
     SubscriptionModule,
+    SummariesModule,
   ],
   controllers: [HealthController],
 })

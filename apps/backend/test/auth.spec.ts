@@ -103,7 +103,7 @@ test('reject extra authority, empty names and non-product roles', () => {
 });
 
 test('API v1 contract includes public authentication and protected context', () => {
-  equal(Object.keys(openapi.paths).length, 60);
+  equal(Object.keys(openapi.paths).length, 61);
   // A new path is protected unless it is listed here on purpose.
   const open = [
     '/health',

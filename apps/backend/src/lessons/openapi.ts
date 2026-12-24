@@ -62,6 +62,10 @@ const detail = summary.extend({
   previous: z.array(z.strictObject({ text: str })),
   topics: z.array(z.strictObject({ startsAt: str, topic: str })).optional(),
   topic: str.optional(),
+  summary: z
+    .strictObject({ evaluation: str, practice: str })
+    .optional()
+    .describe('Approved by the teacher for the reading role. Never sent to the teacher here.'),
   attended: bool.optional(),
   version: int.optional(),
   series: bool.optional(),
@@ -91,7 +95,7 @@ export function operation(
     401: ['UNAUTHORIZED'],
     403: ['CONTEXT_FORBIDDEN'],
     404: ['LESSON_NOT_FOUND'],
-    409: ['LESSON_CONFLICT', 'REQUEST_CONFLICT', 'UNAVAILABLE', 'PACKAGE_EMPTY', 'DURATION_REQUIRED'],
+    409: ['LESSON_CONFLICT', 'REQUEST_CONFLICT', 'UNAVAILABLE', 'PACKAGE_EMPTY', 'DURATION_REQUIRED', 'PLUS_REQUIRED'],
     413: ['PAYLOAD_TOO_LARGE'],
     429: ['RATE_LIMITED'],
     500: ['REQUEST_FAILED'],
