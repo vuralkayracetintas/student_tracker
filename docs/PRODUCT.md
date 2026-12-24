@@ -85,4 +85,8 @@ Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşı
 
 ## DD-10B · Ders Defteri Plus üyeliği
 
-[Karar 38](DECISIONS.md) ile üyelik yalnız öğretmenin hesabına bağlıdır ve ders ödemelerinden bağımsızdır. Bugünkü bütün özellikler ücretsizdir. Satın alma henüz kapalıdır, fiyat gösterilmez. Yenilemesi kapatılan üyelik dönem sonuna kadar sürer. [Teknik plan](DD-10B-TEKNIK-PLAN.md).
+[Karar 38](DECISIONS.md) ile üyelik yalnız öğretmenin hesabına bağlıdır ve ders ödemelerinden bağımsızdır. Akıllı özet dışındaki bütün özellikler ücretsizdir. Satın alma henüz kapalıdır, fiyat gösterilmez. Yenilemesi kapatılan üyelik dönem sonuna kadar sürer. [Teknik plan](DD-10B-TEKNIK-PLAN.md).
+
+## DD-10J · Akıllı özet
+
+[Karar 39](DECISIONS.md) ile öğretmen tamamlanan her ders için bir özet hazırlar, alıcıyı seçer ve onaylar. Onaydan önce öğrenci ve veli taslağı görmez. Paylaşım geri alınabilir. Plus özelliğidir. Yapay zekâ henüz bağlı değildir. [Teknik plan](DD-10J-TEKNIK-PLAN.md).

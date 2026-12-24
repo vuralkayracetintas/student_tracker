@@ -87,3 +87,11 @@ Altı çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Üç nok
 
 - “Plan seç” yerine üyeliğin gerçek durumu yazar. Düğme “Satın alma yakında” olarak kapalıdır.
 - “Üyeliğe dahil” raporları saymaz, çünkü raporlar ücretsizdir. Üç nokta menüsü yer almaz.
+
+## DD-10J · D77
+
+İki çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Mor kart, not defteri çizimi, satırlar ve alt düğme tasarımı izler. Farklar:
+
+- Ses kaydı satırı ve üç nokta menüsü yoktur ([karar 39](../DECISIONS.md)).
+- Üstte “Öğretmen” yerine öğrencinin adı yazar. Alıcı önceden seçili gelmez.
+- Paylaşılan özet için yeşil “Paylaşıldı” kartı ve “Paylaşımı geri al” düğmesi eklendi. Üyelik yoksa Plus satırı görünür.

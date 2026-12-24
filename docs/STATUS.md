@@ -1,10 +1,45 @@
 # İş devri
 
-- **DD-10B · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Öğretmenin üyelik kaydı, durumu ve D10 [karar 38](DECISIONS.md) ile mağaza bağlantısı olmadan geliştirildi. [Plan](DD-10B-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10b--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
-- **Sürüm** · `main`, taban `a03cac8`, backend `7bc77ff`, mobil `f3e35f1`, belgeler ayrı commit'te. 22 uygulama dosyası, SHA-256 `72da2ec748f9613f7db227dfa1667dfce804fa83b202e395ddd9f8fbfafbe469`.
-- **Sonuçlar** · Birim 17/17, e2e 91/91, mobil 281/281, analiz temiz. Antigravity inceledi, tek Low bulgu düzeltildi. iOS simülatöründe yerel sunucuya bağlı tur geçti.
+- **DD-10J · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Akıllı özet [karar 39](DECISIONS.md) ile yapay zekâ isteği ve ses kaydı olmadan yazıldı. [Plan](DD-10J-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10j--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
+- **Sürüm** · `main`, taban `69883ec`, backend `e3ab670`, mobil `7cd0ba9`, belgeler ayrı commit'te. 29 uygulama dosyası, SHA-256 `fbab9f040b9edc7e3515391ab75aeb9ff82c16495897d676ac0c3753794d9892`.
+- **Sonuçlar** · Birim 17/17, e2e 100/100, mobil 297/297, analiz temiz. Antigravity inceledi, tek Low bulgu düzeltildi. iOS simülatöründe yerel sunucuya bağlı tur geçti.
 - **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10b-takip-maddeleri) açık.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10j-takip-maddeleri) açık.
+
+## DD-10J · Bağımsız kontrol ve düzeltme · 24 Aralık 2026
+
+**Antigravity raporu** · `4df1ce0c…`, 29 dosya, başta ve sonda aynı. Critical, High ve Medium bulgu yok. Birim 17/17, izole PostgreSQL 17'de e2e 100/100, mobil 297/297, analiz temiz, migration farkı yok. Canlı sunucuda HTTP ile taslak, veliye paylaşım, geri alma, biten üyelik ve grup dersi doğrulandı. Cihaz turu ve Figma karşılaştırması ortam engeli nedeniyle yapılamadı.
+
+| Bulgu | Karar |
+|---|---|
+| L1 · Akıllı özetten Plus ekranına geçip geri dönünce Hesabım açılıyordu | Düzeltildi. Geri dönüş aynı dersin özetini açar ve üyeliği yeniden okur. Mevcut Plus testi bu yolu da denetler. |
+
+**Düzeltilen sürüm** · 29 dosya, SHA-256 `fbab9f040b9edc7e3515391ab75aeb9ff82c16495897d676ac0c3753794d9892`. Yalnız `session_cubit.dart` ve `summaries_test.dart` değişti. Mobil 297/297, analiz temiz. Sunucu değişmediği için sunucu testleri yinelenmedi. Düzeltme bağımsız incelemeye yeniden verilmedi. Yalnız geri dönüş adımını değiştirir, yetki ve paylaşım kuralına dokunmaz.
+
+**iOS turu, Claude Code** · Düzeltilen sürümle, geçici iPhone 18 Pro simülatörü (iOS 27.0), yerel sunucu ve dört sentetik hesapla, geçici bir otomatik testle yapıldı. Taslağı veli görmedi. Veliye paylaşılan metni veli gördü, öğrenci görmedi. Geri alınca velide kapandı. Üyeliksiz öğretmende Plus satırı ve L1 geri dönüşü çalıştı. Bu tur bağımsız kontrol sayılmaz.
+
+**Denenmeyen** · Android'de cihaz turu, gerçek telefon, ekran okuyucu.
+
+**Git işlemleri** · Backend `e3ab670`, mobil `7cd0ba9`. Belgeler ayrı commit'te. Push kullanıcı onayıyla `origin/main` dalına.
+
+## DD-10J · Geliştirme kaydı · 24 Aralık 2026
+
+**Sürüm** · `main` / `69883ec`, temiz başlangıç. 29 uygulama dosyası, SHA-256 `4df1ce0cfd1fa880f0e3cee0e50259beec33fe797e34ab6434452bf25d7c77fd`. Yazar Claude Code. Migration `202612240005_dd10j`. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only 69883ec -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, izole PostgreSQL 17 üzerinde e2e 100/100 (9 yeni test). Migration ile şema arasında fark yok. |
+| Mobil | `flutter test` 297/297 (16 yeni test). `dart analyze lib test integration_test` temiz. |
+| Tasarım | D77'nin iki çerçevesi Figma bağlantısından görüldü. Çizilen ekranlar iki temada gözle karşılaştırıldı. |
+
+- **Kabul** · Testler taslağın öğrenci ve veliye hiçbir yanıtta dönmediğini, onaydan sonra yalnız seçilen rolün gördüğünü ve geri alınca kapandığını doğrular.
+- **Bulunan ve düzeltilen** · Üyelik ekranındaki uzayan metin D10'u 390 × 844'te taşırdı. Mevcut test yakaladı, metin kısaltıldı.
+- **Değişen eski test** · Sözleşmedeki yol sayısı 60 yerine 61.
+- **Denenmeyen** · Simülatör, emülatör ve gerçek telefon, gerçek sunucuya bağlı elle tur, ekran okuyucu.
 
 ## DD-10B · Bağımsız kontrol ve düzeltme · 24 Aralık 2026
 

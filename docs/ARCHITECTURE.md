@@ -150,6 +150,10 @@ Rapor velinin okuduğu kaydı, öğretmene özel değerlendirmeleri ve odak topl
 
 Üyelik kaydı öğretmenin hesabına bağlıdır, finans tablolarıyla ilişkisi yoktur. İstemci yalnız okur. Mağaza bağlantısında kaydı sunucunun doğruladığı satın alma yazacaktır. Ayrıntılar [teknik planda](DD-10B-TEKNIK-PLAN.md).
 
+### DD-10J · Akıllı özet
+
+Özet ders kaydına bağlıdır ve taslakla paylaşımı tek görünürlük alanı ayırır. Alıcı rolünü sunucu ders okumasında denetler. Metin üreten bir hizmet yoktur. Ayrıntılar [teknik planda](DD-10J-TEKNIK-PLAN.md).
+
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.

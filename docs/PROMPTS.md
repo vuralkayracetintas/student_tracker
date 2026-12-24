@@ -663,3 +663,29 @@ Yalnız kendi başlattığın süreçleri kapat.
 
 Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
 ```
+
+## 39 · Antigravity · DD-10J inceleme ve QA
+
+```text
+DD-10J'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10J-TEKNIK-PLAN.md, docs/DECISIONS.md karar 38 ve 39, docs/ROADMAP.md DD-10J satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Paket kurma, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban 69883ec, commit edilmemiş 29 uygulama dosyası, SHA-256 4df1ce0cfd1fa880f0e3cee0e50259beec33fe797e34ab6434452bf25d7c77fd. Özeti depo kökünde STATUS'taki DD-10J komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- Taslak metin herhangi bir uçtan (ders, öğrenme, rapor, bildirim) öğrenciye veya veliye dönebilir mi?
+- Onaydan sonra yalnız seçilen rol mü görüyor? Bağlantısı kaldırılan, başka öğrenciye bağlı veya başka alandaki hesap erişebilir mi?
+- Paylaşılan metin geri alınmadan değişebilir mi? Eski sürüm, tekrar ve eş zamanlı istekler doğru mu?
+- Plus denetimi sunucuda mı? Üyelik bitince geri alma hâlâ çalışıyor mu?
+- Mobilde alıcı veya metin değiştikten sonra "Yeniden dene" ekranda görünenden farklı bir içerik ya da alıcı gönderebilir mi?
+- SessionCubit'te yeni adım: geri dönüş, uygulamaya dönüş, oturum ve yetki kaybı, rol değişimi.
+- Migration ile şema aynı mı? Ders verisi dışarı gönderiliyor mu?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ortamıyla: typecheck, build, birim (beklenen 17/17), e2e (100/100). apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (297/297).
+- Yerel sunucu ve sentetik hesaplarla elle tur. Yalnız kendi test veritabanında öğretmene etkin Subscription satırı ekle. Dersi tamamla, Akıllı özet'i aç, metni düzenle, yalnız veliyle paylaş. Velinin gördüğünü, öğrencinin görmediğini doğrula. Paylaşımı geri al ve velide kapandığını gör. Üyeliği bitirip Plus satırını kontrol et. Grup dersinde iki öğrencinin özetinin ayrı kaldığını dene.
+- D77 iki temada, 390 × 844, dar ekran ve büyük yazıda. docs/design/FIGMA.md bağlantılarıyla karşılaştır. Bilinçli farklar docs/design/DESIGN.md DD-10J bölümünde.
+Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

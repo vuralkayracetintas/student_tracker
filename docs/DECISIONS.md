@@ -243,6 +243,14 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Kilit yok** · DD-10C raporları dahil mevcut özellikler ücretsiz kalır. Akıllı özet (DD-10J) geldiğinde Plus özelliği olur.
 - **Yalnız öğretmen** · Üyelik öğretmenin hesabına bağlıdır. Öğrenci ve veliden ücret istenmez, Plus ekranı gösterilmez.
 
+## DD-10J · Karar 39 · Akıllı özet · 24 Aralık 2026
+
+Ürün sahibi 10J'yi başlattı. Karar 38'in Plus maddesini uygular.
+
+- **Kapsam** · Tamamlanan her ders için, her öğrenciye ayrı bir özet hazırlanır.
+- **Yapay zekâ sonra** · Özellik şimdi yazılır, yapay zekâ isteği eklenmez. Ürün sahibi daha düşük maliyetli modelleri araştırıp hizmeti ayrıca seçecek. O zamana kadar taslak, öğretmenin ders sonu değerlendirmesi ve hedefiyle dolu gelir. Ders verisi dışarı gönderilmez.
+- **Ses kaydı** · D77'deki ses satırı bu teslimde yoktur. Ürün sahibi ses kaydını yapay zekâ görevine bıraktı. Gerekçe, konuşmayı değerlendirme ve önerilen çalışma olarak ayıracak olanın yapay zekâ olmasıdır.
+
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |

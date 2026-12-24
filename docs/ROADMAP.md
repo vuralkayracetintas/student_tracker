@@ -176,7 +176,21 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 
 - [ ] Mağaza kimlikleri, ürünler, fiyatlar ve servis seçiminden sonra satın alma ve geri yüklemeyi ayrı görevde bağla.
 - [ ] D10 turunu Android'de ve gerçek telefonda dene.
-- [ ] DD-10J'de akıllı özeti Plus üyeliğine bağla.
+- [x] DD-10J'de akıllı özeti Plus üyeliğine bağla.
+
+## DD-10J · Akıllı özet
+
+[Karar 39](DECISIONS.md) ve [teknik plan](DD-10J-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 24 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10j--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
+
+- [x] Sunucu, mobil ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi, e2e ve regresyon testleri.
+- [x] iOS simülatöründe sunucuya bağlı tur.
+
+### DD-10J takip maddeleri
+
+- [ ] D77 turunu Android'de ve gerçek telefonda dene.
+- [ ] Ürün sahibi yapay zekâ hizmetini ve modelini seçince taslak üretimini ve ses kaydını aynı ayrı görevde yap. Mikrofon izni, ses saklama kuralı ve metne dönüştürme hizmeti o görevde kararlaştırılır.
+- [ ] Paylaşılan özet için bildirim gerekip gerekmediğine karar ver.
 
 ## Ekran sahipliği ve ölçülebilir kabul
 
