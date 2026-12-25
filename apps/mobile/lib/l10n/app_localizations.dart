@@ -3757,6 +3757,12 @@ abstract class AppLocalizations {
   /// **'Yıllık plan'**
   String get plusYearly;
 
+  /// No description provided for @plusGift.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hediye üyelik'**
+  String get plusGift;
+
   /// No description provided for @plusYearlyInfo.
   ///
   /// In tr, this message translates to:

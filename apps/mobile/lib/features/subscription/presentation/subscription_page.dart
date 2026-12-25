@@ -29,8 +29,11 @@ class SubscriptionPage extends StatelessWidget {
       builder: (context, state) {
         final ready = !state.loading && state.failure == null;
         final value = state.value;
-        String name(Plan plan) =>
-            plan == Plan.monthly ? s.plusMonthly : s.plusYearly;
+        String name(Plan plan) => switch (plan) {
+          Plan.monthly => s.plusMonthly,
+          Plan.yearly => s.plusYearly,
+          Plan.gift => s.plusGift,
+        };
         return AccountLayout(
           title: s.plusTitle,
           rays: c.sun,

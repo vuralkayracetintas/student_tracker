@@ -1,4 +1,5 @@
-enum Plan { monthly, yearly }
+/// A [gift] was given without a purchase and never renews.
+enum Plan { monthly, yearly, gift }
 
 /// The app membership of a teacher. Never related to lesson payments.
 /// [renews] is false after a cancellation, which keeps access until [endsAt].

@@ -2037,6 +2037,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get plusYearly => 'Yıllık plan';
 
   @override
+  String get plusGift => 'Hediye üyelik';
+
+  @override
   String get plusYearlyInfo => 'Her yıl yenilenir';
 
   @override

@@ -39,12 +39,12 @@ class _Store implements SessionStore {
   Future<void> save(String? value) async {}
 }
 
-Subscription plan({bool active = true, bool renews = true}) => (
-  plan: Plan.yearly,
-  active: active,
-  renews: renews,
-  endsAt: DateTime(2027, 1, 12),
-);
+Subscription plan({
+  Plan plan = Plan.yearly,
+  bool active = true,
+  bool renews = true,
+}) =>
+    (plan: plan, active: active, renews: renews, endsAt: DateTime(2027, 1, 12));
 
 Future<void> _start(
   WidgetTester tester,
@@ -169,6 +169,16 @@ void main() {
     expect(find.text('12 Ocak 2027 tarihinde sona erdi'), findsOneWidget);
   });
 
+  testWidgets('a gift has its own name and end', (tester) async {
+    await _start(tester, _Subscriptions(plan(plan: Plan.gift, renews: false)));
+    await open(tester);
+    expect(find.text('Hediye üyelik'), findsNWidgets(2));
+    expect(
+      find.text('12 Ocak 2027 tarihinde sona erer, yenilenmez'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a failed read can be retried', (tester) async {
     final repository = _Subscriptions()..error = Failure.unavailable;
     await _start(tester, repository);
@@ -245,5 +255,12 @@ void main() {
       renews: false,
       endsAt: DateTime.utc(2027, 1, 12, 9).toLocal(),
     ));
+    membership = {
+      'plan': 'gift',
+      'active': true,
+      'renews': false,
+      'endsAt': '2027-01-12T09:00:00.000Z',
+    };
+    expect((await api.read())!.plan, Plan.gift);
   });
 }
