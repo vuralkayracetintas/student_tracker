@@ -208,6 +208,20 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] Kaldırılan bağlantıların mesajları için saklama süresini gerçek veriden önce belirle.
 - [ ] D61 ve D62 turunu Android'de ve gerçek telefonda, galeriden seçilen fotoğrafla dene.
 
+## DD-10I · Takvim ve ana ekran aracı
+
+[Karar 41](DECISIONS.md) ve [teknik plan](DD-10I-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 25 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10i--bağımsız-kontrol-ve-düzeltme--25-aralık-2026).
+
+- [x] Sunucu, mobil, yerel araçlar ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi, e2e ve regresyon testleri.
+- [x] Düzeltmelerin bağımsız kontrolü.
+
+### DD-10I takip maddeleri
+
+- [ ] Sunucuya bağlı cihaz turu: üç rol, rol değişimi, çıkış, uçak modunda ad gizleme. Ders başlayınca aracın kendiliğinden değiştiğini de gör.
+- [ ] Çevrim dışı kullanım. Çocuk bilgisinin telefonda saklanması ayrı ürün kararı gerektirir.
+- [ ] Gerçek iPhone'da uygulama grubu kaydı ve gerçek Google hesabıyla takvim denemesi.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

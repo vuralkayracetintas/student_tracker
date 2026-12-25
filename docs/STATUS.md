@@ -1,10 +1,54 @@
 # İş devri
 
-- **DD-10H · 24 Aralık 2026 · İşlevsel kapsam kapandı** · Öğretmen ile öğrenci ve veli arasında bire bir mesajlaşma. [Plan](DD-10H-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10h--bağımsız-kontrol-ve-düzeltme--24-aralık-2026).
-- **Sürüm** · `main`, taban `639b568`, backend `8cf4516`, mobil `f9d3726`, belgeler ayrı commit'te. 39 uygulama dosyası, SHA-256 `2b9ba60acab058c76437503934acad6b45c9b490fd3fb6573aaf18c9a39169e6`.
-- **Sonuçlar** · Birim 17/17, e2e 108/108, mobil 316/316, analiz temiz. Antigravity bir Medium ve bir Low bulgu verdi, ikisi de düzeltildi ve bağımsız kontrolde kapandı. iOS simülatöründe yerel sunucuya bağlı tur geçti.
+- **DD-10I · 25 Aralık 2026 · İşlevsel kapsam kapandı** · Dersleri telefon takvimine yazma ve ana ekran aracı. [Plan](DD-10I-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10i--bağımsız-kontrol-ve-düzeltme--25-aralık-2026) · [Geliştirme kaydı](#dd-10i--geliştirme-kaydı--25-aralık-2026).
+- **Sürüm** · `main`, taban `90eb26f`, backend `39e52a4`, mobil `e7e3793`, belgeler ayrı commit'te. 46 uygulama dosyası, SHA-256 `c2209937ffcb9972cf1f3dca6e7d747c7502b282f54cc4cb5e89de3747968bbe`.
+- **Sonuçlar** · Birim 17/17, e2e 112/112, mobil 354/354, analiz temiz. Antigravity bir Medium ve iki Low bulgu verdi, üçü de düzeltildi ve bağımsız kontrolde kapandı. Cihaz testi iki platformda 2/2.
 - **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10h-takip-maddeleri) açık.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10i-takip-maddeleri) açık.
+
+## DD-10I · Bağımsız kontrol ve düzeltme · 25 Aralık 2026
+
+**Antigravity raporu** · `1656bfa5…`, 46 dosya, başta ve sonda aynı. Critical ve High bulgu yok. Birim 17/17, izole PostgreSQL 17'de e2e 112/112, mobil 348/348, analiz temiz. Cihaz testi geçici iOS simülatöründe 2/2. Canlı sunucuda `GET /agenda` üç rolle doğrulandı: yer, bağlantı ve ücret yok, başka öğretmen boş liste, bağlantısı kaldırılan veli 403.
+
+| Bulgu | Karar |
+|---|---|
+| M1 · Bağlantısız açılışta D63 ve D81 seçenekleri gelmiyor, ad gizlenemiyordu | Düzeltildi. Tercihler ders listesinden önce gösterilir. Ders listesi bilinmiyorsa yalnız tercihi değişen takvim veya araç, bağlantı gelene kadar boşaltılır. |
+| L1 · Araç güncelleme hatası sessizce yutuluyordu | Düzeltildi. “Ana ekran aracı güncellenemedi” satırı çıkar, dokununca yeniden denenir. “Kaydedildi” gösterilmez. |
+| L2 · İzin kapalıyken takvimi kapatmak yanlış hatayı gösteriyordu | Düzeltildi. “Takvim izni kapalı” satırı telefon ayarlarına götürür. |
+
+**Düzeltme sırasında bulunan ve düzeltilen**
+
+- Android'de zamanlama hata verirse araç yeniden çizilmiyor, eski ad ekranda kalabiliyordu. Artık önce araçlar çizilir. Testi var.
+- iOS'ta ortak alan bir kez açılamazsa uygulama kapanana kadar yeniden denenmiyordu. Ayrı testi yok.
+- Takvim hatası D81'de görünmüyor, kayıt sonuçsuz kalmış gibi duruyordu. İki sorun da artık iki ekranda görünür.
+
+**Düzeltilen sürüm** · 46 dosya, SHA-256 `c2209937ffcb9972cf1f3dca6e7d747c7502b282f54cc4cb5e89de3747968bbe`. Mobil 354/354 (6 yeni test), analiz temiz. Sunucu kodu değişmedi. Cihaz testi geçici iPhone 18 Pro simülatöründe (iOS 27.0) ve Android emülatöründe 2/2.
+
+**Antigravity düzeltme kontrolü** · Aynı özet, başta ve sonda. M1, L1 ve L2 kapandı, yeni bulgu yok. Mobil 354/354, analiz temiz. Cihaz testi geçici iOS simülatöründe ve Android emülatöründe 2/2.
+
+**Bağımsız kontrolde yapılmayan** · Sunucuya bağlı cihazda elle tur, ders başlayınca aracın kendiliğinden değişmesi, Figma karşılaştırması. Figma karşılaştırmasını yalnız Claude Code yaptı. Diğer ikisi hiç denenmedi ve takip maddesidir.
+
+## DD-10I · Geliştirme kaydı · 25 Aralık 2026
+
+**Sürüm** · `main` / `90eb26f`. 46 uygulama dosyası, SHA-256 `1656bfa5e1a37468bf70322c666e6475e6aa839964d85ebafab2d7952c56d592`. Yazar Claude Code. Migration yok. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only 90eb26f -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 17/17, izole PostgreSQL 17 üzerinde e2e 112/112 (4 yeni test). |
+| Mobil | `flutter test` 348/348 (32 yeni test). `dart analyze` temiz. iOS simülatör ve Android debug derlemeleri alındı. |
+| Cihaz | [Takvim ve ortak alan testi](../apps/mobile/integration_test/connections_test.dart) geçici iPhone 18 Pro simülatöründe (iOS 27.0) ve Android emülatöründe 2/2. |
+| Araçlar | İki boy, iki platformda ana ekrana eklendi ve sentetik veriyle görüldü. iOS'ta koyu tema da görüldü. |
+| Oturumsuz açılış | Gerçek uygulama iki platformda da ortak alandaki dersleri ve adları sildi. Android aracında ekranda da görüldü. |
+| Tasarım | D63 ve D81'in dört çerçevesi Figma bağlantısından görüldü. Ekranlar iki temada çizilip gözle kontrol edildi. |
+
+- **Kabul** · Testler, ad kapatılınca takvimdeki etkinliklerin yeniden yazıldığını, kapatılan araca ve gizlenen ada ait bilginin ortak alana hiç girmediğini doğrular.
+- **Değişen ortak kod** · Hatırlatmaların hesap izleme kodu `OwnerFollower` sınıfına taşındı. Bildirim testleri değişmeden geçti. Sözleşmedeki yol sayısı 66 yerine 67.
+- **Bilinen uyarı** · `home_widget` eski Kotlin Gradle eklentisini kullanıyor. Flutter'ın ileriki bir sürümü derlemeyi reddedebilir.
+- **Denenmeyen** · Gerçek telefon, gerçek Google hesabı veya iCloud takvimi, sunucuya bağlı elle tur, Android aracının koyu teması, uygulama grubunun gerçek cihaz imzası, ders saati gelince aracın kendiliğinden yenilenmesi, ekran okuyucu.
 
 ## DD-10H · Bağımsız kontrol ve düzeltme · 24 Aralık 2026
 

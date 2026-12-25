@@ -44,6 +44,7 @@ Bu kayıt yürürlükteki kararları, geçmişi ve açık seçimleri ayırır. U
 | 36 | Kesin · 2026-12-24 | DD-10A uygulama içi liste ve telefonun kurduğu hatırlatmalar, yalnız öğretmene ödeme uyarısı ve sessiz saatler aşağıda kesinleşti. |
 | 37 | Kesin · 2026-12-24 | DD-10C'de öğretmen haftalık toplam odak süresini görür. PDF velinin gördükleriyle sınırlıdır, Excel ödeme dökümü yalnız öğretmenindir. Karar 33'ün görünürlük maddesini ve karar 35'in Excel ile PDF ertelemesini günceller. |
 | 38 | Kesin · 2026-12-24 | DD-10B mağaza bağlantısı olmadan üyelik kaydını ve D10'u kurar. Hiçbir özellik kilitlenmez, üyelik yalnız öğretmenindir. Fiyat ve mağaza seçimi açık kalır. |
+| 41 | Kesin · 2026-12-25 | DD-10I telefonun takvimini kullanır, öğrenci adı başlangıçta kapalıdır, ana ekran aracı iki platformda ve üç rolde yapılır. Çalışmayan satırlar D63'ten çıkar. |
 
 10–13, [devir kaydındaki](../DD-DEVIR.md) kullanıcı kararlarını eski önerilerden ayırır. Güncel iş paylaşımını 31, çalışma oturumlarını 17 ve 27, uygulamadaki kullanıcı oturumlarını 23 belirler. [Oturum devri](AI_WORKFLOW.md) çalışma düzenini açıklar. Teknoloji kararları değişmedi. [DD-00 incelemesi](DD-00-TEKNIK-INCELEME.md) tarihsel kanıttır. Oradaki araç ve dizin önerileri kendiliğinden yürürlüğe girmez.
 
@@ -259,6 +260,15 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Bire bir** · Öğretmen ile öğrenci ve öğretmen ile veli yazışır. Öğrenciler ve veliler birbirine yazamaz. D61'deki grup sohbeti ertelendi.
 - **Fotoğraf** · Bir mesaja tek fotoğraf eklenir. Mevcut küçük görsel yöntemi kullanılır, yeni depolama hizmeti eklenmez.
 - **Geri çekme** · Gönderen mesajını geri çekebilir. Metin ve fotoğraf sunucudan silinir, iki tarafta “Mesaj geri çekildi” yazar.
+
+## DD-10I · Karar 41 · Takvim ve ana ekran aracı · 25 Aralık 2026
+
+Ürün sahibi 10I'yi başlattı ve dört seçimi onayladı.
+
+- **Telefonun takvimi** · Dersler izin verilince telefondaki ayrı “Ders Defteri” takvimine veya kullanıcının seçtiği hesabın takvimine yazılır. Google hesabı bağlama ve abonelik adresi yapılmaz. Gerekçe, internete açık sunucunun ve yayın kimliğinin henüz olmamasıdır.
+- **Ad kapalı başlar** · Takvime ders adı ve saat yazılır. Öğrenci veya grup adını kullanıcı açar, kapatınca adlar silinir. Yer ve bağlantı hiç yazılmaz.
+- **Ana ekran aracı** · Küçük ve orta boy, iOS ve Android'de, öğretmen, öğrenci ve veli için.
+- **Çıkan satırlar** · D63'teki “Çevrim dışı kullanım” ve “Yedekleme” gösterilmez. Çevrim dışı kullanım ayrı görevdir.
 
 ## Açık kararlar · 08'in ayrıntıları
 

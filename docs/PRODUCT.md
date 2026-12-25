@@ -94,3 +94,7 @@ Veli bağlı çocuğun derslerini, katılımını, işlenen konuları, paylaşı
 ## DD-10H · Mesajlar
 
 [Karar 40](DECISIONS.md) ile öğretmen bağlı öğrenci ve veliyle bire bir yazışır, mesaja bir fotoğraf ekleyebilir. Sohbeti yalnız iki tarafı okur, veli çocuğunun yazışmasını göremez. Gönderen mesajını geri çekebilir. Bağlantı kaldırılınca sohbet kapanır. [Teknik plan](DD-10H-TEKNIK-PLAN.md).
+
+## DD-10I · Takvim ve ana ekran aracı
+
+[Karar 41](DECISIONS.md) ile kullanıcı derslerini telefonundaki bir takvime yazdırabilir ve ana ekrana sıradaki dersi gösteren araç ekleyebilir. Öğrenci adı ikisinde de kapalı başlar. Çıkış veya rol değişimi dersleri telefondan siler. [Teknik plan](DD-10I-TEKNIK-PLAN.md).

@@ -732,3 +732,51 @@ QA: izole PostgreSQL ile typecheck, build, birim (17/17), e2e (108/108). apps/mo
 
 Türkçe raporla: sürüm özeti (baş ve son), M1 ve L1 kapandı mı, yeni bulgular (Critical, High, Medium, Low; dosya, satır, etki, önerilen test), komut sonuçları, denenmeyenler. Yapamadığını geçti yazma.
 ```
+
+## 42 · Antigravity · DD-10I inceleme ve QA
+
+```text
+DD-10I'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10I-TEKNIK-PLAN.md, docs/DECISIONS.md karar 41, docs/ROADMAP.md DD-10I satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Bağımlılık değiştirme, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban 90eb26f, commit edilmemiş 46 uygulama dosyası, SHA-256 1656bfa5e1a37468bf70322c666e6475e6aa839964d85ebafab2d7952c56d592. Özeti depo kökünde STATUS'taki DD-10I komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir. docs/ROADMAP.md 197. satırdaki bozuk bağlantı görevden önce vardı.
+
+1. AŞAMA · KOD İNCELEMESİ
+- GET /agenda: başka öğretmen, bağlantısı kaldırılmış veli veya öğrenci ders ya da ödev görebilir mi? Yer, bağlantı, not, ücret sızıyor mu? Grup dersinde veli diğer öğrencileri görür mü?
+- phone_calendar.dart: kullanıcının kendi etkinliği veya takvimi silinebilir mi? Yarıda kesilme, takvim değiştirme, yeniden kurulum, izin kaybı ve silinmiş takvimde ders çift yazılır veya geride kalır mı?
+- connections_cubit.dart: çıkış, oturum sonu, rol değişimi, geç gelen yanıt ve üst üste kayıtta önceki hesabın dersi takvimde veya araçta kalabilir mi? Bağlantı yokken ad gizleme çalışıyor mu? Hata sessizce yutuluyor mu?
+- Gizlenen ad veya kapatılan aracın bilgisi ortak alana, takvime ya da iOS/Android araç koduna ulaşıyor mu?
+- owner_follower.dart: hatırlatmaların eski davranışı aynı kaldı mı?
+- iOS LessonWidgets hedefi, yetki dosyaları, Info.plist izin metinleri, Android manifest ve alıcıları. Gün dönümü, süren ders, süresi dolan veri ve bozuk veri.
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ortamıyla: typecheck, build, birim (beklenen 17/17), e2e (112/112). apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (348/348).
+- Yalnız geçici simülatör ve emülatörde integration_test/connections_test.dart (2/2). Önce uygulamayı kur ve takvim iznini ver. Bu test derleme klasöründeki uygulamayı değiştirir, elle turdan önce lib/main.dart ile yeniden derle.
+- Yerel sunucu ve sentetik hesaplarla elle tur, üç rol: takvimi bağla, izni reddet, adı aç ve kapat, dersi taşı ve iptal et, rol değiştir, çıkış yap. Her adımda telefon takvimine ve iki araca bak. Araç ders başlayınca kendiliğinden değişiyor mu?
+- D63 ve D81 iki temada, 390 × 844, dar ekran ve büyük yazıda. docs/design/FIGMA.md bağlantılarıyla karşılaştır. Bilinçli farklar docs/design/DESIGN.md DD-10I bölümünde.
+Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve platform bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```
+
+## 43 · Antigravity · DD-10I düzeltme kontrolü
+
+```text
+DD-10I bulgularının düzeltmesini bağımsız kontrol et. Önce docs/STATUS.md "DD-10I · Bağımsız kontrol ve düzeltme" kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Bağımlılık değiştirme, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban 90eb26f, commit edilmemiş 46 uygulama dosyası, SHA-256 c2209937ffcb9972cf1f3dca6e7d747c7502b282f54cc4cb5e89de3747968bbe. Özeti STATUS'taki DD-10I komutuyla başta ve sonda doğrula. Uyuşmazlık varsa dur ve bildir. Önceki incelemenin sürümü 1656bfa5… idi.
+
+İnceleme, yalnız apps/mobile içinde değişen alanlar: connections_cubit.dart, connections_page.dart, home_board.dart, l10n (toolsFailed), connections_test.dart.
+- M1: bağlantısız açılışta tercihler geliyor mu, ad gizlenip takvim ve araç kapatılabiliyor mu? Yalnız araç tercihi değişince takvimdeki dersler kalıyor mu, tersi de doğru mu? Bağlantı gelince dersler geri yazılıyor mu? Bilinmeyen liste "Ders yok" diye gösteriliyor mu? Kayıt, yenileme ve hesap değişimi üst üste gelince eski tercih veya önceki hesabın dersi geri gelebilir mi?
+- L1: araç hatası iki ekranda görünüyor mu, "Kaydedildi" çıkıyor mu, yeniden deneme çalışıyor mu?
+- L2: izin kapalıyken takvimi kapatınca "Takvim izni kapalı" çıkıyor mu, izin geri gelince dersler siliniyor mu?
+- home_board.dart: önce araç çizimi, sonra zamanlama sırası doğru mu? iOS ortak alanının her yazımda açılması sorun yaratır mı?
+
+QA:
+- apps/mobile içinde flutter analyze --no-pub ve flutter test --no-pub (354/354). Sunucu kodu değişmedi, sunucu testlerini tekrarlamak gerekmez.
+- integration_test/connections_test.dart geçici Android emülatöründe ve geçici iOS simülatöründe (2/2). Önce uygulamayı kur ve takvim iznini ver. Önceki kontrolde Android çalıştırılmamıştı.
+- Yapabiliyorsan cihazda elle: uçak modunda aç, adı gizle, takvime ve araca bak, bağlantıyı aç. Araç ders başlayınca kendiliğinden değişiyor mu?
+Yalnız kendi başlattığın süreçleri kapat.
+
+Türkçe raporla: sürüm özeti (baş ve son), M1, L1 ve L2 kapandı mı, yeni bulgular (Critical, High, Medium, Low; dosya, satır, etki, önerilen test), komut sonuçları, denenmeyenler. Yapamadığını geçti yazma.
+```

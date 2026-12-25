@@ -103,3 +103,12 @@ Altı çerçeve [bağlantılarından](FIGMA.md) tarayıcıda açıldı. Üç nok
 - Grup sohbeti, “Elif'e mesaj yaz” düğmesi ve üç nokta menüsü yoktur ([karar 40](../DECISIONS.md)). Sohbet satırdan açılır.
 - D62'deki ders kartı ve “Ders sohbeti” başlığı yerine ders adı ve yazışmayı kimin gördüğü yazar. Başlık en eski mesajla birlikte kayar, ad üst çubukta kalır.
 - Gönderen “Sen” olarak yazar. Gün ayırıcıları, geri çekme simgesi ve “Görsel ekle” düğmesi eklendi.
+
+## DD-10I · D63, D81
+
+İki temanın çerçeveleri [bağlantılarından](FIGMA.md) tarayıcıda görüldü. Başlık, satırlar, sarı kart ve alt düğme tasarımı izler. Farklar:
+
+- “Çevrim dışı kullanım” ve “Yedekleme” satırları, üstteki iki etiket ve üç nokta menüsü yoktur ([karar 41](../DECISIONS.md)).
+- “Google Takvim” ve “Apple Takvim” yerine telefonun kendi takvimi veya telefondaki bir hesabın takvimi seçilir. “Takvimde gösterme” ve “Öğrenci adları” eklendi.
+- D81'de seçenekler anahtarla açılıp kapanır. Gizlilik satırı adı yalnız kilit ekranında değil, araçta tamamen gizler. Sarı kartta konu yerine ders adı yazar.
+- Araçlarda Fraunces yerine sistemin serif yazı tipi kullanılır.
