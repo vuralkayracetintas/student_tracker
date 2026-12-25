@@ -103,7 +103,7 @@ test('reject extra authority, empty names and non-product roles', () => {
 });
 
 test('API v1 contract includes public authentication and protected context', () => {
-  equal(Object.keys(openapi.paths).length, 67);
+  equal(Object.keys(openapi.paths).length, 78);
   // A new path is protected unless it is listed here on purpose.
   const open = [
     '/health',
@@ -112,9 +112,14 @@ test('API v1 contract includes public authentication and protected context', () 
     '/auth/login',
     '/auth/password/forgot',
     '/auth/password/reset',
+    '/admin/login',
   ];
   for (const [path, methods] of Object.entries(openapi.paths)) {
-    const security = open.includes(path) ? [] : [{ bearer: [] }];
+    const security = open.includes(path)
+      ? []
+      : path.startsWith('/admin/')
+        ? [{ admin: [] }]
+        : [{ bearer: [] }];
     for (const op of Object.values(methods)) deepStrictEqual(op.security, security, path);
   }
   deepStrictEqual(openapi.paths['/me/context'].put.security, [{ bearer: [] }]);

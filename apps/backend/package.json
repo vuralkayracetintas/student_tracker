@@ -11,6 +11,7 @@
     "db:generate": "prisma generate",
     "db:deploy": "prisma migrate deploy",
     "db:status": "prisma migrate status",
+    "admin": "node dist/admin/cli.js",
     "openapi": "node -r ts-node/register src/auth/openapi.ts"
   },
   "dependencies": {

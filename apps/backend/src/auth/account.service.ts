@@ -4,10 +4,11 @@ import { Database } from './database';
 import { Principal, unauthorized } from './session';
 
 // Read and selection both apply the same user, active workspace and owner rules.
+// A suspended teacher closes the area for the linked accounts too.
 const activeMembership = (userId: string) => ({
   userId,
   active: true,
-  workspace: { active: true },
+  workspace: { active: true, owner: { active: true } },
 });
 const allowedRole = (role: Role, userId: string, ownerId: string) =>
   role !== 'teacher' || userId === ownerId;

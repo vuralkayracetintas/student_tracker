@@ -2,6 +2,7 @@ import {classroomPaths} from '../classroom/openapi';
 import { financePaths } from '../finance/openapi';
 import { reportPaths } from '../reports/openapi';
 import { subscriptionPaths } from '../subscription/openapi';
+import { adminPaths } from '../admin/openapi';
 import { agendaPaths } from '../agenda/openapi';
 import { messagePaths } from '../messages/openapi';
 import { summaryPaths } from '../summaries/openapi';
@@ -166,7 +167,7 @@ export const openapi = {
   openapi: '3.1.0',
   info: { title: 'Ders Defteri', version: '1.0.0' },
   servers: [{ url: '/api/v1' }],
-  components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } } },
+  components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' }, admin: { type: 'http', scheme: 'bearer' } } },
   paths: {
     ...lessonPaths,
     ...classroomPaths,
@@ -178,6 +179,7 @@ export const openapi = {
     ...summaryPaths,
     ...messagePaths,
     ...agendaPaths,
+    ...adminPaths,
     '/students/{id}/invitations': {
       ...endpoint('get', 'listInvitations', 200, true, undefined, invites.page),
       ...endpoint('post', 'issueInvitation', 201, true, invites.issue, invites.issued),

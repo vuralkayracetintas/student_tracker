@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { AuthController, AccountController } from './auth.controller';
+import { AdminLoginController } from '../admin/login.controller';
 import { AccountService } from './account.service';
 import { AuthService } from './auth.service';
 import { Database } from './database';
@@ -28,7 +29,7 @@ import { digest, SessionGuard } from './session';
         limit: 10,
         setHeaders: false,
         skipIf: (ctx) =>
-          ctx.getClass() !== AuthController ||
+          ![AuthController, AdminLoginController].some((type) => type === ctx.getClass()) ||
           !email.safeParse(ctx.switchToHttp().getRequest().body?.email).success,
         getTracker: (req) => digest(email.parse(req.body.email)),
       },

@@ -35,6 +35,8 @@ model User {
   practiceExams       PracticeExam[]
   alerts              AlertSetting[]
   subscription        Subscription?
+  gift                PlusGift?
+  auditEvents         AuditEvent[]
 }
 
 model Challenge {
@@ -585,6 +587,7 @@ enum Plan {
 
 // The app membership of a teacher account. Never related to lesson payments.
 // No endpoint writes it: a store integration has to confirm a purchase first.
+// A membership given by an administrator is a PlusGift.
 model Subscription {
   userId   String   @id @db.Uuid
   user     User     @relation(fields: [userId], references: [id])
@@ -592,4 +595,67 @@ model Subscription {
   startsAt DateTime @db.Timestamptz(3)
   endsAt   DateTime @db.Timestamptz(3)
   renews   Boolean  @default(true)
+}
+
+// Plus given for a limited time without a purchase. Taking it back removes the
+// row. The history stays in AuditEvent.
+model PlusGift {
+  userId   String   @id @db.Uuid
+  user     User     @relation(fields: [userId], references: [id])
+  startsAt DateTime @db.Timestamptz(3)
+  endsAt   DateTime @db.Timestamptz(3)
+}
+
+// Administrators are not users: they have no membership, and their sessions
+// open no other endpoint. Only the command in src/admin/cli.ts creates them.
+model Admin {
+  id           String         @id @default(uuid()) @db.Uuid
+  email        String         @unique
+  passwordHash String
+  totpSecret   String
+  // The last accepted time step, so that a code works only once.
+  totpStep     Int            @default(0)
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now()) @db.Timestamptz(3)
+  sessions     AdminSession[]
+  events       AuditEvent[]
+}
+
+model AdminSession {
+  digest     String    @id
+  adminId    String    @db.Uuid
+  admin      Admin     @relation(fields: [adminId], references: [id])
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+  lastUsedAt DateTime  @default(now()) @db.Timestamptz(3)
+  revokedAt  DateTime? @db.Timestamptz(3)
+
+  @@index([adminId, revokedAt])
+}
+
+enum AuditAction {
+  admin_created
+  admin_reset
+  admin_disabled
+  login
+  login_failed
+  suspend
+  restore
+  gift
+  gift_revoked
+}
+
+// Append only, enforced by a trigger. adminId is the administrator concerned.
+model AuditEvent {
+  seq       Int         @id @default(autoincrement())
+  action    AuditAction
+  adminId   String      @db.Uuid
+  admin     Admin       @relation(fields: [adminId], references: [id])
+  userId    String?     @db.Uuid
+  user      User?       @relation(fields: [userId], references: [id], onDelete: Restrict)
+  reason    String      @default("")
+  // The end of the gift that was given or taken back.
+  endsAt    DateTime?   @db.Timestamptz(3)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, seq])
 }
