@@ -1,3 +1,4 @@
+import { AgendaModule } from './agenda/agenda.module';
 import { ClassroomModule } from './classroom/classroom.module';
 import { FinanceModule } from './finance/finance.module';
 import { LearningModule } from './learning/learning.module';
@@ -27,6 +28,7 @@ import { HealthController } from './health/health.controller';
     ReportsModule,
     SubscriptionModule,
     SummariesModule,
+    AgendaModule,
   ],
   controllers: [HealthController],
 })
