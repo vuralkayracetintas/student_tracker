@@ -22,6 +22,7 @@ enum StepId {
   finance,
   reports,
   notifications,
+  connections,
   messages,
   subscription,
   summary,
@@ -54,6 +55,7 @@ class SessionCubit extends Cubit<SessionState> {
     this.hasFinance = false,
     this.hasReports = false,
     this.hasNotifications = false,
+    this.hasConnections = false,
     this.hasSubscription = false,
     this.hasSummaries = false,
     this.hasMessages = false,
@@ -67,6 +69,7 @@ class SessionCubit extends Cubit<SessionState> {
       hasFinance,
       hasReports,
       hasNotifications,
+      hasConnections,
       hasSubscription,
       hasSummaries,
       hasMessages;
@@ -114,6 +117,13 @@ class SessionCubit extends Cubit<SessionState> {
       return;
     }
     _show(StepId.notifications, account: state.account);
+  }
+
+  void connections() {
+    if (!hasConnections || state.busy || state.account?.current == null) {
+      return;
+    }
+    _show(StepId.connections, account: state.account);
   }
 
   /// A conversation opened directly, without the list before it.
@@ -193,6 +203,7 @@ class SessionCubit extends Cubit<SessionState> {
               previous.step == StepId.finance ||
               previous.step == StepId.reports ||
               previous.step == StepId.notifications ||
+              previous.step == StepId.connections ||
               previous.step == StepId.messages ||
               previous.step == StepId.subscription ||
               previous.step == StepId.summary ||
@@ -282,6 +293,7 @@ class SessionCubit extends Cubit<SessionState> {
         state.step != StepId.finance &&
         state.step != StepId.reports &&
         state.step != StepId.notifications &&
+        state.step != StepId.connections &&
         state.step != StepId.messages &&
         state.step != StepId.subscription &&
         state.step != StepId.summary &&
@@ -393,6 +405,8 @@ class SessionCubit extends Cubit<SessionState> {
         open(StepId.choose);
       case StepId.lessons || StepId.notifications:
         if (a != null) _home(a);
+      case StepId.connections:
+        _show(StepId.account, account: a);
       case StepId.messages:
         _show(_beforeMessages, account: a);
       case StepId.subscription:

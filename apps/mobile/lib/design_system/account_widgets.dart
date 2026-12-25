@@ -219,7 +219,11 @@ class AccountTile extends StatelessWidget {
     this.compact = false,
     this.leading,
     this.selected,
+    this.switched,
   });
+
+  /// Set when the row turns something on and off.
+  final bool? switched;
 
   /// Set when the row is one of several choices.
   final bool? selected;
@@ -281,6 +285,16 @@ class AccountTile extends StatelessWidget {
                           : Icons.radio_button_off_rounded,
                       size: 22,
                       color: selected ? c.accent : c.muted,
+                    ),
+                  )
+                else if (switched case final on?)
+                  // The whole row is the control.
+                  Semantics(
+                    toggled: on,
+                    child: ExcludeSemantics(
+                      child: IgnorePointer(
+                        child: Switch(value: on, onChanged: (_) {}),
+                      ),
                     ),
                   )
                 else if (onTap != null)

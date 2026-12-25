@@ -85,6 +85,14 @@ class AccountPage extends StatelessWidget {
               c.sun,
               flow.notifications,
             ),
+          if (flow.hasConnections && current != null)
+            AccountTile(
+              s.linkTitle,
+              s.linkInfo,
+              Icons.widgets_outlined,
+              c.mint,
+              flow.connections,
+            ),
           if (flow.hasMessages && current != null)
             AccountTile(
               s.msgTitle,

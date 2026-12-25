@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_name">Sıradaki ders</string>
+    <string name="widget_small_info">Sıradaki ders ve geri sayım</string>
+    <string name="widget_medium_name">Bugün</string>
+    <string name="widget_medium_info">Günlük dersler ve görevler</string>
+    <string name="widget_next">Sıradaki ders</string>
+    <string name="widget_now">Şu an</string>
+    <string name="widget_ends">%s bitiş</string>
+    <string name="widget_left">%s kaldı</string>
+    <string name="widget_today">Bugün</string>
+    <string name="widget_tasks">Ödevler</string>
+    <string name="widget_none">Ders yok</string>
+    <string name="widget_none_today">Bugün başka ders yok</string>
+    <string name="widget_open">Güncellemek için uygulamayı aç</string>
+    <string name="widget_off">Bu araç uygulamadan kapatıldı</string>
+</resources>

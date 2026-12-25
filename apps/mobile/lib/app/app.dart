@@ -18,6 +18,9 @@ import '../features/students/domain/student_repository.dart';
 import '../features/students/presentation/students_page.dart';
 import '../features/invitations/domain/invitation_repository.dart';
 import '../features/invitations/presentation/join_page.dart';
+import '../features/connections/domain/connections.dart';
+import '../features/connections/presentation/connections_cubit.dart';
+import '../features/connections/presentation/connections_page.dart';
 import 'session_cubit.dart';
 import 'theme_cubit.dart';
 import '../features/finance/domain/finance.dart';
@@ -66,6 +69,7 @@ class DersDefteriApp extends StatelessWidget {
     this.subscription,
     this.summaries,
     this.messages,
+    this.connections,
     this.now = DateTime.now,
   });
   final DateTime Function() now;
@@ -82,6 +86,7 @@ class DersDefteriApp extends StatelessWidget {
   final SubscriptionRepository? subscription;
   final SummaryRepository? summaries;
   final MessageRepository? messages;
+  final Connections? connections;
   final SessionRepository sessions;
   final InvitationRepository invitations;
   final StudentRepository students;
@@ -103,6 +108,7 @@ class DersDefteriApp extends StatelessWidget {
               hasFinance: finance != null && expenses != null,
               hasReports: reports != null && files != null,
               hasNotifications: notifications != null && reminders != null,
+              hasConnections: connections != null,
               hasSubscription: subscription != null,
               hasSummaries: summaries != null,
               hasMessages: messages != null,
@@ -121,6 +127,19 @@ class DersDefteriApp extends StatelessWidget {
                   lookupAppLocalizations(const Locale('tr')),
                   item,
                 ),
+              ),
+            ),
+          if (connections case final parts?)
+            BlocProvider(
+              // The calendar and the widget are kept in step like reminders.
+              lazy: false,
+              create: (context) => ConnectionsCubit(
+                parts.agenda,
+                parts.store,
+                parts.calendar,
+                parts.home,
+                context.read<SessionCubit>(),
+                now: now,
               ),
             ),
         ],
@@ -425,6 +444,24 @@ class _SessionRootState extends State<_SessionRoot> {
             visible: !checking,
             maintainState: true,
             child: NotificationsPage(
+              key: ValueKey((state.account!.email, state.account!.current)),
+              now: widget.now,
+            ),
+          ),
+          if (checking) const _SessionRetry(),
+        ],
+      );
+    }
+    if (state.step == StepId.connections && session.hasConnections) {
+      final checking = state.busy || state.error != null;
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          // Kept, as the system settings and permissions cover the app.
+          Visibility(
+            visible: !checking,
+            maintainState: true,
+            child: ConnectionsPage(
               key: ValueKey((state.account!.email, state.account!.current)),
               now: widget.now,
             ),

@@ -2197,4 +2197,122 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get msgClosed =>
       'Bu sohbet artık açık değil. Bağlantı kaldırılmış olabilir.';
+
+  @override
+  String get linkTitle => 'Bağlantılar';
+
+  @override
+  String get linkInfo => 'Takvim ve ana ekran araçları';
+
+  @override
+  String get linkSync => 'Takvim ve eşitleme';
+
+  @override
+  String get linkOwn => 'Telefon takvimi';
+
+  @override
+  String get linkOwnInfo => 'Ayrı bir Ders Defteri takvimi ekle';
+
+  @override
+  String get linkAccount => 'Google veya başka hesap';
+
+  @override
+  String get linkAccountInfo => 'Telefondaki takvimlerden seç';
+
+  @override
+  String get linkOff => 'Takvimde gösterme';
+
+  @override
+  String get linkOffInfo => 'Eklenen dersler takvimden silinir';
+
+  @override
+  String get linkNames => 'Öğrenci adları';
+
+  @override
+  String get linkNamesInfo => 'Kapalıyken yalnız ders adı ve saat yazılır';
+
+  @override
+  String get linkNote =>
+      'Takvim, uygulamayı açtıkça güncellenir. Çıkış yapınca veya rol değiştirince dersler silinir.';
+
+  @override
+  String get linkSave => 'Ayarları kaydet';
+
+  @override
+  String get linkSaved => 'Kaydedildi';
+
+  @override
+  String get linkBlocked => 'Takvim izni kapalı';
+
+  @override
+  String get linkBlockedInfo => 'Telefon ayarlarından aç';
+
+  @override
+  String get linkGone => 'Seçilen takvim bulunamadı';
+
+  @override
+  String get linkGoneInfo => 'Takvimi yeniden seç';
+
+  @override
+  String get linkFailed => 'Takvim güncellenemedi';
+
+  @override
+  String get linkFailedInfo => 'Yeniden denemek için dokun';
+
+  @override
+  String get linkChoose => 'Takvim seç';
+
+  @override
+  String get linkChooseInfo =>
+      'Bu takvimi paylaştığın kişiler dersleri de görür.';
+
+  @override
+  String get linkEmpty =>
+      'Yazılabilir takvim yok. Hesabını önce telefon ayarlarından ekle.';
+
+  @override
+  String get toolsTitle => 'Ana ekran araçları';
+
+  @override
+  String get toolsInfo => 'Sıradaki ders ve görevler';
+
+  @override
+  String get toolsScreen => 'Ana ekran';
+
+  @override
+  String get toolsNext => 'Sıradaki ders';
+
+  @override
+  String get toolsNone => 'Ders yok';
+
+  @override
+  String get toolsFailed => 'Ana ekran aracı güncellenemedi';
+
+  @override
+  String get toolsOptions => 'Araç seçenekleri';
+
+  @override
+  String get toolsSmall => 'Küçük';
+
+  @override
+  String get toolsSmallInfo => 'Sıradaki ders ve geri sayım';
+
+  @override
+  String get toolsMedium => 'Orta';
+
+  @override
+  String get toolsMediumInfo => 'Günlük dersler ve görevler';
+
+  @override
+  String get toolsPrivacy => 'Gizlilik';
+
+  @override
+  String get toolsPrivacyInfo => 'Araçta öğrenci adlarını gizle';
+
+  @override
+  String get toolsNote =>
+      'Aracı eklemek için telefonun ana ekranında boş bir yere basılı tut.';
+
+  @override
+  String get toolsSave => 'Tercihleri kaydet';
 }

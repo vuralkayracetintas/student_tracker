@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../app/owner_follower.dart';
 import '../../../app/session_cubit.dart';
-import '../../account/domain/account.dart';
 import '../../auth/domain/session_repository.dart';
 import '../domain/notifications.dart';
 
@@ -40,69 +40,45 @@ class NotificationsCubit extends Cubit<AlertState> {
   NotificationsCubit(
     this._repo,
     this._device,
-    this._session, {
+    SessionCubit session, {
     required this.describe,
     this.now = DateTime.now,
     this.settle = const Duration(seconds: 2),
   }) : super(const AlertState()) {
-    _sessions = _session.stream.listen(_follow);
     _changes = _repo.changes.listen((_) {
       _timer?.cancel();
       _timer = Timer(settle, refresh);
     });
-    _follow(_session.state);
+    _follower = OwnerFollower(
+      session,
+      steps: const {StepId.dashboard, StepId.learning, StepId.notifications},
+      onOwner: _onOwner,
+      onReturn: refresh,
+    )..start();
   }
   final NotificationRepository _repo;
   final ReminderDevice _device;
-  final SessionCubit _session;
   final DeviceNote Function(Reminder) describe;
   final DateTime Function() now;
 
   /// Several saves in a row cause one reload.
   final Duration settle;
-  late final StreamSubscription<void> _sessions, _changes;
+  late final OwnerFollower _follower;
+  late final StreamSubscription<void> _changes;
   Timer? _timer;
 
-  bool _known = false;
-  (String, Choice)? _owner;
-  (StepId, int)? _place;
+  Owner? _owner;
   int _epoch = 0, _run = 0;
   Future<void> _queue = Future.value();
 
-  void _follow(SessionState session) {
-    final account = session.account;
-    // An unfinished or offline check says nothing about who is signed in.
-    // A refused one ends the access.
-    if (account == null &&
-        session.step == StepId.checking &&
-        session.error != Failure.forbidden) {
-      return;
-    }
-    final current = account?.current;
-    final owner = current == null ? null : (account!.email, current);
-    final revision = _session.resumeRevision;
-    final resumed = _place?.$2 != revision;
-    final moved = _place?.$1 != session.step;
-    if (!session.busy) _place = (session.step, revision);
-    if (!_known || owner != _owner) {
-      _known = true;
-      _owner = owner;
-      _epoch++;
-      _run++;
-      _timer?.cancel();
-      emit(AlertState(allowed: state.allowed));
-      _enqueue(_device.clear);
-      refresh();
-    } else if (!session.busy &&
-        (resumed ||
-            moved &&
-                const {
-                  StepId.dashboard,
-                  StepId.learning,
-                  StepId.notifications,
-                }.contains(session.step))) {
-      refresh();
-    }
+  void _onOwner(Owner? owner) {
+    _owner = owner;
+    _epoch++;
+    _run++;
+    _timer?.cancel();
+    emit(AlertState(allowed: state.allowed));
+    _enqueue(_device.clear);
+    refresh();
   }
 
   /// Device calls run one after another, so a clear is never overtaken.
@@ -210,7 +186,7 @@ class NotificationsCubit extends Cubit<AlertState> {
   @override
   Future<void> close() async {
     _timer?.cancel();
-    await _sessions.cancel();
+    await _follower.stop();
     await _changes.cancel();
     return super.close();
   }

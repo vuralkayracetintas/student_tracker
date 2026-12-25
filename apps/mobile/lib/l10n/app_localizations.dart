@@ -4056,6 +4056,234 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Bu sohbet artık açık değil. Bağlantı kaldırılmış olabilir.'**
   String get msgClosed;
+
+  /// No description provided for @linkTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantılar'**
+  String get linkTitle;
+
+  /// No description provided for @linkInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim ve ana ekran araçları'**
+  String get linkInfo;
+
+  /// No description provided for @linkSync.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim ve eşitleme'**
+  String get linkSync;
+
+  /// No description provided for @linkOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon takvimi'**
+  String get linkOwn;
+
+  /// No description provided for @linkOwnInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrı bir Ders Defteri takvimi ekle'**
+  String get linkOwnInfo;
+
+  /// No description provided for @linkAccount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google veya başka hesap'**
+  String get linkAccount;
+
+  /// No description provided for @linkAccountInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefondaki takvimlerden seç'**
+  String get linkAccountInfo;
+
+  /// No description provided for @linkOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvimde gösterme'**
+  String get linkOff;
+
+  /// No description provided for @linkOffInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eklenen dersler takvimden silinir'**
+  String get linkOffInfo;
+
+  /// No description provided for @linkNames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öğrenci adları'**
+  String get linkNames;
+
+  /// No description provided for @linkNamesInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalıyken yalnız ders adı ve saat yazılır'**
+  String get linkNamesInfo;
+
+  /// No description provided for @linkNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim, uygulamayı açtıkça güncellenir. Çıkış yapınca veya rol değiştirince dersler silinir.'**
+  String get linkNote;
+
+  /// No description provided for @linkSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarları kaydet'**
+  String get linkSave;
+
+  /// No description provided for @linkSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi'**
+  String get linkSaved;
+
+  /// No description provided for @linkBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim izni kapalı'**
+  String get linkBlocked;
+
+  /// No description provided for @linkBlockedInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon ayarlarından aç'**
+  String get linkBlockedInfo;
+
+  /// No description provided for @linkGone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seçilen takvim bulunamadı'**
+  String get linkGone;
+
+  /// No description provided for @linkGoneInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvimi yeniden seç'**
+  String get linkGoneInfo;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim güncellenemedi'**
+  String get linkFailed;
+
+  /// No description provided for @linkFailedInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeniden denemek için dokun'**
+  String get linkFailedInfo;
+
+  /// No description provided for @linkChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takvim seç'**
+  String get linkChoose;
+
+  /// No description provided for @linkChooseInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu takvimi paylaştığın kişiler dersleri de görür.'**
+  String get linkChooseInfo;
+
+  /// No description provided for @linkEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazılabilir takvim yok. Hesabını önce telefon ayarlarından ekle.'**
+  String get linkEmpty;
+
+  /// No description provided for @toolsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana ekran araçları'**
+  String get toolsTitle;
+
+  /// No description provided for @toolsInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki ders ve görevler'**
+  String get toolsInfo;
+
+  /// No description provided for @toolsScreen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana ekran'**
+  String get toolsScreen;
+
+  /// No description provided for @toolsNext.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki ders'**
+  String get toolsNext;
+
+  /// No description provided for @toolsNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ders yok'**
+  String get toolsNone;
+
+  /// No description provided for @toolsFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana ekran aracı güncellenemedi'**
+  String get toolsFailed;
+
+  /// No description provided for @toolsOptions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç seçenekleri'**
+  String get toolsOptions;
+
+  /// No description provided for @toolsSmall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Küçük'**
+  String get toolsSmall;
+
+  /// No description provided for @toolsSmallInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıradaki ders ve geri sayım'**
+  String get toolsSmallInfo;
+
+  /// No description provided for @toolsMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta'**
+  String get toolsMedium;
+
+  /// No description provided for @toolsMediumInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük dersler ve görevler'**
+  String get toolsMediumInfo;
+
+  /// No description provided for @toolsPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gizlilik'**
+  String get toolsPrivacy;
+
+  /// No description provided for @toolsPrivacyInfo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araçta öğrenci adlarını gizle'**
+  String get toolsPrivacyInfo;
+
+  /// No description provided for @toolsNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aracı eklemek için telefonun ana ekranında boş bir yere basılı tut.'**
+  String get toolsNote;
+
+  /// No description provided for @toolsSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tercihleri kaydet'**
+  String get toolsSave;
 }
 
 class _AppLocalizationsDelegate

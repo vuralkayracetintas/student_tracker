@@ -5,6 +5,10 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
+import 'features/connections/data/agenda_api.dart';
+import 'features/connections/data/home_board.dart';
+import 'features/connections/data/phone_calendar.dart';
+import 'features/connections/data/sharing_storage.dart';
 import 'features/finance/data/finance_api.dart';
 import 'features/finance/data/secure_expense_store.dart';
 import 'features/learning/data/learning_api.dart';
@@ -41,6 +45,8 @@ Future<void> main() async {
   final now = DateTime.now();
   final sessions = SessionApi.configured();
   final lessons = LessonApi(sessions);
+  const sharing = SharingStorage();
+  final texts = lookupAppLocalizations(const Locale('tr'));
   runApp(
     DersDefteriApp(
       sessions: sessions,
@@ -56,10 +62,14 @@ Future<void> main() async {
       subscription: SubscriptionApi(sessions),
       summaries: SummaryApi(sessions),
       messages: MessageApi(sessions),
-      notifications: NotificationApi(sessions),
-      reminders: LocalReminders(
-        channel: lookupAppLocalizations(const Locale('tr')).alertReminders,
+      connections: (
+        agenda: AgendaApi(sessions),
+        store: sharing,
+        calendar: PhoneLessonCalendar(sharing, name: texts.appTitle),
+        home: DeviceHomeBoard(),
       ),
+      notifications: NotificationApi(sessions),
+      reminders: LocalReminders(channel: texts.alertReminders),
       repository:
           kDebugMode && const String.fromEnvironment('DD_SCENARIO').isNotEmpty
           ? FakeDashboardRepository(scenario: scenario)
