@@ -18,3 +18,4 @@ node_modules/
 /apps/admin/.next/
 /apps/admin/out/
 /apps/admin/.vercel/
+/apps/admin/next-env.d.ts
