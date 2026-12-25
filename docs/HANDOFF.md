@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | Yok. Son kapanan DD-10I · Takvim ve ana ekran aracı |
+| Görev | Yok. Son kapanan DD-10D · Yönetim paneli |
 | Durum | Kapalı. Yeni görev için kullanıcı talebi beklenir. |
 | Tek yazar | Yok |
 | Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Kullanıcının görev seçimi. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `e7e3793` · 46 dosya · `c2209937…` |
+| Son doğrulama | `main` · `696b802` · 58 dosya · `83bf9324…` |
 | Kesinti | Yok. |
 
 ## Kullanım

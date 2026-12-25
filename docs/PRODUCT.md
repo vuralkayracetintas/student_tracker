@@ -11,7 +11,7 @@ Ders Defteri, özel dersin planlanması, ders sırasındaki kayıt ve ardından 
 - Öğretmen uygulama hesabı olmayan bir öğrenci kaydı açıp bu öğrenciye ders planlayabilir. Ders, sınıf, hedef, ücret ve veli bilgileri gerektiği kadar alınır. Öğrenci ve veli sonradan kendilerine özel ayrı davetlerle bağlanır. Her davet yalnız ilgili rol için geçerlidir. Bir öğrencinin birden çok öğretmeni, bir velinin birden çok çocuğu olabilir. Bir öğretmenin oluşturduğu özel kayıtlar diğer öğretmene açılmaz.
 - Veli sadece bağlantısı doğrulanan çocuğun dersini, katılımını, paylaşılan notunu, ödev durumunu, gelişimini ve ilgili ödeme durumunu okuyabilir. Öğretmen gideri, başka öğrenci ve özel notlar kapalıdır.
 - Öğrenci kendi programını, paylaşılan ders notlarını ve ödevlerini takip eder. Grup arkadaşlarının ücret ve teslim bilgilerini görmez.
-- Yönetim panelinde öncelik platform aboneliği ve işletim verileridir. Kullanıcı yönetimi, destek, özellik bayrakları ve denetim kayıtları bu kapsamdadır. Platform yöneticisi öğretmenlerin özel notlarına, öğrenci bilgilerine ve öğretmenlerin kişisel finans kayıtlarına erişemez. Platform geliri ile öğretmenin ders gelirini ayır.
+- Yönetim panelinde öncelik platform aboneliği ve işletim verileridir. Kullanıcı yönetimi, destek, özellik bayrakları ve denetim kayıtları bu kapsamdadır. Platform yöneticisi öğretmenlerin özel notlarına, öğrenci bilgilerine ve öğretmenlerin kişisel finans kayıtlarına erişemez. Platform geliri ile öğretmenin ders gelirini ayır. [Karar 42](DECISIONS.md) ile ilk sürüm özet sayıları, öğretmen hesaplarını, hediye Plus üyeliğini, hesap dondurmayı ve denetim kaydını kapsar. Destek ve özellik bayrakları sonraya kalır.
 
 ## DD-04 · Öğrenci kayıtları
 

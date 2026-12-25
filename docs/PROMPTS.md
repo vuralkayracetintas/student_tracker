@@ -780,3 +780,29 @@ Yalnız kendi başlattığın süreçleri kapat.
 
 Türkçe raporla: sürüm özeti (baş ve son), M1, L1 ve L2 kapandı mı, yeni bulgular (Critical, High, Medium, Low; dosya, satır, etki, önerilen test), komut sonuçları, denenmeyenler. Yapamadığını geçti yazma.
 ```
+
+## 44 · Antigravity · DD-10D inceleme ve QA
+
+```text
+DD-10D'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10D-TEKNIK-PLAN.md, docs/DECISIONS.md karar 21, 38 ve 42, docs/ROADMAP.md DD-10D satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Bağımlılık değiştirme, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan bağımlılık, derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban 8936f26, commit edilmemiş 58 uygulama dosyası, SHA-256 83bf932486acff83f9b7216a6cbb6a32f3619adf3c0a94de75d6fe63986b4ce3. Özeti STATUS'taki DD-10D komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- apps/backend/src/admin giriş: şifre, tek kullanımlık kod, eş zamanlı giriş, zamanlama farkı, hız sınırı, oturum süresi, reset ve disable sonrası eski oturum.
+- Sınır: yönetici oturumu herhangi bir öğretmen, öğrenci veya veli ucunu açabilir mi, tersi mümkün mü? Yanıt, hata veya denetim kaydı öğrenci, alan adı, not, ders veya finans bilgisi sızdırıyor mu?
+- Dondurma: aynı anda yapılan giriş ve şifre yenileme hesabı açık bırakabilir mi? GET /me ve alan seçimindeki değişiklik diğer rolleri bozar mı?
+- Hediye Plus: satın alma satırı değişebilir mi, gün sonu ve üst sınır doğru mu, hasPlus ile GET /subscription tutarlı mı?
+- Denetim: değişiklik kayıtsız kalabilir mi, tetikleyici aşılabilir mi? Migration ile şema aynı mı?
+- apps/admin: çerez, CSP ve nonce, sunucu eylemleri, başka siteden form, gerekçe alanında HTML, hata ayrıntısı sızıntısı, istemciye giden veri, DD_API_URL denetimi.
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ile apps/backend: typecheck, build, birim (beklenen 19/19), e2e (121/121).
+- apps/admin: npm ci, typecheck, build, npm test (8/8). apps/mobile: flutter analyze --no-pub, flutter test --no-pub (355/355).
+- BASLA.md DD-10D adımlarıyla paneli gerçek API'ye bağla. Tarayıcıda yanlış kod, giriş, arama, süzgeç, sayfalama, hediye verme, süresini değiştirme, geri alma, dondurma, açma, denetim, çıkış ve çıkıştan sonra geri tuşunu dene. Dondurulan öğretmen ve bağlı öğrenciyle API'yi de dene.
+- Açık ve koyu tema, 1200, 390 ve 320 piksel, %200 yazı, yalnız klavye. Chrome dışında bir tarayıcı da dene.
+Yalnız kendi başlattığın süreçleri kapat ve sentetik veri kullan.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve tarayıcı bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

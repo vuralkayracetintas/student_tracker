@@ -240,6 +240,7 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 
 Ürün sahibi 10B'yi başlattı ve üç seçimi onayladı. Karar 05'i tamamlar, karar 08'in fiyat ve yayın kimliği maddeleri açık kalır.
 
+- **Güncelleme** · Karar 42 ile yönetici süreli hediye Plus verebilir.
 - **Mağazasız temel** · Üyelik kaydı, durumu ve D10 yapılır. Satın alma “yakında” olarak kapalıdır, fiyat gösterilmez. Mağaza bağlantısı ayrı görevdir. Gerekçe, uygulama kimliği, mağaza ürünleri ve fiyatların henüz olmamasıdır.
 - **Kilit yok** · DD-10C raporları dahil mevcut özellikler ücretsiz kalır. Akıllı özet (DD-10J) geldiğinde Plus özelliği olur.
 - **Yalnız öğretmen** · Üyelik öğretmenin hesabına bağlıdır. Öğrenci ve veliden ücret istenmez, Plus ekranı gösterilmez.
@@ -269,6 +270,15 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Ad kapalı başlar** · Takvime ders adı ve saat yazılır. Öğrenci veya grup adını kullanıcı açar, kapatınca adlar silinir. Yer ve bağlantı hiç yazılmaz.
 - **Ana ekran aracı** · Küçük ve orta boy, iOS ve Android'de, öğretmen, öğrenci ve veli için.
 - **Çıkan satırlar** · D63'teki “Çevrim dışı kullanım” ve “Yedekleme” gösterilmez. Çevrim dışı kullanım ayrı görevdir.
+
+## DD-10D · Karar 42 · Yönetim paneli · 25 Aralık 2026
+
+Ürün sahibi DD-10D'yi başlattı ve dört seçimi onayladı. Karar 21'in yönetici sınırını uygular, karar 38'in üyelik yazma kuralını değiştirir.
+
+- **Kapsam** · Özet sayılar, öğretmen hesapları ve üyelikleri, hesabı dondurma ve açma, denetim kaydı. Destek talepleri ve özellik bayrakları sonraya kalır.
+- **Hediye Plus** · Yönetici bitiş tarihi ve gerekçeyle Plus verir veya geri alır. Satın alınan üyeliği yine yalnız doğrulanmış satın alma yazar. Gerekçe, akıllı özetin mağaza bağlantısından önce denenebilmesidir.
+- **Ayrı yönetici hesabı, iki adımlı giriş** · Yönetici öğretmen, öğrenci veya veli olamaz. Yetki yalnız sunucudaki komutla verilir. Girişte şifre ve doğrulama uygulamasının 6 haneli kodu birlikte istenir.
+- **Görünen bilgi** · Öğretmenin e-postası, kayıt tarihi, hesap durumu ve üyeliği. Alan adı, öğrenci ve ders bilgisi gösterilmez. Öğrenci ve veli hesapları yalnız toplam sayıdır.
 
 ## Açık kararlar · 08'in ayrıntıları
 

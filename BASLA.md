@@ -1,6 +1,6 @@
 # Ders Defteri • Başlangıç
 
-Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js için ayrıldı. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap, DD-04 öğrenci, DD-05 davet ve DD-06 ders akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
+Bu monorepoda [Flutter uygulaması](apps/mobile/) ve [NestJS API](apps/backend/) ayrı çalışır. [apps/admin](apps/admin/) Next.js yönetim panelidir. Sağlık kontrolü veritabanı gerektirmez. DD-03 hesap, DD-04 öğrenci, DD-05 davet ve DD-06 ders akışları için aşağıdaki geçici PostgreSQL ortamını kullan.
 
 ## Yeni görev için sohbet açma
 
@@ -131,6 +131,26 @@ DD-05 cihaz testi veli davetini, bağlantı kaldırmayı ve eski kodun reddini d
 **DD-07 cihaz kontrolü** · Yeni bir sentetik öğretmen ve boş test cihazıyla yukarıdaki komuta `--dart-define=DD_TEST_CLASSROOM=true` ekle. Bu koşuda DD_TEST_LESSONS kapalı kalsın. İki senaryo aynı saati kullanır. Öğretmen iki kişilik grup açar, dersi başlatır, bir öğrenciyi devamsız kaydeder ve dersle birlikte ödev verir. Bir teslim alınca diğer öğrencinin teslimi beklemede kalır. [DD-07 teknik planı](docs/DD-07-TEKNIK-PLAN.md).
 
 İş bitince başlattığın sunucuyu durdur. Aynı kabukta yalnız bu geçici proje için `docker compose down` çalıştır. Test posta dizinini ve geçici cihaz ayarlarını güvenli şekilde kaldır. Yerel test dosyalarıyla oluşturulan uygulamayı dağıtma.
+
+### DD-10D · Yönetim paneli
+
+Yukarıdaki geçici veritabanı ve çalışan API gerekir. `apps/backend` içinde, `DATABASE_URL` tanımlı kabukta yöneticiyi oluştur. Komut şifreyi ve doğrulama uygulaması anahtarını bir kez gösterir.
+
+```sh
+npm run build
+npm run admin -- create yonetici@example.test
+```
+
+Anahtarı doğrulama uygulamana ekle. Bilgileri kaybedersen `create` yerine `reset`, yöneticiyi kapatmak için `disable` kullan. Sonra `apps/admin` içinde paneli başlat ve `http://127.0.0.1:3001` adresini aç.
+
+```sh
+npm ci
+npm run build
+npm test
+DD_API_URL=http://127.0.0.1:3000/api/v1 npm start
+```
+
+Oturum çerezi yalnız güvenli bağlantıda çalışır. Chrome `127.0.0.1` adresini güvenli sayar. Safari'de `npm start` yerine `npm run dev` kullan. `DD_API_URL` yerel adres dışında HTTPS olmalıdır.
 
 ## Hangi bilgi nerede?
 

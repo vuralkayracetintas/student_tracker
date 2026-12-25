@@ -2,12 +2,12 @@
 
 ## Monorepo
 
-Tek Git kökü `student_tracker/`. Mobilde Flutter, BLoC/Cubit ve feature-first Clean Architecture, sunucuda TypeScript ile NestJS modüler monoliti, PostgreSQL, Prisma, REST ve OpenAPI, ileride yönetim panelinde Next.js kesinleşti. [Kararlar 09–11](DECISIONS.md) teknoloji seçimini, [yol haritası](ROADMAP.md) kurulum sırasını belirler. Yönetim paneli aynı API üzerinden çalışacak.
+Tek Git kökü `student_tracker/`. Mobilde Flutter, BLoC/Cubit ve feature-first Clean Architecture, sunucuda TypeScript ile NestJS modüler monoliti, PostgreSQL, Prisma, REST ve OpenAPI, yönetim panelinde Next.js kesinleşti. [Kararlar 09–11](DECISIONS.md) teknoloji seçimini, [yol haritası](ROADMAP.md) kurulum sırasını belirler. Yönetim paneli aynı API üzerinden çalışır.
 
 ```text
 apps/mobile/    Mevcut Flutter projesi ve altı platform hedefi
 apps/backend/   NestJS, Prisma, sağlık, hesap ve öğrenci modülleri
-apps/admin/     Next.js için ayrıldı
+apps/admin/     Next.js yönetim paneli
 docs/           Ürün, kararlar, görevler ve tasarım
 ```
 
@@ -161,6 +161,10 @@ Sohbet, öğretmen ile kabul edilmiş davetin hesabı arasındadır ve erişimi 
 ### DD-10I · Takvim ve ana ekran aracı
 
 Telefonun dışarı yazacağı bilgi tek bir okuma ucundan gelir, bu uçta yer, not ve ücret yoktur. Tercihler ve eşitleme telefondadır. Gizlenen bilgi yerel araca ve takvime hiç yazılmaz. Ayrıntılar [teknik planda](DD-10I-TEKNIK-PLAN.md).
+
+### DD-10D · Yönetim paneli
+
+Yönetici kullanıcı değildir: ayrı tablo, ayrı oturum ve ayrı uçlar kullanır, iki oturum türü birbirinin uçlarını açmaz. Panel yalnız `/admin` uçlarını çağırır, bu uçlar öğrenci, ders ve finans tablolarını okumaz. Ayrıntılar [teknik planda](DD-10D-TEKNIK-PLAN.md).
 
 ### Servis adayları
 

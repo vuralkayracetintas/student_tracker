@@ -222,6 +222,19 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] Çevrim dışı kullanım. Çocuk bilgisinin telefonda saklanması ayrı ürün kararı gerektirir.
 - [ ] Gerçek iPhone'da uygulama grubu kaydı ve gerçek Google hesabıyla takvim denemesi.
 
+## DD-10D · Yönetim paneli
+
+[Karar 42](DECISIONS.md) ve [teknik plan](DD-10D-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 26 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10d--bağımsız-kontrol--26-aralık-2026).
+
+- [x] Sunucu, Next.js paneli, mobilde hediye üyelik ve otomatik testler.
+- [x] Antigravity bağımsız kod incelemesi, e2e ve regresyon testleri.
+
+### DD-10D takip maddeleri
+
+- [ ] Paneli Safari veya Firefox'ta, ekran okuyucuyla ve gerçek doğrulama uygulamasıyla dene.
+- [ ] Destek talepleri ve özellik bayrakları. Kapsamı ürün sahibi belirler.
+- [ ] Yayından önce panelin erişim sınırını, HTTPS'i ve doğrulama anahtarının şifrelenmesini belirle (DD-10E, DD-10F).
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

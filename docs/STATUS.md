@@ -1,10 +1,39 @@
 # İş devri
 
-- **DD-10I · 25 Aralık 2026 · İşlevsel kapsam kapandı** · Dersleri telefon takvimine yazma ve ana ekran aracı. [Plan](DD-10I-TEKNIK-PLAN.md) · [Kontrol ve düzeltme](#dd-10i--bağımsız-kontrol-ve-düzeltme--25-aralık-2026) · [Geliştirme kaydı](#dd-10i--geliştirme-kaydı--25-aralık-2026).
-- **Sürüm** · `main`, taban `90eb26f`, backend `39e52a4`, mobil `e7e3793`, belgeler ayrı commit'te. 46 uygulama dosyası, SHA-256 `c2209937ffcb9972cf1f3dca6e7d747c7502b282f54cc4cb5e89de3747968bbe`.
-- **Sonuçlar** · Birim 17/17, e2e 112/112, mobil 354/354, analiz temiz. Antigravity bir Medium ve iki Low bulgu verdi, üçü de düzeltildi ve bağımsız kontrolde kapandı. Cihaz testi iki platformda 2/2.
-- **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10i-takip-maddeleri) açık.
+- **DD-10D · 26 Aralık 2026 · İşlevsel kapsam kapandı** · Yönetim paneli. [Plan](DD-10D-TEKNIK-PLAN.md) · [Bağımsız kontrol](#dd-10d--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10d--geliştirme-kaydı--26-aralık-2026).
+- **Sürüm** · `main`, taban `8936f26`, backend `0303eea`, panel `ba35ffe`, mobil `696b802`, belgeler ayrı commit'te. 58 uygulama dosyası, SHA-256 `83bf932486acff83f9b7216a6cbb6a32f3619adf3c0a94de75d6fe63986b4ce3`.
+- **Sonuçlar** · Birim 19/19, e2e 121/121, panel 8/8, mobil 355/355, analiz temiz. Antigravity bulgu vermedi.
+- **Yetki** · Kullanıcı dört commit ve push için onay verdi. Yeni görev için onay yok.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10d-takip-maddeleri) açık.
+
+## DD-10D · Bağımsız kontrol · 26 Aralık 2026
+
+**Antigravity raporu** · `83bf9324…`, 58 dosya, başta ve sonda aynı. Hiçbir düzeyde bulgu yok, düzeltme gerekmedi. Birim 19/19, izole PostgreSQL 17'de e2e 121/121, panel 8/8, mobil 355/355, analiz temiz, migration farkı yok. Gerçek API'ye bağlı üretim panelinde HTTP ile giriş, sayfalama, arama, hediye, dondurma, açma, denetim ve çıkış doğrulandı.
+
+**Tarayıcı kontrolü, Claude Code** · Antigravity tarayıcıya bağlanamadı. Aynı sürüm başsız Chrome'da denendi: yalnız klavyeyle giriş, sayfalama ve dondurma çalıştı, %200 yakınlaştırmada yatay taşma yok, çıkıştan sonra geri tuşu girişe götürüyor. Bu tur bağımsız kontrol sayılmaz.
+
+**Denenmeyen** · Chrome dışında tarayıcı, ekran okuyucu, gerçek doğrulama uygulaması, hediye üyeliğin cihazda görünümü.
+
+## DD-10D · Geliştirme kaydı · 26 Aralık 2026
+
+**Sürüm** · `main` / `8936f26`, temiz başlangıç. 58 uygulama dosyası, SHA-256 `83bf932486acff83f9b7216a6cbb6a32f3619adf3c0a94de75d6fe63986b4ce3`. Yazar Claude Code. Migration `202612250001_dd10d`. Kök `.gitignore` de değişti, `apps/admin/.gitkeep` kaldırıldı. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only --diff-filter=d 8936f26 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 19/19 (2 yeni), izole PostgreSQL 17 üzerinde e2e 121/121 (9 yeni). Migration ile şema arasında fark yok. |
+| Panel | Tip denetimi ve derleme temiz, `npm test` 8/8. `npm audit` 0 açık. |
+| Mobil | `flutter test` 355/355 (1 yeni), `dart analyze` temiz. |
+| Uçtan uca | Gerçek sunucu ve veritabanıyla başsız Chrome'da: yanlış kod, giriş, arama, hediye verme, dondurma, açma, denetim, çıkış. Konsol hatası yok. |
+| Görünüm | 1200, 390 (koyu) ve 320 piksel genişlikte görüldü. |
+
+- **Kabul** · Yönetici oturumu bütün öğretmen, öğrenci ve veli uçlarında 401 alır. Yönetici yanıtlarında öğrenci adı, alan adı, not ve ödeme bulunmadığı testle doğrulanır.
+- **Değişen ortak kod** · `GET /me` ve alan seçimi, sahibi dondurulmuş alanı artık vermez. `GET /subscription` yanıtına `gift` planı eklendi. Sözleşmedeki yol sayısı 67 yerine 78.
+- **Bulunan ve giderilen** · Sunucu eylemine `bind` ile argüman bağlanınca Next.js 16.5.3 form yanıtında sonsuz döngüye giriyordu. Argümanlar gizli alanlara taşındı. Kesin nedeni bulunmadı. Giriş sayfasına gönderilen iki bozuk istek yalnız 500 verdi, sunucu ayakta kaldı.
+- **Denenmeyen** · Gerçek doğrulama uygulaması (kod aynı algoritmayla hesaplandı, RFC örnekleriyle sınandı), Safari ve Firefox, panelde ekran okuyucu ve büyük yazı, gerçek alan adı ve HTTPS, hediye üyeliğin cihazda görünümü.
 
 ## DD-10I · Bağımsız kontrol ve düzeltme · 25 Aralık 2026
 
