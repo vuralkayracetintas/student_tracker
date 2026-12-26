@@ -193,6 +193,7 @@ Bilgisayarda PostgreSQL 17 araçları kuruluysa `DD_PG_CONTAINER` gerekmez. Ger�
 | [DESIGN.md](docs/design/DESIGN.md) | Tasarım dili ve örnek tema değerleri |
 | [FIGMA.md](docs/design/FIGMA.md) | 82 ekranın iki temadaki bağlantıları |
 | [screens.json](docs/design/screens.json) | Aynı ekranların makinece okunabilir listesi |
+| [RELEASE.md](docs/RELEASE.md) | Yayın derlemesi, kimlik ve imza |
 | [ROADMAP.md](docs/ROADMAP.md) | İlk teslimler ve kabul testleri |
 | [PROMPTS.md](docs/PROMPTS.md) | Bağımsız inceleme ve QA için devir örnekleri |
 | [STATUS.md](docs/STATUS.md) | Bir sonraki oturuma devredilecek işler |

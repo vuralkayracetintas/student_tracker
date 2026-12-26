@@ -29,4 +29,4 @@
 - Takvim izni sonradan kapatılırsa uygulama yazdığı dersleri silemez. İzin yeniden açılınca düzeltir.
 - iCloud veya başka bir hesabın takvimi diğer cihazlara ve paylaşılan kişilere de gider. Seçim ekranı bunu söyler.
 - Kullanıcı etkinliğin açıklamasını silerse uygulama o etkinliği artık tanımaz ve dersi yeniden ekler.
-- Uygulama grubu gerçek iPhone'da Apple hesabına kayıt gerektirir. Kalıcı kimlik DD-10E'de seçilecek.
+- Uygulama grubu gerçek iPhone'da Apple hesabına kayıt gerektirir. Kalıcı kimlik [karar 44](DECISIONS.md) ile seçildi, kayıt henüz yapılmadı.

@@ -832,3 +832,28 @@ Yalnız kendi başlattığın süreçleri ve kapsayıcıları kapat. Sentetik ve
 
 Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
 ```
+
+## 46 · Antigravity · DD-10E inceleme ve QA
+
+```text
+DD-10E'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/RELEASE.md, docs/DECISIONS.md karar 44, docs/ROADMAP.md DD-10E satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme, Git yazımı yapma. Genel Flutter ayarlarını değiştirme.
+Kesin sınır: Apple hesabına kayıt açma. iOS cihaz derlemesini yalnız --no-codesign ile al. Kalıcı imza anahtarı oluşturma, mağazaya yükleme yapma.
+
+Sürüm: main, taban d22715c, commit edilmemiş 12 uygulama dosyası, SHA-256 2a46e844ed2553a0b7f2948cd6e469246cb4e3b19bcc17d93393948157c2536b. Özeti STATUS'taki DD-10E komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- android/app/build.gradle.kts: yayın derlemesi herhangi bir durumda debug anahtarına düşebilir mi? key.properties yokken, eksikken ve yanlışken ne olur, parola günlüğe sızar mı? Dosya ve anahtar Git dışında mı?
+- Kimlik: Kotlin paketi, manifest, home_widget sınıf adı, iOS uygulama ve araç kimliği, uygulama grubu Dart, Swift ve iki entitlements dosyasında aynı mı? iOS ve Android'de eski com.example kaldı mı?
+- project.pbxproj ve PrivacyInfo.xcprivacy: iki hedefte de var mı, bildirilen neden kullanımla uyumlu mu, bildirilmeyen başka kullanım var mı?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- apps/mobile: flutter analyze --no-pub, flutter test --no-pub (355/355).
+- docs/RELEASE.md adımlarıyla (--no-pub kullanma) imzasız AAB, APK ve iOS yayın derlemesi. Çıktıda kimliği, adı, sürümü, imza durumunu ve PrivacyInfo dosyasını doğrula. debuggable ve düz HTTP izni olmamalı.
+- Geçici bir anahtar ve key.properties ile imzalı APK al, imzanın o anahtara ait olduğunu doğrula, emülatörde aç. Bitince ikisini de sil. key.properties önceden varsa dokunma ve bildir.
+- Geçici iOS simülatörü ve Android emülatöründe integration_test/connections_test.dart (2/2). Önce uygulamayı kur ve takvim iznini ver. Bir ana ekran aracını ekleyip yeni kimlikle veri aldığını gör.
+- Sunucu ve panel kodu değişmedi, testleri gerekmez.
+Yalnız kendi başlattığın süreçleri ve cihazları kapat. Sentetik veri kullan.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve cihaz bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

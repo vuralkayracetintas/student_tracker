@@ -1,10 +1,40 @@
 # İş devri
 
-- **DD-10F · 26 Aralık 2026 · İşlevsel kapsam kapandı** · Yedekleme ve geri yükleme. [Plan](DD-10F-TEKNIK-PLAN.md) · [Bağımsız kontrol](#dd-10f--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10f--geliştirme-kaydı--26-aralık-2026).
-- **Sürüm** · `main`, taban `018fa93`, yönetici anahtarı `a776dd7`, yedekleme `5660237`, belgeler ayrı commit'te. 14 uygulama dosyası, SHA-256 `24f07061dda611d96e66bbdf7bcd1255cfcd1f784cd67bdb8a97bed17209a09c`.
-- **Sonuçlar** · Birim 21/21, e2e 128/128, panel 8/8. Yedek ayrı PostgreSQL sunucusuna yüklendi, 35 tablo aynı. Antigravity bulgu vermedi.
-- **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10f-takip-maddeleri) açık.
+- **DD-10E · 26 Aralık 2026 · İşlevsel kapsam kapandı, imza ertelendi** · Yayın kimliği ve derlemeler. [Rehber](RELEASE.md) · [Bağımsız kontrol](#dd-10e--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10e--geliştirme-kaydı--26-aralık-2026).
+- **Sürüm** · `main`, taban `d22715c`, mobil `06cf3f7`, belgeler ayrı commit'te. 12 uygulama dosyası, SHA-256 `2a46e844ed2553a0b7f2948cd6e469246cb4e3b19bcc17d93393948157c2536b`.
+- **Sonuçlar** · iOS ve Android yayın derlemeleri imzasız alındı. Mobil 355/355, analiz temiz, cihaz testi iki platformda 2/2. Antigravity bulgu vermedi.
+- **Yetki** · Kullanıcı iki commit ve push için onay verdi. Apple kaydı, kalıcı anahtar ve yeni görev için onay yok.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10e-takip-maddeleri) açık.
+
+## DD-10E · Bağımsız kontrol · 26 Aralık 2026
+
+**Antigravity raporu** · `2a46e844…`, 12 dosya, başta ve sonda aynı. Hiçbir düzeyde bulgu yok, düzeltme gerekmedi. Mobil 355/355, analiz temiz.
+
+- **Yayın derlemeleri** · İmzasız AAB, APK ve iOS alındı. Kimlik, ad ve sürüm doğru, `debuggable` ve düz HTTP izni yok, gizlilik dosyası iki iOS hedefinde de var.
+- **İmza yolu** · Geçici anahtarla imzalı APK'nın sertifikası anahtarla eşleşti, Android emülatöründe açıldı. Anahtar ve `key.properties` silindi.
+- **Cihaz** · Takvim ve ortak alan testi geçici Android emülatöründe ve iPhone 17 Pro simülatöründe (iOS 27.0) 2/2.
+- **Denenmeyen** · Aracın ana ekrana elle eklenip yeni kimlikle görülmesi, imzalı iOS derlemesi, gerçek telefon, gerçek API'ye bağlı yayın sürümü, mağazaya yükleme.
+- **Kabulün açık kısmı** · Derlemeler onaylı kimlikle alındı ve Android debug anahtarı kullanmıyor. Mağazaya uygun kalıcı imza, ürün sahibinin kararıyla ertelendi.
+
+## DD-10E · Geliştirme kaydı · 26 Aralık 2026
+
+**Sürüm** · `main` / `d22715c`, temiz başlangıç. 12 uygulama dosyası, SHA-256 `2a46e844ed2553a0b7f2948cd6e469246cb4e3b19bcc17d93393948157c2536b`. Yazar Claude Code. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only --diff-filter=d d22715c -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Android yayını | AAB ve APK alındı, `com.vkcode.lessonbook`, “Ders Defteri”. Anahtar yokken imzasız, eksik `key.properties` derlemeyi durdurur. |
+| İmza yolu | Depo dışında geçici anahtarla AAB ve APK imzalandı, imza o anahtara ait. Anahtar silindi. |
+| iOS yayını | `--no-codesign` ile alındı. Uygulama ve araç kimlikleri doğru, gizlilik dosyası ikisinde de var. |
+| Yayın sürümü | Geçici anahtarla imzalı APK Android emülatöründe açıldı, D05 geldi, iki araç kayıtlı. |
+| Cihaz | [Takvim ve ortak alan testi](../apps/mobile/integration_test/connections_test.dart) geçici iPhone 18 Pro simülatöründe (iOS 27.0) ve Android emülatöründe 2/2. |
+| Mobil | `flutter test` 355/355, `flutter analyze` temiz. |
+
+- **Ortam** · Bu bilgisayarda Flutter Java 17'ye ayarlı. Android yayın derlemesinin denetim adımı Java 21 istiyor. Genel ayar değiştirilmedi, komut bazında Android Studio'nun Java'sı kullanıldı.
+- **Denenmeyen** · iOS imzalı derleme ve arşiv, uygulama grubunun gerçek cihaz imzası, gerçek telefon, yayın sürümünde gerçek API, mağazaya yükleme, aracın ana ekranda yeni kimlikle görünümü.
 
 ## DD-10F · Bağımsız kontrol · 26 Aralık 2026
 

@@ -249,6 +249,21 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 - [ ] Canlı geri yükleme adımlarını yaz: oturumları kapatma ve yedekten sonraki silme, iptal ve dondurmaları yeniden uygulama.
 - [ ] Prisma komut satırı aracının getirdiği `mysql2` açığını (GHSA-f763-mv98-7rv9) düzelten uyumlu sürüm çıkınca güncelle.
 
+## DD-10E · Yayın ve imzalama
+
+[Karar 44](DECISIONS.md) ve [yayın rehberi](RELEASE.md) doğrultusunda geliştirildi. 26 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10e--bağımsız-kontrol--26-aralık-2026), kalıcı imza ertelendi.
+
+- [x] Kalıcı kimlik, görünen ad, debug anahtarından ayrılan Android yayını, iOS gizlilik dosyası.
+- [x] İki platformda imzasız yayın derlemesi.
+- [x] Antigravity bağımsız kod incelemesi ve QA.
+
+### DD-10E takip maddeleri
+
+- [ ] Ürün sahibi hazır olunca Apple kaydı, kalıcı Android anahtarı ve imzalı derlemeler. Simge ve kalıcı ad.
+- [ ] Ana ekran aracını yeni kimlikle iki platformda ana ekrana ekleyip gör (DD-10G).
+- [ ] Barındırma seçilince HTTPS adresi ve panelin erişim sınırı.
+- [ ] `home_widget` eski Kotlin Gradle eklentisini kullanıyor. Flutter'ın ileriki sürümü derlemeyi reddetmeden güncelle.
+
 ## Ekran sahipliği ve ölçülebilir kabul
 
 [Yerel ekran listesi](design/screens.json) ile [tema bağlantıları](design/FIGMA.md) ad ve kod kaynağıdır. Aşağıdaki **plan önerisi** her kodu tek satırda gösterir. Ekran atanması uygulandığı anlamına gelmez.

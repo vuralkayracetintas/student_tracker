@@ -288,11 +288,20 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Açma anahtarı ayrı** · Sunucu yedeği yalnız şifreler. Açma anahtarını ürün sahibi sunucu dışında saklar. Gerekçe, sunucu ele geçse de eski yedeklerin okunamamasıdır. Anahtar kaybolursa yedekler açılamaz.
 - **Doğrulama anahtarı** · Yöneticinin doğrulama uygulaması anahtarı veritabanında ve yedekte şifreli durur. Mevcut yerel yöneticiler `reset` ile yenilenir.
 
+## DD-10E · Karar 44 · Yayın kimliği · 26 Aralık 2026
+
+Ürün sahibi DD-10E'yi başlattı. Karar 08'in kimlik maddesini kapatır, ad ve imza maddeleri açık kalır.
+
+- **Kimlik** · `com.vkcode.lessonbook`, iOS ve Android'de aynı. Ürün sahibi `com.vkcode` ile “ders defteri”nin İngilizcesini istedi, `lessonbook` karşılığını Claude Code seçti. İlk mağaza yüklemesine kadar değiştirilebilir.
+- **Ad** · Telefonda “Ders Defteri” yazar. Karar 06'daki gibi geçicidir.
+- **Simge** · Ürün sahibi verecek. Gelene kadar Flutter logosu kalır ve mağazaya yükleme yapılmaz.
+- **İmza ertelendi** · Apple hesabına kayıt ve kalıcı Android anahtarı sonra yapılacak. Bu yüzden derlemeler imzasızdır.
+
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |
 |---|---|
 | Gerçek veri öncesi | Hesap silme, arşivleme ve geri yükleme, dosya ve çocuk verisi saklama, erişim ve veri minimizasyonu. Karar alınana kadar gerçek veri kullanma. |
-| İlgili entegrasyondan önce | Kalıcı ürün adı ve mağaza kimlikleri, yayın imzası, abonelik fiyatları, dağıtım ve bulut, bildirim, analitik, nesne depolama ve abonelik servisleri. Her biri ayrı karardır. |
+| İlgili entegrasyondan önce | Kalıcı ürün adı, yayın imzası, abonelik fiyatları, dağıtım ve bulut, bildirim, analitik, nesne depolama ve abonelik servisleri. Her biri ayrı karardır. |
 
 Karar değişince tarih, gerekçe, etkilenen görev ve önceki karar numarasını ekle. İlgili ürün ve mimari metnini aynı değişiklikte güncelle.
