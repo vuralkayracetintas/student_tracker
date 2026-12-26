@@ -1,10 +1,41 @@
 # İş devri
 
-- **DD-10D · 26 Aralık 2026 · İşlevsel kapsam kapandı** · Yönetim paneli. [Plan](DD-10D-TEKNIK-PLAN.md) · [Bağımsız kontrol](#dd-10d--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10d--geliştirme-kaydı--26-aralık-2026).
-- **Sürüm** · `main`, taban `8936f26`, backend `0303eea`, panel `ba35ffe`, mobil `696b802`, belgeler ayrı commit'te. 58 uygulama dosyası, SHA-256 `83bf932486acff83f9b7216a6cbb6a32f3619adf3c0a94de75d6fe63986b4ce3`.
-- **Sonuçlar** · Birim 19/19, e2e 121/121, panel 8/8, mobil 355/355, analiz temiz. Antigravity bulgu vermedi.
-- **Yetki** · Kullanıcı dört commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10d-takip-maddeleri) açık.
+- **DD-10F · 26 Aralık 2026 · İşlevsel kapsam kapandı** · Yedekleme ve geri yükleme. [Plan](DD-10F-TEKNIK-PLAN.md) · [Bağımsız kontrol](#dd-10f--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10f--geliştirme-kaydı--26-aralık-2026).
+- **Sürüm** · `main`, taban `018fa93`, yönetici anahtarı `a776dd7`, yedekleme `5660237`, belgeler ayrı commit'te. 14 uygulama dosyası, SHA-256 `24f07061dda611d96e66bbdf7bcd1255cfcd1f784cd67bdb8a97bed17209a09c`.
+- **Sonuçlar** · Birim 21/21, e2e 128/128, panel 8/8. Yedek ayrı PostgreSQL sunucusuna yüklendi, 35 tablo aynı. Antigravity bulgu vermedi.
+- **Yetki** · Kullanıcı üç commit ve push için onay verdi. Yeni görev için onay yok.
+- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10f-takip-maddeleri) açık.
+
+## DD-10F · Bağımsız kontrol · 26 Aralık 2026
+
+**Antigravity raporu** · `24f07061…`, 14 dosya, başta ve sonda aynı. Hiçbir düzeyde bulgu yok, düzeltme gerekmedi. Birim 21/21, izole PostgreSQL 17'de e2e 128/128 (atlanan yok), panel 8/8, migration farkı yok.
+
+- **Kabul** · API ile oluşturulan sentetik kayıtlar, yedek sırasında yazma sürerken yedeklendi ve ayrı sunucuya yüklendi. 35 tablonun satır sayısı ve örnek öğrenci–ders ilişkisi doğrudan SQL ile karşılaştırıldı, aynı. Geri yüklenen veritabanında öğretmen kaydı gördü, başka öğretmen 404 aldı.
+- **Hata durumları** · Dolu hedef, yanlış anahtar, kesik dosya, eksik ayar ve olmayan klasör reddedildi. Yarıda öldürülen geri yükleme hedefte tablo bırakmadı, tekrarı geçti.
+- **Yönetici** · Anahtar veritabanında düz metin değil. Giriş, `DD_ADMIN_KEY` değişince 401, `reset` sonrası giriş ve ayar yokken 503 doğrulandı.
+- **Karşılaştırmanın sınırı** · Tablo içerikleri karşılaştırılır. Sıra sayaçları, indeksler, kısıtlar ve tetikleyiciler ayrıca karşılaştırılmaz, bunların kurulum hatası geri yüklemeyi durdurur.
+- **Raporda düzeltme** · `age-encryption` için “sıfır geçişli bağımlılık” yazıyor. Paket aynı alandaki beş `@noble` ve `@scure` paketini getirir. Sonucu değiştirmez.
+- **Denenmeyen** · Zamanlanmış yedek, uzak depolama, TLS ile veritabanı bağlantısı, Docker dışı `pg_dump`, dolu disk.
+
+## DD-10F · Geliştirme kaydı · 26 Aralık 2026
+
+**Sürüm** · `main` / `018fa93`, temiz başlangıç. 14 uygulama dosyası, SHA-256 `24f07061dda611d96e66bbdf7bcd1255cfcd1f784cd67bdb8a97bed17209a09c`. Yazar Claude Code. Migration yok. Kök `.gitignore` de değişti (`*.age`). Yeni bağımlılık `age-encryption` 0.4.0. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only --diff-filter=d 018fa93 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu | Tip denetimi ve derleme temiz, birim 21/21 (2 yeni), izole PostgreSQL 17 üzerinde e2e 128/128 (7 yeni). Migration ile şema arasında fark yok. |
+| Panel | Kod değişmedi, `npm test` 8/8. |
+| Kabul | Sentetik yedek ayrı bir PostgreSQL sunucusuna yüklendi. 35 tablo ve 2.633 kayıt aynı. Testte örnek ders aynı öğrenciye bağlı, API geri yüklenen veriyi öğretmenine gösterir, başka öğretmene 404 verir. |
+| Büyük veri | 308.780 kayıt, 106 MB dosya: yedek 6,3 saniye, geri yükleme 6,9 saniye, bellek yaklaşık 300 MB. |
+| Kesinti | Yarıda öldürülen geri yükleme hedefte tablo bırakmadı, aynı hedefe yeniden yüklendi. |
+| Uygulamasız açma | Dosya `age` ve `pg_restore` komutlarıyla açıldı. |
+
+- **Bilinen uyarı** · `npm audit` 2 yüksek açık gösteriyor. İkisi de Prisma komut satırı aracının getirdiği `mysql2` paketinden, bu görevden önce de vardı. Proje MySQL kullanmıyor.
+- **Denenmeyen** · Zamanlanmış yedek, uzak depolama, TLS ile veritabanı bağlantısı, bilgisayara kurulu `pg_dump`, dolu disk, mobil testler (mobil kod değişmedi).
 
 ## DD-10D · Bağımsız kontrol · 26 Aralık 2026
 

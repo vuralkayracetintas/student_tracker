@@ -80,7 +80,9 @@ export DATABASE_URL="postgresql://dd:$DD_DB_PASSWORD@127.0.0.1:$DD_DB_PORT/dd_te
 export DD_TEST_DATABASE_URL="$DATABASE_URL"
 export NODE_ENV=development
 export DD_MAIL_DIR="$(mktemp -d)"
+export DD_ADMIN_KEY="$(openssl rand -base64 32)"
 docker compose up -d --wait
+export DD_PG_CONTAINER="$(docker compose ps -q db)"
 npm run db:generate
 npm run db:deploy
 npm run db:status
@@ -134,7 +136,7 @@ DD-05 cihaz testi veli davetini, bağlantı kaldırmayı ve eski kodun reddini d
 
 ### DD-10D · Yönetim paneli
 
-Yukarıdaki geçici veritabanı ve çalışan API gerekir. `apps/backend` içinde, `DATABASE_URL` tanımlı kabukta yöneticiyi oluştur. Komut şifreyi ve doğrulama uygulaması anahtarını bir kez gösterir.
+Yukarıdaki geçici veritabanı ve çalışan API gerekir. `apps/backend` içinde, `DATABASE_URL` ve API ile aynı `DD_ADMIN_KEY` tanımlı kabukta yöneticiyi oluştur. Komut şifreyi ve doğrulama uygulaması anahtarını bir kez gösterir.
 
 ```sh
 npm run build
@@ -151,6 +153,33 @@ DD_API_URL=http://127.0.0.1:3000/api/v1 npm start
 ```
 
 Oturum çerezi yalnız güvenli bağlantıda çalışır. Chrome `127.0.0.1` adresini güvenli sayar. Safari'de `npm start` yerine `npm run dev` kullan. `DD_API_URL` yerel adres dışında HTTPS olmalıdır.
+
+### DD-10F · Yedekleme ve geri yükleme
+
+Yukarıdaki geçici veritabanıyla aynı kabukta, `apps/backend` içinde çalıştır. Yalnız sentetik veri kullan. `keygen` açma anahtarını dosyaya yazar ve sunucuya verilecek açık anahtarı gösterir.
+
+```sh
+npm run build
+backup_dir="$(mktemp -d)"
+npm run backup -- keygen "$backup_dir/anahtar.txt"
+export DD_BACKUP_RECIPIENT="$(sed -n 's/# public key: //p' "$backup_dir/anahtar.txt")"
+npm run backup -- create "$backup_dir"
+```
+
+Yedeği ayrı ve boş bir PostgreSQL sunucusuna geri yükle. Komut bütün tabloları yedekle karşılaştırır, dolu bir veritabanına yazmaz.
+
+```sh
+restore_password="$(openssl rand -hex 24)"
+docker run -d --rm --name dd_restore -e POSTGRES_USER=dd -e POSTGRES_PASSWORD="$restore_password" -e POSTGRES_DB=dd_restored -p 127.0.0.1:55433:5432 postgres:17-alpine
+until docker exec dd_restore pg_isready -h 127.0.0.1 -U dd -d dd_restored; do sleep 1; done
+export DD_RESTORE_DATABASE_URL="postgresql://dd:$restore_password@127.0.0.1:55433/dd_restored"
+export DD_BACKUP_IDENTITY_FILE="$backup_dir/anahtar.txt"
+DD_PG_CONTAINER=dd_restore npm run backup -- restore "$backup_dir"/dd-*.age
+docker stop dd_restore
+rm -r "$backup_dir"
+```
+
+Bilgisayarda PostgreSQL 17 araçları kuruluysa `DD_PG_CONTAINER` gerekmez. Gerçek kullanımda açma anahtarı sunucuda tutulmaz. [Sınırlar](docs/DD-10F-TEKNIK-PLAN.md#sınırlar).
 
 ## Hangi bilgi nerede?
 

@@ -806,3 +806,29 @@ Yalnız kendi başlattığın süreçleri kapat ve sentetik veri kullan.
 
 Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve tarayıcı bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
 ```
+
+## 45 · Antigravity · DD-10F inceleme ve QA
+
+```text
+DD-10F'yi bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DD-10F-TEKNIK-PLAN.md, docs/DECISIONS.md karar 42 ve 43, docs/ROADMAP.md DD-10F satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme. Bağımlılık değiştirme, otomatik düzeltme ve Git yazımı yapma. Yalnız dışlanan bağımlılık, derleme ve geçici test çıktıları oluşabilir.
+
+Sürüm: main, taban 018fa93, commit edilmemiş 14 uygulama dosyası, SHA-256 24f07061dda611d96e66bbdf7bcd1255cfcd1f784cd67bdb8a97bed17209a09c. Özeti STATUS'taki DD-10F komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+
+1. AŞAMA · KOD İNCELEMESİ
+- apps/backend/src/operations yedek: sayılar ve arşiv gerçekten aynı anı mı okuyor? pg_dump, şifreleme veya disk hatasında yarım dosya geçerli ad alabilir mi? Şifresiz veri, parola veya kayıt içeriği diske, argümanlara, günlüğe veya hata iletisine sızar mı?
+- Saklama: 30 gün sınırı, saat dilimi, yanlış dosyanın silinmesi, yeni yedek başarısızken eskinin silinmesi.
+- Geri yükleme: dolu veya yanlış veritabanına yazabilir mi, yarıda kesilince ne kalır, kesik veya değişmiş dosya kabul edilir mi, karşılaştırma hangi farkı kaçırır?
+- src/admin/secret-box.ts ve giriş: şifreleme, e-postaya bağlama, ayar yokken ve yanlışken davranış, hesabın varlığını açığa çıkaran fark, sözleşmedeki 503.
+- package.json: yeni age-encryption bağımlılığı.
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ile (DD_ADMIN_KEY ve DD_PG_CONTAINER dahil) apps/backend: typecheck, build, birim (beklenen 21/21), e2e (128/128, atlanan yok), migration ve şema farkı. apps/admin: npm test (8/8).
+- Kabul: API üzerinden sentetik öğretmen, öğrenci ve ders oluştur. BASLA.md DD-10F adımlarıyla yedekle ve ayrı PostgreSQL sunucusuna yükle. Tablo sayılarını ve bir öğrenci–ders ilişkisini komut çıktısına güvenmeden iki veritabanında kendi sorgunla karşılaştır. API'yi geri yüklenen veritabanına bağla: öğretmen kaydı görür, başka öğretmen göremez.
+- Yedek sırasında yazma yap. Geri yüklemeyi yarıda kes. Dolu hedef, yanlış anahtar, kesik dosya, eksik ayar ve olmayan klasörü dene.
+- Yönetici: create, giriş, DD_ADMIN_KEY değişince giriş, reset. Veritabanında ve yedekte anahtarın düz metin olmadığını doğrula.
+- Mobil ve panel kodu değişmedi, cihaz ve görsel kontrol gerekmez.
+Yalnız kendi başlattığın süreçleri ve kapsayıcıları kapat. Sentetik veri kullan. Geçici anahtar ve yedekleri sil.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

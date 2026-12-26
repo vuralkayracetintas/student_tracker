@@ -43,5 +43,5 @@ Hediye üyelik D10'da “Hediye üyelik” adıyla ve bitiş tarihiyle görünü
 
 - Dondurulan öğretmenin bağlı öğrenci ve velileri de o alanı göremez. Aynı hesabın başka alanlardaki veli veya öğrenci erişimi de kapanır.
 - Dondurulan öğretmen girişte özel bir ileti görmez, genel giriş hatası alır.
-- Yayından önce: panelin internete açılma biçimi (VPN veya adres sınırı), HTTPS ve doğrulama anahtarının veritabanında şifrelenmesi DD-10E ve DD-10F'de kararlaştırılır. Anahtar şu an veritabanında düz metindir.
+- Yayından önce: panelin internete açılma biçimi (VPN veya adres sınırı) ve HTTPS DD-10E'de kararlaştırılır. Doğrulama anahtarı [DD-10F'de](DD-10F-TEKNIK-PLAN.md) şifrelendi.
 - API giriş sınırı adres başına dakikada 10'dur. Panelden gelen istekler API'ye tek IP olarak görünür.

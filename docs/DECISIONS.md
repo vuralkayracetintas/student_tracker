@@ -280,6 +280,14 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Ayrı yönetici hesabı, iki adımlı giriş** · Yönetici öğretmen, öğrenci veya veli olamaz. Yetki yalnız sunucudaki komutla verilir. Girişte şifre ve doğrulama uygulamasının 6 haneli kodu birlikte istenir.
 - **Görünen bilgi** · Öğretmenin e-postası, kayıt tarihi, hesap durumu ve üyeliği. Alan adı, öğrenci ve ders bilgisi gösterilmez. Öğrenci ve veli hesapları yalnız toplam sayıdır.
 
+## DD-10F · Karar 43 · Yedekleme ve geri yükleme · 26 Aralık 2026
+
+Ürün sahibi DD-10F'yi başlattı ve üç seçimi onayladı. Karar 42'nin yayın öncesine bıraktığı doğrulama anahtarı şifrelemesini tamamlar.
+
+- **30 gün** · Her gün bir yedek alınır, 30 günü dolan silinir. Kullanıcının sildiği bilgi veya geri çektiği mesaj yedeklerde en geç bu sürede kaybolur.
+- **Açma anahtarı ayrı** · Sunucu yedeği yalnız şifreler. Açma anahtarını ürün sahibi sunucu dışında saklar. Gerekçe, sunucu ele geçse de eski yedeklerin okunamamasıdır. Anahtar kaybolursa yedekler açılamaz.
+- **Doğrulama anahtarı** · Yöneticinin doğrulama uygulaması anahtarı veritabanında ve yedekte şifreli durur. Mevcut yerel yöneticiler `reset` ile yenilenir.
+
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |

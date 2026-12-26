@@ -233,7 +233,21 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 
 - [ ] Paneli Safari veya Firefox'ta, ekran okuyucuyla ve gerçek doğrulama uygulamasıyla dene.
 - [ ] Destek talepleri ve özellik bayrakları. Kapsamı ürün sahibi belirler.
-- [ ] Yayından önce panelin erişim sınırını, HTTPS'i ve doğrulama anahtarının şifrelenmesini belirle (DD-10E, DD-10F).
+- [ ] Yayından önce panelin erişim sınırını ve HTTPS'i belirle (DD-10E). Doğrulama anahtarı DD-10F'de şifrelendi.
+
+## DD-10F · Operasyon
+
+[Karar 43](DECISIONS.md) ve [teknik plan](DD-10F-TEKNIK-PLAN.md) doğrultusunda geliştirildi. 26 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10f--bağımsız-kontrol--26-aralık-2026).
+
+- [x] Şifreli yedek, izole ortama geri yükleme, karşılaştırma, 30 günlük saklama ve otomatik testler.
+- [x] Yönetici doğrulama anahtarının şifrelenmesi.
+- [x] Antigravity bağımsız kod incelemesi ve QA.
+
+### DD-10F takip maddeleri
+
+- [ ] Barındırma seçilince günlük zamanlayıcıyı, hata uyarısını ve yedeğin ayrı bir yere kopyalanmasını kur.
+- [ ] Canlı geri yükleme adımlarını yaz: oturumları kapatma ve yedekten sonraki silme, iptal ve dondurmaları yeniden uygulama.
+- [ ] Prisma komut satırı aracının getirdiği `mysql2` açığını (GHSA-f763-mv98-7rv9) düzelten uyumlu sürüm çıkınca güncelle.
 
 ## Ekran sahipliği ve ölçülebilir kabul
 

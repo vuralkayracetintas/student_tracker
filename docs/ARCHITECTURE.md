@@ -166,6 +166,10 @@ Telefonun dışarı yazacağı bilgi tek bir okuma ucundan gelir, bu uçta yer, 
 
 Yönetici kullanıcı değildir: ayrı tablo, ayrı oturum ve ayrı uçlar kullanır, iki oturum türü birbirinin uçlarını açmaz. Panel yalnız `/admin` uçlarını çağırır, bu uçlar öğrenci, ders ve finans tablolarını okumaz. Ayrıntılar [teknik planda](DD-10D-TEKNIK-PLAN.md).
 
+### DD-10F · Yedekleme
+
+Yedek ve geri yükleme API'de değil, sunucudaki komuttadır. Dosya açık anahtarla şifrelenir, açma anahtarı sunucuda bulunmaz. Geri yükleme yalnız boş veritabanına yazar ve her tabloyu yedekle karşılaştırır. Ayrıntılar [teknik planda](DD-10F-TEKNIK-PLAN.md).
+
 ### Servis adayları
 
 Firebase veya Supabase veri katmanı ekleme. E-posta, bildirim, analitik, nesne depolama ve abonelik sağlayıcıları ayrı seçilir. Firebase FCM, Crashlytics, RevenueCat, R2, Redis, BullMQ ve Socket.IO aday servislerdir. İlk dikey akış bu servislere bağımlı olmamalı.

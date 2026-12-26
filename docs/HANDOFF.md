@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | Yok. Son kapanan DD-10D · Yönetim paneli |
+| Görev | Yok. Son kapanan DD-10F · Operasyon |
 | Durum | Kapalı. Yeni görev için kullanıcı talebi beklenir. |
 | Tek yazar | Yok |
 | Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Kullanıcının görev seçimi. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `696b802` · 58 dosya · `83bf9324…` |
+| Son doğrulama | `main` · `5660237` · 14 dosya · `24f07061…` |
 | Kesinti | Yok. |
 
 ## Kullanım
