@@ -4,6 +4,7 @@
 *.iml
 *.log
 .env
+*.age
 .env.*
 !.env.example
 !.env.*.example
