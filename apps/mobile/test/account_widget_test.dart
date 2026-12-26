@@ -18,6 +18,14 @@ class VerificationSessions extends FakeSessions {
   }
 }
 
+class LoginSessions extends FakeSessions {
+  @override
+  Future<void> login(String email, String password) async {
+    if (password != 'correct-password') throw Failure.credentials;
+    await super.login(email, password);
+  }
+}
+
 Future<void> showApp(
   WidgetTester tester,
   FakeSessions repo, {
@@ -229,6 +237,27 @@ void main() {
       expect(find.text('Şifremi unuttum'), findsOneWidget);
     });
   }
+
+  testWidgets('a wrong password opens nothing and permits retry', (
+    tester,
+  ) async {
+    const refusal = 'E-posta veya şifre hatalı ya da hesap doğrulanmadı.';
+    final repo = LoginSessions();
+    await showApp(tester, repo);
+    await tap(tester, 'Zaten üyeyim');
+    final fields = find.byType(TextFormField);
+    await tester.enterText(fields.first, 'teacher@example.test');
+    await tester.enterText(fields.last, 'another-password');
+    await tap(tester, 'Giriş yap');
+    expect(find.text(refusal), findsOneWidget);
+    expect(repo.value, isNull);
+    expect(find.text('Öğretmen alanı aç'), findsNothing);
+    tester.binding.focusedEditable = null;
+    await tester.enterText(fields.last, 'correct-password');
+    await tap(tester, 'Giriş yap');
+    expect(find.text(refusal), findsNothing);
+    expect(find.text('Öğretmen alanı aç'), findsOneWidget);
+  });
 
   testWidgets('verification mismatch mentions both fields and permits retry', (
     tester,
