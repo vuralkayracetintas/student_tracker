@@ -2,33 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
 
 import '../../account/domain/account.dart';
 import '../domain/session_repository.dart';
+import 'session_store.dart';
 
-abstract interface class SessionStore {
-  Future<String?> read();
-  Future<void> save(String? value);
-}
-
-class SecureSessionStore implements SessionStore {
-  static const _storage = FlutterSecureStorage(
-    iOptions: IOSOptions(
-      accessibility: KeychainAccessibility.unlocked_this_device,
-    ),
-  );
-  static const _key = 'dd.session.v1';
-
-  @override
-  Future<String?> read() => _storage.read(key: _key);
-
-  @override
-  Future<void> save(String? value) => value == null
-      ? _storage.delete(key: _key)
-      : _storage.write(key: _key, value: value);
-}
+export 'session_store.dart' show SessionStore;
 
 class SessionApi implements SessionRepository {
   SessionApi(this.base, this.client, this.store);
