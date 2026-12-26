@@ -1,4 +1,4 @@
-package com.example.student_tracker
+package com.vkcode.lessonbook
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

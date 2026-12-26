@@ -26,7 +26,7 @@ private struct Board: Decodable {
 
   static func load() -> Board? {
     guard
-      let store = UserDefaults(suiteName: "group.com.example.studentTracker"),
+      let store = UserDefaults(suiteName: "group.com.vkcode.lessonbook"),
       let text = store.string(forKey: "board"),
       let board = try? JSONDecoder().decode(Board.self, from: Data(text.utf8))
     else { return nil }

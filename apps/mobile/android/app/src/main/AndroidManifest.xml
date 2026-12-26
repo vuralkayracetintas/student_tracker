@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.WRITE_CALENDAR"/>
     <application
         android:allowBackup="false"
-        android:label="student_tracker"
+        android:label="Ders Defteri"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

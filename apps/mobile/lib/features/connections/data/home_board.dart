@@ -8,7 +8,7 @@ import '../domain/connections.dart';
 /// Hands the board to the native widgets. They only draw what is in it.
 class DeviceHomeBoard implements HomeBoard {
   static const key = 'board';
-  static const group = 'group.com.example.studentTracker';
+  static const group = 'group.com.vkcode.lessonbook';
   static const iosKinds = ['SmallLessonWidget', 'MediumLessonWidget'];
   static const androidWidgets = ['SmallLessonWidget', 'MediumLessonWidget'];
 
