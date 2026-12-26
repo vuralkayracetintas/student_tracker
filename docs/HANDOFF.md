@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | Yok. Son kapanan DD-10G · Regresyon |
+| Görev | Yok. Son kapanan iOS oturum düzeltmesi |
 | Durum | Kapalı. Yeni görev için kullanıcı talebi beklenir. |
 | Tek yazar | Yok |
 | Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Kullanıcının görev seçimi. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `e4874d3` · 2 dosya · `9d3209c0…` |
+| Son doğrulama | `main` · `ab618ec` · 6 dosya · `220be7e5…` |
 | Kesinti | Yok. |
 
 ## Kullanım

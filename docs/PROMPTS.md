@@ -880,3 +880,30 @@ Yalnız kendi başlattığın süreçleri ve cihazları kapat. Sentetik veri kul
 
 Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, dört senaryonun platform bazında sonucu, diğer QA sonuçları, denenmeyenler ve ortam engelleri. Açık kritik hata olup olmadığını açıkça yaz. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
 ```
+
+## 48 · Antigravity · iOS oturum düzeltmesi inceleme ve QA
+
+```text
+iOS oturum düzeltmesini bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/DECISIONS.md karar 45 ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme, Git yazımı yapma. Apple hesabına kayıt açma, kalıcı imza anahtarı oluşturma.
+
+Sürüm: main, taban 5267c47, commit edilmemiş 6 uygulama dosyası, SHA-256 220be7e5c62ff6730dcdaa3b3d17fe68e8ff0e5ab8f39b7ee1919335f5a7d381. Özeti STATUS'taki iOS oturum düzeltmesi komutuyla başta ve sonda doğrula. İzlenmeyen dosyaları da oku. Uyuşmazlık varsa dur ve bildir.
+Disk: başlamadan df -h ile kontrol et, 10 GB altındaysa dur ve bildir. Simülatörü ve emülatörü sırayla kullan.
+
+1. AŞAMA · KOD İNCELEMESİ
+- lib/features/auth/data/session_store.dart: silinip kurulan uygulamada eski oturumun okunabildiği bir yol var mı? Geçerli bir oturum yanlışlıkla silinebilir mi? Yarıda kesilme, klasör veya Anahtar Zinciri hatası ve eş zamanlı çağrılarda ne olur? Hata, açılışta kullanıcıyı takılı bırakır mı?
+- Çıkış, denetim başarısızken de yerel oturumu siliyor mu? Android'in davranışı aynı mı?
+- Giderler ve takvim seçimleri korunuyor mu? Oturum açılmadan önceki kişinin bilgisi görünebilir mi?
+- session_api.dart ve pubspec: taşınan kodda istenmeyen fark var mı? Testler hatalı bir depoda gerçekten kalır mı?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- apps/mobile: flutter analyze --no-pub, flutter test --no-pub (361/361).
+- Geçici iOS simülatöründe integration_test/session_store_test.dart: --dart-define=DD_KEEP=true ile koş, uygulamayı xcrun simctl uninstall ile sil, --dart-define=DD_REINSTALLED=true ile yeniden koş.
+- BASLA.md'deki yerel API ile gerçek uygulamada iOS'ta: giriş yap, kapatıp aç (oturum sürmeli), bir gider ekle, uygulamayı sil ve yeniden kur (giriş ekranı gelmeli), aynı hesapla gir (gider durmalı).
+- Geçici iOS simülatörü ve Android emülatöründe session_test.dart veli koşusu (DD_TEST_LESSONS=true). Android'de kapatıp açınca oturum sürmeli.
+- docs/RELEASE.md adımlarıyla imzasız iOS (--no-codesign) ve Android yayın derlemesi.
+- Sunucu ve panel kodu değişmedi, testleri gerekmez.
+Yalnız kendi başlattığın süreçleri ve cihazları kapat. Sentetik veri kullan.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve cihaz bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

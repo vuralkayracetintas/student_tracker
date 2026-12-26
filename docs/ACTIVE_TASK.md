@@ -2,4 +2,4 @@
 
 **Yok.** Yeni görev kullanıcı talebiyle, yeni sohbette başlar.
 
-**Son kapanan** · DD-10G · Regresyon · 26 Aralık 2026. Testler `e4874d3`. [Kapanış kaydı](STATUS.md#dd-10g--bağımsız-kontrol--26-aralık-2026).
+**Son kapanan** · iOS oturum düzeltmesi · DD-10G takip maddesi · 26 Aralık 2026. Düzeltme `ab618ec`. [Kapanış kaydı](STATUS.md#ios-oturum-düzeltmesi--bağımsız-kontrol--26-aralık-2026).

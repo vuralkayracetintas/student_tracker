@@ -53,7 +53,7 @@ Platform yönetimi bağımsız bir yetkidir ve D07'de seçilemez. Sunucu, yönet
 
 [Karar 23](DECISIONS.md) uyarınca NestJS aynı hesap için birden fazla cihaz oturumunu destekler. Her oturumun son kullanımını ve iptal durumunu ayrı denetler. Son kullanımdan itibaren 30 gün dolduğunda oturum geçersizdir. Normal çıkış yalnız o cihazdaki oturumu kapatır. Şifre yenileme başarıyla tamamlandığında hesabın tüm mevcut oturumları iptal edilir.
 
-Flutter oturum bilgisini cihazın güvenli depolama alanında tutar. Uygulama yeniden açıldığında sunucunun doğruladığı geçerli oturumla şifre sormadan devam eder. Süresi dolmuş veya sunucudan iptal edilmiş bir oturumla korumalı ekranlar açılamaz. [Teknik plan](DD-03-TEKNIK-PLAN.md) önerilen veri modeli ve iptal testlerini ayrıntılandırır.
+Flutter oturum bilgisini cihazın güvenli depolama alanında tutar. Uygulama yeniden açıldığında sunucunun doğruladığı geçerli oturumla şifre sormadan devam eder. Süresi dolmuş veya sunucudan iptal edilmiş bir oturumla korumalı ekranlar açılamaz. iOS'ta Anahtar Zinciri uygulama silinince kalır. Bu yüzden yeni kurulum, kurulum işaretini bulamazsa eski oturumu siler ([karar 45](DECISIONS.md)). [Teknik plan](DD-03-TEKNIK-PLAN.md) önerilen veri modeli ve iptal testlerini ayrıntılandırır.
 
 ### DD-03 · Uygulanan veri modeli
 

@@ -1,10 +1,41 @@
 # İş devri
 
-- **DD-10G · 26 Aralık 2026 · İşlevsel kapsam kapandı** · Regresyon. [Bağımsız kontrol](#dd-10g--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10g--geliştirme-kaydı--26-aralık-2026).
-- **Sürüm** · `main`, taban `ca6ec56`, testler `e4874d3`, belgeler ayrı commit'te. 2 test dosyası, SHA-256 `9d3209c00d6fb231f09feba3fa77b3f3b6994fc9df900f7657a2d8b5553c4ba7`. Uygulama kodu değişmedi.
-- **Sonuçlar** · Dört kabul senaryosu iOS simülatöründe ve Android emülatöründe geçti. Birim 21/21, e2e 128/128, panel 8/8, mobil 356/356. Antigravity bulgu vermedi, açık kritik hata yok.
+- **iOS oturum düzeltmesi · 26 Aralık 2026 · Kapandı** · DD-10G takip maddesi. [Bağımsız kontrol](#ios-oturum-düzeltmesi--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#ios-oturum-düzeltmesi--geliştirme-kaydı--26-aralık-2026) · [Karar 45](DECISIONS.md).
+- **Sürüm** · `main`, taban `5267c47`, düzeltme `ab618ec`, belgeler ayrı commit'te. 6 uygulama dosyası, SHA-256 `220be7e5c62ff6730dcdaa3b3d17fe68e8ff0e5ab8f39b7ee1919335f5a7d381`.
+- **Sonuçlar** · iPhone'da uygulama silinip yeniden kurulunca eski oturum açılmıyor. Mobil 361/361, gerçek Anahtar Zinciri testi ve giriş akışı iOS simülatöründe geçti. Antigravity bulgu vermedi.
 - **Yetki** · Kullanıcı iki commit ve push için onay verdi. Yeni görev için onay yok.
-- **Sıradaki adım** · DD-10 planındaki görevler bitti, sıradaki işi kullanıcı seçer. [Takip maddeleri](ROADMAP.md#dd-10g-takip-maddeleri) ve [yayın hazırlığı](RELEASE.md#mağazaya-yüklemeden-önce) açık.
+- **Sıradaki adım** · Sonraki işi kullanıcı seçer. [Takip maddeleri](ROADMAP.md#dd-10g-takip-maddeleri) ve [yayın hazırlığı](RELEASE.md#mağazaya-yüklemeden-önce) açık.
+
+## iOS oturum düzeltmesi · Bağımsız kontrol · 26 Aralık 2026
+
+**Antigravity raporu** · `220be7e5…`, 6 dosya, başta ve sonda aynı. Hiçbir düzeyde bulgu yok, düzeltme gerekmedi. Mobil 361/361, analiz temiz.
+
+- **iOS** · Geçici iPhone 17e simülatöründe (iOS 27.0) silip yeniden kurma testi ve veli koşusu geçti. Eski oturum Anahtar Zinciri'nde duruyordu, depo onu sildi.
+- **Android** · Geçici API 37 emülatöründe veli koşusu geçti, yeniden açılışta oturum korundu.
+- **Yayın derlemeleri** · Android AAB ve imzasız iOS alındı.
+- **Yapılmayan** · Gerçek uygulamada iOS'ta elle tur. Giderin silip yeniden kurduktan sonra kaldığı yalnız birim testinde doğrulandı, cihazda görülmedi. Gerçek telefon denenmedi.
+
+## iOS oturum düzeltmesi · Geliştirme kaydı · 26 Aralık 2026
+
+**Sürüm** · `main` / `5267c47`, temiz başlangıç. 6 uygulama dosyası, SHA-256 `220be7e5c62ff6730dcdaa3b3d17fe68e8ff0e5ab8f39b7ee1919335f5a7d381`. Yazar Claude Code. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only --diff-filter=d 5267c47 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+- **Neden** · iOS, uygulama silinince Anahtar Zinciri'ni silmez, dosyalarını siler. Eski oturum bu yüzden yeni kurulumda açılıyordu.
+- **Çözüm** · [Oturum deposu](../apps/mobile/lib/features/auth/data/session_store.dart), uygulama klasöründe bir kurulum işareti arar. Yoksa önce eski oturumu siler, sonra işareti koyar. Denetim başarısız olursa oturum okunmaz ve sonraki çağrıda yeniden denenir.
+- **Kapsam dışı** · Giderler ve takvim ile paylaşım seçimleri Anahtar Zinciri'nde kalır. Android'in davranışı değişmedi.
+- **Etki** · İşareti olmayan mevcut iOS kurulumları güncellemeden sonra bir kez yeniden giriş ister. Sunucudaki eski oturum iptal edilmez, yalnız telefondan silinir.
+- **Bağımlılık** · `path_provider` zaten dolaylı olarak kuruluydu, aynı sürümle doğrudan bağımlılık oldu.
+
+| Kontrol | Sonuç |
+|---|---|
+| Mobil | 361/361 (5 yeni), analiz temiz. |
+| Gerçek Anahtar Zinciri | Geçici iPhone 17e simülatöründe (iOS 27.0) oturum kaydedildi, uygulama silindi, yeniden kuruldu. Eski oturum hâlâ duruyordu, depo onu sildi. |
+| Giriş akışı | Aynı simülatörde yerel API ile veli koşusu 1/1. Anahtar Zinciri sıfırlanmadı. |
+
+- **Denenmeyen** · Android cihazı ve derlemesi, iOS yayın derlemesi, gerçek telefon, gerçek uygulamada elle silip kurma. Sunucu ve panel kodu değişmedi, testleri koşulmadı.
 
 ## DD-10G · Bağımsız kontrol · 26 Aralık 2026
 
@@ -37,7 +68,7 @@
 | Mobil | 356/356 (1 yeni: yanlış şifreden sonra doğru şifre), analiz temiz. |
 | Sunucusuz cihaz testleri | Takvim ve ortak alan 2/2, hatırlatma 2/2, gider saklama 1/1, iki platformda. |
 
-- **Bulgu · Kritik değil** · iOS'ta uygulama silinip yeniden kurulunca eski oturum açık kalıyor, çünkü Anahtar Zinciri silinmiyor. Telefon el değiştirirse önceki hesap açılabilir. Karar ürün sahibinin. Android'de görülmedi.
+- **Bulgu · Kritik değil** · iOS'ta uygulama silinip yeniden kurulunca eski oturum açık kalıyor, çünkü Anahtar Zinciri silinmiyor. Telefon el değiştirirse önceki hesap açılabilir. Karar ürün sahibinin. Android'de görülmedi. [Sonradan düzeltildi](#ios-oturum-düzeltmesi--geliştirme-kaydı--26-aralık-2026).
 - **Testte düzeltilen** · Flutter test aracı, son yazılan alana ikinci kez yazınca metni kaybediyor. Yardımcı artık odağı yeniler ve metni doğrular. Hedef bulunamazsa ekrandaki yazıları bildirir.
 - **Ortam** · Emülatör uçak modunda açıldı, ilk Android koşusu bu yüzden sunucuya ulaşamadı. iOS'ta gider testi bir kez eş zamanlı derleme çakışmasıyla başlamadı, tekrarında geçti. Disk dolunca çalışma bir kez durdu.
 - **Denenmeyen** · Ana ekran aracının yeni kimlikle ana ekranda görünümü (disk doldu), dosya kaydetme penceresi, gerçek telefon, imzalı yayın sürümünde gerçek API, sesli erişilebilirlik.

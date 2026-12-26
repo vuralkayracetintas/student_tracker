@@ -297,6 +297,13 @@ Codex'in kullanım limitleri doldu. Kullanıcı geliştirmenin beklememesi için
 - **Simge** · Ürün sahibi verecek. Gelene kadar Flutter logosu kalır ve mağazaya yükleme yapılmaz.
 - **İmza ertelendi** · Apple hesabına kayıt ve kalıcı Android anahtarı sonra yapılacak. Bu yüzden derlemeler imzasızdır.
 
+## DD-10G takibi · Karar 45 · Silinen uygulamanın oturumu · 26 Aralık 2026
+
+Ürün sahibi, DD-10G'de bulunan iOS oturum sorununun düzeltilmesini istedi. Karar 23'teki cihaz başına oturum değişmez.
+
+- **Oturum kurulumla biter** · Uygulama silinip yeniden kurulunca yeniden giriş gerekir. Gerekçe, el değiştiren telefonda önceki hesabın açılmamasıdır.
+- **Cihazdaki diğer kayıtlar kalır** · Giderler yalnız telefonda durduğu için silinmez. Bu sınırı Claude Code seçti, ürün sahibi değiştirebilir.
+
 ## Açık kararlar · 08'in ayrıntıları
 
 | Ne zaman | Ürün sahibiyle netleştirilecek konular |

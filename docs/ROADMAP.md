@@ -274,7 +274,8 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 
 ### DD-10G takip maddeleri
 
-- [ ] iOS'ta uygulama silinip yeniden kurulunca eski oturumun açık kalmasını doğrula ve ürün sahibiyle netleştir.
+- [x] iOS'ta uygulama silinip yeniden kurulunca eski oturum açılmaz ([karar 45](DECISIONS.md)). [Bağımsız kontrol](STATUS.md#ios-oturum-düzeltmesi--bağımsız-kontrol--26-aralık-2026) geçti.
+- [ ] iPhone'da gider ekle, uygulamayı silip yeniden kur ve aynı hesapla girince giderin durduğunu elle gör.
 - [ ] Gerçek uygulamada elle tur ve iOS'ta dosya kaydetme penceresi.
 - [ ] Simge, ad, imza ve barındırma tamamlanınca yayın adayında dört senaryoyu gerçek telefonda tekrarla.
 
