@@ -2,6 +2,7 @@ import * as argon2 from 'argon2';
 import { email } from '../auth/contracts';
 import { Database } from '../auth/database';
 import { secret } from '../auth/session';
+import { adminKey, seal } from './secret-box';
 import { totpSecret } from './totp';
 
 const usage = 'Kullanım: npm run admin -- <create|reset|disable> <e-posta>';
@@ -14,11 +15,13 @@ export async function manageAdmin(db: Database, command: string, address: string
   if (!['create', 'reset', 'disable'].includes(command)) throw new Error(usage);
   const target = email.parse(address);
   const fresh = command !== 'disable';
+  const key = adminKey();
+  if (fresh && !key) throw new Error('DD_ADMIN_KEY tanımlı değil.');
   const password = secret(12);
   const totp = totpSecret();
-  const credentials = fresh && {
+  const credentials = fresh && key && {
     passwordHash: await argon2.hash(password),
-    totpSecret: totp,
+    totpSecret: seal(key, target, totp),
     totpStep: 0,
   };
   await db.$transaction(async (tx) => {

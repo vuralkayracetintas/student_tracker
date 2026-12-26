@@ -3,6 +3,7 @@ import { ArgumentsHost, Catch, ExceptionFilter, HttpException, Logger } from '@n
 import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
 import { ServerResponse } from 'node:http';
+import { adminKey } from './admin/secret-box';
 import { AppModule } from './app.module';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -60,6 +61,8 @@ export function trustedProxies(value?: string) {
 
 export async function createApp() {
   const proxies = trustedProxies(process.env.DD_TRUSTED_PROXIES);
+  // A malformed key stops the start instead of every administrator login.
+  adminKey();
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   app.getHttpAdapter().getInstance().disable('x-powered-by');
   app.getHttpAdapter().getInstance().disable('etag');

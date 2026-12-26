@@ -91,10 +91,14 @@ function operation(
         ? { 200: { description: 'OK', content: json(result) } }
         : { 204: { description: 'No content' } }),
       ...Object.fromEntries(
-        Object.entries(errors).map(([status, code]) => [
-          status,
-          { description: code, content: json(z.strictObject({ code: z.literal(code) })) },
-        ]),
+        Object.entries(errors).map(([status, code]) => {
+          // Only the login needs DD_ADMIN_KEY.
+          const codes = open && status === '503' ? [code, 'ADMIN_UNAVAILABLE'] : [code];
+          return [
+            status,
+            { description: codes.join(', '), content: json(z.strictObject({ code: z.enum(codes) })) },
+          ];
+        }),
       ),
     },
   };

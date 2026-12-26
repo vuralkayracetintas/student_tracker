@@ -612,6 +612,7 @@ model Admin {
   id           String         @id @default(uuid()) @db.Uuid
   email        String         @unique
   passwordHash String
+  // Sealed with DD_ADMIN_KEY, see src/admin/secret-box.ts.
   totpSecret   String
   // The last accepted time step, so that a code works only once.
   totpStep     Int            @default(0)

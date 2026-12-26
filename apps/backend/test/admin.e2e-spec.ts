@@ -1,5 +1,5 @@
 import { deepStrictEqual, equal, ok, rejects } from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import { afterEach, beforeEach, test } from 'node:test';
 import { Role } from '@prisma/client';
 import * as argon2 from 'argon2';
@@ -28,6 +28,7 @@ beforeEach(async () => {
   }
   process.env.DATABASE_URL = url;
   process.env.NODE_ENV = 'test';
+  process.env.DD_ADMIN_KEY = randomBytes(32).toString('base64');
   app = await createApp();
   db = app.get(Database);
   await app.listen(0, '127.0.0.1');
@@ -144,6 +145,37 @@ test('login needs the password and an unused code', opts, async () => {
   await manageAdmin(db, 'disable', email);
   await call(opened.token, 401, '/admin/me');
   await refused({ password: next.password, code: totpCode(next.totp, totpStep(Date.now()) + 1) });
+});
+
+test('the setup key is stored sealed and needs DD_ADMIN_KEY', opts, async () => {
+  const email = address();
+  const { password, totp } = (await manageAdmin(db, 'create', email))!;
+  const stored = await db.admin.findUniqueOrThrow({ where: { email } });
+  ok(!JSON.stringify(stored).includes(totp));
+  const attempt = () => ({ email, password, code: totpCode(totp, totpStep(Date.now())) });
+
+  // A copy on another account, an unsealed value and another server key all fail alike.
+  const other = address();
+  const second = (await manageAdmin(db, 'create', other))!;
+  await db.admin.update({ where: { email: other }, data: { totpSecret: stored.totpSecret } });
+  await call('', 401, '/admin/login', { ...attempt(), email: other, password: second.password });
+  await db.admin.update({ where: { email: other }, data: { totpSecret: totp } });
+  await call('', 401, '/admin/login', { ...attempt(), email: other, password: second.password });
+  const key = process.env.DD_ADMIN_KEY;
+  process.env.DD_ADMIN_KEY = randomBytes(32).toString('base64');
+  await call('', 401, '/admin/login', attempt());
+
+  // Without a key nobody learns whether the account exists.
+  delete process.env.DD_ADMIN_KEY;
+  for (const target of [email, address()])
+    deepStrictEqual(await call('', 503, '/admin/login', { ...attempt(), email: target }), {
+      code: 'ADMIN_UNAVAILABLE',
+    });
+  await rejects(manageAdmin(db, 'reset', email), /DD_ADMIN_KEY/);
+  await manageAdmin(db, 'disable', other);
+
+  process.env.DD_ADMIN_KEY = key;
+  await call('', 200, '/admin/login', attempt());
 });
 
 test('one code opens one session when two logins race', opts, async () => {
