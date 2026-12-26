@@ -260,9 +260,23 @@ Ortam engeli nedeniyle denenemeyen kontroller. İlk olarak galeri seçimi öneri
 ### DD-10E takip maddeleri
 
 - [ ] Ürün sahibi hazır olunca Apple kaydı, kalıcı Android anahtarı ve imzalı derlemeler. Simge ve kalıcı ad.
-- [ ] Ana ekran aracını yeni kimlikle iki platformda ana ekrana ekleyip gör (DD-10G).
+- [ ] Ana ekran aracını yeni kimlikle iki platformda ana ekrana ekleyip gör. DD-10G'de disk dolduğu için denenemedi.
 - [ ] Barındırma seçilince HTTPS adresi ve panelin erişim sınırı.
 - [ ] `home_widget` eski Kotlin Gradle eklentisini kullanıyor. Flutter'ın ileriki sürümü derlemeyi reddetmeden güncelle.
+
+## DD-10G · Regresyon
+
+26 Aralık 2026'da [işlevsel olarak kapatıldı](STATUS.md#dd-10g--bağımsız-kontrol--26-aralık-2026). [Geliştirme sonuçları](STATUS.md#dd-10g--geliştirme-kaydı--26-aralık-2026).
+
+- [x] Giriş, öğrenci oluşturma, ders tamamlama ve yetkisiz erişim iOS simülatöründe ve Android emülatöründe.
+- [x] Bütün sunucu, panel ve mobil otomatik testler. Açık kritik hata yok.
+- [x] Antigravity bağımsız kod incelemesi ve QA.
+
+### DD-10G takip maddeleri
+
+- [ ] iOS'ta uygulama silinip yeniden kurulunca eski oturumun açık kalmasını doğrula ve ürün sahibiyle netleştir.
+- [ ] Gerçek uygulamada elle tur ve iOS'ta dosya kaydetme penceresi.
+- [ ] Simge, ad, imza ve barındırma tamamlanınca yayın adayında dört senaryoyu gerçek telefonda tekrarla.
 
 ## Ekran sahipliği ve ölçülebilir kabul
 

@@ -2,13 +2,13 @@
 
 | Alan | Güncel değer |
 |---|---|
-| Görev | Yok. Son kapanan DD-10E · Yayın ve imzalama |
+| Görev | Yok. Son kapanan DD-10G · Regresyon |
 | Durum | Kapalı. Yeni görev için kullanıcı talebi beklenir. |
 | Tek yazar | Yok |
 | Kaynak ve hedef | Devir yok. |
 | Sıradaki rol | Kullanıcının görev seçimi. |
 | Devredilen kapsam | Yok. |
-| Son doğrulama | `main` · `06cf3f7` · 12 dosya · `2a46e844…` |
+| Son doğrulama | `main` · `e4874d3` · 2 dosya · `9d3209c0…` |
 | Kesinti | Yok. |
 
 ## Kullanım

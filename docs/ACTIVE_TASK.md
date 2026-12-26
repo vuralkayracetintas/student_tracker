@@ -2,4 +2,4 @@
 
 **Yok.** Yeni görev kullanıcı talebiyle, yeni sohbette başlar.
 
-**Son kapanan** · DD-10E · Yayın ve imzalama · 26 Aralık 2026. Mobil `06cf3f7`. Kalıcı imza, simge ve ad ertelendi. [Kapanış kaydı](STATUS.md#dd-10e--bağımsız-kontrol--26-aralık-2026).
+**Son kapanan** · DD-10G · Regresyon · 26 Aralık 2026. Testler `e4874d3`. [Kapanış kaydı](STATUS.md#dd-10g--bağımsız-kontrol--26-aralık-2026).

@@ -857,3 +857,26 @@ Yalnız kendi başlattığın süreçleri ve cihazları kapat. Sentetik veri kul
 
 Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, QA sonuçları komut ve cihaz bazında, denenmeyenler ve ortam engelleri. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
 ```
+
+## 47 · Antigravity · DD-10G inceleme ve QA
+
+```text
+DD-10G regresyonunu bağımsız incele, ardından ayrı aşamada QA yap. Önce AGENTS.md, docs/AI_WORKFLOW.md, docs/ROADMAP.md DD-10G satırı ve docs/STATUS.md geliştirme kaydını oku. Kodu Claude Code yazdı. Hiçbir proje dosyasını değiştirme, Git yazımı yapma. Apple hesabına kayıt açma, kalıcı imza anahtarı oluşturma.
+
+Sürüm: main, taban ca6ec56, commit edilmemiş 2 test dosyası, SHA-256 9d3209c00d6fb231f09feba3fa77b3f3b6994fc9df900f7657a2d8b5553c4ba7. Uygulama kodu değişmedi. Özeti STATUS'taki DD-10G komutuyla başta ve sonda doğrula. Uyuşmazlık varsa dur ve bildir.
+Disk: bu bilgisayarda yer az. Başlamadan df -h ile kontrol et, 10 GB altındaysa dur ve bildir. Simülatörü ve emülatörü sırayla kullan.
+
+1. AŞAMA · KOD İNCELEMESİ
+- integration_test/session_test.dart ve test/account_widget_test.dart: testler hatalı bir uygulamada gerçekten kalır mı? Yetki denetimleri doğru oturum ve alanla mı yapılıyor, 404 yanlış nedenle geçebilir mi? Yeni yardımcılar bir hatayı gizleyebilir mi?
+- Dört kabul senaryosunda kapsanmayan kritik bir durum var mı?
+Bulguları Critical, High, Medium, Low sırasıyla dosya, satır, tetikleyici, etki ve önerilen testle yaz.
+
+2. AŞAMA · QA
+- BASLA.md'deki izole PostgreSQL ile apps/backend: birim (21/21), e2e (128/128, atlanan yok). apps/admin: build, npm test (8/8). apps/mobile: flutter analyze --no-pub, flutter test --no-pub (356/356).
+- Geçici iOS simülatörü ve Android emülatöründe session_test.dart: veli ve öğrenci (DD_TEST_LESSONS=true, öğrencide ayrıca DD_STUDENT_INVITE=true) ile grup (yalnız DD_TEST_CLASSROOM=true). Her koşuda yeni sentetik hesap. BASLA.md'deki tekrar notlarını uygula.
+- Mümkünse gerçek uygulamada elle tur: yanlış ve doğru giriş, öğrenci, ders tamamlama, ikinci öğretmenle erişim denemesi. Ana ekran aracını ekleyip veri aldığını gör.
+- iOS'ta giriş yap, uygulamayı sil, yeniden kur ve oturumun açık kaldığı bulgusunu doğrula.
+Yalnız kendi başlattığın süreçleri ve cihazları kapat. Sentetik veri kullan.
+
+Türkçe raporla: sürüm özeti (baş ve son), inceleme bulguları, dört senaryonun platform bazında sonucu, diğer QA sonuçları, denenmeyenler ve ortam engelleri. Açık kritik hata olup olmadığını açıkça yaz. Yapamadığını geçti yazma. Düzeltmeyi Claude Code'a bırak.
+```

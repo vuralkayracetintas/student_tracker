@@ -1,10 +1,46 @@
 # İş devri
 
-- **DD-10E · 26 Aralık 2026 · İşlevsel kapsam kapandı, imza ertelendi** · Yayın kimliği ve derlemeler. [Rehber](RELEASE.md) · [Bağımsız kontrol](#dd-10e--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10e--geliştirme-kaydı--26-aralık-2026).
-- **Sürüm** · `main`, taban `d22715c`, mobil `06cf3f7`, belgeler ayrı commit'te. 12 uygulama dosyası, SHA-256 `2a46e844ed2553a0b7f2948cd6e469246cb4e3b19bcc17d93393948157c2536b`.
-- **Sonuçlar** · iOS ve Android yayın derlemeleri imzasız alındı. Mobil 355/355, analiz temiz, cihaz testi iki platformda 2/2. Antigravity bulgu vermedi.
-- **Yetki** · Kullanıcı iki commit ve push için onay verdi. Apple kaydı, kalıcı anahtar ve yeni görev için onay yok.
-- **Sıradaki adım** · Sonraki görev yeni sohbette, kullanıcı seçimiyle. [Takip maddeleri](ROADMAP.md#dd-10e-takip-maddeleri) açık.
+- **DD-10G · 26 Aralık 2026 · İşlevsel kapsam kapandı** · Regresyon. [Bağımsız kontrol](#dd-10g--bağımsız-kontrol--26-aralık-2026) · [Geliştirme kaydı](#dd-10g--geliştirme-kaydı--26-aralık-2026).
+- **Sürüm** · `main`, taban `ca6ec56`, testler `e4874d3`, belgeler ayrı commit'te. 2 test dosyası, SHA-256 `9d3209c00d6fb231f09feba3fa77b3f3b6994fc9df900f7657a2d8b5553c4ba7`. Uygulama kodu değişmedi.
+- **Sonuçlar** · Dört kabul senaryosu iOS simülatöründe ve Android emülatöründe geçti. Birim 21/21, e2e 128/128, panel 8/8, mobil 356/356. Antigravity bulgu vermedi, açık kritik hata yok.
+- **Yetki** · Kullanıcı iki commit ve push için onay verdi. Yeni görev için onay yok.
+- **Sıradaki adım** · DD-10 planındaki görevler bitti, sıradaki işi kullanıcı seçer. [Takip maddeleri](ROADMAP.md#dd-10g-takip-maddeleri) ve [yayın hazırlığı](RELEASE.md#mağazaya-yüklemeden-önce) açık.
+
+## DD-10G · Bağımsız kontrol · 26 Aralık 2026
+
+**Antigravity raporu** · `9d3209c0…`, 2 test dosyası, başta ve sonda aynı. Hiçbir düzeyde bulgu yok, açık kritik hata yok.
+
+- **Cihaz** · Geçici iPhone 17e simülatöründe (iOS 27.0) ve Android API 37 emülatöründe veli, öğrenci ve grup koşuları 3/3. Dört kabul senaryosu iki platformda geçti.
+- **Otomatik testler** · Birim 21/21, e2e 128/128 (atlanan yok), panel derlemesi ve 8/8, mobil 356/356, analiz temiz.
+- **Yapılmayan** · Gerçek uygulamada elle tur ve aracın ana ekranda görünümü. iOS'ta silip yeniden kurma sonrası oturum bulgusu da bağımsız doğrulanmadı, yalnız geliştirme koşusunda görüldü.
+
+## DD-10G · Geliştirme kaydı · 26 Aralık 2026
+
+**Sürüm** · `main` / `ca6ec56`, temiz başlangıç. 2 test dosyası, SHA-256 `9d3209c00d6fb231f09feba3fa77b3f3b6994fc9df900f7657a2d8b5553c4ba7`. Yazar Claude Code. Depo kökünde özet komutu:
+
+```sh
+{ git diff --name-only --diff-filter=d ca6ec56 -- apps; git ls-files --others --exclude-standard -- apps; } | LC_ALL=C sort -u | xargs shasum -a 256 | shasum -a 256
+```
+
+[Cihaz testi](../apps/mobile/integration_test/session_test.dart), yerel API ve izole PostgreSQL 17 ile geçici iPhone 17e simülatöründe (iOS 27.0) ve Android API 37 emülatöründe koşuldu. Veli, öğrenci ve grup dersi seçenekleri ayrı hesaplarla, platform başına 3/3.
+
+| Senaryo | iOS | Android | Kapsam |
+|---|---|---|---|
+| Giriş | Geçti | Geçti | Yanlış şifre reddedilir, doğru şifre açar. Yeniden açılışta oturum korunur, çıkış kapatır. |
+| Öğrenci oluşturma | Geçti | Geçti | İki kayıt, “isik” araması, profil. |
+| Ders tamamlama | Geçti | Geçti | Tekil ders veli ve öğrenci hesabında görünür, özel not görünmez. Grup dersinde yoklama ve ödev ayrı kaydedilir. |
+| Yetkisiz erişim | Geçti | Geçti | Bağlantısı kaldırılan hesap kaydı göremez, eski kod çalışmaz. Aynı kişi kendi alanını açınca diğer öğretmenin öğrencisi ve dersi görünmez. API başka öğretmene 404, oturumsuz isteğe 401 verir. |
+
+| Kontrol | Sonuç |
+|---|---|
+| Sunucu ve panel | Birim 21/21, e2e 128/128 (atlanan yok), panel 8/8. |
+| Mobil | 356/356 (1 yeni: yanlış şifreden sonra doğru şifre), analiz temiz. |
+| Sunucusuz cihaz testleri | Takvim ve ortak alan 2/2, hatırlatma 2/2, gider saklama 1/1, iki platformda. |
+
+- **Bulgu · Kritik değil** · iOS'ta uygulama silinip yeniden kurulunca eski oturum açık kalıyor, çünkü Anahtar Zinciri silinmiyor. Telefon el değiştirirse önceki hesap açılabilir. Karar ürün sahibinin. Android'de görülmedi.
+- **Testte düzeltilen** · Flutter test aracı, son yazılan alana ikinci kez yazınca metni kaybediyor. Yardımcı artık odağı yeniler ve metni doğrular. Hedef bulunamazsa ekrandaki yazıları bildirir.
+- **Ortam** · Emülatör uçak modunda açıldı, ilk Android koşusu bu yüzden sunucuya ulaşamadı. iOS'ta gider testi bir kez eş zamanlı derleme çakışmasıyla başlamadı, tekrarında geçti. Disk dolunca çalışma bir kez durdu.
+- **Denenmeyen** · Ana ekran aracının yeni kimlikle ana ekranda görünümü (disk doldu), dosya kaydetme penceresi, gerçek telefon, imzalı yayın sürümünde gerçek API, sesli erişilebilirlik.
 
 ## DD-10E · Bağımsız kontrol · 26 Aralık 2026
 

@@ -130,6 +130,8 @@ DD-05 cihaz testi veli davetini, bağlantı kaldırmayı ve eski kodun reddini d
 
 **DD-06 cihaz kontrolü** · Yukarıdaki davetli test için her koşuda yeni hesaplar ve geçici cihaz kullan. Flutter komutuna `--dart-define=DD_TEST_LESSONS=true` ekle. Öğrenciyle kontrol için ayrıca `--dart-define=DD_STUDENT_INVITE=true` ekle. Öğretmen takvimden ders planlar, başlatır, duraklatır, özel not kaydeder, devam eder ve işlenen konuyla tamamlar. Bağlı hesap DD-08 ana sayfasıyla başlar, raporda katılımı, takvimde ders özetini ve konuyu görür. Öğretmenin özel notu görünmez. [Ders uçları ve teknik sınırlar](docs/DD-06-TEKNIK-PLAN.md).
 
+**Cihaz testini tekrarlarken** · iOS simülatöründe önceki oturum Anahtar Zinciri'nde kalır. Her koşudan önce geçici simülatörde `xcrun simctl keychain "$device" reset` çalıştır. Android'de “Sunucuya ulaşılamadı” görürsen emülatörün uçak modunu kontrol et. İki platformu birlikte koşarken giriş sınırına takılmamak için iki API'yi ayrı portlarda başlat.
+
 **DD-07 cihaz kontrolü** · Yeni bir sentetik öğretmen ve boş test cihazıyla yukarıdaki komuta `--dart-define=DD_TEST_CLASSROOM=true` ekle. Bu koşuda DD_TEST_LESSONS kapalı kalsın. İki senaryo aynı saati kullanır. Öğretmen iki kişilik grup açar, dersi başlatır, bir öğrenciyi devamsız kaydeder ve dersle birlikte ödev verir. Bir teslim alınca diğer öğrencinin teslimi beklemede kalır. [DD-07 teknik planı](docs/DD-07-TEKNIK-PLAN.md).
 
 İş bitince başlattığın sunucuyu durdur. Aynı kabukta yalnız bu geçici proje için `docker compose down` çalıştır. Test posta dizinini ve geçici cihaz ayarlarını güvenli şekilde kaldır. Yerel test dosyalarıyla oluşturulan uygulamayı dağıtma.
